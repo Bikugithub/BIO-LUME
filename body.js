@@ -13,7 +13,6 @@
   const FEMALE_PELVIS =
     "M 136 328 Q 180 360 224 328 Q 218 368 180 370 Q 142 368 136 328 Z";
 
-  // Sex-fitted Arterial & Venous Paths
   const MALE_ARTERIAL_PATHS = [
     [[186, 194], [184, 152], [180, 114], [175, 76], [180, 44]],
     [[184, 178], [152, 138], [122, 146], [104, 214], [92, 286], [83, 338]],
@@ -48,7 +47,6 @@
     [[205, 594], [203, 486], [198, 404], [184, 336], [177, 262], [178, 202]],
   ];
 
-  // Sex-fitted Nerve Trunks & Branches
   const MALE_NERVE_PATHS = [
     [[180, 52], [180, 114], [180, 212], [180, 328]],
     [[180, 124], [148, 134], [120, 146], [104, 218], [92, 282], [84, 336]],
@@ -98,7 +96,6 @@
     [[258, 264], [266, 286]],
   ];
 
-  // Respiratory Airway Paths (Trachea -> Left & Right Lungs)
   const RESP_AIRWAY_L = [
     [180, 108],
     [180, 154],
@@ -112,19 +109,19 @@
     [204, 198],
   ];
 
-  // Smooth Cubic Bézier Digestive Centerline (Strictly aligned to SVG Oesophagus -> Stomach -> Intestines -> Rectum)
+  // Exact SVG-Aligned Digestive Pathway (Oesophagus -> Stomach -> Coiled Small Intestine -> Colon -> Rectum)
   const DIGESTIVE_SEGS = [
-    [[180, 114], [180, 150], [180, 186], [180, 218]], // Oesophagus
-    [[180, 218], [182, 232], [198, 234], [196, 248]], // Into J-Stomach
-    [[196, 248], [194, 258], [184, 260], [176, 266]], // Duodenum
-    [[176, 266], [166, 274], [194, 278], [180, 288]], // Small Intestine Coil 1
-    [[180, 288], [164, 296], [194, 300], [178, 308]], // Small Intestine Coil 2
-    [[178, 308], [160, 310], [156, 296], [156, 274]], // Ascending Colon
-    [[156, 274], [156, 264], [204, 264], [204, 274]], // Transverse Colon
-    [[204, 274], [204, 298], [202, 314], [182, 322]], // Descending Colon -> Rectum
+    [[180, 114], [180, 150], [180, 186], [180, 220]], // Oesophagus
+    [[180, 220], [182, 232], [196, 236], [194, 248]], // J-Stomach
+    [[194, 248], [192, 256], [180, 258], [174, 266]], // Duodenum
+    [[174, 266], [168, 274], [192, 276], [188, 284]], // Small Intestine Coil 1
+    [[188, 284], [184, 290], [168, 290], [170, 298]], // Small Intestine Coil 2
+    [[170, 298], [172, 304], [192, 302], [184, 308]], // Small Intestine Coil 3
+    [[184, 308], [166, 312], [158, 304], [158, 278]], // Ascending Colon
+    [[158, 278], [158, 268], [202, 268], [202, 278]], // Transverse Colon
+    [[202, 278], [202, 304], [196, 314], [180, 322]], // Descending Colon -> Rectum
   ];
 
-  // Symmetrical Urinary Ureter Flow Paths (Aligned Kidneys y=264 -> Bladder)
   const URETER_LEFT = [
     [163, 265],
     [166, 292],
@@ -528,7 +525,6 @@
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
-      // ISOLATED 60 FPS REAL-TIME ANIMATION PER ACTIVE SYSTEM
       if (st.system === "circulatory") {
         ctx.strokeStyle = venColor;
         ctx.globalAlpha = 0.56 * vis;
@@ -695,46 +691,23 @@
         });
         ctx.shadowBlur = 0;
       } else if (st.system === "digestive") {
-        // Clean, strictly inline peristaltic food-bolus flow inside the SVG digestive tract!
-        ctx.strokeStyle = isLight ? "rgba(217,119,6,0.34)" : "rgba(251,146,60,0.38)";
-        ctx.lineWidth = 2.6;
-        ctx.globalAlpha = 0.85 * vis;
-        ctx.beginPath();
-        ctx.moveTo(DIGESTIVE_SEGS[0][0][0], DIGESTIVE_SEGS[0][0][1]);
-        DIGESTIVE_SEGS.forEach((s) => {
-          ctx.bezierCurveTo(s[1][0], s[1][1], s[2][0], s[2][1], s[3][0], s[3][1]);
-        });
-        ctx.stroke();
+        // Strictly inline single bolus following exact SVG organs — ZERO extra overlay line!
+        const t = (elapsed * 0.13) % 1;
+        const [dx, dy] = sampleLUT(DIGESTIVE_LUT, t);
 
-        // Subtle warm stomach churning highlight strictly inside stomach curve
-        const sPulse = (Math.sin(elapsed * 2.6) + 1) / 2;
-        const sg = ctx.createRadialGradient(191, 245, 2, 191, 245, 11 + sPulse * 3);
-        sg.addColorStop(0, "rgba(251,146,60,0.45)");
-        sg.addColorStop(1, "rgba(251,146,60,0)");
-        ctx.globalAlpha = 0.9;
-        ctx.fillStyle = sg;
+        const dg = ctx.createRadialGradient(dx, dy, 1, dx, dy, 6);
+        dg.addColorStop(0, "rgba(254,215,170,0.95)");
+        dg.addColorStop(1, "rgba(249,115,22,0)");
+        ctx.globalAlpha = 0.92;
+        ctx.fillStyle = dg;
         ctx.beginPath();
-        ctx.arc(191, 245, 14, 0, Math.PI * 2);
+        ctx.arc(dx, dy, 6, 0, Math.PI * 2);
         ctx.fill();
 
-        // 2 clean, well-spaced food boluses moving smoothly along the exact cubic centerline
-        for (let i = 0; i < 2; i++) {
-          const t = (elapsed * 0.14 + i * 0.5) % 1;
-          const [dx, dy] = sampleLUT(DIGESTIVE_LUT, t);
-          const dg = ctx.createRadialGradient(dx, dy, 1, dx, dy, 6.5);
-          dg.addColorStop(0, "rgba(254,215,170,0.95)");
-          dg.addColorStop(1, "rgba(249,115,22,0)");
-          ctx.globalAlpha = 0.95;
-          ctx.fillStyle = dg;
-          ctx.beginPath();
-          ctx.arc(dx, dy, 6.5, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = "#fed7aa";
-          ctx.beginPath();
-          ctx.arc(dx, dy, 2.7, 0, Math.PI * 2);
-          ctx.fill();
-        }
+        ctx.fillStyle = t > 0.68 ? "#92400e" : "#fed7aa";
+        ctx.beginPath();
+        ctx.arc(dx, dy, 2.6, 0, Math.PI * 2);
+        ctx.fill();
       } else if (st.system === "urinary") {
         const pulse = (Math.sin(elapsed * 3.0) + 1) / 2;
         [

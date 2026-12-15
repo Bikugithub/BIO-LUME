@@ -23,6 +23,43 @@
         play: "Resume",
         pins: "Hotspot Pins",
       },
+      canvas: {
+        aorta: "Aorta",
+        venaCava: "Vena Cava",
+        rightKidney: "Right Kidney",
+        leftKidney: "Left Kidney",
+        bladder: "Bladder",
+        tractHud: (pct) => `Kidneys filter Urea → Ureters → Bladder (${pct}% Full) → Urethra`,
+        capsule: "Capsule",
+        cortex: "Renal Cortex",
+        medulla: "Medulla Pyramids",
+        calyx: "Calyces",
+        pelvis: "Renal Pelvis",
+        ureter: "Ureter",
+        microNephron: "1M+ Nephrons",
+        kidneyHud: "Cortex (Filtration) → Medulla Pyramids → Calyces → Pelvis → Ureter",
+        afferent: "Afferent (Wide)",
+        efferent: "Efferent (Narrow)",
+        glomerulus: "Glomerulus",
+        bowman: "Bowman's Capsule",
+        pct: "PCT (100% Glucose)",
+        loopHenle: "Loop of Henle",
+        dct: "DCT",
+        peritubular: "Peritubular Capillary",
+        collecting: "Collecting Duct",
+        legRbc: "RBC (Stays in Blood)",
+        legGlucose: "Glucose (100% Saved)",
+        legWater: "Water/Salts (~99%)",
+        legUrea: "Urea (Excreted)",
+        arteryIn: "Artery In",
+        bloodPump: "Blood Pump",
+        dialysateTitle: "Dialysing Fluid (0 Urea • Counter-Current)",
+        usedFluid: "Used Fluid + Urea",
+        freshFluid: "Fresh Fluid In",
+        airTrap: "Air Trap",
+        veinOut: "Clean Vein Out",
+        dialysisHud: "Urea diffuses out through semi-permeable tubes • NO Reabsorption in Dialysis",
+      },
       guide: {
         eyebrow: "STEP 1 • CHAPTER GUIDE",
         heading: "How to Understand Human Excretion (Core Concepts)",
@@ -100,7 +137,7 @@
             en: "Blood In & Clean Blood Out",
             role: "High-Pressure Blood Supply",
             summary:
-              "The Renal Artery branches from the Aorta to deliver oxygen-rich but urea-loaded blood into the kidneys. After filtration, the Renal Vein returns clean, urea-free blood back to the Inferior Vena Cava.",
+              "The Renal Artery branches from the Aorta to deliver oxygen-rich, urea-loaded blood into the kidneys. After filtration, the Renal Vein returns clean, urea-free blood back to the Inferior Vena Cava.",
             keyFact: "About 20–25% of every heartbeat's blood output passes through your kidneys!",
           },
           ureters: {
@@ -131,11 +168,11 @@
         },
         kidneyHotspots: {
           cortex: {
-            name: "Renal Cortex",
+            name: "Renal Cortex & Capsule",
             en: "Outer Granular Layer",
             role: "Houses Glomeruli & Bowman's Capsules",
             summary:
-              "The outer protective region of the kidney packed with millions of Bowman's capsules, glomeruli, and coiled tubules where initial blood filtration occurs.",
+              "Protected by a tough fibrous capsule, the outer Renal Cortex is packed with millions of Bowman's capsules, glomeruli, and coiled tubules where initial blood filtration occurs.",
             keyFact: "Gives the outer cut section of the kidney a dotted (granular) appearance.",
           },
           medulla: {
@@ -143,24 +180,24 @@
             en: "Inner Cone-Shaped Region",
             role: "Loops of Henle & Collecting Ducts",
             summary:
-              "The inner region arranged into cone-shaped Renal Pyramids containing the long Loops of Henle and Collecting Ducts that concentrate urine and conserve water.",
-            keyFact: "Tip of each pyramid drips finished urine into funnel-like calyces.",
+              "The inner region arranged into striped cone-shaped Renal Pyramids (separated by Renal Columns) containing the long Loops of Henle and Collecting Ducts that concentrate urine and conserve water.",
+            keyFact: "The tip (papilla) of each pyramid drips finished urine into cup-like Minor & Major Calyces.",
           },
           pelvis: {
-            name: "Renal Pelvis",
+            name: "Calyces & Renal Pelvis",
             en: "Central Funnel Cavity",
             role: "Collects Urine Into Ureter",
             summary:
-              "A hollow, funnel-shaped basin at the inner notch (hilum) of the kidney that gathers urine from all collecting ducts and channels it straight into the Ureter.",
-            keyFact: "Acts like a funnel joining the kidney to the ureter.",
+              "Minor and Major Calyces collect urine from the pyramid tips and merge into the hollow, funnel-shaped Renal Pelvis at the inner notch (hilum), channeling urine straight into the Ureter.",
+            keyFact: "Acts like a branching funnel joining all pyramids to the Ureter.",
           },
           vessels: {
             name: "Renal Hilum & Vessels",
             en: "Entry/Exit Gateway",
             role: "Renal Artery, Vein & Ureter",
             summary:
-              "The concave inner notch of the bean-shaped kidney where the Renal Artery enters, the Renal Vein exits, and the Ureter leaves downward.",
-            keyFact: "Every drop of blood entering here gets screened by nephrons.",
+              "The concave inner notch of the bean-shaped kidney where the Renal Artery enters (branching into segmental arteries between pyramids), the Renal Vein exits, and the Ureter leaves downward.",
+            keyFact: "Every drop of blood entering here gets screened by millions of nephrons.",
           },
         },
       },
@@ -168,7 +205,20 @@
         eyebrow: "STEP 3 • CORE MECHANISM",
         heading: "The Nephron — Basic Filtration Unit of the Kidney",
         subtitle:
-          "Walk through the 3 stages of urine formation and see how 180 L of initial filtrate becomes just 1–2 L of urine",
+          "Trace Glomerular Filtration and Selective Reabsorption live — filter by Glucose, Water, or Urea to see where each goes",
+        subFilterTitle: "Track Individual Substances Inside Nephron",
+        subLabels: {
+          all: "All",
+          glucose: "Glucose",
+          water: "Water & Salts",
+          urea: "Urea",
+        },
+        subPills: {
+          all: "Tracking: All Substances",
+          glucose: "Glucose: 100% Reabsorbed in PCT!",
+          water: "Water & Salts: ~99% Reabsorbed!",
+          urea: "Urea: Excreted in Urine (Not Reabsorbed)",
+        },
         stepsTitle: "Interactive Urine Formation Steps",
         steps: [
           {
@@ -177,17 +227,17 @@
             role: "Glomerulus → Bowman's Capsule",
             title: "1. Glomerular Filtration (~180 L/day Initial Filtrate)",
             summary:
-              "Blood enters a cluster of very thin-walled capillaries called the Glomerulus under high pressure. Water, glucose, amino acids, salts, and urea filter out into the cup-shaped Bowman's Capsule, while RBCs and large blood proteins stay inside the blood.",
+              "Blood enters the Glomerulus through a wider Afferent Arteriole and exits via a narrower Efferent Arteriole, creating high pressure. Water, glucose, amino acids, salts, and urea filter into Bowman's Capsule, while RBCs and large blood proteins stay safely inside the blood.",
             fact: "NCERT Figure: In a healthy adult, the initial filtrate in the kidneys is about 180 L daily!",
           },
           {
             btn: "2. Selective Reabsorption",
             pill: "Step 2: Selective Reabsorption",
-            role: "Coiled Tubule → Peritubular Capillaries",
+            role: "PCT, Loop of Henle & DCT → Peritubular Capillaries",
             title: "2. Selective Reabsorption (Saving Useful Substances)",
             summary:
-              "As the initial filtrate flows along the long coiled tubular part of the nephron, useful substances—Glucose (100%), Amino Acids, useful Salts, and a major amount of Water—are selectively reabsorbed back into surrounding blood capillaries.",
-            fact: "Because ~99% of the filtrate is reabsorbed, only 1 to 2 litres of urine is actually excreted per day!",
+              "The Efferent Arteriole continues as Peritubular Capillaries wrapped tightly around the coiled tubule. As filtrate flows along, 100% of Glucose and Amino Acids (in PCT), useful Salts, and ~99% of Water (in PCT, Loop of Henle & DCT) are selectively reabsorbed back into blood.",
+            fact: "Tap the 'Glucose' filter above to see 100% of green Glucose dots return to blood while zero reach the Collecting Duct!",
           },
           {
             btn: "3. Urine Collection",
@@ -195,16 +245,17 @@
             role: "Collecting Duct → Ureter → Bladder",
             title: "3. Urine Collection & Volume Regulation",
             summary:
-              "The remaining fluid—rich in toxic Urea, uric acid, and excess salts/water—is now Urine. It drains into the Collecting Duct, enters the Ureter, and is stored in the Urinary Bladder until released.",
+              "The remaining fluid—rich in toxic Urea, uric acid, and excess salts/water—is now Urine. It drains into the Collecting Duct, enters the Renal Pelvis and Ureter, and is stored in the Urinary Bladder until released.",
             fact: "Exact 2 NCERT Factors: Water reabsorbed depends on (1) how much excess water is in the body, and (2) how much dissolved waste needs to be excreted.",
           },
         ],
         notes: [
           {
             title: "1. Structure of a Nephron (NCERT Exact Description)",
-            html: `<p>Each kidney contains large numbers of closely packed filtration units called <strong>Nephrons</strong>. Every nephron has two main parts:<br/>
-            • <strong>Cup-shaped Bowman's Capsule:</strong> Encloses a cluster of very thin-walled blood capillaries called the <strong>Glomerulus</strong>.<br/>
-            • <strong>Long Coiled Tubule:</strong> Extends from Bowman's capsule, surrounded by a network of blood capillaries (for reabsorption), and ends in a <strong>Collecting Duct</strong>.</p>`,
+            html: `<p>Each kidney contains over a million closely packed filtration units called <strong>Nephrons</strong>. Every nephron has:<br/>
+            • <strong>Bowman's Capsule &amp; Glomerulus:</strong> A double-walled cup enclosing a high-pressure knot of thin-walled blood capillaries (wide Afferent Arteriole in, narrow Efferent Arteriole out).<br/>
+            • <strong>Coiled Tubule (PCT → Loop of Henle → DCT):</strong> Surrounded closely by <strong>Peritubular Capillaries</strong> (continuing from the Efferent Arteriole) for selective reabsorption.<br/>
+            • <strong>Collecting Duct:</strong> Receives finished urine from multiple nephrons and carries it to the Renal Pelvis and Ureter.</p>`,
           },
           {
             title: "2. The 180 Litres → 1–2 Litres Miracle",
@@ -238,10 +289,10 @@
           },
           {
             title: "2. How Hemodialysis Works (Step by Step)",
-            html: `<p>1. Blood is drawn from a patient's artery and pumped through many <strong>semi-permeable cellophane tubes</strong> suspended in a tank.<br/>
-            2. The tank is filled with <strong>Dialysing Fluid</strong>, which has the <strong>same osmotic pressure as blood</strong>, EXCEPT it is <strong>devoid of nitrogenous wastes (urea)</strong>.<br/>
-            3. As blood passes through the tubes, toxic waste products diffuse out from the blood into the dialysing fluid.<br/>
-            4. Purified blood is pumped back into the patient's vein.</p>`,
+            html: `<p>1. Blood is drawn from a patient's artery via a <strong>Blood Pump</strong> and passed through many <strong>semi-permeable cellophane tubes</strong> suspended in a tank.<br/>
+            2. The tank is filled with <strong>Dialysing Fluid</strong> (flowing counter-current), which has the <strong>same osmotic pressure as blood</strong>, EXCEPT it is <strong>devoid of nitrogenous wastes (urea)</strong>.<br/>
+            3. As blood passes through the tubes, tiny toxic urea molecules diffuse out into the dialysing fluid while large RBCs stay inside the tubes.<br/>
+            4. Purified blood passes through an <strong>Air Trap</strong> and is pumped safely back into the patient's vein.</p>`,
           },
           {
             title: "3. Crucial NCERT Difference: Natural Kidney vs. Hemodialysis",
@@ -278,7 +329,7 @@
         qas: [
           {
             q: "1. Describe the structure and functioning of Nephrons. (NCERT In-Text)",
-            a: "Structure: Each nephron consists of a cup-shaped Bowman's capsule enclosing a cluster of thin-walled blood capillaries (Glomerulus), leading into a long coiled tubule surrounded by capillaries and ending in a collecting duct. Functioning: (1) Blood is filtered under pressure in the glomerulus into Bowman's capsule (~180 L/day initial filtrate). (2) Useful substances—glucose, amino acids, salts, and major water—are selectively reabsorbed back into blood along the tubule. (3) Remaining urea-rich urine flows into the collecting duct and ureter.",
+            a: "Structure: Each nephron consists of a cup-shaped Bowman's capsule enclosing a cluster of thin-walled blood capillaries (Glomerulus), leading into a long coiled tubule surrounded by peritubular capillaries and ending in a collecting duct. Functioning: (1) Blood is filtered under pressure in the glomerulus into Bowman's capsule (~180 L/day initial filtrate). (2) Useful substances—glucose, amino acids, salts, and major water—are selectively reabsorbed back into blood along the tubule. (3) Remaining urea-rich urine flows into the collecting duct and ureter.",
           },
           {
             q: "2. How is the amount of urine produced regulated? (NCERT In-Text)",
@@ -405,6 +456,43 @@
         play: "चलाएँ",
         pins: "हॉटस्पॉट पिन",
       },
+      canvas: {
+        aorta: "महाधमनी",
+        venaCava: "महाशिरा",
+        rightKidney: "दायाँ वृक्क",
+        leftKidney: "बायाँ वृक्क",
+        bladder: "मूत्राशय",
+        tractHud: (pct) => `वृक्क यूरिया छानते हैं → मूत्रवाहिनी → मूत्राशय (${pct}% भरा) → मूत्रमार्ग`,
+        capsule: "आवरण",
+        cortex: "वल्कुट (Cortex)",
+        medulla: "मध्यांश पिरामिड",
+        calyx: "कैलिक्स",
+        pelvis: "वृक्क श्रोणि",
+        ureter: "मूत्रवाहिनी",
+        microNephron: "10 लाख+ नेफ्रॉन",
+        kidneyHud: "वल्कुट (छनन) → मध्यांश पिरामिड → कैलिक्स → श्रोणि → मूत्रवाहिनी",
+        afferent: "अभिवाही (चौड़ी)",
+        efferent: "अपवाही (सँकरी)",
+        glomerulus: "ग्लोमेरुलस",
+        bowman: "बोमन संपुट",
+        pct: "PCT (100% ग्लूकोज़)",
+        loopHenle: "हेनले लूप",
+        dct: "DCT",
+        peritubular: "रक्त केशिका जाल",
+        collecting: "संग्रह वाहिनी",
+        legRbc: "RBC (रक्त में)",
+        legGlucose: "ग्लूकोज़ (100% बचत)",
+        legWater: "जल/लवण (~99%)",
+        legUrea: "यूरिया (उत्सर्जित)",
+        arteryIn: "धमनी से रक्त",
+        bloodPump: "रक्त पंप",
+        dialysateTitle: "अपोहन द्रव (0 यूरिया • विपरीत प्रवाह)",
+        usedFluid: "प्रयुक्त द्रव + यूरिया",
+        freshFluid: "ताज़ा द्रव प्रवेश",
+        airTrap: "एयर ट्रैप",
+        veinOut: "शुद्ध रक्त वापसी",
+        dialysisHud: "अर्धपारगम्य नलिकाओं से यूरिया बाहर जाता है • डायलिसिस में पुनरावशोषण नहीं होता",
+      },
       guide: {
         eyebrow: "चरण 1 • अध्याय गाइड",
         heading: "मानव उत्सर्जन को सरलता से कैसे समझें (मूल अवधारणाएँ)",
@@ -513,21 +601,21 @@
             name: "वृक्क वल्कुट (Cortex)",
             en: "Renal Cortex",
             role: "बाहरी परत (ग्लोमेरुलस व बोमन संपुट)",
-            summary: "किडनी का बाहरी भाग जिसमें लाखों बोमन संपुट और केशिका गुच्छ (ग्लोमेरुलस) स्थित होते हैं।",
+            summary: "कठोर बाहरी आवरण से सुरक्षित वल्कुट भाग जिसमें लाखों बोमन संपुट और केशिका गुच्छ (ग्लोमेरुलस) स्थित होते हैं।",
             keyFact: "रक्त का आरंभिक छनन यहीं से शुरू होता है।",
           },
           medulla: {
             name: "वृक्क मध्यांश (Medulla)",
             en: "Renal Medulla",
             role: "भीतरी पिरामिड व संग्रह नलिकाएँ",
-            summary: "भीतरी शंकु-आकार का क्षेत्र जहाँ हेनले लूप व संग्रह नलिकाएँ जल बचाकर मूत्र को सांद्र करती हैं।",
-            keyFact: "तैयार मूत्र पिरामिड के सिरों से वृक्क श्रोणि में टपकता है।",
+            summary: "भीतरी शंकु-आकार के पिरामिड जहाँ हेनले लूप व संग्रह नलिकाएँ जल बचाकर मूत्र को सांद्र करती हैं।",
+            keyFact: "तैयार मूत्र पिरामिड के सिरों से कैलिक्स द्वारा वृक्क श्रोणि में टपकता है।",
           },
           pelvis: {
-            name: "वृक्क श्रोणि (Pelvis)",
-            en: "Renal Pelvis",
+            name: "कैलिक्स व वृक्क श्रोणि",
+            en: "Calyces & Renal Pelvis",
             role: "केंद्रीय कीपनुमा गुहा",
-            summary: "किडनी के भीतर कीप जैसा भाग जो सभी संग्रह नलिकाओं से मूत्र इकट्ठा कर मूत्रवाहिनी में भेजता है।",
+            summary: "कैलिक्स सभी पिरामिडों से मूत्र इकट्ठा कर कीपनुमा वृक्क श्रोणि में लाते हैं, जहाँ से यह सीधे मूत्रवाहिनी में जाता है।",
             keyFact: "वृक्क को मूत्रवाहिनी से जोड़ता है।",
           },
           vessels: {
@@ -543,7 +631,20 @@
         eyebrow: "चरण 3 • मुख्य क्रियाविधि",
         heading: "वृक्काणु (नेफ्रॉन) — वृक्क की आधारभूत निस्यंदन इकाई",
         subtitle:
-          "मूत्र निर्माण के 3 चरण देखें और समझें कि 180 लीटर आरंभिक निस्यंद से केवल 1–2 लीटर मूत्र कैसे बनता है",
+          "ग्लोमेरुलस निस्यंदन और चयनात्मक पुनरावशोषण लाइव देखें — ग्लूकोज़, जल या यूरिया चुनकर अलग-अलग ट्रैक करें",
+        subFilterTitle: "नेफ्रॉन के भीतर अलग-अलग पदार्थों को ट्रैक करें",
+        subLabels: {
+          all: "सभी",
+          glucose: "ग्लूकोज़",
+          water: "जल व लवण",
+          urea: "यूरिया",
+        },
+        subPills: {
+          all: "ट्रैकिंग: सभी पदार्थ",
+          glucose: "ग्लूकोज़: PCT में 100% पुनः अवशोषित!",
+          water: "जल व लवण: ~99% पुनः अवशोषित!",
+          urea: "यूरिया: मूत्र द्वारा उत्सर्जित (अवशोषित नहीं)",
+        },
         stepsTitle: "मूत्र निर्माण के 3 चरण",
         steps: [
           {
@@ -552,7 +653,7 @@
             role: "ग्लोमेरुलस → बोमन संपुट",
             title: "1. ग्लोमेरुलस निस्यंदन (~180 लीटर/दिन आरंभिक निस्यंद)",
             summary:
-              "पतली भित्ति वाली केशिकाओं के गुच्छ (ग्लोमेरुलस) से उच्च दाब पर रक्त छनकर कप के आकार के बोमन संपुट में आता है। जल, ग्लूकोज़, अमीनो अम्ल, लवण व यूरिया छन जाते हैं, जबकि RBC व बड़े प्रोटीन रक्त में ही रह जाते हैं।",
+              "चौड़ी अभिवाही धमनी से रक्त ग्लोमेरुलस में आता है और सँकरी अपवाही धमनी से निकलता है, जिससे उच्च दाब बनता है। जल, ग्लूकोज़, अमीनो अम्ल, लवण व यूरिया बोमन संपुट में छनते हैं, जबकि RBC व बड़े प्रोटीन रक्त में ही रह जाते हैं।",
             fact: "NCERT तथ्य: स्वस्थ वयस्क में प्रतिदिन लगभग 180 लीटर आरंभिक निस्यंद बनता है!",
           },
           {
@@ -561,8 +662,8 @@
             role: "कुंडलित नलिका → रक्त केशिकाएँ",
             title: "2. चयनात्मक पुनरावशोषण (उपयोगी पदार्थों की वापसी)",
             summary:
-              "जैसे-जैसे निस्यंद नेफ्रॉन की लंबी कुंडलित नलिका में आगे बढ़ता है, उपयोगी पदार्थ—ग्लूकोज़ (100%), अमीनो अम्ल, लवण और प्रचुर मात्रा में जल—चारों ओर लिपटी रक्त केशिकाओं में पुनः अवशोषित कर लिए जाते हैं।",
-            fact: "~99% भाग पुनः अवशोषित होने के कारण प्रतिदिन केवल 1 से 2 लीटर मूत्र ही उत्सर्जित होता है!",
+              "अपवाही धमनी आगे रक्त केशिका जाल बनकर नलिका को घेरे रहती है। यहाँ 100% ग्लूकोज़ व अमीनो अम्ल (PCT में), उपयोगी लवण और ~99% जल वापस रक्त में अवशोषित हो जाते हैं।",
+            fact: "ऊपर 'ग्लूकोज़' बटन दबाएँ और देखें कि सभी हरे कण वापस रक्त में लौट जाते हैं!",
           },
           {
             btn: "3. मूत्र संग्रह व नियमन",
@@ -577,9 +678,9 @@
         notes: [
           {
             title: "1. नेफ्रॉन (वृक्काणु) की संरचना — NCERT विवरण",
-            html: `<p>प्रत्येक वृक्क में अनेक निस्यंदन एकक होते हैं जिन्हें <strong>वृक्काणु (Nephron)</strong> कहते हैं:<br/>
-            • <strong>बोमन संपुट:</strong> कप के आकार का सिरा जिसमें पतली भित्ति वाली केशिकाओं का गुच्छ (<strong>ग्लोमेरुलस</strong>) होता है।<br/>
-            • <strong>कुंडलित नलिका:</strong> रक्त केशिकाओं से घिरी लंबी नलिका जो अंत में <strong>संग्रह वाहिनी</strong> से जुड़ती है।</p>`,
+            html: `<p>प्रत्येक वृक्क में लाखों निस्यंदन एकक होते हैं जिन्हें <strong>वृक्काणु (Nephron)</strong> कहते हैं:<br/>
+            • <strong>बोमन संपुट व ग्लोमेरुलस:</strong> कप के आकार का सिरा जिसमें पतली भित्ति वाली केशिकाओं का उच्च-दाब गुच्छ होता है।<br/>
+            • <strong>कुंडलित नलिका (PCT → हेनले लूप → DCT):</strong> रक्त केशिकाओं से घिरी लंबी नलिका जो अंत में <strong>संग्रह वाहिनी</strong> से जुड़ती है।</p>`,
           },
           {
             title: "2. 180 लीटर → 1–2 लीटर का विज्ञान",
@@ -612,9 +713,9 @@
           },
           {
             title: "2. अपोहन (Hemodialysis) कैसे काम करता है?",
-            html: `<p>1. रोगी की धमनी से रक्त निकालकर टैंक में लटकी अनेक <strong>अर्धपारगम्य (Semi-permeable) नलिकाओं</strong> से गुजारा जाता है।<br/>
-            2. टैंक में <strong>अपोहन द्रव (Dialysing Fluid)</strong> भरा होता है, जिसका परासरण दाब रक्त के समान होता है, पर इसमें <strong>नाइट्रोजनी अपशिष्ट (यूरिया) बिल्कुल नहीं</strong> होता।<br/>
-            3. विसरण द्वारा रक्त से यूरिया बाहर अपोहन द्रव में चला जाता है और शुद्ध रक्त रोगी की शिरा में लौटा दिया जाता है।</p>`,
+            html: `<p>1. रोगी की धमनी से <strong>रक्त पंप</strong> द्वारा रक्त निकालकर टैंक में लटकी <strong>अर्धपारगम्य सेलोफेन नलिकाओं</strong> से गुजारा जाता है।<br/>
+            2. टैंक में <strong>अपोहन द्रव (Dialysing Fluid)</strong> विपरीत दिशा में बहता है, जिसका परासरण दाब रक्त के समान है, पर इसमें <strong>यूरिया बिल्कुल नहीं</strong> होता।<br/>
+            3. विसरण से केवल छोटा यूरिया बाहर निकल जाता है जबकि RBC अंदर ही रहती हैं; <strong>एयर ट्रैप</strong> से होकर शुद्ध रक्त शिरा में लौट जाता है।</p>`,
           },
           {
             title: "3. महत्वपूर्ण NCERT अंतर: प्राकृतिक वृक्क बनाम डायलिसिस",
@@ -748,6 +849,43 @@
         play: "চালান",
         pins: "হটস্পট পিন",
       },
+      canvas: {
+        aorta: "মহাধমনী",
+        venaCava: "মহাশিরা",
+        rightKidney: "ডান বৃক্ক",
+        leftKidney: "বাম বৃক্ক",
+        bladder: "মূত্রাশয়",
+        tractHud: (pct) => `বৃক্ক ইউরিয়া ছাঁকে → গবিনী → মূত্রাশয় (${pct}% পূর্ণ) → মূত্রনালী`,
+        capsule: "ক্যাপসুল",
+        cortex: "কর্টেক্স",
+        medulla: "মেডালা পিরামিড",
+        calyx: "ক্যালিক্স",
+        pelvis: "রেনাল পেলভিস",
+        ureter: "গবিনী",
+        microNephron: "১০ লক্ষ+ নেফ্রন",
+        kidneyHud: "কর্টেক্স (পরিশ্রাবণ) → মেডালা পিরামিড → ক্যালিক্স → পেলভিস → গবিনী",
+        afferent: "অ্যাফারেন্ট (চওড়া)",
+        efferent: "ইফারেন্ট (সরু)",
+        glomerulus: "গ্লোমেরুলাস",
+        bowman: "বোম্যানস ক্যাপসুল",
+        pct: "PCT (১০০% গ্লুকোজ)",
+        loopHenle: "হেনলির লুপ",
+        dct: "DCT",
+        peritubular: "পেরিটিউবুলার ক্যাপিলারি",
+        collecting: "সংগ্রাহী নালী",
+        legRbc: "RBC (রক্তে থাকে)",
+        legGlucose: "গ্লুকোজ (১০০% শোষিত)",
+        legWater: "জল/লবণ (~৯৯%)",
+        legUrea: "ইউরিয়া (নিষ্কাশিত)",
+        arteryIn: "ধমনী থেকে রক্ত",
+        bloodPump: "ব্লাড পাম্প",
+        dialysateTitle: "ডায়ালাইসিং তরল (০ ইউরিয়া • বিপরীত প্রবাহ)",
+        usedFluid: "ব্যবহৃত তরল + ইউরিয়া",
+        freshFluid: "তাজা তরল প্রবেশ",
+        airTrap: "এয়ার ট্র্যাপ",
+        veinOut: "শুদ্ধ রক্ত ফেরা",
+        dialysisHud: "অর্ধভেদ্য নালী দিয়ে ইউরিয়া বেরিয়ে যায় • ডায়ালিসিসে পুনঃশোষণ হয় না",
+      },
       guide: {
         eyebrow: "ধাপ ১ • অধ্যায় গাইড",
         heading: "মানব রেচন প্রক্রিয়া সহজে বোঝার মূল সূত্র",
@@ -854,21 +992,21 @@
             name: "বৃক্কীয় কর্টেক্স (Cortex)",
             en: "Renal Cortex",
             role: "বাইরের স্তর (গ্লোমেরুলাস ও বোম্যানস ক্যাপসুল)",
-            summary: "কিডনির বাইরের অংশ যেখানে লক্ষ লক্ষ বোম্যানস ক্যাপসুল ও গ্লোমেরুলাস রক্ত ছাঁকার কাজ শুরু করে।",
+            summary: "শক্ত ক্যাপসুলে ঘেরা বাইরের কর্টেক্স অংশে লক্ষ লক্ষ বোম্যানস ক্যাপসুল ও গ্লোমেরুলাস রক্ত ছাঁকার কাজ শুরু করে।",
             keyFact: "বাইরের স্তরটি দেখতে দানাদার হয়।",
           },
           medulla: {
             name: "বৃক্কীয় মেডালা (Medulla)",
             en: "Renal Medulla",
             role: "ভেতরের পিরামিড ও সংগ্রাহী নালী",
-            summary: "ভেতরের শঙ্কু-আকৃতির অংশ যেখানে হেনলির লুপ ও সংগ্রাহী নালী জল সঞ্চয় করে মূত্র ঘন করে।",
-            keyFact: "প্রতিটি পিরামিডের শীর্ষ থেকে মূত্র পেলভিসে জমা হয়।",
+            summary: "ভেতরের শঙ্কু-আকৃতির পিরামিড যেখানে হেনলির লুপ ও সংগ্রাহী নালী জল সঞ্চয় করে মূত্র ঘন করে।",
+            keyFact: "প্রতিটি পিরামিডের শীর্ষ থেকে মূত্র ক্যালিক্স হয়ে পেলভিসে জমা হয়।",
           },
           pelvis: {
-            name: "রেনাল পেলভিস (Pelvis)",
-            en: "Renal Pelvis",
+            name: "ক্যালিক্স ও রেনাল পেলভিস",
+            en: "Calyces & Renal Pelvis",
             role: "কেন্দ্রীয় ফানেল গহ্বর",
-            summary: "কিডনির ভেতরে ফানেলের মতো অংশ যা সব সংগ্রাহী নালী থেকে মূত্র সংগ্রহ করে গবিনীতে পাঠায়।",
+            summary: "ক্যালিক্স সব পিরামিড থেকে মূত্র সংগ্রহ করে ফানেল-আকৃতির রেনাল পেলভিসে আনে, সেখান থেকে মূত্র গবিনীতে যায়।",
             keyFact: "বৃক্ককে গবিনীর সাথে যুক্ত করে।",
           },
           vessels: {
@@ -884,7 +1022,20 @@
         eyebrow: "ধাপ ৩ • মূল কার্যপদ্ধতি",
         heading: "নেফ্রন (Nephron) — বৃক্কের গঠনগত ও কার্যগত একক",
         subtitle:
-          "মূত্র তৈরির ৩টি ধাপ দেখুন এবং বুঝুন কীভাবে ১৮০ লিটার প্রাথমিক পরিশ্রুত তরল থেকে মাত্র ১–২ লিটার মূত্র তৈরি হয়",
+          "গ্লোমেরুলার পরিশ্রাবণ ও নির্বাচিত পুনঃশোষণ লাইভ দেখুন — গ্লুকোজ, জল বা ইউরিয়া বেছে আলাদাভাবে ট্র্যাক করুন",
+        subFilterTitle: "নেফ্রনের ভেতরে প্রতিটি উপাদান আলাদা করে দেখুন",
+        subLabels: {
+          all: "সবকটি",
+          glucose: "গ্লুকোজ",
+          water: "জল ও লবণ",
+          urea: "ইউরিয়া",
+        },
+        subPills: {
+          all: "ট্র্যাকিং: সব উপাদান",
+          glucose: "গ্লুকোজ: PCT-তে ১০০% পুনঃশোষিত!",
+          water: "জল ও লবণ: ~৯৯% পুনঃশোষিত!",
+          urea: "ইউরিয়া: মূত্রের সাথে নিষ্কাশিত (শোষিত হয় না)",
+        },
         stepsTitle: "মূত্র তৈরির ৩টি ধাপ",
         steps: [
           {
@@ -893,7 +1044,7 @@
             role: "গ্লোমেরুলাস → বোম্যানস ক্যাপসুল",
             title: "১. গ্লোমেরুলার পরিশ্রাবণ (~১৮০ লিটার/দিন প্রাথমিক তরল)",
             summary:
-              "পাতলা প্রাচীরযুক্ত রক্তজালকের গুচ্ছ (গ্লোমেরুলাস) থেকে উচ্চ চাপে রক্ত ছেঁকে পেয়ালার মতো বোম্যানস ক্যাপসুলে আসে। জল, গ্লুকোজ, অ্যামিনো অ্যাসিড, লবণ ও ইউরিয়া ছেঁকে যায়, কিন্তু RBC ও বড় প্রোটিন রক্তেই থেকে যায়।",
+              "চওড়া অ্যাফারেন্ট ধমনিকা দিয়ে রক্ত গ্লোমেরুলাসে ঢোকে ও সরু ইফারেন্ট ধমনিকা দিয়ে বেরোয়, ফলে উচ্চ চাপ তৈরি হয়। জল, গ্লুকোজ, অ্যামিনো অ্যাসিড, লবণ ও ইউরিয়া বোম্যানস ক্যাপসুলে ছেঁকে যায়, কিন্তু RBC ও বড় প্রোটিন রক্তেই থেকে যায়।",
             fact: "NCERT তথ্য: সুস্থ প্রাপ্তবয়স্ক মানুষের কিডনিতে দিনে প্রায় ১৮০ লিটার প্রাথমিক পরিশ্রুত তরল তৈরি হয়!",
           },
           {
@@ -902,8 +1053,8 @@
             role: "কুণ্ডলীকৃত নালী → রক্তজালক",
             title: "২. নির্বাচিত পুনঃশোষণ (দরকারি উপাদান ফেরত নেওয়া)",
             summary:
-              "পরিশ্রুত তরল নেফ্রনের দীর্ঘ কুণ্ডলীকৃত নালী দিয়ে যাওয়ার সময় দরকারি উপাদান—গ্লুকোজ (১০০%), অ্যামিনো অ্যাসিড, লবণ ও প্রচুর জল—চারপাশের রক্তজালকে পুনরায় শোষিত হয়।",
-            fact: "~৯৯% অংশ পুনঃশোষিত হওয়ায় দিনে মাত্র ১ থেকে ২ লিটার মূত্র দেহ থেকে বের হয়!",
+              "ইফারেন্ট ধমনিকাই পেরিটিউবুলার ক্যাপিলারি হয়ে পুরো নালীকে জড়িয়ে থাকে। এখানে ১০০% গ্লুকোজ ও অ্যামিনো অ্যাসিড (PCT-তে), লবণ ও ~৯৯% জল আবার রক্তে ফিরে যায়।",
+            fact: "ওপরের 'গ্লুকোজ' বাটনে চাপ দিয়ে দেখুন কীভাবে সবুজ গ্লুকোজ কণাগুলো ১০০% রক্তে ফিরে যাচ্ছে!",
           },
           {
             btn: "৩. মূত্র সংগ্রহ ও নিয়ন্ত্রণ",
@@ -918,9 +1069,9 @@
         notes: [
           {
             title: "১. নেফ্রনের গঠন — NCERT বিবরণ",
-            html: `<p>প্রতিটি বৃক্কে অসংখ্য সূক্ষ্ম ছাঁকনি একক থাকে যাদের <strong>নেফ্রন (Nephron)</strong> বলে:<br/>
-            • <strong>বোম্যানস ক্যাপসুল:</strong> পেয়ালার মতো প্রান্ত যার ভেতরে পাতলা রক্তজালকের গুচ্ছ (<strong>গ্লোমেরুলাস</strong>) থাকে।<br/>
-            • <strong>কুণ্ডলীকৃত নালী:</strong> রক্তজালকে ঘেরা দীর্ঘ নালী যা শেষে <strong>সংগ্রাহী নালীতে</strong> মেশে।</p>`,
+            html: `<p>প্রতিটি বৃক্কে লক্ষ লক্ষ সূক্ষ্ম ছাঁকনি একক থাকে যাদের <strong>নেফ্রন (Nephron)</strong> বলে:<br/>
+            • <strong>বোম্যানস ক্যাপসুল ও গ্লোমেরুলাস:</strong> পেয়ালার মতো প্রান্ত যার ভেতরে উচ্চ-চাপযুক্ত রক্তজালকের গুচ্ছ থাকে।<br/>
+            • <strong>কুণ্ডলীকৃত নালী (PCT → হেনলির লুপ → DCT):</strong> পেরিটিউবুলার রক্তজালকে ঘেরা দীর্ঘ নালী যা শেষে <strong>সংগ্রাহী নালীতে</strong> মেশে।</p>`,
           },
           {
             title: "২. ১৮০ লিটার → ১–২ লিটারের রহস্য",
@@ -953,9 +1104,9 @@
           },
           {
             title: "২. হিমোডায়ালিসিস কীভাবে কাজ করে?",
-            html: `<p>১. রোগীর ধমনী থেকে রক্ত টেনে ট্যাংকে ঝোলানো বহু <strong>অর্ধভেদ্য (Semi-permeable) সেলোফেন নালীর</strong> ভেতর দিয়ে পাঠানো হয়।<br/>
-            ২. ট্যাংকে থাকা <strong>ডায়ালাইসিং তরলের</strong> অভিস্রবণ চাপ রক্তের সমান, কিন্তু এতে <strong>কোনো নাইট্রোজেনঘটিত বর্জ্য (ইউরিয়া) থাকে না</strong>।<br/>
-            ৩. ব্যাপন প্রক্রিয়ায় রক্ত থেকে ইউরিয়া বাইরে ডায়ালাইসিং তরলে চলে যায় এবং পরিষ্কার রক্ত রোগীর শিরায় ফিরিয়ে দেওয়া হয়।</p>`,
+            html: `<p>১. রোগীর ধমনী থেকে <strong>ব্লাড পাম্পের</strong> মাধ্যমে রক্ত টেনে ট্যাংকে ঝোলানো বহু <strong>অর্ধভেদ্য সেলোফেন নালীর</strong> ভেতর দিয়ে পাঠানো হয়।<br/>
+            ২. ট্যাংকে বিপরীতমুখী <strong>ডায়ালাইসিং তরলের</strong> অভিস্রবণ চাপ রক্তের সমান, কিন্তু এতে <strong>কোনো ইউরিয়া থাকে না</strong>।<br/>
+            ৩. ব্যাপনে ক্ষুদ্র ইউরিয়া বাইরে বেরিয়ে যায় আর বড় RBC নালীর ভেতরেই থাকে; <strong>এয়ার ট্র্যাপ</strong> পেরিয়ে পরিষ্কার রক্ত শিরায় ফিরে যায়।</p>`,
           },
           {
             title: "৩. গুরুত্বপূর্ণ NCERT পার্থক্য: প্রাকৃতিক বৃক্ক বনাম ডায়ালিসিস",
@@ -1073,33 +1224,20 @@
     },
   };
 
-  // Hotspot Pins (420x440 stage)
+  // Well-spaced Hotspot Pins (no overlap over vessels)
   const TRACT_PINS = [
-    { id: "kidneys", x: 31.0, y: 29.0, tone: "arterial" },
-    { id: "renalVessels", x: 50.0, y: 27.0, tone: "venous" },
-    { id: "ureters", x: 64.0, y: 50.0, tone: "electric" },
-    { id: "bladder", x: 50.0, y: 69.0, tone: "electric" },
-    { id: "urethra", x: 50.0, y: 81.5, tone: "venous" },
+    { id: "kidneys", x: 24.5, y: 27.5, tone: "arterial" },
+    { id: "renalVessels", x: 50.0, y: 20.0, tone: "venous" },
+    { id: "ureters", x: 66.0, y: 49.0, tone: "electric" },
+    { id: "bladder", x: 50.0, y: 70.0, tone: "electric" },
+    { id: "urethra", x: 50.0, y: 82.5, tone: "venous" },
   ];
 
   const KIDNEY_PINS = [
-    { id: "cortex", x: 30.0, y: 24.0, tone: "arterial" },
-    { id: "medulla", x: 42.0, y: 44.0, tone: "electric" },
-    { id: "pelvis", x: 56.0, y: 51.0, tone: "venous" },
-    { id: "vessels", x: 74.0, y: 44.0, tone: "arterial" },
-  ];
-
-  const URETER_L = [
-    [156, 152],
-    [166, 214],
-    [182, 266],
-    [194, 292],
-  ];
-  const URETER_R = [
-    [264, 144],
-    [254, 210],
-    [238, 266],
-    [226, 292],
+    { id: "cortex", x: 25.0, y: 23.0, tone: "arterial" },
+    { id: "medulla", x: 35.0, y: 46.0, tone: "electric" },
+    { id: "pelvis", x: 52.0, y: 50.0, tone: "venous" },
+    { id: "vessels", x: 76.0, y: 38.0, tone: "arterial" },
   ];
 
   const ui = {
@@ -1114,6 +1252,7 @@
     // Section 3: Nephron
     nephronPaused: false,
     nephronStep: 0, // 0, 1, 2
+    nephronSub: "all", // "all" | "glucose" | "water" | "urea"
 
     // Section 4: Dialysis
     dialysisPaused: false,
@@ -1132,6 +1271,21 @@
     return URI_DICT[lang] || URI_DICT.en;
   }
 
+  function cubicPt(p0, p1, p2, p3, t) {
+    const mt = 1 - t;
+    const x =
+      mt * mt * mt * p0[0] +
+      3 * mt * mt * t * p1[0] +
+      3 * mt * t * t * p2[0] +
+      t * t * t * p3[0];
+    const y =
+      mt * mt * mt * p0[1] +
+      3 * mt * mt * t * p1[1] +
+      3 * mt * t * t * p2[1] +
+      t * t * t * p3[1];
+    return [x, y];
+  }
+
   function samplePolyline(points, t) {
     const clamped = Math.max(0, Math.min(0.9999, t));
     const segCount = points.length - 1;
@@ -1147,7 +1301,7 @@
   }
 
   function getUrineColor(hyd) {
-    if (hyd < 35) return "#d97706"; // Concentrated dark amber
+    if (hyd < 35) return "#d97706"; // Concentrated amber
     if (hyd < 75) return "#eab308"; // Normal pale yellow
     return "#fef08a"; // Dilute straw
   }
@@ -1224,7 +1378,6 @@
       <p class="heart-subtitle">${ud.organsSec.readerHint}</p>
     `;
 
-    // Quick selector pills
     const pillsWrap = document.createElement("div");
     pillsWrap.className = "part-pills";
     Object.keys(dictMap).forEach((id) => {
@@ -1241,7 +1394,6 @@
     });
     el.appendChild(pillsWrap);
 
-    // Highlighted Selected Organ Box
     const cur = dictMap[selId] || Object.values(dictMap)[0];
     const focusBox = document.createElement("div");
     focusBox.className = "detail-box";
@@ -1254,7 +1406,6 @@
     `;
     el.appendChild(focusBox);
 
-    // All Other Organs Cleanly Separated Below (so student reads the whole chapter effortlessly)
     Object.keys(dictMap).forEach((id) => {
       if (id === selId) return;
       const item = dictMap[id];
@@ -1271,6 +1422,18 @@
   function renderNephronSection() {
     const ud = getUD();
     const step = ud.nephronSec.steps[ui.nephronStep] || ud.nephronSec.steps[0];
+
+    const subTitle = document.getElementById("lbl-sub-filter-title");
+    if (subTitle) subTitle.textContent = ud.nephronSec.subFilterTitle;
+    const subPill = document.getElementById("sub-filter-pill");
+    if (subPill) subPill.textContent = ud.nephronSec.subPills[ui.nephronSub];
+
+    ["all", "glucose", "water", "urea"].forEach((k) => {
+      const lbl = document.getElementById(`lbl-nsub-${k}`);
+      if (lbl) lbl.textContent = ud.nephronSec.subLabels[k];
+      const btn = document.getElementById(`btn-nsub-${k}`);
+      if (btn) btn.classList.toggle("active", ui.nephronSub === k);
+    });
 
     const pill = document.getElementById("nephron-step-pill");
     if (pill) pill.textContent = step.pill;
@@ -1333,7 +1496,6 @@
   function renderVaultSection() {
     const ud = getUD();
 
-    // 5A: Alveoli vs Nephron Table
     const tblWrap = document.getElementById("alveoli-nephron-table");
     if (tblWrap) {
       const h = ud.vaultSec.compHeaders;
@@ -1351,7 +1513,6 @@
       `;
     }
 
-    // 5B: Official NCERT Q&A Reveal Cards
     const qaList = document.getElementById("ncert-qa-list");
     if (qaList) {
       qaList.innerHTML = "";
@@ -1374,7 +1535,6 @@
       });
     }
 
-    // 5C: 8-Question Chapter Quiz
     const qBoxEl = document.getElementById("uri-quiz-box");
     if (!qBoxEl) return;
     const quizObj = ud.vaultSec.quiz;
@@ -1482,12 +1642,10 @@
     setText("jmp-dialysis", ud.jump.dialysis);
     setText("jmp-vault", ud.jump.vault);
 
-    // Section 1
     setText("guide-eyebrow", ud.guide.eyebrow);
     setText("guide-heading", ud.guide.heading);
     setText("guide-intro", ud.guide.intro);
 
-    // Section 2
     setText("organs-eyebrow", ud.organsSec.eyebrow);
     setText("organs-heading", ud.organsSec.heading);
     setText("organs-subtitle", ud.organsSec.subtitle);
@@ -1504,7 +1662,6 @@
     setText("preset-high", ud.organsSec.presets.high);
     setText("btn-empty-bladder", ud.organsSec.presets.empty);
 
-    // Hydration telemetry math
     const h = ui.hydration;
     const urineL = (0.6 + (h / 100) * 2.1).toFixed(1);
     const reabsPct = (100 - (Number(urineL) / 180) * 100).toFixed(1);
@@ -1529,26 +1686,22 @@
     const slider = document.getElementById("hyd-slider");
     if (slider && document.activeElement !== slider) slider.value = String(h);
 
-    // Section 3
     setText("nephron-eyebrow", ud.nephronSec.eyebrow);
     setText("nephron-heading", ud.nephronSec.heading);
     setText("nephron-subtitle", ud.nephronSec.subtitle);
     setText("lbl-nephron-steps-title", ud.nephronSec.stepsTitle);
 
-    // Section 4
     setText("dialysis-eyebrow", ud.dialysisSec.eyebrow);
     setText("dialysis-heading", ud.dialysisSec.heading);
     setText("dialysis-subtitle", ud.dialysisSec.subtitle);
     setText("lbl-flush-dialysis", ud.dialysisSec.flushBtn);
 
-    // Section 5
     setText("vault-eyebrow", ud.vaultSec.eyebrow);
     setText("vault-heading", ud.vaultSec.heading);
     setText("vault-subtitle", ud.vaultSec.subtitle);
     setText("comp-heading", ud.vaultSec.compHeading);
     setText("qa-heading", ud.vaultSec.qaHeading);
 
-    // Button states
     const btnTract = document.getElementById("btn-view-tract");
     const btnKidney = document.getElementById("btn-view-kidney");
     if (btnTract) {
@@ -1591,7 +1744,7 @@
   }
 
   // =========================================================
-  // CANVAS 1: 60-FPS URINARY TRACT & KIDNEY CROSS-SECTION
+  // CANVAS 1: REFINED URINARY TRACT & DETAILED KIDNEY SECTION
   // =========================================================
   function startUriCanvas() {
     const canvas = document.getElementById("uri-canvas");
@@ -1619,7 +1772,7 @@
     let lastTime = performance.now();
     let elapsed = 0;
 
-    function drawTractView(ctx, isLight) {
+    function drawTractView(ctx, isLight, cv) {
       const sel = ui.selectedTractHotspot;
       const rose = isLight ? "#c24b65" : "#e0637d";
       const cyan = isLight ? "#2b7eb3" : "#68b8e6";
@@ -1631,118 +1784,191 @@
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
-      // 1. Central Aorta (Red) & Inferior Vena Cava (Blue)
-      ctx.strokeStyle = sel === "renalVessels" ? gold : rose;
+      // 1. Central Inferior Vena Cava (Left of midline, Blue) & Abdominal Aorta (Right of midline, Red)
+      // Properly bifurcate into Common Iliac Vessels at bottom — ZERO floating dead ends!
+      const vHighlight = sel === "renalVessels";
+
+      // Vena Cava (x=198) + Iliac Veins
+      ctx.strokeStyle = vHighlight ? gold : cyan;
       ctx.lineWidth = 10;
       ctx.beginPath();
-      ctx.moveTo(202, 54);
-      ctx.lineTo(202, 260);
+      ctx.moveTo(198, 36);
+      ctx.lineTo(198, 232);
+      ctx.moveTo(198, 232);
+      ctx.quadraticCurveTo(188, 258, 152, 286);
+      ctx.moveTo(198, 232);
+      ctx.quadraticCurveTo(212, 258, 246, 286);
       ctx.stroke();
 
-      ctx.strokeStyle = sel === "renalVessels" ? gold : cyan;
+      // Abdominal Aorta (x=222) + Iliac Arteries
+      ctx.strokeStyle = vHighlight ? gold : rose;
       ctx.lineWidth = 10;
       ctx.beginPath();
-      ctx.moveTo(218, 54);
-      ctx.lineTo(218, 260);
+      ctx.moveTo(222, 36);
+      ctx.lineTo(222, 224);
+      ctx.moveTo(222, 224);
+      ctx.quadraticCurveTo(208, 252, 168, 286);
+      ctx.moveTo(222, 224);
+      ctx.quadraticCurveTo(234, 252, 268, 286);
       ctx.stroke();
 
-      // Renal Arteries & Veins branching into both kidneys
-      ctx.strokeStyle = rose;
-      ctx.lineWidth = 5;
+      // Renal Arteries (Aorta -> Both Kidney Hilums)
+      ctx.strokeStyle = vHighlight ? gold : rose;
+      ctx.lineWidth = 5.5;
       ctx.beginPath();
-      ctx.moveTo(202, 134);
-      ctx.lineTo(154, 134);
-      ctx.moveTo(202, 126);
-      ctx.lineTo(266, 126);
+      ctx.moveTo(222, 134);
+      ctx.lineTo(148, 134); // To Right Kidney (viewer's left)
+      ctx.moveTo(222, 122);
+      ctx.lineTo(272, 122); // To Left Kidney (viewer's right)
       ctx.stroke();
 
-      ctx.strokeStyle = cyan;
-      ctx.lineWidth = 5;
+      // Renal Veins (Both Kidney Hilums -> Vena Cava)
+      ctx.strokeStyle = vHighlight ? gold : cyan;
+      ctx.lineWidth = 5.5;
       ctx.beginPath();
-      ctx.moveTo(218, 142);
-      ctx.lineTo(154, 142);
-      ctx.moveTo(218, 134);
-      ctx.lineTo(266, 134);
+      ctx.moveTo(198, 144);
+      ctx.lineTo(148, 144);
+      ctx.moveTo(198, 132);
+      ctx.lineTo(272, 132);
       ctx.stroke();
 
-      // 2. Bean-Shaped Kidneys (Right Kidney on viewer's left is slightly lower!)
-      const drawBeanKidney = (cx, cy, flip) => {
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.scale(flip, 1);
-        ctx.fillStyle = isLight ? "rgba(180,62,48,0.42)" : "rgba(224,99,125,0.44)";
-        ctx.strokeStyle = sel === "kidneys" ? gold : rose;
-        ctx.lineWidth = sel === "kidneys" ? 3 : 2.2;
-        ctx.beginPath();
-        ctx.moveTo(14, -14);
-        ctx.bezierCurveTo(22, -48, -28, -48, -32, 0);
-        ctx.bezierCurveTo(-28, 48, 22, 48, 14, 14);
-        ctx.quadraticCurveTo(2, 0, 14, -14);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-        ctx.restore();
-      };
-      drawBeanKidney(138, 136, 1); // Anatomical Right Kidney (slightly lower)
-      drawBeanKidney(282, 128, -1); // Anatomical Left Kidney
-
-      // 3. Pair of Ureters carrying Urine downward
-      ctx.strokeStyle = sel === "ureters" ? gold : urineCol;
-      ctx.lineWidth = 5;
-      [URETER_L, URETER_R].forEach((pts) => {
-        ctx.beginPath();
-        ctx.moveTo(pts[0][0], pts[0][1]);
-        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
-        ctx.stroke();
-      });
-
-      // Animated Urine Droplets Flowing Down Both Ureters!
-      const flowSpeed = 0.28 + (ui.hydration / 100) * 0.45;
-      ctx.fillStyle = urineCol;
+      // Live Animated Blood Purification:
+      // Red Arterial Blood + Yellow Urea enters Kidneys -> Clean Blue Venous Blood exits!
       for (let i = 0; i < 4; i++) {
-        const t = (elapsed * flowSpeed + i * 0.25) % 1;
-        const [lx, ly] = samplePolyline(URETER_L, t);
-        const [rx, ry] = samplePolyline(URETER_R, t);
+        const t = (elapsed * 0.55 + i * 0.25) % 1;
+        // Aorta down
+        ctx.fillStyle = "#fda4af";
         ctx.beginPath();
-        ctx.arc(lx, ly, 3.6, 0, Math.PI * 2);
-        ctx.arc(rx, ry, 3.6, 0, Math.PI * 2);
+        ctx.arc(222, 42 + t * 176, 2.6, 0, Math.PI * 2);
+        ctx.fill();
+        // Urea-loaded blood into Left & Right Renal Arteries
+        const axL = 222 - t * 72;
+        const axR = 222 + t * 48;
+        ctx.fillStyle = gold; // Urea entering kidney!
+        ctx.beginPath();
+        ctx.arc(axL, 134, 2.5, 0, Math.PI * 2);
+        ctx.arc(axR, 122, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+        // Clean Urea-Free Venous Blood returning to Vena Cava -> Upward!
+        const vxL = 150 + t * 48;
+        const vxR = 270 - t * 72;
+        ctx.fillStyle = "#bae6fd";
+        ctx.beginPath();
+        ctx.arc(vxL, 144, 2.4, 0, Math.PI * 2);
+        ctx.arc(vxR, 132, 2.4, 0, Math.PI * 2);
+        ctx.arc(198, 224 - t * 182, 2.6, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // 4. Muscular Urinary Bladder (Expands smoothly as it fills!)
-      const bScale = 0.88 + ui.bladderFill * 0.24;
+      // 2. Smooth Bézier Ureters (Exiting Directly From Each Kidney's Hilum -> Posterolateral Bladder Base!)
+      const uLeftPts = [[148, 152], [148, 214], [176, 266], [192, 304]];
+      const uRightPts = [[272, 140], [272, 208], [244, 264], [228, 304]];
+
+      ctx.strokeStyle = sel === "ureters" ? gold : urineCol;
+      ctx.lineWidth = 5.5;
+      ctx.beginPath();
+      ctx.moveTo(uLeftPts[0][0], uLeftPts[0][1]);
+      ctx.bezierCurveTo(uLeftPts[1][0], uLeftPts[1][1], uLeftPts[2][0], uLeftPts[2][1], uLeftPts[3][0], uLeftPts[3][1]);
+      ctx.moveTo(uRightPts[0][0], uRightPts[0][1]);
+      ctx.bezierCurveTo(uRightPts[1][0], uRightPts[1][1], uRightPts[2][0], uRightPts[2][1], uRightPts[3][0], uRightPts[3][1]);
+      ctx.stroke();
+
+      // Animated Urine Droplets Flowing Down Both Ureters Into Bladder
+      const flowSpeed = 0.28 + (ui.hydration / 100) * 0.45;
+      ctx.fillStyle = "#ffffff";
+      for (let i = 0; i < 4; i++) {
+        const t = (elapsed * flowSpeed + i * 0.25) % 1;
+        const [lx, ly] = cubicPt(uLeftPts[0], uLeftPts[1], uLeftPts[2], uLeftPts[3], t);
+        const [rx, ry] = cubicPt(uRightPts[0], uRightPts[1], uRightPts[2], uRightPts[3], t);
+        ctx.beginPath();
+        ctx.arc(lx, ly, 2.8, 0, Math.PI * 2);
+        ctx.arc(rx, ry, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 3. Anatomically Contoured Bean-Shaped Kidneys (Drawn ON TOP of Hilum junctions for seamless connection!)
+      const drawDetailedKidney = (cx, cy, flip) => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(flip, 1);
+
+        const grad = ctx.createRadialGradient(-8, -6, 4, 0, 0, 46);
+        grad.addColorStop(0, isLight ? "rgba(220,90,90,0.62)" : "rgba(235,112,136,0.68)");
+        grad.addColorStop(1, isLight ? "rgba(154,48,58,0.78)" : "rgba(166,52,78,0.82)");
+        ctx.fillStyle = grad;
+        ctx.strokeStyle = sel === "kidneys" ? gold : "#fda4af";
+        ctx.lineWidth = sel === "kidneys" ? 3 : 2.1;
+
+        ctx.beginPath();
+        ctx.moveTo(14, -14);
+        ctx.bezierCurveTo(22, -52, -32, -52, -36, 0);
+        ctx.bezierCurveTo(-32, 52, 22, 52, 14, 14);
+        ctx.quadraticCurveTo(3, 0, 14, -14);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Subtle inner cortex contour highlight
+        ctx.strokeStyle = "rgba(255,255,255,0.22)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(-8, 0, 22, Math.PI * 0.65, Math.PI * 1.35);
+        ctx.stroke();
+        ctx.restore();
+      };
+      drawDetailedKidney(132, 140, 1); // Anatomical Right Kidney (slightly lower for Liver)
+      drawDetailedKidney(288, 128, -1); // Anatomical Left Kidney
+
+      // 4. Muscular Urinary Bladder (Smoothly expanding pear/balloon shape)
+      const bScale = 0.88 + ui.bladderFill * 0.22;
       ctx.save();
-      ctx.translate(210, 310);
+      ctx.translate(210, 312);
       ctx.scale(bScale, bScale);
 
-      // Outer Muscular Wall
-      ctx.fillStyle = isLight ? "rgba(43,126,179,0.14)" : "rgba(104,184,230,0.16)";
+      // Muscular outer coat
+      ctx.fillStyle = isLight ? "rgba(43,126,179,0.14)" : "rgba(104,184,230,0.18)";
       ctx.strokeStyle = sel === "bladder" ? gold : cyan;
-      ctx.lineWidth = sel === "bladder" ? 3 : 2.2;
+      ctx.lineWidth = sel === "bladder" ? 3 : 2.4;
       ctx.beginPath();
-      ctx.ellipse(0, 0, 38, 30, 0, 0, Math.PI * 2);
+      ctx.moveTo(0, -32);
+      ctx.bezierCurveTo(44, -30, 48, 14, 12, 30);
+      ctx.lineTo(-12, 30);
+      ctx.bezierCurveTo(-48, 14, -44, -30, 0, -32);
+      ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      // Liquid Urine Level inside Bladder (clipped)
+      // Animated liquid urine fill clipped inside bladder
       ctx.save();
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 35, 27, 0, 0, Math.PI * 2);
       ctx.clip();
-      const fillTop = 27 - ui.bladderFill * 52;
+      const fillTop = 30 - ui.bladderFill * 58;
       ctx.fillStyle = urineCol;
-      ctx.globalAlpha = 0.72;
-      ctx.fillRect(-38, fillTop, 76, 60);
+      ctx.globalAlpha = 0.78;
+      ctx.beginPath();
+      ctx.moveTo(-48, fillTop);
+      ctx.quadraticCurveTo(0, fillTop + Math.sin(elapsed * 3) * 3, 48, fillTop);
+      ctx.lineTo(48, 36);
+      ctx.lineTo(-48, 36);
+      ctx.closePath();
+      ctx.fill();
       ctx.restore();
       ctx.restore();
 
-      // 5. Urethra Exit Tube
+      // 5. Urethra with Sphincter Ring
       ctx.strokeStyle = sel === "urethra" ? gold : cyan;
-      ctx.lineWidth = 7;
+      ctx.lineWidth = 7.5;
       ctx.beginPath();
-      ctx.moveTo(210, 338);
-      ctx.lineTo(210, 372);
+      ctx.moveTo(210, 340);
+      ctx.lineTo(210, 374);
       ctx.stroke();
+
+      // Clean Canvas Annotations
+      ctx.font = "700 9px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = isLight ? "#475569" : "#94a3b8";
+      ctx.textAlign = "right";
+      ctx.fillText(cv.venaCava, 188, 52);
+      ctx.textAlign = "left";
+      ctx.fillText(cv.aorta, 232, 52);
 
       // Bottom Status Strip
       ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.78)";
@@ -1756,15 +1982,14 @@
       ctx.font = "700 10px 'Plus Jakarta Sans', sans-serif";
       ctx.fillStyle = textCol;
       ctx.textAlign = "center";
-      ctx.fillText(
-        `💧 Kidneys → Ureters → Bladder (${Math.round(ui.bladderFill * 100)}% Full) → Urethra`,
-        210,
-        409
-      );
+      ctx.fillText(`💧 ${cv.tractHud(Math.round(ui.bladderFill * 100))}`, 210, 409);
       ctx.restore();
     }
 
-    function drawKidneyCrossSection(ctx, isLight) {
+    // ---------------------------------------------------------
+    // DETAILED ANATOMICAL KIDNEY LONGITUDINAL CROSS-SECTION
+    // ---------------------------------------------------------
+    function drawKidneyCrossSection(ctx, isLight, cv) {
       const sel = ui.selectedKidneyHotspot;
       const rose = isLight ? "#c24b65" : "#e0637d";
       const cyan = isLight ? "#2b7eb3" : "#68b8e6";
@@ -1776,93 +2001,167 @@
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
-      // 1. Outer Renal Cortex Bean Silhouette
-      ctx.fillStyle =
-        sel === "cortex"
-          ? "rgba(251,191,36,0.28)"
-          : isLight
-          ? "rgba(194,75,101,0.24)"
-          : "rgba(224,99,125,0.26)";
-      ctx.strokeStyle = sel === "cortex" ? gold : rose;
-      ctx.lineWidth = 3;
+      // 1. Outer Fibrous Capsule + Renal Cortex (Bean Cross-Section)
+      const cortexGrad = ctx.createRadialGradient(148, 198, 25, 160, 198, 155);
+      cortexGrad.addColorStop(0, isLight ? "rgba(224,112,126,0.26)" : "rgba(224,99,125,0.24)");
+      cortexGrad.addColorStop(1, isLight ? "rgba(194,75,101,0.44)" : "rgba(194,75,101,0.46)");
+      ctx.fillStyle = sel === "cortex" ? "rgba(251,191,36,0.30)" : cortexGrad;
+      ctx.strokeStyle = sel === "cortex" ? gold : "#fda4af";
+      ctx.lineWidth = 4;
+
       ctx.beginPath();
-      ctx.moveTo(246, 152);
-      ctx.bezierCurveTo(270, 56, 86, 48, 86, 204);
-      ctx.bezierCurveTo(86, 360, 270, 352, 246, 256);
-      ctx.quadraticCurveTo(214, 204, 246, 152);
+      ctx.moveTo(244, 140);
+      ctx.bezierCurveTo(268, 46, 72, 42, 72, 198);
+      ctx.bezierCurveTo(72, 354, 268, 350, 244, 256);
+      ctx.quadraticCurveTo(212, 198, 244, 140);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      // 2. Inner Renal Medulla Pyramids (6 Radial Cone Pyramids)
-      const pyrAngles = [-1.05, -0.62, -0.2, 0.22, 0.64, 1.05];
-      pyrAngles.forEach((ang) => {
-        const cx = 212;
-        const cy = 204;
-        const x1 = cx - Math.cos(ang) * 98;
-        const y1 = cy + Math.sin(ang) * 112;
-        const x2 = cx - Math.cos(ang - 0.16) * 52;
-        const y2 = cy + Math.sin(ang - 0.16) * 58;
-        const x3 = cx - Math.cos(ang + 0.16) * 52;
-        const y3 = cy + Math.sin(ang + 0.16) * 58;
-
-        ctx.fillStyle =
-          sel === "medulla"
-            ? "rgba(251,191,36,0.45)"
-            : isLight
-            ? "rgba(194,75,101,0.48)"
-            : "rgba(224,99,125,0.52)";
-        ctx.strokeStyle = sel === "medulla" ? gold : "#fda4af";
-        ctx.lineWidth = 1.6;
+      // Subtle Granular Cortex Rim Stippling (represents 1M+ Bowman's capsules)
+      ctx.fillStyle = isLight ? "rgba(154,48,58,0.25)" : "rgba(255,228,235,0.22)";
+      for (let a = -1.25; a <= 1.25; a += 0.25) {
+        const sx = 204 - Math.cos(a) * 114;
+        const sy = 198 + Math.sin(a) * 124;
         ctx.beginPath();
-        ctx.moveTo(x1, y1);
-        ctx.lineTo(x2, y2);
-        ctx.lineTo(x3, y3);
-        ctx.closePath();
+        ctx.arc(sx, sy, 2, 0, Math.PI * 2);
         ctx.fill();
-        ctx.stroke();
-      });
+      }
 
-      // 3. Funnel-Shaped Renal Pelvis draining into Ureter
-      ctx.fillStyle = sel === "pelvis" ? "rgba(251,191,36,0.55)" : "rgba(234,179,8,0.34)";
-      ctx.strokeStyle = sel === "pelvis" ? "#ffffff" : urineCol;
-      ctx.lineWidth = 2.4;
-      ctx.beginPath();
-      ctx.moveTo(192, 162);
-      ctx.quadraticCurveTo(234, 186, 252, 232);
-      ctx.lineTo(270, 356);
-      ctx.lineTo(254, 356);
-      ctx.lineTo(234, 240);
-      ctx.quadraticCurveTo(206, 224, 192, 246);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // 4. Renal Artery (Red) & Renal Vein (Blue) Entering Hilum
+      // 2. Branching Segmental Renal Artery & Vein (Behind Pelvis, Entering Between Pyramids!)
       ctx.strokeStyle = sel === "vessels" ? gold : rose;
-      ctx.lineWidth = 11;
+      ctx.lineWidth = 10;
       ctx.beginPath();
-      ctx.moveTo(356, 178);
-      ctx.lineTo(236, 186);
+      ctx.moveTo(358, 168);
+      ctx.lineTo(234, 174);
       ctx.stroke();
 
       ctx.strokeStyle = sel === "vessels" ? gold : cyan;
-      ctx.lineWidth = 11;
+      ctx.lineWidth = 10;
       ctx.beginPath();
-      ctx.moveTo(356, 206);
-      ctx.lineTo(236, 212);
+      ctx.moveTo(358, 194);
+      ctx.lineTo(234, 198);
       ctx.stroke();
 
-      // Animated Urine Droplets Flowing Down Pelvis -> Ureter
+      // Segmental Artery/Vein branches fanning cleanly into Renal Columns between pyramids
+      const branchAngles = [-0.88, -0.44, 0, 0.44, 0.88];
+      branchAngles.forEach((ang) => {
+        const tx = 206 - Math.cos(ang) * 98;
+        const ty = 198 + Math.sin(ang) * 108;
+        ctx.strokeStyle = isLight ? "rgba(194,75,101,0.52)" : "rgba(224,99,125,0.55)";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(234, 174);
+        ctx.quadraticCurveTo(204, 198, tx, ty);
+        ctx.stroke();
+
+        ctx.strokeStyle = isLight ? "rgba(43,126,179,0.45)" : "rgba(104,184,230,0.48)";
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.moveTo(234, 198);
+        ctx.quadraticCurveTo(206, 202, tx + 3, ty + 3);
+        ctx.stroke();
+      });
+
+      // 3. Smooth Funnel-Shaped Renal Pelvis + Branching Minor/Major Calyces -> Ureter
+      const pyrAngles = [-1.05, -0.63, -0.21, 0.21, 0.63, 1.05];
+      ctx.fillStyle = sel === "pelvis" ? "rgba(251,191,36,0.55)" : "rgba(234,179,8,0.34)";
+      ctx.strokeStyle = sel === "pelvis" ? "#ffffff" : urineCol;
+      ctx.lineWidth = 2.2;
+
+      // Calyx arms reaching out to cup each Pyramid papilla
+      pyrAngles.forEach((ang) => {
+        const tipX = 206 - Math.cos(ang) * 52;
+        const tipY = 198 + Math.sin(ang) * 58;
+        ctx.strokeStyle = sel === "pelvis" ? "#ffffff" : urineCol;
+        ctx.lineWidth = 9;
+        ctx.beginPath();
+        ctx.moveTo(214, 214);
+        ctx.quadraticCurveTo(198, 204, tipX, tipY);
+        ctx.stroke();
+      });
+
+      // Main Renal Pelvis Basin -> Smooth Curve into Descending Ureter
+      ctx.fillStyle = sel === "pelvis" ? "rgba(251,191,36,0.62)" : "rgba(234,179,8,0.44)";
+      ctx.strokeStyle = sel === "pelvis" ? "#ffffff" : urineCol;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(196, 186);
+      ctx.quadraticCurveTo(240, 196, 260, 248);
+      ctx.lineTo(272, 362);
+      ctx.lineTo(256, 362);
+      ctx.lineTo(242, 254);
+      ctx.quadraticCurveTo(220, 224, 192, 224);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 4. Six Rounded-Base Striated Renal Medulla Pyramids (Cupped cleanly by Calyces!)
+      pyrAngles.forEach((ang) => {
+        const cx = 206;
+        const cy = 198;
+        const apexX = cx - Math.cos(ang) * 48;
+        const apexY = cy + Math.sin(ang) * 54;
+        const b1X = cx - Math.cos(ang - 0.17) * 96;
+        const b1Y = cy + Math.sin(ang - 0.17) * 106;
+        const b2X = cx - Math.cos(ang + 0.17) * 96;
+        const b2Y = cy + Math.sin(ang + 0.17) * 106;
+        const midX = cx - Math.cos(ang) * 106;
+        const midY = cy + Math.sin(ang) * 116;
+
+        ctx.fillStyle =
+          sel === "medulla"
+            ? "rgba(251,191,36,0.52)"
+            : isLight
+            ? "rgba(176,52,74,0.62)"
+            : "rgba(216,78,108,0.64)";
+        ctx.strokeStyle = sel === "medulla" ? gold : "#fda4af";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(apexX, apexY);
+        ctx.lineTo(b1X, b1Y);
+        ctx.quadraticCurveTo(midX, midY, b2X, b2Y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Fine medullary collecting-duct striations inside each pyramid
+        ctx.strokeStyle = "rgba(255,255,255,0.26)";
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(apexX, apexY);
+        ctx.lineTo(midX * 0.95 + apexX * 0.05, midY * 0.95 + apexY * 0.05);
+        ctx.stroke();
+      });
+
+      // 5. Micro-Nephron Indicator (Shows students a nephron spanning Cortex -> Medulla!)
+      ctx.strokeStyle = "#56c99b";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(110, 128, 4.5, 0, Math.PI * 2); // Glomerulus in Cortex
+      ctx.moveTo(114, 130);
+      ctx.lineTo(148, 152); // Loop of Henle dipping into Medulla Pyramid!
+      ctx.stroke();
+
+      // Animated Urine Drops Draining From Calyces -> Pelvis -> Ureter
       for (let i = 0; i < 4; i++) {
         const t = (elapsed * 0.45 + i * 0.25) % 1;
-        const ux = 236 + t * 26;
-        const uy = 224 + t * 128;
-        ctx.fillStyle = urineCol;
+        const ux = 220 + t * 44;
+        const uy = 212 + t * 144;
+        ctx.fillStyle = "#ffffff";
         ctx.beginPath();
-        ctx.arc(ux, uy, 4, 0, Math.PI * 2);
+        ctx.arc(ux, uy, 3.2, 0, Math.PI * 2);
         ctx.fill();
       }
+
+      // Clean Trilingual Labels on Diagram
+      ctx.font = "700 8.5px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = "#56c99b";
+      ctx.textAlign = "left";
+      ctx.fillText(cv.microNephron, 40, 108);
+      ctx.fillStyle = textCol;
+      ctx.textAlign = "left";
+      ctx.fillText(cv.ureter, 280, 344);
 
       // Bottom Strip
       ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.78)";
@@ -1873,10 +2172,10 @@
       ctx.fill();
       ctx.stroke();
 
-      ctx.font = "700 10px 'Plus Jakarta Sans', sans-serif";
+      ctx.font = "700 9.8px 'Plus Jakarta Sans', sans-serif";
       ctx.fillStyle = textCol;
       ctx.textAlign = "center";
-      ctx.fillText("🔬 Outer Renal Cortex → Inner Medulla Pyramids → Renal Pelvis → Ureter", 210, 409);
+      ctx.fillText(`🔬 ${cv.kidneyHud}`, 210, 409);
       ctx.restore();
     }
 
@@ -1890,14 +2189,15 @@
       }
 
       const isLight = BL.getState().theme === "light";
+      const cv = getUD().canvas;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.setTransform((width / 420) * dpr, 0, 0, (height / 440) * dpr, 0, 0);
 
       if (ui.view === "tract") {
-        drawTractView(ctx, isLight);
+        drawTractView(ctx, isLight, cv);
       } else {
-        drawKidneyCrossSection(ctx, isLight);
+        drawKidneyCrossSection(ctx, isLight, cv);
       }
 
       requestAnimationFrame(frame);
@@ -1908,7 +2208,8 @@
   }
 
   // =========================================================
-  // CANVAS 2: 60-FPS NEPHRON 3-STEP FILTRATION & REABSORPTION
+  // CANVAS 2: DETAILED CONNECTED NEPHRON + GLOMERULAR
+  //           ULTRAFILTRATION + SUBSTANCE-FILTERED REABSORPTION
   // =========================================================
   function startNephronCanvas() {
     const canvas = document.getElementById("nephron-canvas");
@@ -1918,13 +2219,13 @@
     if (!ctx) return;
 
     let width = 460;
-    let height = 300;
+    let height = 330;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const resize = () => {
       const r = box.getBoundingClientRect();
       width = Math.max(260, r.width);
-      height = Math.max(170, r.height);
+      height = Math.max(200, r.height);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
@@ -1933,20 +2234,54 @@
     const ro = new ResizeObserver(resize);
     ro.observe(box);
 
-    // Tubule flow centerline
+    // 1. Continuous Blood Path: Wide Afferent -> Glomerulus Knot -> Narrow Efferent -> Peritubular Capillaries -> Renal Vein!
+    const BLOOD_PATH = [
+      [16, 62],
+      [62, 74],
+      [82, 68],
+      [96, 82],
+      [78, 92],
+      [98, 102],
+      [74, 114],
+      [48, 132], // Efferent exiting Bowman's capsule
+      [118, 148], // Wraps under PCT
+      [182, 134],
+      [212, 238], // Vasa recta around Loop of Henle
+      [268, 238],
+      [288, 136], // Wraps around DCT
+      [348, 144],
+      [352, 256], // Exits to Renal Vein
+    ];
+
+    // 2. Continuous Nephron Tubule Path: Bowman's -> Coiled PCT -> U-shaped Loop of Henle -> Coiled DCT -> Collecting Duct
     const TUBULE_PATH = [
-      [112, 92],
-      [158, 92],
-      [188, 72],
-      [216, 114],
-      [226, 206],
-      [246, 214],
-      [264, 206],
-      [272, 108],
-      [308, 76],
-      [348, 100],
-      [390, 104],
-      [390, 224],
+      [114, 92],  // Exit of Bowman's capsule
+      [142, 76],  // PCT coil 1
+      [166, 106], // PCT coil 2
+      [194, 78],  // PCT coil 3
+      [218, 118], // Descending limb start
+      [224, 218], // Loop bottom left
+      [242, 228], // Loop U-turn
+      [260, 218], // Loop bottom right
+      [266, 114], // Ascending limb top
+      [294, 78],  // DCT coil 1
+      [320, 106], // DCT coil 2
+      [348, 84],  // DCT coil 3
+      [396, 98],  // Enters Collecting Duct
+      [396, 252], // Collecting Duct exit to Ureter
+    ];
+
+    // Glucose Path: Filters into Bowman's -> Enters PCT -> 100% Crosses Back into Peritubular Blood!
+    const GLUCOSE_REABS_PATHS = [
+      [[94, 92], [116, 92], [142, 76], [154, 104], [156, 144], [210, 152]],
+      [[94, 92], [116, 92], [148, 84], [174, 100], [182, 136], [238, 168]],
+    ];
+
+    // Water & Salts Reabsorption Paths (PCT + Loop of Henle + DCT -> Back to Peritubular Capillaries!)
+    const WATER_REABS_PATHS = [
+      [[94, 92], [124, 90], [166, 106], [176, 138], [218, 162]],
+      [[94, 92], [166, 106], [218, 138], [224, 206], [212, 232], [264, 236]],
+      [[94, 92], [194, 78], [224, 214], [266, 114], [306, 96], [326, 140]],
     ];
 
     let lastTime = performance.now();
@@ -1958,43 +2293,61 @@
       if (!ui.nephronPaused) elapsed += dt;
 
       const isLight = BL.getState().theme === "light";
-      const step = ui.nephronStep; // 0, 1, 2
+      const cv = getUD().canvas;
+      const step = ui.nephronStep; // 0 = Filtration, 1 = Reabsorption, 2 = Collection
+      const sub = ui.nephronSub;   // "all" | "glucose" | "water" | "urea"
+      const pulse = (Math.sin(elapsed * 4.5) + 1) / 2;
+
       const rose = isLight ? "#c24b65" : "#e0637d";
-      const cyan = isLight ? "#2b7eb3" : "#68b8e6";
+      const cyan = isLight ? "#0284c7" : "#38bdf8";
       const gold = "#fbbf24";
       const mint = "#56c99b";
       const textCol = isLight ? "#162235" : "#e6effa";
 
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.setTransform((width / 460) * dpr, 0, 0, (height / 300) * dpr, 0, 0);
+      ctx.setTransform((width / 460) * dpr, 0, 0, (height / 330) * dpr, 0, 0);
 
       ctx.save();
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
-      // 1. Cup-Shaped Bowman's Capsule (Left: 96, 92)
-      ctx.fillStyle = step === 0 ? "rgba(251,191,36,0.22)" : "rgba(104,184,230,0.16)";
-      ctx.strokeStyle = step === 0 ? gold : cyan;
-      ctx.lineWidth = step === 0 ? 3.2 : 2.2;
+      // Step Focus Soft Glow Aura
+      const focusCenters = [
+        [88, 92, 54],  // Step 1: Glomerulus & Bowman's
+        [236, 148, 92], // Step 2: Tubule & Peritubular Reabsorption
+        [396, 164, 52], // Step 3: Collecting Duct
+      ];
+      const [fx, fy, fr] = focusCenters[step];
+      const fg = ctx.createRadialGradient(fx, fy, 8, fx, fy, fr + pulse * 8);
+      fg.addColorStop(0, step === 0 ? "rgba(251,191,36,0.22)" : step === 1 ? "rgba(86,201,155,0.20)" : "rgba(234,179,8,0.22)");
+      fg.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = fg;
       ctx.beginPath();
-      ctx.arc(92, 92, 34, -Math.PI * 0.72, Math.PI * 0.72);
+      ctx.arc(fx, fy, fr + 10, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 1. CONNECTED PERITUBULAR CAPILLARIES (Continuing Directly from Efferent Arteriole!)
+      ctx.strokeStyle = step === 1 ? "rgba(224,99,125,0.78)" : "rgba(224,99,125,0.44)";
+      ctx.lineWidth = step === 1 ? 4.4 : 3.2;
+      ctx.beginPath();
+      ctx.moveTo(BLOOD_PATH[7][0], BLOOD_PATH[7][1]);
+      for (let i = 8; i < BLOOD_PATH.length; i++) {
+        ctx.lineTo(BLOOD_PATH[i][0], BLOOD_PATH[i][1]);
+      }
+      ctx.stroke();
+
+      // 2. DOUBLE-WALLED BOWMAN'S CAPSULE (Cup embracing the Glomerulus)
+      ctx.fillStyle = step === 0 ? "rgba(251,191,36,0.20)" : "rgba(56,189,248,0.14)";
+      ctx.strokeStyle = step === 0 ? gold : cyan;
+      ctx.lineWidth = step === 0 ? 3 : 2.2;
+      ctx.beginPath();
+      ctx.arc(88, 92, 32, -Math.PI * 0.68, Math.PI * 0.68);
       ctx.stroke();
       ctx.fill();
 
-      // 2. Glomerulus Capillary Knot inside Bowman's Capsule
-      ctx.strokeStyle = rose;
-      ctx.lineWidth = 4.5;
-      ctx.beginPath();
-      ctx.moveTo(22, 72);
-      ctx.lineTo(74, 78);
-      ctx.bezierCurveTo(106, 66, 108, 92, 82, 94);
-      ctx.bezierCurveTo(108, 96, 106, 116, 74, 106);
-      ctx.lineTo(24, 118);
-      ctx.stroke();
-
-      // 3. Coiled Nephron Tubule (PCT -> Loop of Henle -> DCT)
-      ctx.strokeStyle = step === 1 ? mint : "rgba(104,184,230,0.52)";
+      // 3. COILED NEPHRON TUBULE (PCT -> U-Shaped Loop of Henle -> DCT)
+      ctx.strokeStyle = step === 1 ? "rgba(86,201,155,0.45)" : "rgba(56,189,248,0.36)";
       ctx.lineWidth = 13;
       ctx.beginPath();
       ctx.moveTo(TUBULE_PATH[0][0], TUBULE_PATH[0][1]);
@@ -2003,75 +2356,153 @@
       }
       ctx.stroke();
 
-      // 4. Peritubular Blood Capillary Wrapping Around Tubule (for Selective Reabsorption!)
-      ctx.strokeStyle = step === 1 ? rose : "rgba(224,99,125,0.42)";
-      ctx.lineWidth = step === 1 ? 3.5 : 2.2;
-      ctx.setLineDash([5, 4]);
+      // Inner lumen outline for clean medical look
+      ctx.strokeStyle = isLight ? "rgba(255,255,255,0.55)" : "rgba(10,18,32,0.55)";
+      ctx.lineWidth = 5;
       ctx.beginPath();
-      ctx.moveTo(154, 134);
-      ctx.bezierCurveTo(192, 166, 294, 166, 334, 134);
+      ctx.moveTo(TUBULE_PATH[0][0], TUBULE_PATH[0][1]);
+      for (let i = 1; i < TUBULE_PATH.length - 1; i++) {
+        ctx.lineTo(TUBULE_PATH[i][0], TUBULE_PATH[i][1]);
+      }
       ctx.stroke();
-      ctx.setLineDash([]);
 
-      // 5. Collecting Duct (Right vertical tube -> Urine to Ureter)
+      // 4. COLLECTING DUCT (Vertical Right Tube)
       ctx.strokeStyle = step === 2 ? gold : "#eab308";
       ctx.lineWidth = 15;
       ctx.beginPath();
-      ctx.moveTo(390, 60);
-      ctx.lineTo(390, 226);
+      ctx.moveTo(396, 56);
+      ctx.lineTo(396, 252);
       ctx.stroke();
 
-      // 6. Animated Particles Along the Nephron:
-      // - Yellow Urea stays inside tubule all the way to Collecting Duct!
-      // - Mint Glucose & Water cross OUT of the coiled tubule back into blood capillaries!
+      // 5. WIDE AFFERENT ARTERIOLE -> DENSE GLOMERULUS KNOT -> NARROW EFFERENT ARTERIOLE
+      // Wide Afferent Arteriole (High Pressure In!)
+      ctx.strokeStyle = rose;
+      ctx.lineWidth = 7.5;
+      ctx.beginPath();
+      ctx.moveTo(16, 62);
+      ctx.lineTo(62, 74);
+      ctx.stroke();
+
+      // Dense Glomerulus Capillary Loops inside Bowman's Capsule
+      ctx.strokeStyle = rose;
+      ctx.lineWidth = 4.2;
+      ctx.beginPath();
+      ctx.moveTo(62, 74);
+      ctx.bezierCurveTo(96, 58, 108, 80, 78, 88);
+      ctx.bezierCurveTo(108, 92, 102, 114, 72, 104);
+      ctx.bezierCurveTo(94, 116, 80, 122, 66, 114);
+      ctx.stroke();
+
+      // Narrower Efferent Arteriole (Creates filtration pressure & connects directly to Peritubular Capillary!)
+      ctx.strokeStyle = rose;
+      ctx.lineWidth = 4.2;
+      ctx.beginPath();
+      ctx.moveTo(66, 114);
+      ctx.lineTo(48, 132);
+      ctx.stroke();
+
+      // 6. ANIMATED PARTICLES (CLEARLY DIFFERENTIATED BY SUBSTANCE!)
+      // A) Red RBCs flowing through Afferent -> Glomerulus -> Efferent -> Peritubular (NEVER enter Bowman's!)
       for (let i = 0; i < 6; i++) {
-        const t = (elapsed * 0.22 + i / 6) % 1;
-        const [ux, uy] = samplePolyline(TUBULE_PATH, t);
-        ctx.fillStyle = gold; // Urea stays in urine!
+        const t = (elapsed * 0.24 + i / 6) % 1;
+        const [bx, by] = samplePolyline(BLOOD_PATH, t);
+        ctx.fillStyle = rose;
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 0.8;
         ctx.beginPath();
-        ctx.arc(ux, uy, 4.2, 0, Math.PI * 2);
+        ctx.arc(bx, by, 3.6, 0, Math.PI * 2);
         ctx.fill();
+        ctx.stroke();
       }
 
-      // Reabsorbed Glucose + Water jumping back from tubule into red Peritubular Capillaries!
-      for (let i = 0; i < 4; i++) {
-        const rt = (elapsed * 0.45 + i * 0.25) % 1;
-        const rx = 186 + i * 36;
-        const ry = 104 + rt * 52;
-        ctx.fillStyle = i % 2 === 0 ? mint : cyan;
-        ctx.beginPath();
-        ctx.arc(rx, ry, 3.8, 0, Math.PI * 2);
-        ctx.fill();
+      // B) GLUCOSE (Mint Green #56c99b): Filters in Glomerulus -> 100% Reabsorbed in PCT back into Blood!
+      if (sub === "all" || sub === "glucose") {
+        GLUCOSE_REABS_PATHS.forEach((path, pIdx) => {
+          for (let i = 0; i < 2; i++) {
+            const t = (elapsed * 0.34 + i * 0.5 + pIdx * 0.25) % 1;
+            const [gx, gy] = samplePolyline(path, t);
+            ctx.fillStyle = mint;
+            ctx.beginPath();
+            ctx.arc(gx, gy, sub === "glucose" ? 4.8 : 3.7, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
       }
 
-      // Clean Labels
-      ctx.font = "700 8.5px 'Plus Jakarta Sans', sans-serif";
+      // C) WATER & SALTS (Cyan #38bdf8): ~99% Reabsorbed along PCT, Loop of Henle & DCT!
+      if (sub === "all" || sub === "water") {
+        WATER_REABS_PATHS.forEach((path, pIdx) => {
+          for (let i = 0; i < 2; i++) {
+            const t = (elapsed * 0.28 + i * 0.5 + pIdx * 0.2) % 1;
+            const [wx, wy] = samplePolyline(path, t);
+            ctx.fillStyle = cyan;
+            ctx.beginPath();
+            ctx.arc(wx, wy, sub === "water" ? 4.8 : 3.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+      }
+
+      // D) UREA (Yellow #fbbf24): Filters in Glomerulus -> NEVER reabsorbed -> Travels ALL THE WAY to Collecting Duct!
+      if (sub === "all" || sub === "urea") {
+        for (let i = 0; i < 6; i++) {
+          const t = (elapsed * 0.2 + i / 6) % 1;
+          const [ux, uy] = samplePolyline(TUBULE_PATH, t);
+          ctx.fillStyle = gold;
+          ctx.beginPath();
+          ctx.arc(ux, uy, sub === "urea" ? 5.0 : 3.9, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 7. CLEAN TRILINGUAL ANATOMICAL LABELS
+      ctx.font = "700 8px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = rose;
+      ctx.textAlign = "left";
+      ctx.fillText(cv.afferent, 14, 48);
+      ctx.fillText(cv.efferent, 14, 146);
+
       ctx.fillStyle = textCol;
       ctx.textAlign = "center";
-      ctx.fillText("GLOMERULUS", 86, 48);
-      ctx.fillText("BOWMAN'S CAPSULE", 86, 142);
-      ctx.fillText("REABSORPTION → BLOOD", 244, 178);
-      ctx.fillText("LOOP OF HENLE", 246, 232);
-      ctx.fillText("COLLECTING DUCT", 390, 48);
+      ctx.fillText(cv.glomerulus, 88, 52);
+      ctx.fillText(cv.bowman, 92, 134);
+      ctx.fillStyle = mint;
+      ctx.fillText(cv.pct, 168, 64);
+      ctx.fillStyle = textCol;
+      ctx.fillText(cv.loopHenle, 242, 248);
+      ctx.fillText(cv.dct, 316, 66);
+      ctx.fillStyle = rose;
+      ctx.fillText(cv.peritubular, 244, 168);
+      ctx.fillStyle = gold;
+      ctx.fillText(cv.collecting, 396, 46);
 
-      // Legend + Bottom HUD
-      ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.78)";
+      // 8. TRUE COLOR-CODED LEGEND BAR (Fixes the all-white legend bug!)
+      ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.82)";
       ctx.strokeStyle = isLight ? "rgba(15,23,42,0.12)" : "rgba(104,184,230,0.22)";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.roundRect(14, 248, 432, 38, 9);
+      ctx.roundRect(10, 272, 440, 46, 10);
       ctx.fill();
       ctx.stroke();
 
-      ctx.font = "700 10px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillStyle = textCol;
-      ctx.fillText(
-        "● Urea (Excreted)   ● Glucose & Amino Acids (100% Reabsorbed)   ● Water (~99% Saved)",
-        230,
-        271
-      );
-      ctx.restore();
+      const legendItems = [
+        { col: rose, txt: cv.legRbc, x: 24, y: 290 },
+        { col: mint, txt: cv.legGlucose, x: 232, y: 290 },
+        { col: cyan, txt: cv.legWater, x: 24, y: 308 },
+        { col: gold, txt: cv.legUrea, x: 232, y: 308 },
+      ];
+      ctx.font = "700 9px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "left";
+      legendItems.forEach((item) => {
+        ctx.fillStyle = item.col;
+        ctx.beginPath();
+        ctx.arc(item.x, item.y - 3, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = textCol;
+        ctx.fillText(item.txt, item.x + 9, item.y);
+      });
 
+      ctx.restore();
       requestAnimationFrame(frame);
     }
 
@@ -2080,7 +2511,8 @@
   }
 
   // =========================================================
-  // CANVAS 3: 60-FPS ARTIFICIAL KIDNEY (HEMODIALYSIS)
+  // CANVAS 3: REFINED HEMODIALYSIS (PUMP + COUNTER-CURRENT
+  //           UREA DIFFUSION + AIR TRAP + TRILINGUAL LABELS)
   // =========================================================
   function startDialysisCanvas() {
     const canvas = document.getElementById("dialysis-canvas");
@@ -2090,13 +2522,13 @@
     if (!ctx) return;
 
     let width = 460;
-    let height = 300;
+    let height = 320;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const resize = () => {
       const r = box.getBoundingClientRect();
       width = Math.max(260, r.width);
-      height = Math.max(170, r.height);
+      height = Math.max(190, r.height);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
@@ -2118,126 +2550,163 @@
       }
 
       const isLight = BL.getState().theme === "light";
+      const cv = getUD().canvas;
       const rose = isLight ? "#c24b65" : "#e0637d";
-      const cyan = isLight ? "#2b7eb3" : "#68b8e6";
+      const cyan = isLight ? "#0284c7" : "#38bdf8";
       const gold = "#fbbf24";
       const mint = "#56c99b";
       const textCol = isLight ? "#162235" : "#e6effa";
 
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.setTransform((width / 460) * dpr, 0, 0, (height / 300) * dpr, 0, 0);
+      ctx.setTransform((width / 460) * dpr, 0, 0, (height / 320) * dpr, 0, 0);
 
       ctx.save();
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
-      // 1. Dialyser Tank Filled With Fresh Dialysing Fluid (Zero Urea!)
-      ctx.fillStyle = isLight ? "rgba(43,126,179,0.14)" : "rgba(104,184,230,0.16)";
+      // 1. Dialyser Tank Filled With Counter-Current Dialysing Fluid (Zero Urea!)
+      ctx.fillStyle = isLight ? "rgba(2,132,199,0.12)" : "rgba(56,189,248,0.15)";
       ctx.strokeStyle = cyan;
       ctx.lineWidth = 2.4;
       ctx.beginPath();
-      ctx.roundRect(124, 52, 212, 166, 18);
+      ctx.roundRect(128, 52, 204, 174, 18);
       ctx.fill();
       ctx.stroke();
 
-      // Fresh Dialysate In (Bottom-Right) & Used Dialysate Out (Top-Left)
+      // Counter-current Fluid Pipes: Fresh Fluid In (Bottom-Right) -> Used Fluid + Urea Out (Top-Left)
       ctx.strokeStyle = mint;
-      ctx.lineWidth = 5;
+      ctx.lineWidth = 6;
       ctx.beginPath();
-      ctx.moveTo(336, 192);
-      ctx.lineTo(404, 192);
+      ctx.moveTo(332, 200);
+      ctx.lineTo(410, 200);
       ctx.stroke();
 
       ctx.strokeStyle = gold;
-      ctx.lineWidth = 5;
+      ctx.lineWidth = 6;
       ctx.beginPath();
-      ctx.moveTo(124, 78);
-      ctx.lineTo(56, 78);
+      ctx.moveTo(128, 76);
+      ctx.lineTo(50, 76);
       ctx.stroke();
 
-      // 2. Semi-Permeable Cellophane Tubes Carrying Patient's Blood Across Tank
+      // 2. Patient Artery In -> Spinning Blood Pump -> Semi-Permeable Cellophane Tubes -> Air Trap -> Clean Vein Out
       ctx.strokeStyle = rose;
-      ctx.lineWidth = 9;
+      ctx.lineWidth = 8.5;
       ctx.beginPath();
-      ctx.moveTo(32, 134);
-      ctx.lineTo(146, 134);
+      ctx.moveTo(20, 138);
+      ctx.lineTo(146, 138);
       ctx.stroke();
 
-      // 3 Parallel Semi-Permeable Cellophane Tubes inside Dialysing Fluid
-      [96, 134, 172].forEach((ty) => {
-        ctx.strokeStyle = "rgba(224,99,125,0.68)";
-        ctx.lineWidth = 6;
+      // Spinning Blood Pump Wheel (x=76, y=138)
+      ctx.save();
+      ctx.translate(76, 138);
+      ctx.fillStyle = isLight ? "#ffffff" : "#0e1829";
+      ctx.strokeStyle = rose;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(0, 0, 16, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.rotate(elapsed * 3.2);
+      ctx.strokeStyle = textCol;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-10, 0);
+      ctx.lineTo(10, 0);
+      ctx.moveTo(0, -10);
+      ctx.lineTo(0, 10);
+      ctx.stroke();
+      ctx.restore();
+
+      // 3 Parallel Semi-Permeable Cellophane Tubes inside Dialyser
+      [98, 138, 178].forEach((ty) => {
+        ctx.strokeStyle = "rgba(224,99,125,0.72)";
+        ctx.lineWidth = 6.5;
         ctx.setLineDash([6, 3]);
         ctx.beginPath();
-        ctx.moveTo(146, 134);
-        ctx.quadraticCurveTo(164, ty, 188, ty);
-        ctx.lineTo(272, ty);
-        ctx.quadraticCurveTo(296, ty, 314, 134);
+        ctx.moveTo(146, 138);
+        ctx.quadraticCurveTo(164, ty, 186, ty);
+        ctx.lineTo(274, ty);
+        ctx.quadraticCurveTo(296, ty, 314, 138);
         ctx.stroke();
       });
       ctx.setLineDash([]);
 
-      // Purified Blood Returning to Patient's Vein (Right)
+      // Purified Blood Exit Line + Air Trap Chamber (x=378, y=138)
       ctx.strokeStyle = mint;
-      ctx.lineWidth = 9;
+      ctx.lineWidth = 8.5;
       ctx.beginPath();
-      ctx.moveTo(314, 134);
-      ctx.lineTo(428, 134);
+      ctx.moveTo(314, 138);
+      ctx.lineTo(440, 138);
       ctx.stroke();
 
-      // 3. Live Animated Blood Cells + Urea Diffusing OUT Through Semi-Permeable Walls!
+      ctx.fillStyle = isLight ? "#ffffff" : "#0e1829";
+      ctx.strokeStyle = mint;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.roundRect(364, 118, 28, 40, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      // 3. Large Red RBCs Stay Strictly Inside Cellophane Tubes!
       for (let i = 0; i < 6; i++) {
-        const t = (elapsed * 0.32 + i / 6) % 1;
-        const bx = 42 + t * 376;
-        const lane = [96, 134, 172][i % 3];
-        const by = bx > 158 && bx < 302 ? lane : 134;
-        ctx.fillStyle = bx > 302 ? mint : rose;
+        const t = (elapsed * 0.3 + i / 6) % 1;
+        const bx = 26 + t * 408;
+        const lane = [98, 138, 178][i % 3];
+        const by = bx > 156 && bx < 304 ? lane : 138;
+        ctx.fillStyle = bx > 312 ? mint : rose;
         ctx.beginPath();
-        ctx.arc(bx, by, 3.8, 0, Math.PI * 2);
+        ctx.arc(bx, by, 4.0, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Toxic Yellow Urea Particles Diffusing OUT of tubes into Dialysing Fluid!
-      for (let i = 0; i < 8; i++) {
-        const dtNorm = (elapsed * 0.4 + i * 0.125) % 1;
-        const ux = 174 + (i % 4) * 34;
-        const startY = i < 4 ? 96 : 172;
-        const uy = startY + (i < 4 ? -1 : 1) * (dtNorm * 28);
+      // 4. Tiny Yellow Urea Particles Diffusing OUT Through Pores & Swept Counter-Current to Used Fluid Outlet!
+      for (let i = 0; i < 9; i++) {
+        const dtNorm = (elapsed * 0.36 + i / 9) % 1;
+        const startX = 180 + (i % 3) * 44;
+        const startY = i < 5 ? 98 : 178;
+        // First half: diffuse out of tube; Second half: drift left/up with counter-current dialysate!
+        const ux = dtNorm < 0.45 ? startX : startX - ((dtNorm - 0.45) / 0.55) * (startX - 58);
+        const uy =
+          dtNorm < 0.45
+            ? startY + (i < 5 ? -1 : 1) * (dtNorm / 0.45) * 20
+            : (i < 5 ? 78 : 198) + ((dtNorm - 0.45) / 0.55) * (76 - (i < 5 ? 78 : 198));
         ctx.fillStyle = gold;
-        ctx.globalAlpha = 1 - dtNorm * 0.7;
+        ctx.globalAlpha = 1 - dtNorm * 0.45;
         ctx.beginPath();
-        ctx.arc(ux, uy, 3.5, 0, Math.PI * 2);
+        ctx.arc(ux, uy, 3.3, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
 
-      // Labels
+      // Trilingual Labels
       ctx.font = "800 8.5px 'Plus Jakarta Sans', sans-serif";
       ctx.fillStyle = textCol;
       ctx.textAlign = "center";
-      ctx.fillText("DIALYSING FLUID (0 UREA)", 230, 42);
+      ctx.fillText(cv.dialysateTitle, 230, 40);
       ctx.fillStyle = rose;
-      ctx.fillText("ARTERY IN", 72, 122);
+      ctx.fillText(cv.arteryIn, 42, 122);
+      ctx.fillText(cv.bloodPump, 76, 168);
       ctx.fillStyle = mint;
-      ctx.fillText("CLEAN VEIN OUT", 386, 122);
+      ctx.fillText(cv.airTrap, 378, 172);
+      ctx.fillText(cv.veinOut, 418, 122);
       ctx.fillStyle = gold;
-      ctx.fillText("USED + UREA", 76, 68);
+      ctx.fillText(cv.usedFluid, 72, 64);
       ctx.fillStyle = mint;
-      ctx.fillText("FRESH FLUID IN", 384, 210);
+      ctx.fillText(cv.freshFluid, 386, 218);
 
       // Bottom HUD
-      ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.78)";
+      ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.82)";
       ctx.strokeStyle = isLight ? "rgba(15,23,42,0.12)" : "rgba(104,184,230,0.22)";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.roundRect(14, 248, 432, 38, 9);
+      ctx.roundRect(12, 266, 436, 40, 10);
       ctx.fill();
       ctx.stroke();
 
-      ctx.font = "700 10px 'Plus Jakarta Sans', sans-serif";
+      ctx.font = "700 9.5px 'Plus Jakarta Sans', sans-serif";
       ctx.fillStyle = textCol;
-      ctx.fillText("🔄 Urea Diffuses Out Across Semi-Permeable Tubes • NO Reabsorption in Dialysis!", 230, 271);
+      ctx.fillText(`🔄 ${cv.dialysisHud}`, 230, 290);
       ctx.restore();
 
       requestAnimationFrame(frame);
@@ -2309,6 +2778,15 @@
       });
     }
 
+    // Substance Filter Buttons (All / Glucose / Water / Urea)
+    document.querySelectorAll("[data-nsub]").forEach((b) => {
+      b.addEventListener("click", () => {
+        ui.nephronSub = b.getAttribute("data-nsub") || "all";
+        renderNephronSection();
+      });
+    });
+
+    // 3-Step Nephron Walkthrough Buttons
     document.querySelectorAll("[data-nstep]").forEach((b) => {
       b.addEventListener("click", () => {
         ui.nephronStep = Number(b.getAttribute("data-nstep")) || 0;

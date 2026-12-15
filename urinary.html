@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Human Excretory (Urinary) System — Guided NCERT Chapter | BioLume</title>
+  <meta name="description" content="Complete Class 9-10 NCERT Human Excretory System in English, Hindi, and Bengali: Chapter Guide, 60-FPS Kidneys & Bladder, Nephron Urine Formation, Hemodialysis, Organ Donation, Alveoli vs Nephron, and NCERT Q&A." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .chapter-jump-bar {
+      position: sticky;
+      top: 64px;
+      z-index: 25;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      margin-bottom: 24px;
+      border-radius: 14px;
+      align-items: center;
+      justify-content: center;
+    }
+    .jump-link {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(104, 184, 230, 0.08);
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .jump-link:hover {
+      border-color: var(--accent);
+      background: rgba(104, 184, 230, 0.18);
+      transform: translateY(-1px);
+    }
+    .ncert-section {
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 128px;
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .guide-card {
+      padding: 18px;
+      border-radius: 16px;
+    }
+    .guide-card h3 {
+      margin: 6px 0 8px;
+      font-size: 15.5px;
+      color: var(--text);
+    }
+    .guide-card p {
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--muted);
+    }
+    .ncert-table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .ncert-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .ncert-table th,
+    .ncert-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .ncert-table th {
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(104, 184, 230, 0.09);
+    }
+    .qa-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: rgba(104, 184, 230, 0.04);
+    }
+    .qa-q-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: inherit;
+    }
+    .qa-ans {
+      padding: 0 16px 14px;
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+    }
+    .step-btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    @media (max-width: 640px) {
+      .step-btn-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="lab-grid-bg">
+  <!-- TOP NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-back">
+          <span aria-hidden="true">←</span>
+          <span data-i18n="nav.backToBody">Full Body View</span>
+        </a>
+
+        <a href="index.html" class="brand-btn">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+            <span class="brand-dot"></span>
+          </span>
+          <span class="brand-text">
+            <span class="brand-row">
+              <strong data-i18n="brand">BioLume</strong>
+              <span id="uri-chapter-badge" class="chapter-badge">Chapter 09 • NCERT Complete</span>
+            </span>
+            <span class="brand-tagline" data-i18n="tagline">Living Human Biology Atlas</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="nav-right">
+        <div class="lang-group" role="group" aria-label="Language Selector">
+          <button class="lang-btn active" type="button" data-lang-btn="en">EN</button>
+          <button class="lang-btn" type="button" data-lang-btn="hi">हिं</button>
+          <button class="lang-btn" type="button" data-lang-btn="bn">বাং</button>
+        </div>
+
+        <button id="btn-bilingual" class="pill-btn" type="button" aria-pressed="true">
+          <span aria-hidden="true">🌐</span>
+          <span class="hide-xs" data-i18n="nav.bilingual">EN Terms</span>
+        </button>
+
+        <button id="btn-theme" class="pill-btn" type="button">
+          <span id="theme-icon" aria-hidden="true">☀️</span>
+          <span id="theme-label" class="hide-sm">Atlas Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="heart-view">
+    <!-- PAGE TITLE -->
+    <div class="heart-header" style="margin-bottom:14px;">
+      <div>
+        <h1 id="uri-title" class="heart-title">Human Excretory (Urinary) System — Guided NCERT Chapter</h1>
+        <p id="uri-subtitle" class="heart-subtitle">Read the complete NCERT chapter step by step with live 60-FPS simulations, separated concepts, official Q&amp;A, and quiz</p>
+      </div>
+    </div>
+
+    <!-- STICKY CHAPTER JUMP BAR -->
+    <nav class="chapter-jump-bar glass-panel" aria-label="Chapter Sections">
+      <a href="#sec-guide" id="jmp-guide" class="jump-link">1. Chapter Guide</a>
+      <a href="#sec-organs" id="jmp-organs" class="jump-link">2. Human Organs</a>
+      <a href="#sec-nephron" id="jmp-nephron" class="jump-link">3. Nephron &amp; Urine</a>
+      <a href="#sec-dialysis" id="jmp-dialysis" class="jump-link">4. Dialysis &amp; Donation</a>
+      <a href="#sec-vault" id="jmp-vault" class="jump-link">5. NCERT Q&amp;A &amp; Quiz</a>
+    </nav>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 1: CHAPTER GUIDE — HOW TO UNDERSTAND THIS CHAPTER          -->
+    <!-- ================================================================== -->
+    <section id="sec-guide" style="scroll-margin-top:128px;" aria-label="Chapter Guide">
+      <div class="glass-panel" style="padding:20px 22px;border-radius:18px;">
+        <span id="guide-eyebrow" class="accent-pill">STEP 1 • CHAPTER GUIDE</span>
+        <h2 id="guide-heading" class="detail-title" style="margin-top:10px;">How to Understand Human Excretion (Core Concepts)</h2>
+        <p id="guide-intro" class="detail-summary" style="margin-top:6px;"></p>
+        <div id="guide-cards" class="guide-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 2: HUMAN EXCRETORY SYSTEM ORGANS + LIVE 60-FPS LAB         -->
+    <!-- ================================================================== -->
+    <section id="sec-organs" class="ncert-section" aria-label="Human Excretory System Organs">
+      <div class="heart-header">
+        <div>
+          <span id="organs-eyebrow" class="accent-pill">STEP 2 • HUMAN EXCRETORY ORGANS</span>
+          <h2 id="organs-heading" class="heart-title" style="margin-top:8px;">Kidneys, Ureters, Urinary Bladder &amp; Urethra</h2>
+          <p id="organs-subtitle" class="heart-subtitle">Tap any glowing pin, switch to the Kidney Cross-Section, or drag the Water Intake slider to see urine volume &amp; color respond</p>
+        </div>
+
+        <div class="heart-toggles">
+          <button id="btn-view-tract" class="pill-btn active-accent" type="button" aria-pressed="true">
+            <span aria-hidden="true">💧</span>
+            <span id="lbl-view-tract">Full Urinary Tract</span>
+          </button>
+          <button id="btn-view-kidney" class="pill-btn" type="button" aria-pressed="false">
+            <span aria-hidden="true">🔬</span>
+            <span id="lbl-view-kidney">Kidney Cross-Section</span>
+          </button>
+          <button id="btn-uri-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
+          <button id="btn-uri-pins" class="pill-btn active-accent" type="button" aria-pressed="true">
+            <span aria-hidden="true">📍</span>
+            <span id="lbl-uri-pins">Hotspot Pins</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="heart-grid">
+        <!-- LEFT: 60-FPS Tract / Kidney Canvas + Telemetry + Hydration Slider -->
+        <div class="heart-left">
+          <div id="uri-canvas-box" class="heart-stage glass-panel">
+            <canvas id="uri-canvas" class="heart-canvas" aria-label="Interactive Human Urinary System and Kidney Cross-Section"></canvas>
+            <div id="uri-pins-layer" class="pins-layer"></div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="glass-panel metric-card">
+              <span id="lbl-m-daily" class="metric-label">Daily Filtrate</span>
+              <div class="metric-val accent"><span id="metric-daily">180</span><small>L</small></div>
+            </div>
+            <div class="glass-panel metric-card">
+              <span id="lbl-m-urine" class="metric-label">Urine Output</span>
+              <div class="metric-val"><span id="metric-urine">1.5</span><small>L/d</small></div>
+            </div>
+            <div class="glass-panel metric-card">
+              <span id="lbl-m-adh" class="metric-label">Water Reabsorbed</span>
+              <div id="metric-adh" class="metric-phase">~99%</div>
+            </div>
+            <div class="glass-panel metric-card">
+              <span id="lbl-m-color" class="metric-label">Urine State</span>
+              <div id="metric-ucolor" class="metric-phase systole">Pale Yellow</div>
+            </div>
+          </div>
+
+          <div class="glass-panel control-card">
+            <div class="control-head">
+              <span id="lbl-hyd-control" class="control-title">Water Intake &amp; Urine Concentration</span>
+              <span id="hyd-pill" class="accent-pill">Optimal • 60%</span>
+            </div>
+            <input id="hyd-slider" class="lab-slider" type="range" min="0" max="100" value="60" aria-label="Water Intake Level" />
+            <div class="preset-grid">
+              <button class="preset-btn" type="button" data-hyd="15" id="preset-dehyd">Low Water (15%)</button>
+              <button class="preset-btn active" type="button" data-hyd="60" id="preset-opt">Normal (60%)</button>
+              <button class="preset-btn" type="button" data-hyd="95" id="preset-high">High Water (95%)</button>
+              <button class="preset-btn" type="button" id="btn-empty-bladder">Empty Bladder</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Clean Separated NCERT Organ Breakdown (No hidden tabs!) -->
+        <div class="glass-panel reader-panel">
+          <div id="uri-organs-reader" class="reader-body atlas-scroll"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 3: THE NEPHRON & URINE FORMATION (CORE MECHANISM)          -->
+    <!-- ================================================================== -->
+    <section id="sec-nephron" class="ncert-section" aria-label="Nephron and Urine Formation">
+      <div class="heart-header">
+        <div>
+          <span id="nephron-eyebrow" class="accent-pill">STEP 3 • CORE MECHANISM</span>
+          <h2 id="nephron-heading" class="heart-title" style="margin-top:8px;">The Nephron — Basic Filtration Unit of the Kidney</h2>
+          <p id="nephron-subtitle" class="heart-subtitle">Walk through the 3 stages of urine formation and see how 180 L of initial filtrate becomes just 1–2 L of urine</p>
+        </div>
+
+        <div class="heart-toggles">
+          <button id="btn-nephron-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
+        </div>
+      </div>
+
+      <div class="heart-grid">
+        <!-- LEFT: Live 60-FPS Nephron Canvas + 3-Step Walkthrough Controls -->
+        <div class="heart-left">
+          <div id="nephron-canvas-box" class="flip-stage glass-panel" style="min-height:310px;">
+            <canvas id="nephron-canvas" class="heart-canvas" aria-label="Live 60-FPS Nephron Ultrafiltration and Selective Reabsorption Simulation"></canvas>
+          </div>
+
+          <div class="glass-panel control-card" style="margin-top:12px;">
+            <div class="control-head">
+              <span id="lbl-nephron-steps-title" class="control-title">Interactive Urine Formation Steps</span>
+              <span id="nephron-step-pill" class="accent-pill">Step 1: Filtration</span>
+            </div>
+            <div class="step-btn-row">
+              <button class="preset-btn active" type="button" data-nstep="0" id="btn-nstep-0">1. Glomerular Filtration</button>
+              <button class="preset-btn" type="button" data-nstep="1" id="btn-nstep-1">2. Selective Reabsorption</button>
+              <button class="preset-btn" type="button" data-nstep="2" id="btn-nstep-2">3. Urine Collection</button>
+            </div>
+          </div>
+
+          <div id="nephron-active-card" class="glass-panel detail-box" style="margin-top:12px;"></div>
+        </div>
+
+        <!-- RIGHT: Clean Separated NCERT Nephron Notes -->
+        <div class="glass-panel reader-panel">
+          <div id="nephron-notes-body" class="reader-body atlas-scroll"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 4: NCERT "MORE TO KNOW" — HEMODIALYSIS & ORGAN DONATION    -->
+    <!-- ================================================================== -->
+    <section id="sec-dialysis" class="ncert-section" aria-label="Hemodialysis and Organ Donation">
+      <div class="heart-header">
+        <div>
+          <span id="dialysis-eyebrow" class="arterial-pill">STEP 4 • NCERT "MORE TO KNOW"</span>
+          <h2 id="dialysis-heading" class="heart-title" style="margin-top:8px;">Artificial Kidney (Hemodialysis) &amp; Organ Donation</h2>
+          <p id="dialysis-subtitle" class="heart-subtitle">See how semi-permeable tubes and dialysing fluid clean blood when kidneys fail — and why there is NO reabsorption in dialysis</p>
+        </div>
+
+        <div class="heart-toggles">
+          <button id="btn-dialysis-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
+        </div>
+      </div>
+
+      <div class="heart-grid">
+        <!-- LEFT: Live 60-FPS Hemodialysis Machine Simulation -->
+        <div class="heart-left">
+          <div id="dialysis-canvas-box" class="flip-stage glass-panel" style="min-height:310px;">
+            <canvas id="dialysis-canvas" class="heart-canvas" aria-label="Live 60-FPS Hemodialysis Artificial Kidney Urea Diffusion Simulation"></canvas>
+          </div>
+
+          <button id="btn-flush-dialysis" class="primary-cta" type="button" style="margin-top:12px;">
+            <span aria-hidden="true">🔄</span>
+            <span id="lbl-flush-dialysis">Flush Fresh Dialysing Fluid (Speed Up Urea Diffusion)</span>
+          </button>
+
+          <div id="organ-donation-box" class="glass-panel detail-box" style="margin-top:14px;"></div>
+        </div>
+
+        <!-- RIGHT: Clean Separated NCERT Dialysis Notes + Natural vs Artificial Box -->
+        <div class="glass-panel reader-panel">
+          <div id="dialysis-notes-body" class="reader-body atlas-scroll"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 5: NCERT EXAM VAULT — COMPARISON, OFFICIAL Q&A & QUIZ      -->
+    <!-- ================================================================== -->
+    <section id="sec-vault" class="ncert-section" aria-label="NCERT Exam Vault and Quiz">
+      <div class="heart-header">
+        <div>
+          <span id="vault-eyebrow" class="accent-pill">STEP 5 • NCERT EXAM VAULT</span>
+          <h2 id="vault-heading" class="heart-title" style="margin-top:8px;">Alveoli vs. Nephron, Official NCERT Q&amp;A &amp; Chapter Quiz</h2>
+          <p id="vault-subtitle" class="heart-subtitle">Every high-yield NCERT comparison and back-exercise question cleanly separated for quick revision</p>
+        </div>
+      </div>
+
+      <!-- 5A: Alveoli vs Nephron Table -->
+      <div class="glass-panel" style="padding:20px 22px;border-radius:18px;margin-bottom:22px;">
+        <h3 id="comp-heading" class="detail-title" style="margin-top:0;">Compare Alveoli (Lungs) and Nephrons (Kidneys)</h3>
+        <div id="alveoli-nephron-table" class="ncert-table-wrap"></div>
+      </div>
+
+      <!-- 5B: Official NCERT Questions (Tap to Reveal) + 8-Question Quiz -->
+      <div class="heart-grid">
+        <div class="glass-panel reader-panel">
+          <div class="reader-body atlas-scroll">
+            <h3 id="qa-heading" class="detail-title" style="margin-top:0;">Official NCERT Questions (Tap to Reveal Answer)</h3>
+            <div id="ncert-qa-list" style="margin-top:12px;"></div>
+          </div>
+        </div>
+
+        <div class="glass-panel reader-panel">
+          <div id="uri-quiz-box" class="reader-body atlas-scroll"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="lang.js"></script>
+  <script src="urinary.js"></script>
+</body>
+</html>

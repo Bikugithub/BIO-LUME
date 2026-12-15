@@ -10,7 +10,7 @@
       chapterBadge: "Chapter 04 • NCERT Complete",
       title: "Human Digestive System — Guided NCERT Chapter",
       subtitle:
-        "Textbook-accurate Alimentary Canal animation (NCERT Fig. 5.6), live Nutrient Tracker, Enzymes, Villi Absorption, Bile Emulsification & NCERT Q&A",
+        "Sequential single-meal journey (NCERT Fig. 5.6), live pH spectrum, Enzyme fixation lab, Villi capillary mesh absorption & Bile emulsification",
       jump: {
         guide: "1. Chapter Guide",
         canal: "2. Alimentary Canal",
@@ -28,57 +28,57 @@
         fsExit: "Exit Full",
       },
       canvas: {
-        mouth: "Mouth & Saliva",
-        oesophagus: "Oesophagus",
-        peristalsis: "Peristalsis",
         diaphragm: "Diaphragm",
-        liver: "Liver",
-        gallbladder: "Gallbladder",
-        stomach: "Stomach (HCl + Mucus)",
         bileArrow: "Bile",
-        pancArrow: "Pancreatic Juice",
-        pancreas: "Pancreas",
-        duodenum: "Duodenum",
-        smallInt: "Small Intestine",
-        largeInt: "Large Intestine",
         appendix: "Appendix",
         rectum: "Rectum",
+        stageBadges: {
+          mouth: "1. Mouth: Chewing + Salivary Amylase",
+          oesophagus: "2. Oesophagus: Peristalsis Wave",
+          stomach: "3. Stomach: HCl + Pepsin Reaction",
+          smallInt: "4. Small Intestine: Breakdown into Tiny Nutrients",
+          largeInt: "5. Large Intestine: Water Absorbed → Stool Forms",
+        },
         legCarbs: "Carbs → Glucose",
         legProt: "Proteins → Amino Acids",
         legFats: "Fats → Fatty Acids + Glycerol",
-        canalHud: "Mouth → Oesophagus → Stomach → Small Intestine → Large Intestine → Anus",
+        enzPhases: {
+          enter: "1. Substrate Entering Active Site...",
+          react: "2. Enzyme–Substrate Complex (Reaction Pause)",
+          release: "3. Bonds Broken → Absorbable Monomers Released",
+          reset: "Ready for Next Cycle",
+        },
         enzSites: [
           {
-            top: "MOUTH (BUCCAL CAVITY) • pH 6.8 (Slightly Acidic / Neutral)",
+            top: "MOUTH (BUCCAL CAVITY) • pH 6.8",
             sub: "Complex Starch",
             cat: "Salivary Amylase",
-            prod: "Simple Sugars (Maltose)",
-            hud: "Starch digestion begins right in the mouth as you chew!",
+            prod: "Simple Sugars",
+            hud: "Starch binds to Salivary Amylase, pauses to react, then splits into Maltose!",
           },
           {
-            top: "STOMACH (GASTRIC GLANDS) • pH 1.8 (Strongly Acidic)",
+            top: "STOMACH (GASTRIC GLANDS) • pH 1.8",
             sub: "Complex Proteins",
             cat: "HCl + Pepsin",
-            prod: "Peptides (Partial)",
-            hud: "HCl kills germs & activates Pepsin • Mucus protects stomach lining!",
+            prod: "Peptides",
+            hud: "HCl activates Pepsin • Pepsin binds proteins, reacts, and cleaves them into peptides!",
           },
           {
-            top: "SMALL INTESTINE • pH 8.0 (Alkaline via Bile & Pancreas)",
-            sub: "Carbs · Proteins · Fats",
-            cat: "Trypsin · Lipase · Intestinal Juice",
-            prod: "Glucose · Amino Acids · Fatty Acids",
-            hud: "Site of COMPLETE digestion of all three macro-nutrients!",
+            top: "SMALL INTESTINE • pH 8.0 (Alkaline)",
+            sub: "Polymers (All 3)",
+            cat: "Trypsin · Lipase · Intestinal",
+            prod: "Glucose · AA · Fatty Acids",
+            hud: "Complete digestion: every polymer splits into tiny absorbable monomers!",
           },
         ],
-        villiLumen: "INTESTINAL LUMEN (Digested Food)",
-        villiWall: "1-Cell Thin Epithelium + Microvilli",
-        villiCap: "Blood Capillaries",
-        villiLac: "Lacteal (Lymph)",
-        villiGluAa: "Glucose + Amino Acids → Blood",
-        villiFat: "Fatty Acids + Glycerol → Lacteal",
-        villiHud: "Millions of Villi multiply surface area for rapid nutrient absorption",
-        bileStage1: "1. Large Fat Globule",
-        bileStage2: "2. Bile Emulsification",
+        villiLumen: "INTESTINAL LUMEN (Digested Nutrients)",
+        villiCapMesh: "Capillary Mesh",
+        villiLac: "Lacteal",
+        villiVein: "To Hepatic Portal Vein (Bloodstream)",
+        villiGluAa: "Glucose & Amino Acids → Enter Capillary Mesh → Bloodstream",
+        villiFat: "Fatty Acids & Glycerol → Enter Central Lacteal (Lymph)",
+        bileStage1: "1. Large Fat",
+        bileStage2: "2. Emulsification",
         bileStage3: "3. Lipase Action",
         bileSalts: "Bile Salts",
         lipaseEnz: "Lipase",
@@ -104,21 +104,21 @@
           {
             tag: "STEP 3 • ABSORPTION",
             title: "Villi → Blood & Lymph",
-            body: "Millions of finger-like Villi lining the Small Intestine absorb digested nutrients into blood capillaries and lacteals; the Large Intestine absorbs excess water.",
+            body: "Millions of finger-like Villi lining the Small Intestine absorb digested nutrients into blood capillary meshes and lacteals; the Large Intestine absorbs excess water.",
           },
           {
             tag: "STEPS 4 & 5 • ASSIMILATION & EGESTION",
             title: "Use for Energy & Remove Waste",
-            body: "Blood carries nutrients to cells for energy and growth (Assimilation). Undigested solid waste is expelled via the Anus controlled by the Anal Sphincter (Egestion).",
+            body: "Blood carries nutrients to cells for energy and growth (Assimilation). Undigested solid waste condenses into stool and exits via the Anus (Egestion).",
           },
         ],
       },
       canalSec: {
         eyebrow: "STEP 2 • HUMAN ALIMENTARY CANAL (NCERT FIG. 5.6)",
-        heading: "Mouth to Anus — Live Peristalsis, Glands & Nutrient Journey",
+        heading: "One Meal's Complete Journey — Peristalsis, Enzymes, Breakdown & Egestion",
         subtitle:
-          "Tap any organ pin, switch to 0.5× Slow for classroom teaching, or track Carbohydrates, Proteins, and Fats individually",
-        nutFilterTitle: "Track Macro-Nutrients Along the Alimentary Canal",
+          "Watch one meal travel step by step from Mouth → Peristalsis → Stomach Enzymes → Small Intestine Breakdown → Large Intestine Stool Formation",
+        nutFilterTitle: "Focus Macro-Nutrient Along the Journey",
         nutLabels: {
           all: "All",
           carbs: "Carbohydrates",
@@ -131,6 +131,10 @@
           proteins: "Proteins: Starts in Stomach (Acidic) → Finishes in Small Intestine",
           fats: "Fats: Emulsified by Bile & Digested by Lipase in Small Intestine",
         },
+        phBarTitle: "Live Organ pH Spectrum",
+        phAcid: "1 • Acidic",
+        phNeut: "7 • Neutral",
+        phAlk: "14 • Alkaline",
         metrics: {
           ph: "Local pH",
           medium: "Medium",
@@ -185,7 +189,7 @@
             enzyme: "Bile Juice (No Enzymes)",
             digests: "Emulsifies Fats",
             summary:
-              "The Liver produces greenish-yellow Bile Juice, stored in the Gallbladder and released via the Bile Duct into the Duodenum. Bile does two vital jobs: (1) makes acidic stomach food alkaline for pancreatic enzymes, and (2) breaks large fat globules into tiny droplets (Emulsification).",
+              "The Liver produces greenish-yellow Bile Juice, stored in the Gallbladder and released via the Bile Duct into the Duodenum. Bile makes acidic stomach food alkaline for pancreatic enzymes and breaks large fat globules into tiny droplets (Emulsification).",
             keyFact: "Exam Favorite: Bile contains NO digestive enzymes, yet it is essential for efficient fat digestion!",
           },
           pancreas: {
@@ -221,15 +225,15 @@
             enzyme: "None",
             digests: "Absorbs Water",
             summary:
-              "Unabsorbed food passes into the wider Large Intestine where its walls (villi) absorb remaining excess water. The semi-solid waste is stored in the Rectum and expelled via the Anus, regulated by the Anal Sphincter.",
+              "Unabsorbed food passes into the wider Large Intestine where its walls absorb remaining excess water, condensing the residue into semi-solid stool stored in the Rectum and expelled via the Anus (Anal Sphincter).",
             keyFact: "Removing undigested solid food is Egestion—distinct from cellular Excretion (kidneys).",
           },
         },
       },
       enzSec: {
         eyebrow: "STEP 3 • CHEMICAL DIGESTION & ENZYMES",
-        heading: "Bio-Catalysts in Action — Mouth, Stomach & Small Intestine",
-        subtitle: "Watch complex polymers break into absorbable monomers at each organ's exact pH",
+        heading: "Bio-Catalysts in Action — Binding, Reaction Pause & Release",
+        subtitle: "Watch each enzyme dock with its substrate, pause during chemical reaction, and release absorbable monomers",
         siteTitle: "Select Digestion Site & pH Environment",
         sites: [
           {
@@ -238,7 +242,7 @@
             role: "Buccal Cavity • Salivary Glands",
             title: "1. Mouth — Starch Breakdown by Salivary Amylase",
             summary:
-              "Salivary Amylase (Ptyalin) acts at nearly neutral pH (~6.8) to break complex insoluble Starch chains into sweet, soluble simple sugars (Maltose).",
+              "Salivary Amylase (Ptyalin) acts at nearly neutral pH (~6.8) to bind complex insoluble Starch chains and break them into sweet, soluble simple sugars (Maltose).",
             fact: "That is why chewing plain roti or rice for 30 seconds makes it taste slightly sweet!",
           },
           {
@@ -247,7 +251,7 @@
             role: "Gastric Glands • Strongly Acidic",
             title: "2. Stomach — Protein Digestion by Pepsin in Acidic Medium",
             summary:
-              "Gastric glands release three secretions: Hydrochloric Acid (HCl) activates Pepsin and kills bacteria; Pepsin breaks complex proteins into simpler peptides; Mucus coats the stomach wall to prevent self-digestion and ulcers.",
+              "Gastric glands release Hydrochloric Acid (HCl) to activate Pepsin and kill bacteria; Pepsin binds complex proteins and cleaves them into peptides; Mucus coats the stomach wall to prevent self-digestion.",
             fact: "Without HCl, Pepsin remains inactive and proteins cannot begin digesting in the stomach.",
           },
           {
@@ -256,7 +260,7 @@
             role: "Duodenum & Ileum • Alkaline Medium",
             title: "3. Small Intestine — Complete Digestion of Carbs, Proteins & Fats",
             summary:
-              "Bile turns the acidic chyme alkaline so Pancreatic Juice (Trypsin for proteins, Lipase for emulsified fats) and Intestinal Juice finish converting every nutrient into tiny absorbable monomers: Glucose, Amino Acids, Fatty Acids, and Glycerol.",
+              "Bile turns acidic chyme alkaline so Pancreatic Juice (Trypsin, Lipase) and Intestinal Juice finish converting every nutrient into absorbable monomers: Glucose, Amino Acids, Fatty Acids, and Glycerol.",
             fact: "NCERT Key Line: The Small Intestine is the site of the COMPLETE digestion of carbohydrates, proteins, and fats.",
           },
         ],
@@ -264,7 +268,7 @@
           {
             title: "1. Why Does pH Flip From Acidic (1.8) to Alkaline (8.0)?",
             html: `<p>• <strong>Stomach (pH ~1.8):</strong> <strong>Pepsin</strong> only works in an acidic medium created by HCl.<br/>
-            • <strong>Small Intestine (pH ~8.0):</strong> Pancreatic enzymes (<strong>Trypsin</strong> &amp; <strong>Lipase</strong>) require an alkaline medium—which is provided by <strong>Bile Juice</strong> from the liver.</p>`,
+            • <strong>Small Intestine (pH ~8.0):</strong> Pancreatic enzymes (<strong>Trypsin</strong> &amp; <strong>Lipase</strong>) require an alkaline medium—provided by <strong>Bile Juice</strong> from the liver.</p>`,
           },
           {
             title: "2. NCERT Comparison: Herbivore vs. Carnivore Small Intestine",
@@ -280,18 +284,18 @@
       },
       villiSec: {
         eyebrow: "STEP 4 • MICROSCOPIC ABSORPTION & BILE ACTION",
-        heading: "Intestinal Villi, Bile Fat Emulsification & NCERT Dental Caries",
+        heading: "Intestinal Villi Capillary Mesh & Bile Fat Emulsification",
         subtitle:
-          "Both live labs side by side — see nutrients cross into Blood Capillaries & Lacteal, and watch Bile salts break large fat globules for Lipase",
-        villiBoxTitle: "LAB A • INTESTINAL VILLI ABSORPTION",
-        bileBoxTitle: "LAB B • BILE EMULSIFICATION & LIPASE",
+          "Dedicated full-width labs — inspect nutrients entering the Villi blood capillary network, followed by Bile Emulsification & NCERT Dental Caries",
+        villiBoxTitle: "LAB A • INTESTINAL VILLI & BLOOD CAPILLARY NETWORK",
+        bileBoxTitle: "LAB B • BILE DUCT, FAT EMULSIFICATION & LIPASE",
         triggerBileBtn: "Release Fresh Bile Burst (Speed Up Emulsification)",
         villiDetail: {
-          tag: "NCERT KEY STRUCTURE • VILLI",
-          title: "How Villi Maximize Nutrient Absorption",
+          tag: "NCERT KEY STRUCTURE • VILLI & CAPILLARY MESH",
+          title: "How Digested Food Enters the Bloodstream",
           summary:
-            "The inner lining of the small intestine has millions of tiny finger-like projections called Villi. They vastly increase the surface area for absorption and are richly supplied with Blood Capillaries (absorbing Glucose & Amino Acids) and a central Lacteal (absorbing Fatty Acids & Glycerol).",
-          fact: "Absorbed nutrients travel through blood to every body cell for energy, tissue repair, and building new tissues (Assimilation).",
+            "The inner lining of the small intestine has millions of finger-like Villi with 1-cell-thin walls. Inside each villus, a dense interconnected Blood Capillary Mesh wraps around a central Lacteal. Glucose and Amino Acids cross the thin wall directly into the capillary mesh and flow into the bloodstream (Hepatic Portal Vein), while Fatty Acids and Glycerol enter the central Lacteal.",
+          fact: "Blood then delivers these absorbed nutrients to every body cell for energy, tissue repair, and building new tissues (Assimilation).",
         },
         cariesBox: {
           tag: "NCERT 'MORE TO KNOW' • DENTAL CARIES",
@@ -326,7 +330,7 @@
           },
           {
             q: "3. How is the small intestine designed to absorb digested food? (NCERT In-Text)",
-            a: "The inner lining of the small intestine has millions of finger-like projections called Villi which enormously increase the surface area for absorption. Each villus has a 1-cell-thin wall richly supplied with blood capillaries and a lacteal to transport absorbed nutrients rapidly to every cell.",
+            a: "The inner lining of the small intestine has millions of finger-like projections called Villi which enormously increase the surface area for absorption. Each villus has a 1-cell-thin wall richly supplied with a dense blood capillary mesh and a lacteal to transport absorbed nutrients rapidly to every cell.",
           },
           {
             q: "4. How are fats digested in our bodies? Where does this process take place? (NCERT Exercise)",
@@ -400,7 +404,7 @@
               q: "Which structures line the inner wall of the small intestine to multiply absorption surface area?",
               options: ["Alveoli", "Nephrons", "Villi", "Neurons"],
               answer: 2,
-              explain: "Finger-like Villi richly supplied with blood vessels and lacteals maximize nutrient absorption.",
+              explain: "Finger-like Villi richly supplied with blood capillary meshes and lacteals maximize nutrient absorption.",
             },
             {
               q: "What causes Dental Caries (tooth decay) according to NCERT?",
@@ -422,7 +426,7 @@
       chapterBadge: "अध्याय 04 • संपूर्ण NCERT",
       title: "मानव पाचन तंत्र — संपूर्ण NCERT अध्याय",
       subtitle:
-        "पाठ्यपुस्तक आधारित आहारनाल एनीमेशन (NCERT चित्र 5.6), लाइव पोषक-तत्व ट्रैकर, एंजाइम, दीर्घरोम अवशोषण, पित्त पायसीकरण व NCERT प्रश्न-उत्तर",
+        "एक भोजन की पूर्ण यात्रा (NCERT चित्र 5.6), लाइव pH स्पेक्ट्रम, एंजाइम बंधन लैब, दीर्घरोम रक्तजालिका अवशोषण व पित्त पायसीकरण",
       jump: {
         guide: "1. अध्याय गाइड",
         canal: "2. आहारनाल",
@@ -440,57 +444,57 @@
         fsExit: "बाहर निकलें",
       },
       canvas: {
-        mouth: "मुख व लार",
-        oesophagus: "ग्रसिका",
-        peristalsis: "क्रमाकुंचन",
         diaphragm: "डायाफ्राम",
-        liver: "यकृत",
-        gallbladder: "पित्ताशय",
-        stomach: "आमाशय (HCl + श्लेष्मा)",
         bileArrow: "पित्त रस",
-        pancArrow: "अग्न्याशय रस",
-        pancreas: "अग्न्याशय",
-        duodenum: "ग्रहणी",
-        smallInt: "क्षुद्रांत्र",
-        largeInt: "बृहदांत्र",
         appendix: "अपेंडिक्स",
         rectum: "मलाशय",
+        stageBadges: {
+          mouth: "1. मुख: चबाना + लार एमाइलेस",
+          oesophagus: "2. ग्रसिका: क्रमाकुंचन तरंग",
+          stomach: "3. आमाशय: HCl + पेप्सिन क्रिया",
+          smallInt: "4. क्षुद्रांत्र: सूक्ष्म कणों में विखंडन",
+          largeInt: "5. बृहदांत्र: जल अवशोषण → मल निर्माण",
+        },
         legCarbs: "कार्बोहाइड्रेट → ग्लूकोज़",
         legProt: "प्रोटीन → अमीनो अम्ल",
         legFats: "वसा → वसा अम्ल + ग्लिसरॉल",
-        canalHud: "मुख → ग्रसिका → आमाशय → क्षुद्रांत्र → बृहदांत्र → गुदा",
+        enzPhases: {
+          enter: "1. सब्सट्रेट सक्रिय स्थल में प्रवेश...",
+          react: "2. एंजाइम–सब्सट्रेट बंधन (क्रिया विराम)",
+          release: "3. बंध टूटे → सरल अणु मुक्त हुए",
+          reset: "अगले चक्र के लिए तैयार",
+        },
         enzSites: [
           {
-            top: "मुखगुहा (लार ग्रंथि) • pH 6.8 (लगभग उदासीन)",
+            top: "मुखगुहा (लार ग्रंथि) • pH 6.8",
             sub: "जटिल मंड (Starch)",
             cat: "लार एमाइलेस",
-            prod: "सरल शर्करा (माल्टोज़)",
-            hud: "भोजन चबाते ही मुख में मंड (स्टार्च) का पाचन शुरू हो जाता है!",
+            prod: "सरल शर्करा",
+            hud: "मंड लार एमाइलेस से जुड़कर, क्रिया के लिए रुककर, सरल शर्करा में टूटता है!",
           },
           {
-            top: "आमाशय (जठर ग्रंथियाँ) • pH 1.8 (अत्यधिक अम्लीय)",
+            top: "आमाशय (जठर ग्रंथियाँ) • pH 1.8",
             sub: "जटिल प्रोटीन",
             cat: "HCl + पेप्सिन",
-            prod: "पेप्टाइड्स (आंशिक)",
-            hud: "HCl कीटाणु मारता व पेप्सिन सक्रिय करता है • श्लेष्मा दीवार बचाता है!",
+            prod: "पेप्टाइड्स",
+            hud: "HCl पेप्सिन को सक्रिय करता है • पेप्सिन प्रोटीन से जुड़कर उसे पेप्टाइड में तोड़ता है!",
           },
           {
-            top: "क्षुद्रांत्र • pH 8.0 (पित्त व अग्न्याशय से क्षारीय)",
-            sub: "कार्ब · प्रोटीन · वसा",
-            cat: "ट्रिप्सिन · लाइपेस · आंत्र रस",
+            top: "क्षुद्रांत्र • pH 8.0 (क्षारीय)",
+            sub: "जटिल अणु (तीनों)",
+            cat: "ट्रिप्सिन · लाइपेस · आंत्र",
             prod: "ग्लूकोज़ · अमीनो अम्ल · वसा अम्ल",
-            hud: "यहाँ कार्बोहाइड्रेट, प्रोटीन और वसा का पूर्ण पाचन होता है!",
+            hud: "पूर्ण पाचन: हर जटिल अणु सरल अवशोषण योग्य अणु में टूटता है!",
           },
         ],
-        villiLumen: "आंत्र गुहा (पचा हुआ भोजन)",
-        villiWall: "एक-कोशिकीय पतली भित्ति + सूक्ष्मांकुर",
-        villiCap: "रक्त केशिकाएँ",
-        villiLac: "लैक्टियल (लसीका)",
-        villiGluAa: "ग्लूकोज़ + अमीनो अम्ल → रक्त",
-        villiFat: "वसा अम्ल + ग्लिसरॉल → लैक्टियल",
-        villiHud: "लाखों दीर्घरोम (Villi) अवशोषण का सतही क्षेत्रफल कई गुना बढ़ाते हैं",
-        bileStage1: "1. बड़ी वसा गोलिका",
-        bileStage2: "2. पित्त पायसीकरण",
+        villiLumen: "आंत्र गुहा (पचे हुए पोषक तत्व)",
+        villiCapMesh: "रक्त केशिका जालिका",
+        villiLac: "लैक्टियल",
+        villiVein: "रक्तधारा (यकृत निवाहिका शिरा) की ओर",
+        villiGluAa: "ग्लूकोज़ व अमीनो अम्ल → रक्त केशिका जालिका → रक्तधारा",
+        villiFat: "वसा अम्ल व ग्लिसरॉल → केंद्रीय लैक्टियल (लसीका)",
+        bileStage1: "1. बड़ी वसा",
+        bileStage2: "2. पायसीकरण",
         bileStage3: "3. लाइपेस क्रिया",
         bileSalts: "पित्त लवण",
         lipaseEnz: "लाइपेस",
@@ -516,21 +520,21 @@
           {
             tag: "चरण 3 • अवशोषण (Absorption)",
             title: "दीर्घरोम → रक्त व लसीका",
-            body: "क्षुद्रांत्र के लाखों दीर्घरोम (Villi) पचे पोषक तत्वों को रक्त व लैक्टियल में सोखते हैं; बृहदांत्र अतिरिक्त जल सोखती है।",
+            body: "क्षुद्रांत्र के लाखों दीर्घरोम (Villi) पचे पोषक तत्वों को रक्त केशिका जालिका व लैक्टियल में सोखते हैं; बृहदांत्र अतिरिक्त जल सोखती है।",
           },
           {
             tag: "चरण 4 व 5 • स्वांगीकरण व बहिःक्षेपण",
             title: "ऊर्जा उपयोग व अपशिष्ट त्याग",
-            body: "रक्त पोषक तत्वों को कोशिकाओं तक ले जाता है। अपचित ठोस मल गुदा अवरोधिनी द्वारा बाहर निकाला जाता है।",
+            body: "रक्त पोषक तत्वों को कोशिकाओं तक ले जाता है। अपचित ठोस भाग मल बनकर गुदा द्वारा बाहर निकलता है।",
           },
         ],
       },
       canalSec: {
         eyebrow: "चरण 2 • मानव आहारनाल (NCERT चित्र 5.6)",
-        heading: "मुख से गुदा तक — लाइव क्रमाकुंचन, ग्रंथियाँ व पोषक-तत्व यात्रा",
+        heading: "एक भोजन की पूर्ण यात्रा — क्रमाकुंचन, एंजाइम, विखंडन व बहिःक्षेपण",
         subtitle:
-          "किसी भी अंग पिन पर टैप करें, पढ़ाने के लिए 0.5× धीमा चुनें, या कार्बोहाइड्रेट, प्रोटीन व वसा को अलग-अलग ट्रैक करें",
-        nutFilterTitle: "आहारनाल में प्रत्येक पोषक तत्व को अलग से ट्रैक करें",
+          "देखें एक भोजन कैसे क्रमशः मुख → क्रमाकुंचन → आमाशय एंजाइम → क्षुद्रांत्र विखंडन → बृहदांत्र मल निर्माण से गुजरता है",
+        nutFilterTitle: "यात्रा में किसी एक पोषक तत्व पर फ़ोकस करें",
         nutLabels: {
           all: "सभी",
           carbs: "कार्बोहाइड्रेट",
@@ -543,6 +547,10 @@
           proteins: "प्रोटीन: आमाशय (अम्लीय) से शुरू → क्षुद्रांत्र में पूर्ण",
           fats: "वसा: क्षुद्रांत्र में पित्त से पायसीकरण व लाइपेस से पाचन",
         },
+        phBarTitle: "लाइव अंग pH स्पेक्ट्रम",
+        phAcid: "1 • अम्लीय",
+        phNeut: "7 • उदासीन",
+        phAlk: "14 • क्षारीय",
         metrics: {
           ph: "स्थानीय pH",
           medium: "माध्यम",
@@ -633,15 +641,15 @@
             enzyme: "कोई नहीं",
             digests: "जल अवशोषण",
             summary:
-              "बिना पचे भोजन से अतिरिक्त जल बृहदांत्र की भित्ति द्वारा अवशोषित हो जाता है और शेष ठोस अपशिष्ट गुदा अवरोधिनी द्वारा बाहर निकाल दिया जाता है।",
+              "बिना पचे भोजन से अतिरिक्त जल बृहदांत्र की भित्ति द्वारा अवशोषित हो जाता है और शेष ठोस भाग मल बनकर गुदा अवरोधिनी द्वारा बाहर निकाल दिया जाता है।",
             keyFact: "यह बहिःक्षेपण (Egestion) कहलाता है।",
           },
         },
       },
       enzSec: {
         eyebrow: "चरण 3 • रासायनिक पाचन व एंजाइम",
-        heading: "जैव-उत्प्रेरक एंजाइम — मुख, आमाशय व क्षुद्रांत्र",
-        subtitle: "देखें कि प्रत्येक अंग के सटीक pH पर जटिल अणु कैसे सरल अणुओं में टूटते हैं",
+        heading: "जैव-उत्प्रेरक एंजाइम — बंधन, क्रिया विराम व विमुक्ति",
+        subtitle: "देखें कि प्रत्येक एंजाइम सब्सट्रेट से जुड़कर, क्रिया के लिए रुककर कैसे सरल अणु मुक्त करता है",
         siteTitle: "पाचन स्थल और pH माध्यम चुनें",
         sites: [
           {
@@ -687,17 +695,17 @@
       },
       villiSec: {
         eyebrow: "चरण 4 • सूक्ष्म अवशोषण व पित्त क्रिया",
-        heading: "दीर्घरोम (Villi), पित्त पायसीकरण और NCERT दंतक्षरण",
-        subtitle: "दोनों लाइव लैब एक साथ — रक्त केशिका व लैक्टियल में अवशोषण और पित्त द्वारा वसा विखंडन देखें",
-        villiBoxTitle: "लैब A • दीर्घरोम (VILLI) अवशोषण",
-        bileBoxTitle: "लैब B • पित्त पायसीकरण व लाइपेस",
+        heading: "दीर्घरोम (Villi) रक्तजालिका और पित्त पायसीकरण",
+        subtitle: "अलग-अलग पूर्ण-चौड़ाई वाले लैब — रक्त केशिका जालिका में अवशोषण, उसके नीचे पित्त पायसीकरण व दंतक्षरण देखें",
+        villiBoxTitle: "लैब A • दीर्घरोम (VILLI) व रक्त केशिका जालिका",
+        bileBoxTitle: "लैब B • पित्त नली, वसा पायसीकरण व लाइपेस",
         triggerBileBtn: "ताज़ा पित्त छोड़ें (पायसीकरण तेज़ करें)",
         villiDetail: {
-          tag: "NCERT मुख्य संरचना • दीर्घरोम (Villi)",
-          title: "दीर्घरोम अवशोषण कैसे बढ़ाते हैं",
+          tag: "NCERT मुख्य संरचना • दीर्घरोम व रक्तजालिका",
+          title: "पचा हुआ भोजन रक्त में कैसे प्रवेश करता है",
           summary:
-            "क्षुद्रांत्र के आंतरिक अस्तर पर अंगुली जैसे अनेक प्रवर्ध (दीर्घरोम/Villi) होते हैं जो अवशोषण का सतही क्षेत्रफल बढ़ाते हैं। इनमें रक्त वाहिकाओं (ग्लूकोज़ व अमीनो अम्ल) तथा लैक्टियल (वसा अम्ल) की बहुतायत होती है।",
-          fact: "अवशोषित भोजन रक्त द्वारा प्रत्येक कोशिका तक ऊर्जा और ऊतक निर्माण हेतु पहुँचाया जाता है।",
+            "क्षुद्रांत्र के आंतरिक अस्तर पर अंगुली जैसे लाखों दीर्घरोम (Villi) होते हैं। प्रत्येक दीर्घरोम के भीतर घनी रक्त केशिका जालिका (Capillary Mesh) लैक्टियल को घेरे रहती है। ग्लूकोज़ व अमीनो अम्ल पतली भित्ति पार कर सीधे रक्तजालिका में मिल जाते हैं, जबकि वसा अम्ल केंद्रीय लैक्टियल में जाते हैं।",
+          fact: "अवशोषित पोषक तत्व रक्तधारा द्वारा प्रत्येक कोशिका तक ऊर्जा और ऊतक निर्माण हेतु पहुँचाए जाते हैं।",
         },
         cariesBox: {
           tag: "NCERT 'यह भी जानिए' • दंतक्षरण (Dental Caries)",
@@ -732,7 +740,7 @@
           },
           {
             q: "3. पचे हुए भोजन को अवशोषित करने के लिए क्षुद्रांत्र को कैसे अभिकल्पित किया गया है? (NCERT)",
-            a: "क्षुद्रांत्र के आंतरिक अस्तर पर अंगुली जैसे लाखों दीर्घरोम (Villi) होते हैं जो अवशोषण का सतही क्षेत्रफल अत्यधिक बढ़ा देते हैं और रक्त वाहिकाओं से भरपूर होते हैं।",
+            a: "क्षुद्रांत्र के आंतरिक अस्तर पर अंगुली जैसे लाखों दीर्घरोम (Villi) होते हैं जो अवशोषण का सतही क्षेत्रफल अत्यधिक बढ़ा देते हैं और रक्त केशिका जालिका से भरपूर होते हैं।",
           },
           {
             q: "4. हमारे शरीर में वसा का पाचन कैसे और कहाँ होता है? (NCERT अभ्यास)",
@@ -813,7 +821,7 @@
       chapterBadge: "অধ্যায় ০৪ • সম্পূর্ণ NCERT",
       title: "মানব পরিপাক তন্ত্র — সম্পূর্ণ NCERT অধ্যায়",
       subtitle:
-        "পাঠ্যবইয়ের মতো জীবন্ত পৌষ্টিকনালী (NCERT চিত্র 5.6), লাইভ পুষ্টি-ট্র্যাকার, উৎসেচক, ভিলাই শোষণ, পিত্তের ইমালসিফিকেশন ও NCERT প্রশ্নোত্তর",
+        "একটি খাবারের সম্পূর্ণ যাত্রা (NCERT চিত্র 5.6), লাইভ pH স্পেকট্রাম, উৎসেচক ফিক্সেশন ল্যাব, ভিলাই রক্তজালিকা শোষণ ও পিত্ত ইমালসিফিকেশন",
       jump: {
         guide: "১. অধ্যায় গাইড",
         canal: "২. পৌষ্টিকনালী",
@@ -831,58 +839,58 @@
         fsExit: "বের হন",
       },
       canvas: {
-        mouth: "মুখ ও লালা",
-        oesophagus: "গ্রাসনালী",
-        peristalsis: "পেরিস্ট্যালসিস",
         diaphragm: "মধ্যচ্ছদা",
-        liver: "যকৃত",
-        gallbladder: "পিত্তথলি",
-        stomach: "পাকস্থলী (HCl + মিউকাস)",
         bileArrow: "পিত্তরস",
-        pancArrow: "অগ্ন্যাশয় রস",
-        pancreas: "অগ্ন্যাশয়",
-        duodenum: "ডিওডেনাম",
-        smallInt: "ক্ষুদ্রান্ত্র",
-        largeInt: "বৃহদন্ত্র",
         appendix: "অ্যাপেনডিক্স",
         rectum: "মলাশয়",
+        stageBadges: {
+          mouth: "১. মুখ: চর্বণ + লালা অ্যামাইলেজ",
+          oesophagus: "২. গ্রাসনালী: পেরিস্ট্যালসিস তরঙ্গ",
+          stomach: "৩. পাকস্থলী: HCl + পেপসিন বিক্রিয়া",
+          smallInt: "৪. ক্ষুদ্রান্ত্র: ক্ষুদ্র পুষ্টিকণায় ভাঙন",
+          largeInt: "৫. বৃহদন্ত্র: জল শোষণ → মল গঠন",
+        },
         legCarbs: "শর্করা → গ্লুকোজ",
         legProt: "প্রোটিন → অ্যামিনো অ্যাসিড",
         legFats: "ফ্যাট → ফ্যাটি অ্যাসিড + গ্লিসারল",
-        canalHud: "মুখ → গ্রাসনালী → পাকস্থলী → ক্ষুদ্রান্ত্র → বৃহদন্ত্র → পায়ু",
+        enzPhases: {
+          enter: "১. সাবস্ট্রেট সক্রিয় স্থানে প্রবেশ...",
+          react: "২. উৎসেচক–সাবস্ট্রেট বন্ধন (বিক্রিয়া বিরতি)",
+          release: "৩. বন্ধন ভাঙল → সরল অণু মুক্ত হলো",
+          reset: "পরবর্তী চক্রের জন্য প্রস্তুত",
+        },
         enzSites: [
           {
-            top: "মুখগহ্বর (লালাগ্রন্থি) • pH 6.8 (প্রায় প্রশম)",
-            sub: "জটিল শ্বেতসার (Starch)",
+            top: "মুখগহ্বর (লালাগ্রন্থি) • pH 6.8",
+            sub: "জটিল শ্বেতসার",
             cat: "লালা অ্যামাইলেজ",
-            prod: "সরল শর্করা (মল্টোজ)",
-            hud: "খাবার চিবানোর সাথে সাথেই মুখগহ্বরে শ্বেতসারের পরিপাক শুরু হয়!",
+            prod: "সরল শর্করা",
+            hud: "শ্বেতসার লালা অ্যামাইলেজে যুক্ত হয়ে, বিক্রিয়ায় থেমে, সরল শর্করায় ভাঙে!",
           },
           {
-            top: "পাকস্থলী (গ্যাস্ট্রিক গ্রন্থি) • pH 1.8 (তীব্র অ্যাসিডিক)",
+            top: "পাকস্থলী (গ্যাস্ট্রিক গ্রন্থি) • pH 1.8",
             sub: "জটিল প্রোটিন",
             cat: "HCl + পেপসিন",
-            prod: "পেপটাইড (আংশিক)",
-            hud: "HCl জীবাণু মারে ও পেপসিন সক্রিয় করে • মিউকাস পাকস্থলীর প্রাচীর রক্ষা করে!",
+            prod: "পেপটাইড",
+            hud: "HCl পেপসিন সক্রিয় করে • পেপসিন প্রোটিনকে ধরে বিক্রিয়া করে পেপটাইডে ভাঙে!",
           },
           {
-            top: "ক্ষুদ্রান্ত্র • pH 8.0 (পিত্ত ও অগ্ন্যাশয় রসে ক্ষারীয়)",
-            sub: "শর্করা · প্রোটিন · ফ্যাট",
-            cat: "ট্রিপসিন · লাইপেজ · আন্ত্রিক রস",
-            prod: "গ্লুকোজ · অ্যামিনো অ্যাসিড · ফ্যাটি অ্যাসিড",
-            hud: "এখানেই শর্করা, প্রোটিন ও ফ্যাটের সম্পূর্ণ পরিপাক ঘটে!",
+            top: "ক্ষুদ্রান্ত্র • pH 8.0 (ক্ষারীয়)",
+            sub: "জটিল অণু (তিনটিই)",
+            cat: "ট্রিপসিন · লাইপেজ · আন্ত্রিক",
+            prod: "গ্লুকোজ · অ্যামিনো · ফ্যাটি অ্যাসিড",
+            hud: "সম্পূর্ণ পরিপাক: প্রতিটি জটিল অণু সরল শোষণযোগ্য অণুতে পরিণত হয়!",
           },
         ],
-        villiLumen: "আন্ত্রিক গহ্বর (পাচিত খাদ্য)",
-        villiWall: "এক-কোষ পাতলা প্রাচীর + মাইক্রোভিলাই",
-        villiCap: "রক্তজালক",
-        villiLac: "ল্যাকটিয়াল (লসিকা)",
-        villiGluAa: "গ্লুকোজ + অ্যামিনো অ্যাসিড → রক্তে",
-        villiFat: "ফ্যাটি অ্যাসিড + গ্লিসারল → ল্যাকটিয়ালে",
-        villiHud: "লক্ষ লক্ষ ভিলাই (Villi) শোষণের পৃষ্ঠতল বহুগুণ বাড়িয়ে দেয়",
-        bileStage1: "১. বড় ফ্যাট কণা",
-        bileStage2: "২. পিত্তের ইমালসিফিকেশন",
-        bileStage3: "৩. লাইপেজের ক্রিয়া",
+        villiLumen: "আন্ত্রিক গহ্বর (পাচিত পুষ্টি উপাদান)",
+        villiCapMesh: "রক্তজালিকা (Capillary Mesh)",
+        villiLac: "ল্যাকটিয়াল",
+        villiVein: "রক্তস্রোতে (হেপাটিক পোর্টাল শিরা)",
+        villiGluAa: "গ্লুকোজ ও অ্যামিনো অ্যাসিড → রক্তজালিকায় প্রবেশ → রক্তস্রোত",
+        villiFat: "ফ্যাটি অ্যাসিড ও গ্লিসারল → কেন্দ্রীয় ল্যাকটিয়াল (লসিকা)",
+        bileStage1: "১. বড় ফ্যাট",
+        bileStage2: "২. ইমালসিফিকেশন",
+        bileStage3: "৩. লাইপেজ ক্রিয়া",
         bileSalts: "পিত্ত লবণ",
         lipaseEnz: "লাইপেজ",
         bileProd: "ফ্যাটি অ্যাসিড + গ্লিসারল",
@@ -906,22 +914,22 @@
           },
           {
             tag: "ধাপ ৩ • শোষণ (Absorption)",
-            title: "ভিলাই → রক্ত ও লসিকা",
-            body: "ক্ষুদ্রান্ত্রের লক্ষ লক্ষ ভিলাই পাচিত খাদ্যরস রক্তজালক ও ল্যাকটিয়ালে শোষণ করে; বৃহদন্ত্র বাড়তি জল শুষে নেয়।",
+            title: "ভিলাই → রক্তজালিকা ও লসিকা",
+            body: "ক্ষুদ্রান্ত্রের লক্ষ লক্ষ ভিলাই পাচিত খাদ্যরস রক্তজালিকা ও ল্যাকটিয়ালে শোষণ করে; বৃহদন্ত্র বাড়তি জল শুষে নেয়।",
           },
           {
             tag: "ধাপ ৪ ও ৫ • আত্তীকরণ ও বহিষ্করণ",
             title: "শক্তি উৎপাদন ও বর্জ্য ত্যাগ",
-            body: "রক্ত পুষ্টি উপাদান কোষে পৌঁছে দেয় (আত্তীকরণ)। অপাচ্য কঠিন বর্জ্য পায়ু স্ফিঙ্কটারের নিয়ন্ত্রণে বেরিয়ে যায় (বহিষ্করণ)।",
+            body: "রক্ত পুষ্টি উপাদান কোষে পৌঁছে দেয় (আত্তীকরণ)। অপাচ্য অংশ মল রূপে পায়ু স্ফিঙ্কটারের নিয়ন্ত্রণে বেরিয়ে যায় (বহিষ্করণ)।",
           },
         ],
       },
       canalSec: {
         eyebrow: "ধাপ ২ • মানব পৌষ্টিকনালী (NCERT চিত্র 5.6)",
-        heading: "মুখ থেকে পায়ু — লাইভ পেরিস্ট্যালসিস, গ্রন্থি ও পুষ্টির যাত্রা",
+        heading: "একটি খাবারের সম্পূর্ণ যাত্রা — পেরিস্ট্যালসিস, উৎসেচক, ভাঙন ও বহিষ্করণ",
         subtitle:
-          "যেকোনো অঙ্গের পিনে ট্যাপ করুন, ক্লাসে বোঝাতে 0.5× ধীর গতি বেছে নিন, অথবা শর্করা, প্রোটিন ও ফ্যাট আলাদাভাবে ট্র্যাক করুন",
-        nutFilterTitle: "পৌষ্টিকনালীতে প্রতিটি পুষ্টি উপাদান আলাদা করে দেখুন",
+          "ধাপে ধাপে দেখুন একটি খাবার কীভাবে মুখ → পেরিস্ট্যালসিস → পাকস্থলীর উৎসেচক → ক্ষুদ্রান্ত্রে ভাঙন → বৃহদন্ত্রে মল গঠন পেরোয়",
+        nutFilterTitle: "যাত্রাপথে নির্দিষ্ট পুষ্টি উপাদানে ফোকাস করুন",
         nutLabels: {
           all: "সবকটি",
           carbs: "শর্করা",
@@ -934,6 +942,10 @@
           proteins: "প্রোটিন: পাকস্থলীতে (অ্যাসিডিক) শুরু → ক্ষুদ্রান্ত্রে সম্পূর্ণ",
           fats: "ফ্যাট: ক্ষুদ্রান্ত্রে পিত্তে ইমালসিফিকেশন ও লাইপেজে পরিপাক",
         },
+        phBarTitle: "লাইভ অঙ্গ pH স্পেকট্রাম",
+        phAcid: "1 • অ্যাসিডিক",
+        phNeut: "7 • প্রশম",
+        phAlk: "14 • ক্ষারীয়",
         metrics: {
           ph: "স্থানীয় pH",
           medium: "মাধ্যম",
@@ -1024,15 +1036,15 @@
             enzyme: "নেই",
             digests: "জল শোষণ",
             summary:
-              "অপাচ্য খাদ্য থেকে বাড়তি জল বৃহদন্ত্রের প্রাচীর শুষে নেয় এবং অবশিষ্ট কঠিন বর্জ্য পায়ু স্ফিঙ্কটারের নিয়ন্ত্রণে দেহ থেকে বেরিয়ে যায়।",
+              "অপাচ্য খাদ্য থেকে বাড়তি জল বৃহদন্ত্রের প্রাচীর শুষে নেয় এবং অবশিষ্ট অংশ মল রূপে জমাট বেঁধে পায়ু স্ফিঙ্কটারের নিয়ন্ত্রণে দেহ থেকে বেরিয়ে যায়।",
             keyFact: "একে বহিষ্করণ (Egestion) বলে।",
           },
         },
       },
       enzSec: {
         eyebrow: "ধাপ ৩ • রাসায়নিক পরিপাক ও উৎসেচক",
-        heading: "জৈব-অনুঘটক উৎসেচক — মুখ, পাকস্থলী ও ক্ষুদ্রান্ত্র",
-        subtitle: "দেখুন প্রতিটি অঙ্গের নির্দিষ্ট pH মাধ্যমে জটিল খাদ্য অণু কীভাবে সরল অণুতে ভাঙে",
+        heading: "জৈব-অনুঘটক উৎসেচক — বন্ধন, বিক্রিয়া বিরতি ও মুক্তি",
+        subtitle: "দেখুন প্রতিটি উৎসেচক সাবস্ট্রেটকে ধরে কিছুক্ষণ বিক্রিয়া করে কীভাবে সরল অণু মুক্ত করে",
         siteTitle: "পরিপাকের স্থান ও pH মাধ্যম বেছে নিন",
         sites: [
           {
@@ -1078,16 +1090,16 @@
       },
       villiSec: {
         eyebrow: "ধাপ ৪ • অণুবীক্ষণিক শোষণ ও পিত্তের ক্রিয়া",
-        heading: "আন্ত্রিক ভিলাই, পিত্তের ইমালসিফিকেশন ও NCERT দন্তক্ষয়",
-        subtitle: "দুটি লাইভ ল্যাব পাশাপাশি — রক্তজালক ও ল্যাকটিয়ালে পুষ্টি শোষণ এবং পিত্ত লবণ দ্বারা ফ্যাট ভাঙন দেখুন",
-        villiBoxTitle: "ল্যাব A • আন্ত্রিক ভিলাই (VILLI) শোষণ",
-        bileBoxTitle: "ল্যাব B • পিত্তের ইমালসিফিকেশন ও লাইপেজ",
+        heading: "আন্ত্রিক ভিলাই রক্তজালিকা ও পিত্তের ইমালসিফিকেশন",
+        subtitle: "আলাদা পূর্ণ-প্রস্থের ল্যাব — ভিলাইয়ের রক্তজালিকায় পুষ্টি শোষণ, এবং তার নিচে পিত্তের ইমালসিফিকেশন ও দন্তক্ষয় দেখুন",
+        villiBoxTitle: "ল্যাব A • আন্ত্রিক ভিলাই (VILLI) ও রক্তজালিকা",
+        bileBoxTitle: "ল্যাব B • পিত্তনালী, ফ্যাট ইমালসিফিকেশন ও লাইপেজ",
         triggerBileBtn: "তাজা পিত্ত ছাড়ুন (ইমালসিফিকেশন দ্রুত করুন)",
         villiDetail: {
-          tag: "NCERT মূল গঠন • ভিলাই (Villi)",
-          title: "ভিলাই কীভাবে পুষ্টি শোষণ বহুগুণ বাড়ায়",
+          tag: "NCERT মূল গঠন • ভিলাই ও রক্তজালিকা",
+          title: "পাচিত খাদ্য কীভাবে রক্তে প্রবেশ করে",
           summary:
-            "ক্ষুদ্রান্ত্রের ভেতরের প্রাচীরে আঙুলের মতো লক্ষ লক্ষ প্রবর্ধক (ভিলাই) থাকে যা শোষণের পৃষ্ঠতল বিপুলভাবে বাড়িয়ে দেয়। প্রতিটি ভিলাইয়ে ঘন রক্তজালক (গ্লুকোজ ও অ্যামিনো অ্যাসিড শোষণ) এবং কেন্দ্রে ল্যাকটিয়াল (ফ্যাটি অ্যাসিড শোষণ) থাকে।",
+            "ক্ষুদ্রান্ত্রের ভেতরের প্রাচীরে আঙুলের মতো লক্ষ লক্ষ ভিলাই (Villi) থাকে। প্রতিটি ভিলাইয়ের ভেতরে ঘন রক্তজালিকা (Capillary Mesh) কেন্দ্রীয় ল্যাকটিয়ালকে জড়িয়ে থাকে। গ্লুকোজ ও অ্যামিনো অ্যাসিড পাতলা প্রাচীর ভেদ করে সরাসরি রক্তজালিকায় ঢুকে রক্তস্রোতে মিশে যায়, আর ফ্যাটি অ্যাসিড ও গ্লিসারল ল্যাকটিয়ালে প্রবেশ করে।",
           fact: "শোষিত পুষ্টি রক্তের মাধ্যমে প্রতিটি কোষে শক্তি উৎপাদন ও নতুন কলা গঠনের জন্য পৌঁছায়।",
         },
         cariesBox: {
@@ -1123,7 +1135,7 @@
           },
           {
             q: "৩. পাচিত খাদ্য শোষণের জন্য ক্ষুদ্রান্ত্র কীভাবে গঠিত? (NCERT)",
-            a: "ক্ষুদ্রান্ত্রের ভেতরের প্রাচীরে আঙুলের মতো লক্ষ লক্ষ ভিলাই (Villi) থাকে যা শোষণের পৃষ্ঠতল বহুগুণ বাড়ায় এবং ঘন রক্তজালক ও ল্যাকটিয়াল যুক্ত থাকে।",
+            a: "ক্ষুদ্রান্ত্রের ভেতরের প্রাচীরে আঙুলের মতো লক্ষ লক্ষ ভিলাই (Villi) থাকে যা শোষণের পৃষ্ঠতল বহুগুণ বাড়ায় এবং ঘন রক্তজালিকা ও ল্যাকটিয়াল যুক্ত থাকে।",
           },
           {
             q: "৪. মানবদেহে ফ্যাট কীভাবে ও কোথায় পাচিত হয়? (NCERT অনুশীলনী)",
@@ -1203,13 +1215,13 @@
 
   // Well-spaced Hotspot Pins on the 440x480 Alimentary Canal Stage
   const CANAL_PINS = [
-    { id: "mouth", x: 46.0, y: 11.0, tone: "electric" },
-    { id: "oesophagus", x: 54.0, y: 24.5, tone: "venous" },
-    { id: "liver", x: 24.5, y: 39.5, tone: "arterial" },
-    { id: "stomach", x: 74.5, y: 42.0, tone: "arterial" },
-    { id: "pancreas", x: 74.0, y: 55.0, tone: "electric" },
+    { id: "mouth", x: 42.0, y: 12.0, tone: "electric" },
+    { id: "oesophagus", x: 54.0, y: 25.0, tone: "venous" },
+    { id: "liver", x: 24.0, y: 39.5, tone: "arterial" },
+    { id: "stomach", x: 75.0, y: 42.0, tone: "arterial" },
+    { id: "pancreas", x: 75.0, y: 55.0, tone: "electric" },
     { id: "smallIntestine", x: 50.0, y: 69.5, tone: "electric" },
-    { id: "largeIntestine", x: 22.0, y: 69.0, tone: "venous" },
+    { id: "largeIntestine", x: 21.0, y: 69.0, tone: "venous" },
   ];
 
   const ui = {
@@ -1239,7 +1251,7 @@
   }
 
   // =========================================================
-  // MATH & DRAWING HELPERS (INDIVIDUAL beginPath PER DOT!)
+  // MATH & DRAWING HELPERS
   // =========================================================
   function drawDot(ctx, x, y, r, fill, stroke, strokeW) {
     ctx.beginPath();
@@ -1292,9 +1304,12 @@
     }
     const span = d[hi] - d[lo] || 1;
     const frac = (target - d[lo]) / span;
+    const pA = lut.pts[lo];
+    const pB = lut.pts[hi];
     return [
-      lut.pts[lo][0] + (lut.pts[hi][0] - lut.pts[lo][0]) * frac,
-      lut.pts[lo][1] + (lut.pts[hi][1] - lut.pts[lo][1]) * frac,
+      pA[0] + (pB[0] - pA[0]) * frac,
+      pA[1] + (pB[1] - pA[1]) * frac,
+      Math.atan2(pB[1] - pA[1], pB[0] - pA[0]),
     ];
   }
 
@@ -1695,7 +1710,21 @@
     }
     setText("lbl-canal-speed", ui.canalSlow ? dd.toggles.slowOn : dd.toggles.slowOff);
 
+    // Live Organ pH Spectrum Bar + Telemetry
     const curOrg = dd.canalSec.organs[ui.selectedOrgan] || dd.canalSec.organs.stomach;
+    setText("lbl-ph-bar-title", dd.canalSec.phBarTitle);
+    setText("lbl-ph-acid", dd.canalSec.phAcid);
+    setText("lbl-ph-neut", dd.canalSec.phNeut);
+    setText("lbl-ph-alk", dd.canalSec.phAlk);
+    setText("ph-live-pill", `${curOrg.name} • pH ${curOrg.ph} (${curOrg.medium})`);
+
+    const phPtr = document.getElementById("ph-pointer");
+    if (phPtr) {
+      const phNum = Math.max(1, Math.min(14, parseFloat(curOrg.ph) || 7));
+      const pct = ((phNum - 1) / 13) * 100;
+      phPtr.style.left = `${pct}%`;
+    }
+
     setText("lbl-m-ph", dd.canalSec.metrics.ph);
     setText("lbl-m-medium", dd.canalSec.metrics.medium);
     setText("lbl-m-enzyme", dd.canalSec.metrics.enzyme);
@@ -1752,13 +1781,11 @@
   }
 
   // =========================================================
-  // CANVAS 1: TEXTBOOK-ACCURATE HUMAN ALIMENTARY CANAL (FIG 5.6)
-  //   - Mouth + Salivary Glands -> Oesophagus (Peristalsis + Arrows)
-  //   - Diaphragm, Bi-lobed Liver + Gallbladder + Bile Duct Arrow
-  //   - J-Stomach (Mucus + HCl + Pyloric Arrow)
-  //   - Leaf Pancreas + Pancreatic Duct Arrow -> Duodenum
-  //   - Coiled Small Intestine + Haustrated Large Intestine + Appendix
-  //   - Macro-Nutrient Transformation Tracker (Carbs/Proteins/Fats)
+  // CANVAS 1: SEQUENTIAL SINGLE-MEAL JOURNEY (NCERT FIG. 5.6)
+  //   1. Mouth (Chewing) -> 2. Oesophagus (Real Peristalsis Wave)
+  //   3. Stomach (Churn + HCl/Pepsin Enzyme Interaction)
+  //   4. Small Intestine (Breaks into Many Tiny Nutrient Particles)
+  //   5. Large Intestine (Water Absorbed -> Elongated Realistic Stool Bolus -> Anus)
   // =========================================================
   function startCanalCanvas() {
     const canvas = document.getElementById("canal-canvas");
@@ -1785,10 +1812,9 @@
     const ro = new ResizeObserver(resize);
     ro.observe(box);
 
-    // Smooth Continuous Cubic Bézier Alimentary Canal Centerline (Mouth -> Anus)
     const CANAL_SEGS = [
-      [[188, 52], [208, 52], [220, 56], [220, 74]],   // 0: Mouth -> Pharynx
-      [[220, 74], [220, 108], [220, 146], [220, 174]], // 1: Oesophagus
+      [[188, 56], [208, 56], [220, 60], [220, 76]],   // 0: Mouth -> Pharynx
+      [[220, 76], [220, 108], [220, 146], [220, 174]], // 1: Oesophagus
       [[220, 174], [234, 184], [278, 190], [280, 214]], // 2: Stomach upper
       [[280, 214], [282, 240], [244, 246], [220, 240]], // 3: Stomach lower -> Pylorus
       [[220, 240], [198, 240], [192, 260], [204, 276]], // 4: C-shaped Duodenum
@@ -1801,9 +1827,8 @@
       [[298, 284], [300, 334], [298, 372], [262, 376]], // 11: Descending -> Sigmoid Colon
       [[262, 376], [226, 378], [220, 392], [220, 412]], // 12: Rectum -> Anus
     ];
-    const FULL_CANAL_LUT = buildCubicLUT(CANAL_SEGS, 18);
+    const FULL_CANAL_LUT = buildCubicLUT(CANAL_SEGS, 20);
 
-    // Connected Bile Duct & Pancreatic Duct LUTs joining cleanly into Duodenum (198, 256)
     const BILE_DUCT_SEG = [[[172, 212], [188, 224], [194, 240], [198, 254]]];
     const PANC_DUCT_SEG = [[[272, 256], [246, 256], [222, 256], [202, 256]]];
     const BILE_LUT = buildCubicLUT(BILE_DUCT_SEG, 16);
@@ -1823,7 +1848,6 @@
       const cv = getDD().canvas;
       const sel = ui.selectedOrgan;
       const nut = ui.nutrient;
-      const pulse = (Math.sin(elapsed * 4.5) + 1) / 2;
 
       const rose = isLight ? "#c24b65" : "#e0637d";
       const cyan = isLight ? "#0284c7" : "#38bdf8";
@@ -1831,6 +1855,42 @@
       const mint = "#56c99b";
       const pink = "#f472b6";
       const textCol = isLight ? "#162235" : "#e6effa";
+
+      // 18-second sequential cycle for ONE complete meal journey
+      const cycle = (elapsed / 18) % 1;
+      // Map cycle (0..1) -> canal progress t (0..1) with a realistic churning pause inside the Stomach!
+      let mealT = 0;
+      let stageKey = "mouth";
+      let inOesophagus = false;
+      let inStomachChurn = false;
+      let stomachChurnPhase = 0;
+
+      if (cycle < 0.06) {
+        // 1. Mouth chewing
+        mealT = (cycle / 0.06) * 0.035;
+        stageKey = "mouth";
+      } else if (cycle < 0.20) {
+        // 2. Oesophagus peristalsis
+        mealT = 0.035 + ((cycle - 0.06) / 0.14) * 0.115;
+        stageKey = "oesophagus";
+        inOesophagus = true;
+      } else if (cycle < 0.36) {
+        // 3. Stomach churning & HCl/Pepsin enzyme reaction pause!
+        stomachChurnPhase = (cycle - 0.20) / 0.16;
+        mealT = 0.15 + stomachChurnPhase * 0.13;
+        stageKey = "stomach";
+        inStomachChurn = true;
+      } else if (cycle < 0.68) {
+        // 4. Small Intestine breakdown into many tiny nutrient particles
+        mealT = 0.28 + ((cycle - 0.36) / 0.32) * 0.38;
+        stageKey = "smallInt";
+      } else {
+        // 5. Large Intestine water absorption & elongated stool bolus formation -> Anus
+        mealT = 0.66 + ((cycle - 0.68) / 0.32) * 0.34;
+        stageKey = "largeInt";
+      }
+
+      const [mx, my, mAng] = sampleLUT(FULL_CANAL_LUT, mealT);
 
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1840,46 +1900,63 @@
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
+      // Live Stage Banner Pill at Top-Left (clear of Smartboard button on top-right)
+      drawPillTag(ctx, 166, 20, cv.stageBadges[stageKey], gold, isLight, 8.2);
+
       // 1. MOUTH (BUCCAL CAVITY), TONGUE & SALIVARY GLANDS
       ctx.fillStyle = sel === "mouth" ? "rgba(251,191,36,0.28)" : "rgba(224,99,125,0.22)";
       ctx.strokeStyle = sel === "mouth" ? gold : rose;
       ctx.lineWidth = sel === "mouth" ? 2.6 : 1.8;
       ctx.beginPath();
-      ctx.roundRect(172, 38, 56, 28, 12);
+      ctx.roundRect(172, 42, 56, 28, 12);
       ctx.fill();
       ctx.stroke();
 
-      // Tongue inside mouth
       ctx.fillStyle = "rgba(244,114,182,0.45)";
       ctx.beginPath();
-      ctx.ellipse(194, 57, 16, 6, 0, 0, Math.PI * 2);
+      ctx.ellipse(194, 61, 16, 6, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Salivary glands (Parotid & Submandibular) dripping saliva
-      drawDot(ctx, 238, 46, 7, "rgba(56,189,248,0.35)", cyan, 1.4);
-      drawDot(ctx, 206, 72, 5.5, "rgba(56,189,248,0.35)", cyan, 1.2);
+      drawDot(ctx, 238, 50, 6.5, "rgba(56,189,248,0.35)", cyan, 1.4);
+      drawDot(ctx, 206, 76, 5, "rgba(56,189,248,0.35)", cyan, 1.2);
 
-      // 2. OESOPHAGUS WITH LIVE PERISTALSIS WAVE
-      const periT = (elapsed * 0.42) % 1;
-      const periY = 82 + periT * 84;
-      ctx.strokeStyle = sel === "oesophagus" ? gold : "rgba(224,99,125,0.58)";
-      ctx.lineWidth = 13;
+      // 2. OESOPHAGUS WITH REAL DYNAMIC PERISTALSIS WALL DEFORMATION!
+      ctx.fillStyle = sel === "oesophagus" ? "rgba(251,191,36,0.28)" : "rgba(224,99,125,0.36)";
+      ctx.strokeStyle = sel === "oesophagus" ? gold : rose;
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(220, 68);
-      ctx.lineTo(220, 174);
+      // Left wall of oesophagus (y = 72..174)
+      for (let y = 72; y <= 174; y += 3) {
+        let halfW = 6.5;
+        if (inOesophagus) {
+          const distToBolus = y - my;
+          const bulge = Math.exp(-(distToBolus * distToBolus) / 90) * 4.5;
+          const squeeze = Math.exp(-((distToBolus + 14) * (distToBolus + 14)) / 65) * 3.8;
+          halfW = 6.5 + bulge - squeeze;
+        }
+        if (y === 72) ctx.moveTo(220 - halfW, y);
+        else ctx.lineTo(220 - halfW, y);
+      }
+      // Right wall of oesophagus (y = 174..72)
+      for (let y = 174; y >= 72; y -= 3) {
+        let halfW = 6.5;
+        if (inOesophagus) {
+          const distToBolus = y - my;
+          const bulge = Math.exp(-(distToBolus * distToBolus) / 90) * 4.5;
+          const squeeze = Math.exp(-((distToBolus + 14) * (distToBolus + 14)) / 65) * 3.8;
+          halfW = 6.5 + bulge - squeeze;
+        }
+        ctx.lineTo(220 + halfW, y);
+      }
+      ctx.closePath();
+      ctx.fill();
       ctx.stroke();
 
-      // Peristaltic muscular squeeze ring just above moving bolus!
-      ctx.strokeStyle = gold;
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.ellipse(220, periY - 10, 4.5, 3, 0, 0, Math.PI * 2);
-      ctx.stroke();
+      // Approved Peristalsis Directional Arrow alongside Oesophagus when active
+      const arrowY = inOesophagus ? Math.max(88, Math.min(156, my)) : 120;
+      drawArrow(ctx, 238, arrowY - 12, 238, arrowY + 10, gold, 5);
 
-      // Approved Peristalsis Directional Arrow alongside Oesophagus
-      drawArrow(ctx, 236, periY - 12, 236, periY + 10, gold, 5);
-
-      // 3. DIAPHRAGM ARCH (Textbook landmark between thorax & abdomen)
+      // 3. DIAPHRAGM ARCH
       ctx.strokeStyle = isLight ? "rgba(71,85,105,0.35)" : "rgba(148,163,184,0.35)";
       ctx.lineWidth = 2;
       ctx.setLineDash([5, 4]);
@@ -1889,18 +1966,16 @@
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // 4. HAUSTRA-SEGMENTED LARGE INTESTINE (COLON) + CAECUM + APPENDIX + RECTUM
+      // 4. HAUSTRA-SEGMENTED LARGE INTESTINE (COLON) + APPENDIX + RECTUM
       const colonSegs = CANAL_SEGS.slice(9, 13);
       ctx.strokeStyle = sel === "largeIntestine" ? gold : isLight ? "rgba(100,116,139,0.52)" : "rgba(148,163,184,0.44)";
       ctx.lineWidth = 22;
       strokeCubicChain(ctx, colonSegs);
 
-      // Inner lumen of colon
       ctx.strokeStyle = isLight ? "rgba(255,255,255,0.58)" : "rgba(10,18,32,0.55)";
       ctx.lineWidth = 11;
       strokeCubicChain(ctx, colonSegs);
 
-      // Haustra segmentation creases along Ascending, Transverse & Descending Colon
       ctx.strokeStyle = isLight ? "rgba(71,85,105,0.35)" : "rgba(226,232,240,0.22)";
       ctx.lineWidth = 1.3;
       for (let y = 286; y <= 354; y += 16) {
@@ -1918,7 +1993,6 @@
         ctx.stroke();
       }
 
-      // Vermiform Appendix on lower viewer-left (Caecum)
       ctx.strokeStyle = sel === "largeIntestine" ? gold : "rgba(148,163,184,0.7)";
       ctx.lineWidth = 5;
       ctx.beginPath();
@@ -1926,7 +2000,7 @@
       ctx.quadraticCurveTo(136, 392, 152, 398);
       ctx.stroke();
 
-      // 5. COILED SMALL INTESTINE (Center, Framed Inside Colon!)
+      // 5. COILED SMALL INTESTINE
       const smallSegs = CANAL_SEGS.slice(4, 9);
       ctx.strokeStyle = sel === "smallIntestine" ? gold : isLight ? "rgba(217,119,6,0.54)" : "rgba(251,146,60,0.52)";
       ctx.lineWidth = 14;
@@ -1936,7 +2010,7 @@
       ctx.lineWidth = 7;
       strokeCubicChain(ctx, smallSegs);
 
-      // 6. LEAF-SHAPED PANCREAS + CONNECTED PANCREATIC DUCT -> DUODENUM
+      // 6. LEAF-SHAPED PANCREAS + PANCREATIC DUCT
       ctx.fillStyle = sel === "pancreas" ? "rgba(251,191,36,0.45)" : "rgba(251,191,36,0.26)";
       ctx.strokeStyle = gold;
       ctx.lineWidth = sel === "pancreas" ? 2.6 : 1.8;
@@ -1948,12 +2022,11 @@
       ctx.fill();
       ctx.stroke();
 
-      // Pancreatic Duct joining Duodenum
       ctx.strokeStyle = gold;
       ctx.lineWidth = 3.2;
       strokeCubicChain(ctx, PANC_DUCT_SEG);
 
-      // 7. BI-LOBED LIVER + PEAR-SHAPED GALLBLADDER + CONNECTED BILE DUCT -> DUODENUM
+      // 7. BI-LOBED LIVER + GALLBLADDER + BILE DUCT
       const liverGrad = ctx.createRadialGradient(154, 190, 6, 160, 194, 58);
       liverGrad.addColorStop(0, isLight ? "rgba(180,68,78,0.75)" : "rgba(196,76,94,0.82)");
       liverGrad.addColorStop(1, isLight ? "rgba(128,38,48,0.85)" : "rgba(136,42,60,0.88)");
@@ -1968,7 +2041,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Green Pear-Shaped Gallbladder nestled under Liver
       ctx.fillStyle = "rgba(34,197,94,0.78)";
       ctx.strokeStyle = "#86efac";
       ctx.lineWidth = 1.6;
@@ -1977,33 +2049,30 @@
       ctx.fill();
       ctx.stroke();
 
-      // Connected Green Bile Duct -> Duodenum
       ctx.strokeStyle = "#4ade80";
       ctx.lineWidth = 3.4;
       strokeCubicChain(ctx, BILE_DUCT_SEG);
 
-      // Animated Bile (Green) & Pancreatic Juice (Gold) Droplets flowing through ducts + Approved Junction Arrows!
+      // Bile & Pancreatic Juice droplets + Approved Duodenum Junction Arrows
       for (let i = 0; i < 2; i++) {
         const bt = (elapsed * 0.55 + i * 0.5) % 1;
         const [bx, by] = sampleLUT(BILE_LUT, bt);
-        drawDot(ctx, bx, by, 2.7, "#86efac");
+        drawDot(ctx, bx, by, 2.6, "#86efac");
 
         const pt = (elapsed * 0.55 + i * 0.5 + 0.25) % 1;
         const [px, py] = sampleLUT(PANC_LUT, pt);
-        drawDot(ctx, px, py, 2.6, gold);
+        drawDot(ctx, px, py, 2.5, gold);
       }
-      // Approved Duodenum Junction Arrows (Bile in & Pancreatic Juice in)
       drawArrow(ctx, 184, 232, 196, 250, "#4ade80", 4.8);
       drawArrow(ctx, 224, 256, 204, 256, gold, 4.8);
 
-      // 8. J-SHAPED STOMACH WITH MUCUS LINING, HCl CHURNING & PYLORIC SPHINCTER ARROW
-      const sScale = 1 + Math.sin(elapsed * 3.2) * 0.018;
+      // 8. J-SHAPED STOMACH (Churns actively when meal is inside!)
+      const sScale = inStomachChurn ? 1 + Math.sin(elapsed * 9) * 0.032 : 1 + Math.sin(elapsed * 2.5) * 0.01;
       ctx.save();
       ctx.translate(256, 212);
       ctx.scale(sScale, sScale);
       ctx.translate(-256, -212);
 
-      // Outer Muscular Stomach Coat
       ctx.fillStyle = sel === "stomach" ? "rgba(251,191,36,0.28)" : "rgba(224,99,125,0.34)";
       ctx.strokeStyle = sel === "stomach" ? gold : rose;
       ctx.lineWidth = sel === "stomach" ? 3 : 2.2;
@@ -2016,7 +2085,7 @@
       ctx.fill();
       ctx.stroke();
 
-      // Inner Protective Mucus Lining (Dashed Mint Shield!)
+      // Inner Protective Mucus Lining
       ctx.strokeStyle = mint;
       ctx.lineWidth = 1.6;
       ctx.setLineDash([4, 3]);
@@ -2028,79 +2097,81 @@
       ctx.setLineDash([]);
       ctx.restore();
 
-      // Approved Pyloric Sphincter Arrow (Stomach -> Duodenum)
+      // Approved Pyloric Sphincter Arrow
       drawArrow(ctx, 226, 240, 208, 242, rose, 4.8);
 
-      // 9. MACRO-NUTRIENT TRANSFORMATION TRACKER (Particles strictly inside FULL_CANAL_LUT!)
-      // Carbs (Cyan): Chain in Mouth -> Splits early!
-      if (nut === "all" || nut === "carbs") {
-        const count = nut === "carbs" ? 6 : 3;
-        for (let i = 0; i < count; i++) {
-          const t = (elapsed * 0.11 + i / count) % 1;
-          const [x, y] = sampleLUT(FULL_CANAL_LUT, t);
-          if (t < 0.08) {
-            // Intact starch chain in mouth
-            drawDot(ctx, x - 3, y, 3.2, cyan);
-            drawDot(ctx, x + 3, y, 3.2, cyan);
-          } else if (t < 0.42) {
-            // Partially split maltose in oesophagus/stomach
-            drawDot(ctx, x - 2, y, 2.7, cyan);
-            drawDot(ctx, x + 2.5, y + 1, 2.7, cyan);
-          } else {
-            // Simple Glucose monomers in Small Intestine!
-            drawDot(ctx, x, y, nut === "carbs" ? 3.8 : 2.9, cyan, "#ffffff", 0.6);
-          }
+      // 9. THE SINGLE MEAL TRANSFORMATION (Mouth -> Peristalsis -> Stomach Enzymes -> Tiny Nutrients -> Elongated Stool!)
+      const mealCol = nut === "carbs" ? cyan : nut === "proteins" ? pink : nut === "fats" ? gold : "#fb923c";
+
+      if (stageKey === "mouth" || stageKey === "oesophagus") {
+        // Cohesive chewed food bolus
+        drawDot(ctx, mx, my, 6.2, mealCol, "#ffffff", 1.2);
+        if (stageKey === "mouth") {
+          // Salivary amylase droplets mixing in mouth
+          drawDot(ctx, mx - 5, my - 4, 2.2, cyan);
+          drawDot(ctx, mx + 5, my + 3, 2.2, cyan);
         }
+      } else if (stageKey === "stomach") {
+        // Bolus churning inside stomach + HCl (Red) & Pepsin (Pink) enzymes emerging from stomach wall to react!
+        const jx = Math.sin(elapsed * 12) * 3;
+        const jy = Math.cos(elapsed * 10) * 2.5;
+        drawDot(ctx, mx + jx, my + jy, 6.8, mealCol, "#ffffff", 1.1);
+
+        // 5 active gastric enzyme particles converging from stomach walls onto the food!
+        const enzymeOrigins = [
+          [248, 180], [282, 196], [284, 228], [254, 244], [234, 202],
+        ];
+        enzymeOrigins.forEach(([ex, ey], idx) => {
+          const et = (stomachChurnPhase * 2.5 + idx * 0.2) % 1;
+          const px = ex + (mx + jx - ex) * et;
+          const py = ey + (my + jy - ey) * et;
+          drawDot(ctx, px, py, 2.7, idx % 2 === 0 ? pink : "#f87171", "#ffffff", 0.5);
+        });
+      } else if (stageKey === "smallInt") {
+        // Food breaks into MANY tiny absorbable nutrient particles (Carbs, Proteins, Fats) along the coils!
+        const offsets = [-0.032, -0.022, -0.012, -0.004, 0.004, 0.012, 0.022, 0.032];
+        const cols = nut === "all" ? [cyan, pink, gold, cyan, pink, gold, cyan, pink] : Array(8).fill(mealCol);
+        offsets.forEach((off, idx) => {
+          const ptT = Math.max(0.28, Math.min(0.66, mealT + off));
+          const [px, py] = sampleLUT(FULL_CANAL_LUT, ptT);
+          const jitterY = Math.sin(idx * 2.3 + elapsed * 4) * 2.2;
+          drawDot(ctx, px, py + jitterY, 2.7, cols[idx], "#ffffff", 0.5);
+        });
+      } else {
+        // Large Intestine: Water absorbs outward (blue droplets) & particles gradually condense into an ELONGATED REALISTIC STOOL BOLUS!
+        const colonProg = Math.max(0, Math.min(1, (mealT - 0.66) / 0.34));
+        const len = 8 + colonProg * 16; // Gradually elongates from 8px -> 24px
+        const thick = 4.6 + colonProg * 1.4;
+
+        // Water absorption droplets leaving colon wall during ascending/transverse colon
+        if (colonProg < 0.65) {
+          const wt = (elapsed * 1.4) % 1;
+          drawDot(ctx, mx - Math.sin(mAng) * (10 + wt * 10), my + Math.cos(mAng) * (10 + wt * 10), 2.3, cyan);
+        }
+
+        // Elongated capsule-shaped stool bolus oriented smoothly along the colon tangent!
+        ctx.save();
+        ctx.translate(mx, my);
+        ctx.rotate(mAng);
+        const stoolColor = colonProg < 0.3 ? "#b45309" : "#78350f"; // Turns darker brown as water is absorbed
+        ctx.fillStyle = stoolColor;
+        ctx.strokeStyle = "#451a03";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(-len / 2, -thick / 2, len, thick, thick / 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
       }
 
-      // Proteins (Pink): Intact in Mouth/Oesophagus -> Splits in Stomach -> Amino Acids in Small Intestine!
-      if (nut === "all" || nut === "proteins") {
-        const count = nut === "proteins" ? 6 : 3;
-        for (let i = 0; i < count; i++) {
-          const t = (elapsed * 0.11 + i / count + 0.33) % 1;
-          const [x, y] = sampleLUT(FULL_CANAL_LUT, t);
-          if (t < 0.22) {
-            drawDot(ctx, x - 3, y, 3.4, pink);
-            drawDot(ctx, x + 3, y, 3.4, pink);
-          } else if (t < 0.46) {
-            drawDot(ctx, x - 2, y, 2.9, pink);
-            drawDot(ctx, x + 2.5, y, 2.9, pink);
-          } else {
-            drawDot(ctx, x, y, nut === "proteins" ? 3.8 : 2.9, pink, "#ffffff", 0.6);
-          }
-        }
-      }
-
-      // Fats (Gold): Large Globule until Duodenum (t~0.35) -> Emulsified -> Fatty Acids in Small Intestine!
-      if (nut === "all" || nut === "fats") {
-        const count = nut === "fats" ? 6 : 3;
-        for (let i = 0; i < count; i++) {
-          const t = (elapsed * 0.11 + i / count + 0.66) % 1;
-          const [x, y] = sampleLUT(FULL_CANAL_LUT, t);
-          if (t < 0.35) {
-            // Large fat globule unchanged until Duodenum!
-            drawDot(ctx, x, y, nut === "fats" ? 5.2 : 4.2, gold, "#713f12", 0.9);
-          } else if (t < 0.55) {
-            // Emulsified small droplets in Duodenum!
-            drawDot(ctx, x - 2.5, y - 1.5, 2.5, gold);
-            drawDot(ctx, x + 2.5, y + 1.5, 2.5, gold);
-          } else {
-            // Tiny Fatty Acid + Glycerol monomers!
-            drawDot(ctx, x, y, nut === "fats" ? 3.5 : 2.6, gold, "#ffffff", 0.6);
-          }
-        }
-      }
-
-      // Clean Subtle Diagram Callouts (no overlap with pins)
+      // Clean Subtle Diagram Callouts
       ctx.font = "700 8px 'Plus Jakarta Sans', sans-serif";
       ctx.fillStyle = isLight ? "#475569" : "#94a3b8";
       ctx.textAlign = "right";
       ctx.fillText(cv.diaphragm, 114, 174);
       ctx.fillStyle = "#4ade80";
-      ctx.textAlign = "right";
       ctx.fillText(cv.bileArrow, 176, 236);
       ctx.fillStyle = isLight ? "#475569" : "#94a3b8";
-      ctx.textAlign = "right";
       ctx.fillText(cv.appendix, 132, 398);
       ctx.textAlign = "left";
       ctx.fillText(cv.rectum, 236, 404);
@@ -2136,7 +2207,11 @@
   }
 
   // =========================================================
-  // CANVAS 2: LIVE ENZYME MOLECULAR BREAKDOWN (3 SITES)
+  // CANVAS 2: ENZYME LOCK-AND-KEY FIXATION LAB (WITH PAUSE!)
+  //   Phase 1 (0.00-0.28): Substrate enters Enzyme Active Site
+  //   Phase 2 (0.28-0.60): FIXATION PAUSE — Enzyme binds & reacts (glows)
+  //   Phase 3 (0.60-0.88): Bonds break -> Monomers separate & exit right
+  //   Phase 4 (0.88-1.00): Calm reset before next cycle
   // =========================================================
   function startEnzCanvas() {
     const canvas = document.getElementById("enz-canvas");
@@ -2146,7 +2221,7 @@
     if (!ctx) return;
 
     const LOG_W = 460;
-    const LOG_H = 300;
+    const LOG_H = 310;
     let width = LOG_W;
     let height = LOG_H;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -2154,7 +2229,7 @@
     const resize = () => {
       const r = box.getBoundingClientRect();
       width = Math.max(260, r.width);
-      height = Math.max(180, r.height);
+      height = Math.max(190, r.height);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
@@ -2172,14 +2247,19 @@
       if (!ui.enzPaused) elapsed += dt;
 
       const isLight = BL.getState().theme === "light";
-      const siteInfo = getDD().canvas.enzSites[ui.enzSite] || getDD().canvas.enzSites[0];
+      const cv = getDD().canvas;
+      const siteInfo = cv.enzSites[ui.enzSite] || cv.enzSites[0];
       const cyan = isLight ? "#0284c7" : "#38bdf8";
       const pink = "#f472b6";
       const gold = "#fbbf24";
       const mint = "#56c99b";
       const textCol = isLight ? "#162235" : "#e6effa";
-
       const mainCol = ui.enzSite === 0 ? cyan : ui.enzSite === 1 ? pink : mint;
+
+      // 6.5-second structured reaction cycle with clear fixation pause
+      const cyc = (elapsed / 6.5) % 1;
+      let phaseLabel = cv.enzPhases.enter;
+      let reacting = false;
 
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -2189,63 +2269,100 @@
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
-      // Top pH Header Pill
-      drawPillTag(ctx, 230, 24, siteInfo.top, mainCol, isLight, 8.2);
+      // Top Header Pill (shifted slightly left of Smartboard button)
+      drawPillTag(ctx, 184, 24, siteInfo.top, mainCol, isLight, 8.2);
 
-      // Left Zone: Complex Polymer Chain entering
-      const cycle = (elapsed * 0.35) % 1;
-      const chainX = 48 + Math.min(cycle * 1.4, 0.65) * 145;
-      ctx.strokeStyle = mainCol;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(chainX, 134);
-      ctx.lineTo(chainX + 66, 134);
-      ctx.stroke();
-      for (let i = 0; i < 4; i++) {
-        drawDot(ctx, chainX + i * 22, 134, 8.5, mainCol, "#ffffff", 1.2);
+      // Center Enzyme Dock (C-shaped Lock-and-Key Active Site)
+      const enzCx = 230;
+      const enzCy = 148;
+      if (cyc >= 0.28 && cyc < 0.60) {
+        reacting = true;
+        phaseLabel = cv.enzPhases.react;
+        const glowR = 40 + Math.sin(elapsed * 14) * 5;
+        const rg = ctx.createRadialGradient(enzCx, enzCy, 10, enzCx, enzCy, glowR);
+        rg.addColorStop(0, "rgba(251,191,36,0.42)");
+        rg.addColorStop(1, "rgba(251,191,36,0)");
+        ctx.fillStyle = rg;
+        ctx.beginPath();
+        ctx.arc(enzCx, enzCy, glowR, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (cyc >= 0.60 && cyc < 0.88) {
+        phaseLabel = cv.enzPhases.release;
+      } else if (cyc >= 0.88) {
+        phaseLabel = cv.enzPhases.reset;
       }
 
-      // Center Zone: Active Enzyme Bio-Catalyst Dock
-      const enzY = 104 + Math.sin(elapsed * 5) * 10;
-      ctx.fillStyle = isLight ? "rgba(251,191,36,0.22)" : "rgba(251,191,36,0.26)";
+      // Draw Enzyme body
+      ctx.fillStyle = reacting ? "rgba(251,191,36,0.34)" : "rgba(251,191,36,0.20)";
       ctx.strokeStyle = gold;
-      ctx.lineWidth = 2.4;
+      ctx.lineWidth = reacting ? 3 : 2.2;
       ctx.beginPath();
-      ctx.arc(230, enzY, 24, 0.25 * Math.PI, 1.75 * Math.PI);
-      ctx.lineTo(230, enzY);
+      ctx.arc(enzCx, enzCy, 30, 0.22 * Math.PI, 1.78 * Math.PI);
+      ctx.lineTo(enzCx - 4, enzCy);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      drawArrow(ctx, 180, 178, 280, 178, gold, 6);
-
-      // Right Zone: Separated Absorbable Monomers floating away
-      const spread = (elapsed * 0.55) % 1;
+      // Substrate / Product Animation by Phase
       const monCols = ui.enzSite === 2 ? [cyan, pink, gold, mint] : [mainCol, mainCol, mainCol, mainCol];
-      for (let i = 0; i < 4; i++) {
-        const mx = 294 + spread * 126 + (i % 2) * 18;
-        const my = 102 + i * 22 + Math.sin(elapsed * 4 + i) * 5;
-        drawDot(ctx, mx, my, 6.8, monCols[i], "#ffffff", 1);
+      if (cyc < 0.28) {
+        // Phase 1: Complex polymer chain smoothly enters active site
+        const p = cyc / 0.28;
+        const startX = 42 + p * 158;
+        ctx.strokeStyle = mainCol;
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(startX, enzCy);
+        ctx.lineTo(startX + 54, enzCy);
+        ctx.stroke();
+        for (let i = 0; i < 4; i++) {
+          drawDot(ctx, startX + i * 18, enzCy, 7.5, mainCol, "#ffffff", 1.2);
+        }
+      } else if (cyc < 0.60) {
+        // Phase 2: FIXATION PAUSE — Locked inside Enzyme Active Site, vibrating gently as bonds weaken!
+        const vib = Math.sin(elapsed * 26) * 1.2;
+        const startX = 200;
+        ctx.strokeStyle = gold;
+        ctx.lineWidth = 2.4;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(startX, enzCy + vib);
+        ctx.lineTo(startX + 54, enzCy - vib);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        for (let i = 0; i < 4; i++) {
+          drawDot(ctx, startX + i * 18, enzCy + (i % 2 === 0 ? vib : -vib), 7.8, mainCol, "#ffffff", 1.3);
+        }
+      } else if (cyc < 0.88) {
+        // Phase 3: Bonds broken -> 4 Separate Monomers float cleanly to the right!
+        const p = (cyc - 0.60) / 0.28;
+        for (let i = 0; i < 4; i++) {
+          const mx = 248 + p * 142 + (i % 2) * 20;
+          const targetY = 104 + i * 28;
+          const my = enzCy + (targetY - enzCy) * Math.min(1, p * 1.4);
+          drawDot(ctx, mx, my, 6.8, monCols[i], "#ffffff", 1.1);
+        }
       }
 
-      // Clean Stage Labels
-      drawPillTag(ctx, 88, 76, siteInfo.sub, mainCol, isLight, 8);
-      drawPillTag(ctx, 230, 200, siteInfo.cat, gold, isLight, 8);
-      drawPillTag(ctx, 372, 76, siteInfo.prod, mint, isLight, 8);
+      // Stage Labels + Live Phase Pill
+      drawPillTag(ctx, 84, 78, siteInfo.sub, mainCol, isLight, 8);
+      drawPillTag(ctx, 230, 202, siteInfo.cat, gold, isLight, 8);
+      drawPillTag(ctx, 376, 78, siteInfo.prod, mint, isLight, 8);
+      drawPillTag(ctx, 230, 56, phaseLabel, reacting ? gold : cyan, isLight, 8);
 
       // Bottom HUD
       ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.82)";
       ctx.strokeStyle = isLight ? "rgba(15,23,42,0.12)" : "rgba(104,184,230,0.22)";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.roundRect(14, 246, 432, 40, 10);
+      ctx.roundRect(14, 254, 432, 42, 10);
       ctx.fill();
       ctx.stroke();
 
-      ctx.font = "700 9.5px 'Plus Jakarta Sans', sans-serif";
+      ctx.font = "700 9.4px 'Plus Jakarta Sans', sans-serif";
       ctx.fillStyle = textCol;
       ctx.textAlign = "center";
-      ctx.fillText(`⚗️ ${siteInfo.hud}`, 230, 270);
+      ctx.fillText(`⚗️ ${siteInfo.hud}`, 230, 279);
       ctx.restore();
 
       requestAnimationFrame(frame);
@@ -2256,10 +2373,10 @@
   }
 
   // =========================================================
-  // CANVAS 3: INTESTINAL VILLI ABSORPTION LAB (WITH ARROWS!)
-  //   - 3 Finger-like Villi with 1-cell epithelium & Microvilli
-  //   - Red-Blue Blood Capillaries + Central Lacteal
-  //   - Glucose & Amino Acids -> Blood; Fatty Acids -> Lacteal
+  // CANVAS 3: FULL-WIDTH INTESTINAL VILLI + CAPILLARY MESH LAB
+  //   - Dense Interconnected Red-to-Blue Capillary Mesh (জালিকা)
+  //   - Nutrients cross thin wall -> MERGE DIRECTLY into Blood Flow!
+  //   - Fatty Acids cross into Central Lacteal
   // =========================================================
   function startVilliCanvas() {
     const canvas = document.getElementById("villi-canvas");
@@ -2268,8 +2385,8 @@
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const LOG_W = 460;
-    const LOG_H = 330;
+    const LOG_W = 520;
+    const LOG_H = 360;
     let width = LOG_W;
     let height = LOG_H;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -2277,7 +2394,7 @@
     const resize = () => {
       const r = box.getBoundingClientRect();
       width = Math.max(260, r.width);
-      height = Math.max(200, r.height);
+      height = Math.max(210, r.height);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
@@ -2311,123 +2428,176 @@
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
-      // Top Intestinal Lumen Label
-      drawPillTag(ctx, 230, 22, cv.villiLumen, gold, isLight, 8.2);
+      // Top Lumen Pill (left of Smartboard button)
+      drawPillTag(ctx, 196, 22, cv.villiLumen, gold, isLight, 8.4);
 
-      // Draw 3 Detailed Finger-Like Villi Projections
-      const villusCenters = [108, 230, 352];
+      const villusCenters = [118, 260, 402];
       villusCenters.forEach((vx, idx) => {
-        // 1. 1-Cell Thin Epithelial Wall with Microvilli Brush Border
+        // 1. 1-Cell Thin Epithelial Wall + Microvilli Brush Border
         ctx.fillStyle = isLight ? "rgba(251,146,60,0.14)" : "rgba(251,146,60,0.16)";
         ctx.strokeStyle = "#fb923c";
         ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.moveTo(vx - 46, 236);
-        ctx.lineTo(vx - 42, 118);
-        ctx.bezierCurveTo(vx - 40, 62, vx + 40, 62, vx + 42, 118);
-        ctx.lineTo(vx + 46, 236);
+        ctx.moveTo(vx - 50, 248);
+        ctx.lineTo(vx - 46, 122);
+        ctx.bezierCurveTo(vx - 44, 62, vx + 44, 62, vx + 46, 122);
+        ctx.lineTo(vx + 50, 248);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
 
-        // Microvilli outer fuzzy dashed rim
-        ctx.strokeStyle = "rgba(251,191,36,0.55)";
+        ctx.strokeStyle = "rgba(251,191,36,0.52)";
         ctx.lineWidth = 1.6;
         ctx.setLineDash([2, 3]);
         ctx.beginPath();
-        ctx.moveTo(vx - 49, 232);
-        ctx.lineTo(vx - 45, 116);
-        ctx.bezierCurveTo(vx - 43, 56, vx + 43, 56, vx + 45, 116);
-        ctx.lineTo(vx + 49, 232);
+        ctx.moveTo(vx - 53, 244);
+        ctx.lineTo(vx - 49, 120);
+        ctx.bezierCurveTo(vx - 47, 56, vx + 47, 56, vx + 49, 120);
+        ctx.lineTo(vx + 53, 244);
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // 2. Central Lacteal (Green-Gold Lymph Vessel)
+        // 2. Central Lacteal (Lymph Vessel)
         ctx.fillStyle = "rgba(86,201,155,0.28)";
         ctx.strokeStyle = mint;
         ctx.lineWidth = 2.2;
         ctx.beginPath();
-        ctx.roundRect(vx - 7, 94, 14, 142, 7);
+        ctx.roundRect(vx - 7, 98, 14, 154, 7);
         ctx.fill();
         ctx.stroke();
 
-        // 3. Red-to-Blue Blood Capillary Loop embracing the Lacteal
+        // 3. DENSE INTERCONNECTED BLOOD CAPILLARY MESH (জালিকা) wrapping around the Lacteal!
+        // Arterial ascending branch (Left, Red)
         ctx.strokeStyle = rose;
-        ctx.lineWidth = 4.2;
+        ctx.lineWidth = 4;
         ctx.beginPath();
-        ctx.moveTo(vx - 26, 238);
-        ctx.lineTo(vx - 24, 118);
-        ctx.quadraticCurveTo(vx - 22, 82, vx, 82);
+        ctx.moveTo(vx - 30, 250);
+        ctx.lineTo(vx - 28, 122);
+        ctx.quadraticCurveTo(vx - 26, 84, vx, 84);
         ctx.stroke();
 
+        // Venous descending branch (Right, Blue)
         ctx.strokeStyle = cyan;
-        ctx.lineWidth = 4.2;
+        ctx.lineWidth = 4;
         ctx.beginPath();
-        ctx.moveTo(vx, 82);
-        ctx.quadraticCurveTo(vx + 22, 82, vx + 24, 118);
-        ctx.lineTo(vx + 26, 238);
+        ctx.moveTo(vx, 84);
+        ctx.quadraticCurveTo(vx + 26, 84, vx + 28, 122);
+        ctx.lineTo(vx + 30, 250);
         ctx.stroke();
 
-        // Animated Blood Cells flowing up arterial side & down venous side
-        for (let b = 0; b < 3; b++) {
-          const bt = (elapsed * 0.35 + b / 3 + idx * 0.15) % 1;
-          const bx = bt < 0.5 ? vx - 25 : vx + 25;
-          const by = bt < 0.5 ? 234 - (bt * 2) * 138 : 96 + ((bt - 0.5) * 2) * 138;
-          drawDot(ctx, bx, by, 2.8, bt < 0.5 ? rose : cyan, "#ffffff", 0.6);
+        // Interconnecting Cross-Capillary Mesh Rungs (Red -> Blue across the villus!)
+        const rungs = [118, 148, 178, 208];
+        rungs.forEach((ry, rIdx) => {
+          const grad = ctx.createLinearGradient(vx - 28, ry, vx + 28, ry);
+          grad.addColorStop(0, rose);
+          grad.addColorStop(1, cyan);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(vx - 28, ry);
+          ctx.quadraticCurveTo(vx, ry + (rIdx % 2 === 0 ? -9 : 9), vx + 28, ry);
+          ctx.stroke();
+        });
+
+        // Live Blood Cells flowing through Arterial -> Capillary Mesh -> Venous side!
+        for (let b = 0; b < 4; b++) {
+          const bt = (elapsed * 0.34 + b / 4 + idx * 0.14) % 1;
+          const bx = bt < 0.45 ? vx - 29 : bt < 0.55 ? vx - 29 + ((bt - 0.45) / 0.1) * 58 : vx + 29;
+          const by =
+            bt < 0.45
+              ? 246 - (bt / 0.45) * 144
+              : bt < 0.55
+              ? 102
+              : 102 + ((bt - 0.55) / 0.45) * 144;
+          drawDot(ctx, bx, by, 2.7, bt < 0.5 ? rose : cyan, "#ffffff", 0.5);
         }
 
-        // 4. Approved Directional Absorption Arrows & Crossing Nutrient Particles!
-        // Glucose (Cyan) & Amino Acids (Pink) crossing from Lumen -> Blood Capillaries
-        drawArrow(ctx, vx - 56, 134, vx - 28, 134, cyan, 4.8);
-        drawArrow(ctx, vx + 56, 152, vx + 28, 152, pink, 4.8);
+        // 4. APPROVED ABSORPTION ARROWS + NUTRIENTS MERGING INTO THE BLOODSTREAM!
+        // Glucose (Cyan) enters left wall -> crosses into capillary -> flows down venous capillary into Portal Vein!
+        drawArrow(ctx, vx - 62, 148, vx - 32, 148, cyan, 4.8);
+        const gt = (elapsed * 0.32 + idx * 0.25) % 1;
+        let gx, gy;
+        if (gt < 0.35) {
+          // Crossing intestinal wall into capillary
+          gx = vx - 64 + (gt / 0.35) * 36;
+          gy = 148;
+        } else if (gt < 0.65) {
+          // Flowing across capillary mesh rung into venous side
+          const p = (gt - 0.35) / 0.30;
+          gx = vx - 28 + p * 57;
+          gy = 148 + Math.sin(p * Math.PI) * 6;
+        } else {
+          // Draining down venous vessel into the Bloodstream!
+          const p = (gt - 0.65) / 0.35;
+          gx = vx + 29;
+          gy = 148 + p * 104;
+        }
+        drawDot(ctx, gx, gy, 3.8, cyan, "#ffffff", 0.7);
 
-        // Fatty Acids & Glycerol (Gold) crossing from Lumen top -> Central Lacteal
-        drawArrow(ctx, vx, 56, vx, 92, gold, 5);
+        // Amino Acids (Pink) enter right wall -> merge directly into venous capillary -> Bloodstream!
+        drawArrow(ctx, vx + 62, 178, vx + 32, 178, pink, 4.8);
+        const pt = (elapsed * 0.32 + idx * 0.25 + 0.5) % 1;
+        let px, py;
+        if (pt < 0.40) {
+          px = vx + 64 - (pt / 0.40) * 35;
+          py = 178;
+        } else {
+          const p = (pt - 0.40) / 0.60;
+          px = vx + 29;
+          py = 178 + p * 74;
+        }
+        drawDot(ctx, px, py, 3.8, pink, "#ffffff", 0.7);
 
-        const at = (elapsed * 0.45 + idx * 0.3) % 1;
-        // Cyan Glucose dot crossing left wall into capillary
-        drawDot(ctx, (vx - 58) + at * 34, 134, 3.6, cyan, "#ffffff", 0.6);
-        // Pink Amino Acid dot crossing right wall into capillary
-        drawDot(ctx, (vx + 58) - at * 34, 152, 3.6, pink, "#ffffff", 0.6);
-        // Gold Fatty Acid dot crossing top into central Lacteal & draining down
-        const fy = at < 0.5 ? 54 + (at * 2) * 50 : 104 + ((at - 0.5) * 2) * 124;
-        drawDot(ctx, vx, fy, 3.6, gold, "#422006", 0.6);
+        // Fatty Acids & Glycerol (Gold) enter top -> drain down Central Lacteal!
+        drawArrow(ctx, vx, 56, vx, 94, gold, 5);
+        const ft = (elapsed * 0.35 + idx * 0.33) % 1;
+        const fy = ft < 0.35 ? 54 + (ft / 0.35) * 48 : 102 + ((ft - 0.35) / 0.65) * 158;
+        drawDot(ctx, vx, fy, 3.7, gold, "#422006", 0.6);
       });
 
-      // Base Submucosa Collecting Vessels (Horizontal Blood Vein + Lymph Duct)
+      // Base Collecting Vessels: Hepatic Portal Vein (Bloodstream carrying Glucose + Amino Acids!) & Lymph Duct
       ctx.strokeStyle = cyan;
-      ctx.lineWidth = 7;
-      ctx.beginPath();
-      ctx.moveTo(28, 240);
-      ctx.lineTo(432, 240);
-      ctx.stroke();
-
-      ctx.strokeStyle = mint;
-      ctx.lineWidth = 5;
+      ctx.lineWidth = 8.5;
       ctx.beginPath();
       ctx.moveTo(28, 252);
-      ctx.lineTo(432, 252);
+      ctx.lineTo(492, 252);
       ctx.stroke();
+
+      // Nutrients visibly flowing rightwards inside the Bloodstream!
+      for (let i = 0; i < 6; i++) {
+        const st = (elapsed * 0.25 + i / 6) % 1;
+        drawDot(ctx, 36 + st * 448, 252, 3.1, i % 2 === 0 ? cyan : pink, "#ffffff", 0.6);
+      }
+
+      ctx.strokeStyle = mint;
+      ctx.lineWidth = 5.5;
+      ctx.beginPath();
+      ctx.moveTo(28, 266);
+      ctx.lineTo(492, 266);
+      ctx.stroke();
+
+      // Clean Callout Tags
+      drawPillTag(ctx, 260, 286, `🩸 ${cv.villiVein}`, cyan, isLight, 8);
 
       // True Color-Coded Legend Bar
       ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.84)";
       ctx.strokeStyle = isLight ? "rgba(15,23,42,0.12)" : "rgba(104,184,230,0.22)";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.roundRect(10, 272, 440, 46, 10);
+      ctx.roundRect(10, 304, 500, 46, 10);
       ctx.fill();
       ctx.stroke();
 
       ctx.font = "700 8.8px 'Plus Jakarta Sans', sans-serif";
       ctx.textAlign = "left";
-      drawDot(ctx, 24, 288, 4, cyan);
-      drawDot(ctx, 34, 288, 4, pink);
+      drawDot(ctx, 24, 320, 4, cyan);
+      drawDot(ctx, 34, 320, 4, pink);
       ctx.fillStyle = textCol;
-      ctx.fillText(cv.villiGluAa, 44, 291);
+      ctx.fillText(cv.villiGluAa, 44, 323);
 
-      drawDot(ctx, 24, 306, 4, gold);
+      drawDot(ctx, 24, 338, 4, gold);
       ctx.fillStyle = textCol;
-      ctx.fillText(cv.villiFat, 34, 309);
+      ctx.fillText(cv.villiFat, 34, 341);
 
       ctx.restore();
       requestAnimationFrame(frame);
@@ -2438,9 +2608,7 @@
   }
 
   // =========================================================
-  // CANVAS 4: BILE FAT EMULSIFICATION & LIPASE ACTION LAB
-  //   - Progressive animated transformation + balanced arrows:
-  //     Large Fat Globule -> Bile Salts swarm & split -> Small Droplets -> Lipase cleaves -> Fatty Acids + Glycerol
+  // CANVAS 4: FULL-WIDTH BILE EMULSIFICATION & LIPASE LAB
   // =========================================================
   function startBileCanvas() {
     const canvas = document.getElementById("bile-canvas");
@@ -2449,7 +2617,7 @@
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const LOG_W = 460;
+    const LOG_W = 480;
     const LOG_H = 330;
     let width = LOG_W;
     let height = LOG_H;
@@ -2495,79 +2663,76 @@
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
-      // 3 Stage Top Pills
-      drawPillTag(ctx, 78, 28, cv.bileStage1, gold, isLight, 7.8);
-      drawPillTag(ctx, 230, 28, cv.bileStage2, green, isLight, 7.8);
-      drawPillTag(ctx, 382, 28, cv.bileStage3, purple, isLight, 7.8);
+      // 3 Stage Top Pills (positioned below Smartboard button line so zero overlap!)
+      drawPillTag(ctx, 80, 44, cv.bileStage1, gold, isLight, 8);
+      drawPillTag(ctx, 240, 44, cv.bileStage2, green, isLight, 8);
+      drawPillTag(ctx, 400, 44, cv.bileStage3, purple, isLight, 8);
 
-      // STAGE 1 (LEFT): Large Fat Globule pulsing gently
-      const globR = 34 + Math.sin(elapsed * 3) * 2.5;
-      const gg = ctx.createRadialGradient(72, 134, 6, 78, 142, globR);
+      // STAGE 1: Large Fat Globule
+      const globR = 34 + Math.sin(elapsed * 3) * 2.4;
+      const gg = ctx.createRadialGradient(74, 144, 6, 80, 152, globR);
       gg.addColorStop(0, "#fef08a");
       gg.addColorStop(1, "#d97706");
-      drawDot(ctx, 78, 142, globR, gg, "#fde047", 2);
+      drawDot(ctx, 80, 152, globR, gg, "#fde047", 2);
 
-      // Transition Arrow 1 -> 2 (Bile Salts acting!)
-      drawArrow(ctx, 122, 142, 160, 142, green, 6);
-      drawPillTag(ctx, 141, 114, cv.bileSalts, green, isLight, 7.5);
+      // Transition Arrow 1 -> 2
+      drawArrow(ctx, 126, 152, 166, 152, green, 6);
+      drawPillTag(ctx, 146, 124, cv.bileSalts, green, isLight, 7.6);
 
-      // STAGE 2 (CENTER): Emulsified Small Fat Droplets surrounded by orbiting Green Bile Salt pins!
+      // STAGE 2: Emulsified Small Fat Droplets with orbiting Green Bile Salts
       const dropOffsets = [
-        [-22, -22], [18, -24], [-26, 16], [22, 20], [0, 0],
+        [-22, -22], [20, -24], [-26, 16], [22, 20], [0, 0],
       ];
       const splitWave = (Math.sin(elapsed * 2.8) + 1) / 2;
       dropOffsets.forEach(([ox, oy], idx) => {
-        const dx = 230 + ox * (0.85 + splitWave * 0.25);
-        const dy = 142 + oy * (0.85 + splitWave * 0.25);
+        const dx = 240 + ox * (0.85 + splitWave * 0.25);
+        const dy = 152 + oy * (0.85 + splitWave * 0.25);
         drawDot(ctx, dx, dy, 10, gold, "#fef08a", 1.2);
-
-        // Orbiting Green Bile Salt molecules stabilizing the emulsified droplet
         for (let s = 0; s < 3; s++) {
           const ang = elapsed * 2.2 + idx + (s * Math.PI * 2) / 3;
           drawDot(ctx, dx + Math.cos(ang) * 14, dy + Math.sin(ang) * 14, 2.8, green);
         }
       });
 
-      // Transition Arrow 2 -> 3 (Pancreatic Lipase cleaving!)
-      drawArrow(ctx, 294, 142, 330, 142, purple, 6);
-      drawPillTag(ctx, 312, 114, cv.lipaseEnz, purple, isLight, 7.5);
+      // Transition Arrow 2 -> 3
+      drawArrow(ctx, 308, 152, 346, 152, purple, 6);
+      drawPillTag(ctx, 327, 124, cv.lipaseEnz, purple, isLight, 7.6);
 
-      // STAGE 3 (RIGHT): Lipase enzyme cleaving droplets into tiny Fatty Acids (Gold) + Glycerol (Cyan)
-      const lipY = 104 + Math.sin(elapsed * 4.5) * 8;
+      // STAGE 3: Lipase cleaving into Fatty Acids + Glycerol
+      const lipY = 114 + Math.sin(elapsed * 4.5) * 8;
       ctx.fillStyle = "rgba(192,132,252,0.28)";
       ctx.strokeStyle = purple;
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(382, lipY, 15, 0.25 * Math.PI, 1.75 * Math.PI);
-      ctx.lineTo(382, lipY);
+      ctx.arc(400, lipY, 15, 0.25 * Math.PI, 1.75 * Math.PI);
+      ctx.lineTo(400, lipY);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
       for (let i = 0; i < 6; i++) {
-        const ft = (elapsed * 0.45 + i / 6) % 1;
-        const fx = 346 + (i % 3) * 26 + Math.sin(elapsed * 3 + i) * 5;
-        const fy = 136 + ft * 84;
-        // Fatty Acid (Gold) + Glycerol (Cyan) pair
+        const ft = (elapsed * 0.42 + i / 6) % 1;
+        const fx = 364 + (i % 3) * 26 + Math.sin(elapsed * 3 + i) * 5;
+        const fy = 144 + ft * 76;
         drawDot(ctx, fx, fy, 4, gold, "#ffffff", 0.6);
         drawDot(ctx, fx + 9, fy + 4, 3.4, cyan);
       }
 
-      drawPillTag(ctx, 382, 238, cv.bileProd, cyan, isLight, 7.8);
+      drawPillTag(ctx, 400, 242, cv.bileProd, cyan, isLight, 7.8);
 
       // Bottom HUD
       ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.84)";
       ctx.strokeStyle = isLight ? "rgba(15,23,42,0.12)" : "rgba(104,184,230,0.22)";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.roundRect(10, 272, 440, 44, 10);
+      ctx.roundRect(10, 272, 460, 44, 10);
       ctx.fill();
       ctx.stroke();
 
       ctx.font = "700 9px 'Plus Jakarta Sans', sans-serif";
       ctx.fillStyle = textCol;
       ctx.textAlign = "center";
-      ctx.fillText(`🧪 ${cv.bileHud}`, 230, 298);
+      ctx.fillText(`🧪 ${cv.bileHud}`, 240, 298);
       ctx.restore();
 
       requestAnimationFrame(frame);
@@ -2611,7 +2776,6 @@
       });
     }
 
-    // Macro-Nutrient Tracker Buttons
     document.querySelectorAll("[data-nut]").forEach((b) => {
       b.addEventListener("click", () => {
         ui.nutrient = b.getAttribute("data-nut") || "all";
@@ -2619,7 +2783,6 @@
       });
     });
 
-    // Enzyme Site Buttons (Mouth / Stomach / Small Intestine)
     document.querySelectorAll("[data-esite]").forEach((b) => {
       b.addEventListener("click", () => {
         ui.enzSite = Number(b.getAttribute("data-esite")) || 0;
@@ -2627,7 +2790,6 @@
       });
     });
 
-    // Fresh Bile Burst Trigger
     const bileBtn = document.getElementById("btn-trigger-bile");
     if (bileBtn) {
       bileBtn.addEventListener("click", () => {
@@ -2637,7 +2799,6 @@
       });
     }
 
-    // Smartboard Fullscreen Toggles for All 4 Digestive Canvases
     const bindFullscreen = (btnId, boxId) => {
       const btn = document.getElementById(btnId);
       const box = document.getElementById(boxId);

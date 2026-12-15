@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Human Excretory (Urinary) System — Guided NCERT Chapter | BioLume</title>
-  <meta name="description" content="Complete Class 9-10 NCERT Human Excretory System in English, Hindi, and Bengali: Chapter Guide, 60-FPS Kidneys & Bladder, Detailed Nephron Ultrafiltration & Selective Reabsorption, Hemodialysis, Organ Donation, Alveoli vs Nephron, and NCERT Q&A." />
+  <meta name="description" content="Complete Class 9-10 NCERT Human Excretory System in English, Hindi, and Bengali: Chapter Guide, 60-FPS Kidneys & Bladder, Smartboard-ready Nephron Ultrafiltration & Selective Reabsorption, Hemodialysis, Organ Donation, Alveoli vs Nephron, and NCERT Q&A." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -161,6 +161,67 @@
       border-radius: 50%;
       flex-shrink: 0;
     }
+    /* Smartboard Fullscreen Button & Fullscreen Stage Polish */
+    .stage-fs-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 15;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(8, 16, 30, 0.72);
+      color: #e6effa;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      backdrop-filter: blur(8px);
+      transition: all 0.18s ease;
+    }
+    [data-theme="light"] .stage-fs-btn {
+      background: rgba(255, 255, 255, 0.88);
+      color: #162235;
+    }
+    .stage-fs-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .flip-stage,
+    .heart-stage {
+      position: relative;
+    }
+    #nephron-canvas {
+      cursor: pointer;
+    }
+    .heart-stage:fullscreen,
+    .flip-stage:fullscreen {
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      max-height: none;
+      border-radius: 0;
+      background: var(--bg, #071120);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .heart-stage:fullscreen canvas,
+    .flip-stage:fullscreen canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .nephron-tap-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 6px;
+    }
     @media (max-width: 640px) {
       .step-btn-row,
       .sub-filter-row {
@@ -278,6 +339,10 @@
         <!-- LEFT: 60-FPS Tract / Kidney Canvas + Telemetry + Hydration Slider -->
         <div class="heart-left">
           <div id="uri-canvas-box" class="heart-stage glass-panel">
+            <button id="btn-uri-fs" class="stage-fs-btn" type="button" aria-label="Toggle Smartboard Fullscreen">
+              <span aria-hidden="true">⛶</span>
+              <span data-fs-label>Smartboard</span>
+            </button>
             <canvas id="uri-canvas" class="heart-canvas" aria-label="Interactive Human Urinary System and Kidney Cross-Section"></canvas>
             <div id="uri-pins-layer" class="pins-layer"></div>
           </div>
@@ -331,10 +396,14 @@
         <div>
           <span id="nephron-eyebrow" class="accent-pill">STEP 3 • CORE MECHANISM</span>
           <h2 id="nephron-heading" class="heart-title" style="margin-top:8px;">The Nephron — Basic Filtration Unit of the Kidney</h2>
-          <p id="nephron-subtitle" class="heart-subtitle">Trace Glomerular Filtration and Selective Reabsorption live — filter by Glucose, Water, or Urea to see where each goes</p>
+          <p id="nephron-subtitle" class="heart-subtitle">Trace Glomerular Filtration and Selective Reabsorption live — filter by Glucose, Water, or Urea, or tap any zone on the diagram</p>
         </div>
 
         <div class="heart-toggles">
+          <button id="btn-nephron-speed" class="pill-btn" type="button" aria-pressed="false">
+            <span aria-hidden="true">🐢</span>
+            <span id="lbl-nephron-speed">0.5× Slow</span>
+          </button>
           <button id="btn-nephron-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
         </div>
       </div>
@@ -342,12 +411,17 @@
       <div class="heart-grid">
         <!-- LEFT: Live 60-FPS Nephron Canvas + Substance Tracker + 3-Step Walkthrough -->
         <div class="heart-left">
-          <div id="nephron-canvas-box" class="flip-stage glass-panel" style="min-height:330px;">
+          <div id="nephron-canvas-box" class="flip-stage glass-panel" style="min-height:360px;">
+            <button id="btn-nephron-fs" class="stage-fs-btn" type="button" aria-label="Toggle Smartboard Fullscreen">
+              <span aria-hidden="true">⛶</span>
+              <span data-fs-label>Smartboard</span>
+            </button>
             <canvas id="nephron-canvas" class="heart-canvas" aria-label="Live 60-FPS Nephron Ultrafiltration and Selective Reabsorption Simulation"></canvas>
           </div>
+          <p id="lbl-nephron-tap-hint" class="nephron-tap-hint">💡 Tip: Tap Glomerulus, PCT, Loop of Henle, DCT, or Collecting Duct directly on the diagram</p>
 
           <!-- Interactive Substance Filter (Isolate Glucose / Water / Urea) -->
-          <div class="glass-panel control-card" style="margin-top:12px;">
+          <div class="glass-panel control-card" style="margin-top:10px;">
             <div class="control-head">
               <span id="lbl-sub-filter-title" class="control-title">Track Individual Substances Inside Nephron</span>
               <span id="sub-filter-pill" class="accent-pill">Tracking: All</span>
@@ -414,7 +488,11 @@
       <div class="heart-grid">
         <!-- LEFT: Live 60-FPS Hemodialysis Machine Simulation -->
         <div class="heart-left">
-          <div id="dialysis-canvas-box" class="flip-stage glass-panel" style="min-height:320px;">
+          <div id="dialysis-canvas-box" class="flip-stage glass-panel" style="min-height:330px;">
+            <button id="btn-dialysis-fs" class="stage-fs-btn" type="button" aria-label="Toggle Smartboard Fullscreen">
+              <span aria-hidden="true">⛶</span>
+              <span data-fs-label>Smartboard</span>
+            </button>
             <canvas id="dialysis-canvas" class="heart-canvas" aria-label="Live 60-FPS Hemodialysis Artificial Kidney Urea Diffusion Simulation"></canvas>
           </div>
 

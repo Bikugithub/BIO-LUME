@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Human Excretory (Urinary) System — Guided NCERT Chapter | BioLume</title>
-  <meta name="description" content="Complete Class 9-10 NCERT Human Excretory System in English, Hindi, and Bengali: Chapter Guide, 60-FPS Kidneys & Bladder, Nephron Urine Formation, Hemodialysis, Organ Donation, Alveoli vs Nephron, and NCERT Q&A." />
+  <meta name="description" content="Complete Class 9-10 NCERT Human Excretory System in English, Hindi, and Bengali: Chapter Guide, 60-FPS Kidneys & Bladder, Detailed Nephron Ultrafiltration & Selective Reabsorption, Hemodialysis, Organ Donation, Alveoli vs Nephron, and NCERT Q&A." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -113,22 +113,58 @@
       font-family: inherit;
     }
     .qa-ans {
-      padding: 0 16px 14px;
+      padding: 10px 16px 14px;
       font-size: 13.5px;
       line-height: 1.68;
       color: var(--muted);
       border-top: 1px dashed var(--border);
-      padding-top: 10px;
     }
     .step-btn-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
+    }
+    .sub-filter-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .sub-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(104, 184, 230, 0.06);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+    .sub-btn:hover {
+      border-color: var(--accent);
+    }
+    .sub-btn.active {
+      background: rgba(104, 184, 230, 0.22);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent) inset;
+    }
+    .sub-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
     }
     @media (max-width: 640px) {
-      .step-btn-row {
-        grid-template-columns: 1fr;
+      .step-btn-row,
+      .sub-filter-row {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
   </style>
@@ -280,7 +316,7 @@
           </div>
         </div>
 
-        <!-- RIGHT: Clean Separated NCERT Organ Breakdown (No hidden tabs!) -->
+        <!-- RIGHT: Clean Separated NCERT Organ Breakdown -->
         <div class="glass-panel reader-panel">
           <div id="uri-organs-reader" class="reader-body atlas-scroll"></div>
         </div>
@@ -295,7 +331,7 @@
         <div>
           <span id="nephron-eyebrow" class="accent-pill">STEP 3 • CORE MECHANISM</span>
           <h2 id="nephron-heading" class="heart-title" style="margin-top:8px;">The Nephron — Basic Filtration Unit of the Kidney</h2>
-          <p id="nephron-subtitle" class="heart-subtitle">Walk through the 3 stages of urine formation and see how 180 L of initial filtrate becomes just 1–2 L of urine</p>
+          <p id="nephron-subtitle" class="heart-subtitle">Trace Glomerular Filtration and Selective Reabsorption live — filter by Glucose, Water, or Urea to see where each goes</p>
         </div>
 
         <div class="heart-toggles">
@@ -304,12 +340,39 @@
       </div>
 
       <div class="heart-grid">
-        <!-- LEFT: Live 60-FPS Nephron Canvas + 3-Step Walkthrough Controls -->
+        <!-- LEFT: Live 60-FPS Nephron Canvas + Substance Tracker + 3-Step Walkthrough -->
         <div class="heart-left">
-          <div id="nephron-canvas-box" class="flip-stage glass-panel" style="min-height:310px;">
+          <div id="nephron-canvas-box" class="flip-stage glass-panel" style="min-height:330px;">
             <canvas id="nephron-canvas" class="heart-canvas" aria-label="Live 60-FPS Nephron Ultrafiltration and Selective Reabsorption Simulation"></canvas>
           </div>
 
+          <!-- Interactive Substance Filter (Isolate Glucose / Water / Urea) -->
+          <div class="glass-panel control-card" style="margin-top:12px;">
+            <div class="control-head">
+              <span id="lbl-sub-filter-title" class="control-title">Track Individual Substances Inside Nephron</span>
+              <span id="sub-filter-pill" class="accent-pill">Tracking: All</span>
+            </div>
+            <div class="sub-filter-row">
+              <button class="sub-btn active" type="button" data-nsub="all" id="btn-nsub-all">
+                <span class="sub-dot" style="background:linear-gradient(135deg,#56c99b,#38bdf8,#fbbf24);"></span>
+                <span id="lbl-nsub-all">All</span>
+              </button>
+              <button class="sub-btn" type="button" data-nsub="glucose" id="btn-nsub-glucose">
+                <span class="sub-dot" style="background:#56c99b;"></span>
+                <span id="lbl-nsub-glucose">Glucose</span>
+              </button>
+              <button class="sub-btn" type="button" data-nsub="water" id="btn-nsub-water">
+                <span class="sub-dot" style="background:#38bdf8;"></span>
+                <span id="lbl-nsub-water">Water &amp; Salts</span>
+              </button>
+              <button class="sub-btn" type="button" data-nsub="urea" id="btn-nsub-urea">
+                <span class="sub-dot" style="background:#fbbf24;"></span>
+                <span id="lbl-nsub-urea">Urea</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3-Step Walkthrough -->
           <div class="glass-panel control-card" style="margin-top:12px;">
             <div class="control-head">
               <span id="lbl-nephron-steps-title" class="control-title">Interactive Urine Formation Steps</span>
@@ -351,7 +414,7 @@
       <div class="heart-grid">
         <!-- LEFT: Live 60-FPS Hemodialysis Machine Simulation -->
         <div class="heart-left">
-          <div id="dialysis-canvas-box" class="flip-stage glass-panel" style="min-height:310px;">
+          <div id="dialysis-canvas-box" class="flip-stage glass-panel" style="min-height:320px;">
             <canvas id="dialysis-canvas" class="heart-canvas" aria-label="Live 60-FPS Hemodialysis Artificial Kidney Urea Diffusion Simulation"></canvas>
           </div>
 

@@ -373,6 +373,7 @@
           else if (st.system === "digestive") span.textContent = d.stage.openDigestive;
           else if (st.system === "reproductive") span.textContent = d.stage.openReproductive;
           else if (st.system === "endocrine") span.textContent = d.stage.openEndocrine;
+          else if (st.system === "urinary") span.textContent = d.stage.openUrinary;
           else span.textContent = d.stage.openDeepDive;
         }
       }

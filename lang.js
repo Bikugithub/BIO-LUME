@@ -23,7 +23,7 @@
     reproductive: "🧬",
   };
 
-  // Dedicated live organ pages
+  // Dedicated live organ pages (All 9 Systems LIVE)
   const ORGAN_PAGES = {
     circulatory: "circulatory.html",
     respiratory: "respiratory.html",
@@ -33,6 +33,7 @@
     digestive: "digestive.html",
     reproductive: "reproductive.html",
     endocrine: "endocrine.html",
+    urinary: "urinary.html",
   };
 
   const DICT = {
@@ -53,7 +54,7 @@
         layers: ["Surface", "Muscular", "Skeletal", "Internal"],
         fpsBadge: "LIVE",
         activeSystem: "Active System",
-        diveHint: "Tap any LIVE system to open its interactive deep-dive page",
+        diveHint: "All 9 systems are LIVE — tap any organ or system to open its interactive page",
         openDeepDive: "Open Heart & Blood Cells Page",
         openRespiratory: "Open Respiratory & Gas Exchange Page",
         openNervous: "Open Brain, Neuron & Synapse Page",
@@ -62,6 +63,7 @@
         openDigestive: "Open Digestive System, Enzymes & Villi Page",
         openReproductive: "Open Reproductive, Fertilization & Foetus Page",
         openEndocrine: "Open Endocrine, 9 Glands & Pancreas Page",
+        openUrinary: "Open Urinary System, Nephron & Dialysis Page",
         comingSoonTitle: "Dedicated Organ Page Coming Next",
         comingSoonDesc:
           "This organ is illuminated on the live body stage. Its dedicated deep-dive page with detailed diagrams and real-time physiology animation will be added in the next update.",
@@ -110,7 +112,7 @@
         urinary: {
           name: "Urinary System",
           en: "Urinary System",
-          shortDesc: "Kidneys, ureters, bladder & continuous filtration",
+          shortDesc: "Kidneys, Nephron (180L → 1.5L), Dialysis & complete NCERT guide",
         },
         endocrine: {
           name: "Endocrine System",
@@ -446,7 +448,7 @@
         layers: ["बाहरी", "पेशी", "कंकाल", "आंतरिक"],
         fpsBadge: "लाइव",
         activeSystem: "सक्रिय तंत्र",
-        diveHint: "विस्तृत लाइव लैब पेज खोलने के लिए किसी भी सक्रिय (LIVE) तंत्र को चुनें",
+        diveHint: "सभी 9 अंग तंत्र लाइव हैं — विस्तृत पेज खोलने के लिए किसी भी अंग या तंत्र पर टैप करें",
         openDeepDive: "हृदय और रक्त कोशिका पेज खोलें",
         openRespiratory: "श्वसन और गैस विनिमय पेज खोलें",
         openNervous: "मस्तिष्क, न्यूरॉन व सिनैप्स पेज खोलें",
@@ -455,6 +457,7 @@
         openDigestive: "पाचन तंत्र, एंजाइम और दीर्घरोम पेज खोलें",
         openReproductive: "प्रजनन, निषेचन और भ्रूण विकास पेज खोलें",
         openEndocrine: "अंतःस्रावी, 9 ग्रंथियाँ व अग्न्याशय पेज खोलें",
+        openUrinary: "मूत्र तंत्र, नेफ्रॉन व डायलिसिस पेज खोलें",
         comingSoonTitle: "अगला अंग पेज शीघ्र आ रहा है",
         comingSoonDesc:
           "यह अंग शरीर मानचित्र पर सक्रिय दिख रहा है। विस्तृत चित्र और लाइव एनीमेशन वाला इसका अलग पेज अगले अपडेट में जोड़ा जाएगा।",
@@ -503,7 +506,7 @@
         urinary: {
           name: "मूत्र तंत्र",
           en: "Urinary System",
-          shortDesc: "वृक्क (किडनी), मूत्रवाहिनी, मूत्राशय व शोधन",
+          shortDesc: "वृक्क, नेफ्रॉन (180L → 1.5L), डायलिसिस व संपूर्ण NCERT अध्याय",
         },
         endocrine: {
           name: "अंतःस्रावी तंत्र",
@@ -827,7 +830,7 @@
         layers: ["বাহ্যিক", "পেশী", "কঙ্কাল", "অভ্যন্তরীণ"],
         fpsBadge: "লাইভ",
         activeSystem: "সক্রিয় তন্ত্র",
-        diveHint: "বিস্তারিত লাইভ ল্যাব পেজ খুলতে যেকোনো সক্রিয় (LIVE) তন্ত্র বেছে নিন",
+        diveHint: "সব ৯টি অঙ্গতন্ত্র এখন লাইভ — বিস্তারিত পেজ খুলতে যেকোনো অঙ্গ বা তন্ত্রে ট্যাপ করুন",
         openDeepDive: "হৃৎপিণ্ড ও রক্তকণিকা পেজ খুলুন",
         openRespiratory: "শ্বসন ও গ্যাসীয় বিনিময় পেজ খুলুন",
         openNervous: "মস্তিষ্ক, নিউরন ও সাইন্যাপস পেজ খুলুন",
@@ -836,6 +839,7 @@
         openDigestive: "পরিপাক তন্ত্র, উৎসেচক ও ভিলাই পেজ খুলুন",
         openReproductive: "প্রজনন, নিষেক ও ভ্রূণ গঠন পেজ খুলুন",
         openEndocrine: "অন্তঃক্ষরা, ৯ গ্রন্থি ও অগ্ন্যাশয় পেজ খুলুন",
+        openUrinary: "রেচন তন্ত্র, নেফ্রন ও ডায়ালিসিস পেজ খুলুন",
         comingSoonTitle: "আলাদা অঙ্গ পেজ শীঘ্রই আসছে",
         comingSoonDesc:
           "এই অঙ্গটি দেহ মানচিত্রে সক্রিয়ভাবে দেখানো হচ্ছে। বিস্তারিত চিত্র ও লাইভ অ্যানিমেশনসহ এর আলাদা পেজ পরবর্তী আপডেটে যুক্ত হবে।",
@@ -884,7 +888,7 @@
         urinary: {
           name: "রেচন তন্ত্র",
           en: "Urinary System",
-          shortDesc: "বৃক্ক (কিডনি), গবিনী, মূত্রাশয় ও পরিশোধন",
+          shortDesc: "বৃক্ক, নেফ্রন (180L → 1.5L), ডায়ালিসিস ও সম্পূর্ণ NCERT অধ্যায়",
         },
         endocrine: {
           name: "অন্তঃক্ষরা তন্ত্র",

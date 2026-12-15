@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Human Digestive System — Guided NCERT Chapter | BioLume</title>
-  <meta name="description" content="Complete Class 9-10 NCERT Human Digestive System in English, Hindi, and Bengali: Chapter Guide, 60-FPS Textbook Alimentary Canal with Peristalsis, Nutrient Tracker, Enzyme Chemistry, Villi Absorption, Bile Emulsification, Dental Caries, and NCERT Q&A." />
+  <meta name="description" content="Complete Class 9-10 NCERT Human Digestive System in English, Hindi, and Bengali: Chapter Guide, 60-FPS Textbook Alimentary Canal with Peristalsis, Live pH Spectrum, Enzyme Fixation Lab, Villi Capillary Mesh Absorption, Bile Emulsification, Dental Caries, and NCERT Q&A." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -161,6 +161,50 @@
       border-radius: 50%;
       flex-shrink: 0;
     }
+    /* Interactive Live pH Spectrum Bar */
+    .ph-spectrum-card {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+    }
+    .ph-bar-track {
+      position: relative;
+      height: 12px;
+      border-radius: 999px;
+      margin: 12px 0 8px;
+      background: linear-gradient(90deg, #ef4444 0%, #f97316 25%, #eab308 42%, #22c55e 50%, #38bdf8 72%, #6366f1 100%);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+    .ph-pointer {
+      position: absolute;
+      top: 50%;
+      left: 12%;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #0f172a;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ph-scale-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    /* Full-width Single-Block Lab Stack for Villi & Bile */
+    .single-lab-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .single-lab-block {
+      padding: 20px;
+      border-radius: 20px;
+    }
     .stage-fs-btn {
       position: absolute;
       top: 10px;
@@ -169,10 +213,10 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 6px 10px;
+      padding: 5px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(8, 16, 30, 0.72);
+      background: rgba(8, 16, 30, 0.76);
       color: #e6effa;
       font-size: 11px;
       font-weight: 700;
@@ -182,7 +226,7 @@
       transition: all 0.18s ease;
     }
     [data-theme="light"] .stage-fs-btn {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       color: #162235;
     }
     .stage-fs-btn:hover {
@@ -212,26 +256,13 @@
       height: 100%;
       object-fit: contain;
     }
-    .stage-tap-hint {
-      font-size: 11.5px;
-      color: var(--muted);
-      text-align: center;
-      margin-top: 6px;
-    }
-    .dual-lab-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-    @media (max-width: 960px) {
-      .dual-lab-grid {
-        grid-template-columns: 1fr;
-      }
-    }
     @media (max-width: 640px) {
       .step-btn-row,
       .sub-filter-row {
         grid-template-columns: repeat(2, 1fr);
+      }
+      .single-lab-block {
+        padding: 14px;
       }
     }
   </style>
@@ -288,7 +319,7 @@
     <div class="heart-header" style="margin-bottom:14px;">
       <div>
         <h1 id="dig-title" class="heart-title">Human Digestive System — Guided NCERT Chapter</h1>
-        <p id="dig-subtitle" class="heart-subtitle">Textbook-accurate Alimentary Canal animation (NCERT Fig. 5.6), live Nutrient Tracker, Enzymes, Villi Absorption, Bile Emulsification &amp; NCERT Q&amp;A</p>
+        <p id="dig-subtitle" class="heart-subtitle">Sequential single-meal journey (NCERT Fig. 5.6), live pH spectrum, Enzyme fixation lab, Villi capillary mesh absorption &amp; Bile emulsification</p>
       </div>
     </div>
 
@@ -314,14 +345,14 @@
     </section>
 
     <!-- ================================================================== -->
-    <!-- SECTION 2: TEXTBOOK ALIMENTARY CANAL LIVE 60-FPS LAB               -->
+    <!-- SECTION 2: TEXTBOOK ALIMENTARY CANAL — SINGLE MEAL JOURNEY         -->
     <!-- ================================================================== -->
     <section id="sec-canal" class="ncert-section" aria-label="Human Alimentary Canal Live Lab">
       <div class="heart-header">
         <div>
           <span id="canal-eyebrow" class="accent-pill">STEP 2 • HUMAN ALIMENTARY CANAL (NCERT FIG. 5.6)</span>
-          <h2 id="canal-heading" class="heart-title" style="margin-top:8px;">Mouth to Anus — Live Peristalsis, Glands &amp; Nutrient Journey</h2>
-          <p id="canal-subtitle" class="heart-subtitle">Tap any organ pin, switch to 0.5× Slow for classroom teaching, or track Carbohydrates, Proteins, and Fats individually</p>
+          <h2 id="canal-heading" class="heart-title" style="margin-top:8px;">One Meal's Complete Journey — Peristalsis, Enzymes, Breakdown &amp; Egestion</h2>
+          <p id="canal-subtitle" class="heart-subtitle">Watch one meal travel step by step from Mouth → Peristalsis → Stomach Enzymes → Small Intestine Breakdown → Large Intestine Stool Formation</p>
         </div>
 
         <div class="heart-toggles">
@@ -338,7 +369,7 @@
       </div>
 
       <div class="heart-grid">
-        <!-- LEFT: 60-FPS Textbook Alimentary Canal + Nutrient Tracker + Telemetry -->
+        <!-- LEFT: 60-FPS Textbook Alimentary Canal + Nutrient Tracker + Live pH Spectrum -->
         <div class="heart-left">
           <div id="canal-canvas-box" class="heart-stage glass-panel" style="min-height:460px;">
             <button id="btn-canal-fs" class="stage-fs-btn" type="button" aria-label="Toggle Smartboard Fullscreen">
@@ -349,10 +380,10 @@
             <div id="canal-pins-layer" class="pins-layer"></div>
           </div>
 
-          <!-- Interactive Macro-Nutrient Tracker -->
+          <!-- Interactive Macro-Nutrient Focus -->
           <div class="glass-panel control-card" style="margin-top:12px;">
             <div class="control-head">
-              <span id="lbl-nut-filter-title" class="control-title">Track Macro-Nutrients Along the Alimentary Canal</span>
+              <span id="lbl-nut-filter-title" class="control-title">Focus Macro-Nutrient Along the Journey</span>
               <span id="nut-filter-pill" class="accent-pill">Tracking: All Nutrients</span>
             </div>
             <div class="sub-filter-row">
@@ -375,7 +406,23 @@
             </div>
           </div>
 
-          <!-- Live Selected-Organ Telemetry -->
+          <!-- Live Color-Coded Interactive pH Spectrum -->
+          <div class="glass-panel ph-spectrum-card">
+            <div class="control-head">
+              <span id="lbl-ph-bar-title" class="control-title">Live Organ pH Spectrum</span>
+              <span id="ph-live-pill" class="accent-pill">Stomach • pH 1.8 (Acidic)</span>
+            </div>
+            <div class="ph-bar-track" aria-hidden="true">
+              <div id="ph-pointer" class="ph-pointer"></div>
+            </div>
+            <div class="ph-scale-labels">
+              <span id="lbl-ph-acid">1 • Acidic</span>
+              <span id="lbl-ph-neut">7 • Neutral</span>
+              <span id="lbl-ph-alk">14 • Alkaline</span>
+            </div>
+          </div>
+
+          <!-- Selected-Organ Telemetry -->
           <div class="metrics-grid" style="margin-top:12px;">
             <div class="glass-panel metric-card">
               <span id="lbl-m-ph" class="metric-label">Local pH</span>
@@ -404,14 +451,14 @@
     </section>
 
     <!-- ================================================================== -->
-    <!-- SECTION 3: ENZYME CHEMISTRY & pH LAB + HERBIVORE VS CARNIVORE      -->
+    <!-- SECTION 3: ENZYME LOCK-AND-KEY FIXATION & pH LAB                   -->
     <!-- ================================================================== -->
     <section id="sec-enzymes" class="ncert-section" aria-label="Chemical Digestion and Enzymes Lab">
       <div class="heart-header">
         <div>
           <span id="enz-eyebrow" class="accent-pill">STEP 3 • CHEMICAL DIGESTION &amp; ENZYMES</span>
-          <h2 id="enz-heading" class="heart-title" style="margin-top:8px;">Bio-Catalysts in Action — Mouth, Stomach &amp; Small Intestine</h2>
-          <p id="enz-subtitle" class="heart-subtitle">Watch complex polymers break into absorbable monomers at each organ's exact pH</p>
+          <h2 id="enz-heading" class="heart-title" style="margin-top:8px;">Bio-Catalysts in Action — Binding, Reaction Pause &amp; Release</h2>
+          <p id="enz-subtitle" class="heart-subtitle">Watch each enzyme dock with its substrate, pause during chemical reaction, and release absorbable monomers</p>
         </div>
 
         <div class="heart-toggles">
@@ -421,12 +468,12 @@
 
       <div class="heart-grid">
         <div class="heart-left">
-          <div id="enz-canvas-box" class="flip-stage glass-panel" style="min-height:310px;">
+          <div id="enz-canvas-box" class="flip-stage glass-panel" style="min-height:320px;">
             <button id="btn-enz-fs" class="stage-fs-btn" type="button" aria-label="Toggle Smartboard Fullscreen">
               <span aria-hidden="true">⛶</span>
               <span data-fs-label>Smartboard</span>
             </button>
-            <canvas id="enz-canvas" class="heart-canvas" aria-label="Live 60-FPS Digestive Enzyme Molecular Breakdown Simulation"></canvas>
+            <canvas id="enz-canvas" class="heart-canvas" aria-label="Live 60-FPS Digestive Enzyme Lock-and-Key Fixation Simulation"></canvas>
           </div>
 
           <div class="glass-panel control-card" style="margin-top:12px;">
@@ -451,52 +498,60 @@
     </section>
 
     <!-- ================================================================== -->
-    <!-- SECTION 4: VILLI ABSORPTION, BILE EMULSIFICATION & DENTAL CARIES   -->
+    <!-- SECTION 4: SINGLE-BLOCK VILLI LAB + SINGLE-BLOCK BILE & LIPASE LAB -->
     <!-- ================================================================== -->
     <section id="sec-villi" class="ncert-section" aria-label="Villi Absorption, Bile Emulsification and Dental Caries">
       <div class="heart-header">
         <div>
           <span id="villi-eyebrow" class="arterial-pill">STEP 4 • MICROSCOPIC ABSORPTION &amp; BILE ACTION</span>
-          <h2 id="villi-heading" class="heart-title" style="margin-top:8px;">Intestinal Villi, Bile Fat Emulsification &amp; NCERT Dental Caries</h2>
-          <p id="villi-subtitle" class="heart-subtitle">Both live labs side by side — see nutrients cross into Blood Capillaries &amp; Lacteal, and watch Bile salts break large fat globules for Lipase</p>
+          <h2 id="villi-heading" class="heart-title" style="margin-top:8px;">Intestinal Villi Capillary Mesh &amp; Bile Fat Emulsification</h2>
+          <p id="villi-subtitle" class="heart-subtitle">Dedicated full-width labs — inspect nutrients entering the Villi blood capillary network, followed by Bile Emulsification &amp; NCERT Dental Caries</p>
         </div>
       </div>
 
-      <div class="dual-lab-grid">
-        <!-- LEFT: Villi Absorption Live Lab -->
-        <div class="heart-left">
-          <div class="control-head" style="margin-bottom:8px;">
-            <span id="lbl-villi-box-title" class="accent-pill">LAB A • INTESTINAL VILLI ABSORPTION</span>
+      <div class="single-lab-stack">
+        <!-- BLOCK A: FULL-WIDTH INTESTINAL VILLI ABSORPTION LAB -->
+        <div class="glass-panel single-lab-block">
+          <div class="control-head" style="margin-bottom:12px;">
+            <span id="lbl-villi-box-title" class="accent-pill">LAB A • INTESTINAL VILLI &amp; BLOOD CAPILLARY NETWORK</span>
             <button id="btn-villi-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
           </div>
-          <div id="villi-canvas-box" class="flip-stage glass-panel" style="min-height:330px;">
-            <button id="btn-villi-fs" class="stage-fs-btn" type="button" aria-label="Toggle Smartboard Fullscreen">
-              <span aria-hidden="true">⛶</span>
-              <span data-fs-label>Smartboard</span>
-            </button>
-            <canvas id="villi-canvas" class="heart-canvas" aria-label="Live 60-FPS Intestinal Villi Capillary and Lacteal Absorption Simulation"></canvas>
+          <div class="heart-grid">
+            <div class="heart-left">
+              <div id="villi-canvas-box" class="flip-stage glass-panel" style="min-height:360px;">
+                <button id="btn-villi-fs" class="stage-fs-btn" type="button" aria-label="Toggle Smartboard Fullscreen">
+                  <span aria-hidden="true">⛶</span>
+                  <span data-fs-label>Smartboard</span>
+                </button>
+                <canvas id="villi-canvas" class="heart-canvas" aria-label="Live 60-FPS Intestinal Villi Capillary Mesh and Lacteal Absorption Simulation"></canvas>
+              </div>
+            </div>
+            <div id="villi-detail-box" class="glass-panel detail-box" style="align-self:stretch;"></div>
           </div>
-          <div id="villi-detail-box" class="glass-panel detail-box" style="margin-top:12px;"></div>
         </div>
 
-        <!-- RIGHT: Bile Emulsification & Lipase Live Lab + Dental Caries -->
-        <div class="heart-left">
-          <div class="control-head" style="margin-bottom:8px;">
-            <span id="lbl-bile-box-title" class="arterial-pill">LAB B • BILE EMULSIFICATION &amp; LIPASE</span>
+        <!-- BLOCK B: FULL-WIDTH BILE EMULSIFICATION, LIPASE & DENTAL CARIES -->
+        <div class="glass-panel single-lab-block">
+          <div class="control-head" style="margin-bottom:12px;">
+            <span id="lbl-bile-box-title" class="arterial-pill">LAB B • BILE DUCT, FAT EMULSIFICATION &amp; LIPASE</span>
             <button id="btn-bile-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
           </div>
-          <div id="bile-canvas-box" class="flip-stage glass-panel" style="min-height:330px;">
-            <button id="btn-bile-fs" class="stage-fs-btn" type="button" aria-label="Toggle Smartboard Fullscreen">
-              <span aria-hidden="true">⛶</span>
-              <span data-fs-label>Smartboard</span>
-            </button>
-            <canvas id="bile-canvas" class="heart-canvas" aria-label="Live 60-FPS Bile Salt Fat Emulsification and Lipase Digestion Simulation"></canvas>
+          <div class="heart-grid">
+            <div class="heart-left">
+              <div id="bile-canvas-box" class="flip-stage glass-panel" style="min-height:340px;">
+                <button id="btn-bile-fs" class="stage-fs-btn" type="button" aria-label="Toggle Smartboard Fullscreen">
+                  <span aria-hidden="true">⛶</span>
+                  <span data-fs-label>Smartboard</span>
+                </button>
+                <canvas id="bile-canvas" class="heart-canvas" aria-label="Live 60-FPS Bile Salt Fat Emulsification and Lipase Digestion Simulation"></canvas>
+              </div>
+              <button id="btn-trigger-bile" class="primary-cta" type="button" style="margin-top:10px;">
+                <span aria-hidden="true">🧪</span>
+                <span id="lbl-trigger-bile">Release Fresh Bile Burst (Speed Up Emulsification)</span>
+              </button>
+            </div>
+            <div id="dental-caries-box" class="glass-panel detail-box" style="align-self:stretch;"></div>
           </div>
-          <button id="btn-trigger-bile" class="primary-cta" type="button" style="margin-top:10px;">
-            <span aria-hidden="true">🧪</span>
-            <span id="lbl-trigger-bile">Release Fresh Bile Burst (Speed Up Emulsification)</span>
-          </button>
-          <div id="dental-caries-box" class="glass-panel detail-box" style="margin-top:12px;"></div>
         </div>
       </div>
     </section>

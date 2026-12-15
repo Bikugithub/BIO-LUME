@@ -112,12 +112,16 @@
     [204, 198],
   ];
 
-  // Digestive Peristalsis Path
-  const DIGESTIVE_PATH = [
-    [180, 118], [180, 174], [181, 226], [196, 240],
-    [192, 258], [176, 262], [190, 280], [168, 292],
-    [190, 304], [166, 314], [154, 306], [154, 272],
-    [180, 268], [206, 272], [206, 314], [182, 324],
+  // Smooth Cubic Bézier Digestive Centerline (Strictly aligned to SVG Oesophagus -> Stomach -> Intestines -> Rectum)
+  const DIGESTIVE_SEGS = [
+    [[180, 114], [180, 150], [180, 186], [180, 218]], // Oesophagus
+    [[180, 218], [182, 232], [198, 234], [196, 248]], // Into J-Stomach
+    [[196, 248], [194, 258], [184, 260], [176, 266]], // Duodenum
+    [[176, 266], [166, 274], [194, 278], [180, 288]], // Small Intestine Coil 1
+    [[180, 288], [164, 296], [194, 300], [178, 308]], // Small Intestine Coil 2
+    [[178, 308], [160, 310], [156, 296], [156, 274]], // Ascending Colon
+    [[156, 274], [156, 264], [204, 264], [204, 274]], // Transverse Colon
+    [[204, 274], [204, 298], [202, 314], [182, 322]], // Descending Colon -> Rectum
   ];
 
   // Symmetrical Urinary Ureter Flow Paths (Aligned Kidneys y=264 -> Bladder)
@@ -133,6 +137,53 @@
     [190, 318],
     [186, 342],
   ];
+
+  function cubicPt(p0, p1, p2, p3, t) {
+    const mt = 1 - t;
+    return [
+      mt * mt * mt * p0[0] + 3 * mt * mt * t * p1[0] + 3 * mt * t * t * p2[0] + t * t * t * p3[0],
+      mt * mt * mt * p0[1] + 3 * mt * mt * t * p1[1] + 3 * mt * t * t * p2[1] + t * t * t * p3[1],
+    ];
+  }
+
+  function buildCubicLUT(segments, stepsPerSeg) {
+    const pts = [];
+    const n = stepsPerSeg || 20;
+    segments.forEach((seg, sIdx) => {
+      const start = sIdx === 0 ? 0 : 1;
+      for (let i = start; i <= n; i++) {
+        pts.push(cubicPt(seg[0], seg[1], seg[2], seg[3], i / n));
+      }
+    });
+    const dists = [0];
+    let total = 0;
+    for (let i = 1; i < pts.length; i++) {
+      total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+      dists.push(total);
+    }
+    return { pts, dists, total };
+  }
+
+  function sampleLUT(lut, t) {
+    const clamped = Math.max(0, Math.min(1, t));
+    const target = clamped * lut.total;
+    const d = lut.dists;
+    let lo = 0;
+    let hi = d.length - 1;
+    while (lo < hi - 1) {
+      const mid = (lo + hi) >> 1;
+      if (d[mid] <= target) lo = mid;
+      else hi = mid;
+    }
+    const span = d[hi] - d[lo] || 1;
+    const frac = (target - d[lo]) / span;
+    return [
+      lut.pts[lo][0] + (lut.pts[hi][0] - lut.pts[lo][0]) * frac,
+      lut.pts[lo][1] + (lut.pts[hi][1] - lut.pts[lo][1]) * frac,
+    ];
+  }
+
+  const DIGESTIVE_LUT = buildCubicLUT(DIGESTIVE_SEGS, 18);
 
   function samplePolyline(points, t) {
     const clamped = Math.max(0, Math.min(0.9999, t));
@@ -214,7 +265,6 @@
     const d = BL.dict();
     const isFemale = st.sex === "female";
 
-    // Male / Female toggle buttons & silhouette
     const btnMale = document.getElementById("btn-male");
     const btnFemale = document.getElementById("btn-female");
     if (btnMale) {
@@ -241,7 +291,6 @@
     if (stop2) stop2.setAttribute("stop-color", isFemale ? "#a84e7c" : "#2b7eb3");
     if (pelvis) pelvis.setAttribute("d", isFemale ? FEMALE_PELVIS : MALE_PELVIS);
 
-    // Swap Male/Female anatomical groups (Arms, Endocrine Gonads, Reproductive)
     const togglePair = (maleId, femaleId) => {
       const m = document.getElementById(maleId);
       const f = document.getElementById(femaleId);
@@ -253,7 +302,6 @@
     togglePair("endo-gonads-male", "endo-gonads-female");
     togglePair("repro-male", "repro-female");
 
-    // FOCUS ISOLATION MODE: Active System = 100%, All Others Faded
     const xrayFactor = Math.max(0.25, st.xray / 100);
     const muscleLayer = document.getElementById("layer-muscular");
     const skeletonLayer = document.getElementById("layer-skeletal");
@@ -315,7 +363,6 @@
       heartRing.classList.toggle("hidden", !isCirc);
     }
 
-    // X-Ray Labels
     const layerIdx = Math.min(3, Math.floor((st.xray / 101) * 4));
     const xrayBadge = document.getElementById("xray-badge");
     if (xrayBadge) xrayBadge.textContent = `${d.stage.layers[layerIdx]} • ${st.xray}%`;
@@ -333,7 +380,6 @@
       });
     }
 
-    // Active System Info Card
     const sysData = d.systems[st.system] || d.systems.circulatory;
     const titleEl = document.getElementById("active-sys-title");
     const descEl = document.getElementById("active-sys-desc");
@@ -570,6 +616,8 @@
           const [rx, ry] = samplePolyline(RESP_AIRWAY_R, t);
           ctx.beginPath();
           ctx.arc(lx, ly, 2.3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
           ctx.arc(rx, ry, 2.3, 0, Math.PI * 2);
           ctx.fill();
         }
@@ -647,25 +695,44 @@
         });
         ctx.shadowBlur = 0;
       } else if (st.system === "digestive") {
-        const liverPulse = (Math.sin(elapsed * 2.2) + 1) / 2;
-        const lg = ctx.createRadialGradient(164, 232, 3, 164, 232, 22 + liverPulse * 5);
-        lg.addColorStop(0, "rgba(234,88,12,0.52)");
-        lg.addColorStop(1, "rgba(234,88,12,0)");
-        ctx.globalAlpha = 0.92;
-        ctx.fillStyle = lg;
+        // Clean, strictly inline peristaltic food-bolus flow inside the SVG digestive tract!
+        ctx.strokeStyle = isLight ? "rgba(217,119,6,0.34)" : "rgba(251,146,60,0.38)";
+        ctx.lineWidth = 2.6;
+        ctx.globalAlpha = 0.85 * vis;
         ctx.beginPath();
-        ctx.arc(164, 232, 26, 0, Math.PI * 2);
+        ctx.moveTo(DIGESTIVE_SEGS[0][0][0], DIGESTIVE_SEGS[0][0][1]);
+        DIGESTIVE_SEGS.forEach((s) => {
+          ctx.bezierCurveTo(s[1][0], s[1][1], s[2][0], s[2][1], s[3][0], s[3][1]);
+        });
+        ctx.stroke();
+
+        // Subtle warm stomach churning highlight strictly inside stomach curve
+        const sPulse = (Math.sin(elapsed * 2.6) + 1) / 2;
+        const sg = ctx.createRadialGradient(191, 245, 2, 191, 245, 11 + sPulse * 3);
+        sg.addColorStop(0, "rgba(251,146,60,0.45)");
+        sg.addColorStop(1, "rgba(251,146,60,0)");
+        ctx.globalAlpha = 0.9;
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.arc(191, 245, 14, 0, Math.PI * 2);
         ctx.fill();
 
-        for (let i = 0; i < 5; i++) {
-          const t = (elapsed * 0.18 + i * 0.2) % 1;
-          const [dx, dy] = samplePolyline(DIGESTIVE_PATH, t);
-          const dg = ctx.createRadialGradient(dx, dy, 1, dx, dy, 9);
-          dg.addColorStop(0, "rgba(253,186,116,0.95)");
+        // 2 clean, well-spaced food boluses moving smoothly along the exact cubic centerline
+        for (let i = 0; i < 2; i++) {
+          const t = (elapsed * 0.14 + i * 0.5) % 1;
+          const [dx, dy] = sampleLUT(DIGESTIVE_LUT, t);
+          const dg = ctx.createRadialGradient(dx, dy, 1, dx, dy, 6.5);
+          dg.addColorStop(0, "rgba(254,215,170,0.95)");
           dg.addColorStop(1, "rgba(249,115,22,0)");
+          ctx.globalAlpha = 0.95;
           ctx.fillStyle = dg;
           ctx.beginPath();
-          ctx.arc(dx, dy, 9, 0, Math.PI * 2);
+          ctx.arc(dx, dy, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#fed7aa";
+          ctx.beginPath();
+          ctx.arc(dx, dy, 2.7, 0, Math.PI * 2);
           ctx.fill();
         }
       } else if (st.system === "urinary") {
@@ -692,6 +759,8 @@
           const [rx, ry] = samplePolyline(URETER_RIGHT, t);
           ctx.beginPath();
           ctx.arc(lx, ly, 2.3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
           ctx.arc(rx, ry, 2.3, 0, Math.PI * 2);
           ctx.fill();
         }
@@ -853,7 +922,6 @@
       });
     }
 
-    // Clicking any organ selects it — and clicking a LIVE organ opens its dedicated page
     document.querySelectorAll("[data-organ]").forEach((el) => {
       const organId = el.getAttribute("data-organ");
       const activate = () => {

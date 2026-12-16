@@ -3,327 +3,1383 @@
   if (!BL) return;
 
   // =========================================================
-  // PART 1: HEART CROSS-SECTION ENGINE
+  // COMPLETE TRILINGUAL NCERT CIRCULATORY SYSTEM DICTIONARY
+  // (Class 9–10 Academic Standard • English, Hindi & Bengali)
   // =========================================================
-  const VENOUS_FLOW_PATHS = [
-    [
-      [118, 38], [120, 96], [136, 176], [148, 224], [156, 294],
-      [182, 270], [190, 206], [188, 134], [126, 118],
-    ],
-    [
-      [114, 344], [120, 274], [132, 198], [148, 246], [166, 304],
-      [186, 256], [192, 192], [194, 134], [252, 118],
-    ],
-  ];
+  const CIR_DICT = {
+    en: {
+      chapterBadge: "Chapter 05 • NCERT Complete",
+      title: "Human Circulatory System — Guided NCERT Chapter",
+      subtitle:
+        "Class 9–10 NCERT Human Heart (Fig. 5.10), Double Circulation (Fig. 5.11), Blood Vessels, Blood Pressure, Platelets, Lymph & Exam Preparation",
+      jump: {
+        guide: "1. Core Concepts",
+        heart: "2. Human Heart",
+        double: "3. Double Circulation",
+        vessels: "4. Vessels & Pressure",
+        vault: "5. Table, Q&A & Assessment",
+      },
+      toggles: {
+        pause: "Pause",
+        play: "Resume",
+        slowOn: "1× Normal",
+        slowOff: "0.5× Slow",
+        fsEnter: "Smartboard",
+        fsExit: "Exit Full",
+      },
+      canvas: {
+        heartTitle: "HUMAN HEART (4 CHAMBERS) • NCERT FIG. 5.10",
+        heartLabels: {
+          venaCava: "Vena Cava",
+          aorta: "Aorta",
+          pulmArt: "Pulmonary Artery",
+          pulmVein: "Pulmonary Vein",
+          ra: "Right Atrium",
+          rv: "Right Ventricle",
+          la: "Left Atrium",
+          lv: "Left Ventricle",
+          septum: "Septum",
+          valve: "Valves",
+          systole: "Ventricular Systole (Pumping)",
+          diastole: "Atrial Filling (Relaxation)",
+        },
+        heartHud: "Blue = Oxygen-Poor Blood (Right Side) • Red = Oxygen-Rich Blood (Left Side)",
 
-  const ARTERIAL_FLOW_PATHS = [
-    [
-      [354, 166], [314, 178], [284, 190], [276, 232], [264, 300],
-      [234, 278], [224, 200], [220, 108], [212, 64], [170, 62], [158, 100],
-    ],
-    [
-      [354, 204], [314, 200], [280, 204], [272, 248], [256, 314],
-      [230, 266], [224, 184], [218, 96], [196, 62], [168, 72], [162, 114],
-    ],
-  ];
+        doubleTitle: "DOUBLE CIRCULATION • NCERT FIG. 5.11",
+        doubleLabels: {
+          lungs: "LUNGS (Capillaries)",
+          heartBox: "HEART",
+          body: "BODY ORGANS (Capillaries)",
+          pulmArt: "Pulmonary Artery (O₂-Poor)",
+          pulmVein: "Pulmonary Vein (O₂-Rich)",
+          aorta: "Aorta (O₂-Rich)",
+          venaCava: "Vena Cava (O₂-Poor)",
+          pulmTag: "Pulmonary Circuit",
+          sysTag: "Systemic Circuit",
+        },
+        doubleHud: "Blood passes through the heart TWICE in one complete cycle (Pulmonary + Systemic)",
 
-  const ELECTRICAL_PATHS = [
-    [[108, 154], [136, 162], [168, 188], [196, 214]],
-    [[196, 214], [206, 258], [206, 318], [172, 336], [134, 302], [126, 252]],
-    [[196, 214], [208, 260], [212, 326], [258, 344], [294, 304], [300, 248]],
-  ];
+        arteryTitle: "ARTERY • THICK ELASTIC WALL (HIGH PRESSURE)",
+        arteryLabels: {
+          thickWall: "Thick Muscular Elastic Wall",
+          narrowLumen: "Narrow Lumen",
+          highPress: "High-Pressure Flow",
+        },
+        arteryHud: "Carries blood AWAY from the heart at high pressure • No valves needed",
 
-  const HOTSPOTS = [
-    { id: "venaCava", x: 28.1, y: 17.0, tone: "venous" },
-    { id: "aorta", x: 50.5, y: 14.5, tone: "arterial" },
-    { id: "pulmonaryArtery", x: 44.3, y: 30.2, tone: "venous" },
-    { id: "saNode", x: 25.5, y: 35.0, tone: "electric" },
-    { id: "rightAtrium", x: 32.4, y: 42.5, tone: "venous" },
-    { id: "leftAtrium", x: 67.8, y: 42.5, tone: "arterial" },
-    { id: "rightVentricle", x: 37.6, y: 67.0, tone: "venous" },
-    { id: "leftVentricle", x: 63.0, y: 66.5, tone: "arterial" },
-  ];
+        veinTitle: "VEIN • THIN WALL WITH ONE-WAY VALVES",
+        veinLabels: {
+          thinWall: "Thinner Wall",
+          wideLumen: "Wide Lumen",
+          valve: "One-Way Valve",
+          noBackflow: "Prevents Backflow",
+        },
+        veinHud: "Carries blood TOWARDS the heart at low pressure • Valves ensure one-way flow",
+
+        capTitle: "CAPILLARY • 1-CELL THIN EXCHANGE WALL",
+        capLabels: {
+          thinWall: "1-Cell Thin Wall",
+          o2Out: "O₂ & Glucose → Cells",
+          co2In: "CO₂ & Waste → Blood",
+          cells: "Surrounding Body Cells",
+        },
+        capHud: "Smallest blood vessels where material exchange happens between blood and cells",
+      },
+      guide: {
+        eyebrow: "PART 1 • CORE CONCEPTS",
+        heading: "Transportation in Human Beings — Blood, Heart & Lymph",
+        intro:
+          "Blood is a fluid connective tissue that transports food, oxygen, carbon dioxide, and nitrogenous wastes throughout the body. It is pumped continuously by the muscular heart through a closed network of blood vessels.",
+        cards: [
+          {
+            tag: "CONCEPT 1 • BLOOD PLASMA & CELLS",
+            title: "Fluid Medium & Oxygen Carriers",
+            body: "Blood consists of a fluid medium called Plasma (transports dissolved food, CO₂, and nitrogenous wastes) in which cells are suspended. Red Blood Cells (RBCs) carry oxygen using Hemoglobin.",
+          },
+          {
+            tag: "CONCEPT 2 • THE MUSCULAR PUMP",
+            title: "The Four-Chambered Heart",
+            body: "The heart is a muscular organ about the size of a clenched fist. Its four chambers prevent oxygen-rich blood from mixing with carbon-dioxide-rich blood.",
+          },
+          {
+            tag: "CONCEPT 3 • BLOOD VESSELS",
+            title: "Arteries, Veins & Capillaries",
+            body: "Arteries carry blood away from the heart under high pressure, Veins return blood to the heart with valves, and 1-cell-thin Capillaries exchange materials with body cells.",
+          },
+          {
+            tag: "CONCEPT 4 • LYMPH (TISSUE FLUID)",
+            title: "The Second Transport Fluid",
+            body: "Some plasma, proteins, and blood cells escape through capillary pores into intercellular spaces to form colourless Lymph. It carries digested fats from the intestine and drains excess fluid back into blood.",
+          },
+        ],
+      },
+      heartSec: {
+        eyebrow: "PART 2 • NCERT FIG. 5.10",
+        heading: "The Human Heart — Four Chambers, Septum & Valves",
+        subtitle:
+          "Observe how oxygen-poor (blue) and oxygen-rich (red) blood flow separately through the four chambers with every heartbeat",
+        bpmTitle: "Heart Rate (Beats Per Minute)",
+        presets: {
+          sleep: "Sleep (56)",
+          rest: "Rest (72)",
+          walk: "Brisk Walk (110)",
+          run: "Running (136)",
+        },
+        bpmStates: {
+          low: "Deep Rest",
+          normal: "Normal Rest",
+          elevated: "Active",
+          high: "Vigorous",
+        },
+        readerHeading: "NCERT Step-by-Step Pathway Through the Heart",
+        card1: {
+          tag: "KEY FEATURE 1 • SEPTUM",
+          title: "Complete Separation of Oxygenated & Deoxygenated Blood",
+          summary:
+            "A thick muscular dividing wall called the Septum separates the right and left sides of the heart. This ensures oxygen-rich blood from the lungs never mixes with oxygen-poor blood from the body.",
+          fact: "High oxygen delivery helps humans and birds maintain a constant body temperature.",
+        },
+        card2: {
+          tag: "KEY FEATURE 2 • THICK VENTRICLES & VALVES",
+          title: "Why Ventricles Have Thicker Walls Than Atria",
+          summary:
+            "Atria only push blood into the ventricles directly below them, so their walls are thinner. Ventricles must pump blood to the lungs and the entire body, so they have thick muscular walls. Valves prevent blood from flowing backward.",
+          fact: "The Left Ventricle has the thickest muscular wall because it pumps blood to the whole body via the Aorta.",
+        },
+        notes: [
+          {
+            title: "1. Oxygen-Rich Blood Path (Left Side)",
+            html: `<p>Oxygen-rich blood from the lungs enters the thin-walled <strong>Left Atrium</strong> via the <strong>Pulmonary Vein</strong>. When the left atrium contracts, blood moves into the <strong>Left Ventricle</strong>, which then contracts forcefully to pump it through the <strong>Aorta</strong> to the entire body.</p>`,
+          },
+          {
+            title: "2. Oxygen-Poor Blood Path (Right Side)",
+            html: `<p>Deoxygenated blood from the body enters the <strong>Right Atrium</strong> via the <strong>Vena Cava</strong>. As the right atrium contracts, blood flows into the <strong>Right Ventricle</strong>, which pumps it through the <strong>Pulmonary Artery</strong> to the lungs for oxygenation.</p>`,
+          },
+          {
+            title: "3. Role of Heart Valves",
+            html: `<p>One-way <strong>Valves</strong> between atria and ventricles (and at the exits of ventricles) ensure that blood flows in only one direction and never flows backward when chambers contract.</p>`,
+          },
+        ],
+      },
+      doubleSec: {
+        eyebrow: "PART 3 • NCERT FIG. 5.11",
+        heading: "Double Circulation — Pulmonary & Systemic Pathways",
+        subtitle:
+          "Trace how blood passes through the heart twice during one complete cycle — keeping oxygenated and deoxygenated blood completely separated",
+        circuitTitle: "Focus Circulation Pathway",
+        circuits: {
+          both: "Both Circuits",
+          pulmonary: "Pulmonary (Lungs)",
+          systemic: "Systemic (Body)",
+        },
+        pills: {
+          both: "Complete Double Circulation",
+          pulmonary: "Pulmonary: Right Ventricle → Lungs → Left Atrium",
+          systemic: "Systemic: Left Ventricle → Body → Right Atrium",
+        },
+        card1: {
+          tag: "WHY DOUBLE CIRCULATION MATTERS",
+          title: "High Energy Needs of Warm-Blooded Animals",
+          summary:
+            "In humans and birds, blood passes through the heart twice during each full cycle: once to the lungs (Pulmonary Circulation) and once to the rest of the body (Systemic Circulation). This provides a highly efficient oxygen supply needed to constantly generate energy and maintain body temperature.",
+          fact: "Double Circulation = Pulmonary Circulation + Systemic Circulation.",
+        },
+        card2: {
+          tag: "NCERT EVOLUTION • HEART CHAMBERS",
+          title: "Heart Chambers Across Vertebrates",
+          summary:
+            "• Fishes (2-chambered): Blood goes to gills for oxygenation and directly to the body (Single Circulation).\n• Amphibians & most Reptiles (3-chambered): Tolerate some mixing of oxygenated and deoxygenated blood because their body temperature depends on the environment.\n• Birds & Mammals (4-chambered): Complete separation for high energy needs.",
+          fact: "In fishes, blood passes through the heart only ONCE during each cycle.",
+        },
+      },
+      vesselsSec: {
+        eyebrow: "PART 4 • BLOOD VESSELS, PRESSURE & CLOTTING",
+        heading: "Arteries, Veins & Capillaries — Structure, Blood Pressure & Platelets",
+        subtitle:
+          "Compare thick elastic arteries, valve-guarded veins, and 1-cell-thin exchange capillaries alongside NCERT Blood Pressure & Lymph",
+        selTitle: "Select Blood Vessel Type",
+        items: {
+          artery: { btn: "Artery", pill: "Artery • High Pressure" },
+          vein: { btn: "Vein (Valves)", pill: "Vein • Low Pressure + Valves" },
+          capillary: { btn: "Capillary", pill: "Capillary • Material Exchange" },
+        },
+        card1: {
+          tag: "NCERT BOX • BLOOD PRESSURE",
+          title: "Systolic (120 mmHg) & Diastolic (80 mmHg)",
+          summary:
+            "The force that blood exerts against the wall of a vessel is called Blood Pressure. It is much greater in arteries than in veins. Pressure during ventricular contraction is Systolic Pressure (~120 mmHg), and during ventricular relaxation is Diastolic Pressure (~80 mmHg).",
+          fact: "Blood pressure is measured using an instrument called a Sphygmomanometer. High blood pressure (Hypertension) is caused by constriction of arterioles.",
+        },
+        card2: {
+          tag: "MAINTENANCE • PLATELETS & LYMPH",
+          title: "Blood Clotting by Platelets & Role of Lymph",
+          summary:
+            "If a vessel is injured, leakage would cause a loss of pumping pressure. To prevent this, blood contains Platelet cells that circulate and clot the blood at the site of injury. Meanwhile, Lymph drains excess tissue fluid and transports absorbed fats from the intestine.",
+          fact: "Platelets plug leaks automatically to maintain circulatory pressure.",
+        },
+      },
+      vaultSec: {
+        eyebrow: "PART 5 • REVISION & ASSESSMENT",
+        heading: "Comparative Overview, Official NCERT Q&A & Chapter Assessment",
+        subtitle:
+          "Clear tabular comparison of Arteries, Veins, and Capillaries, official textbook questions, and an 8-question chapter evaluation",
+        compHeading: "Comparative Overview of Arteries, Veins, and Capillaries",
+        compHeaders: ["Feature", "Arteries", "Veins", "Capillaries"],
+        compRows: [
+          ["Direction of Flow", "Away from the heart to body organs", "From body organs back to the heart", "Connect arteries to veins inside tissues"],
+          ["Wall Thickness", "Thick, muscular, and elastic", "Thinner, less muscular walls", "Extremely thin (only 1-cell thick)"],
+          ["Blood Pressure", "High pressure (pulsatile)", "Low pressure (steady)", "Very low pressure for slow exchange"],
+          ["Valves", "Absent (except at heart exit)", "Present to prevent backflow", "Absent"],
+          ["Type of Blood", "Oxygen-rich (except Pulmonary Artery)", "Oxygen-poor (except Pulmonary Vein)", "Exchange of O₂, CO₂, nutrients & wastes"],
+        ],
+        qaHeading: "Official NCERT Questions (Tap to Reveal Answer)",
+        qas: [
+          {
+            q: "1. What are the components of the transport system in human beings? What are the functions of these components? (NCERT In-Text)",
+            a: "The main components are: (1) Heart: muscular pump that pushes blood throughout the body. (2) Blood: fluid connective tissue (plasma transports food, CO₂, wastes; RBCs transport O₂; platelets clot blood at injuries). (3) Blood Vessels (Arteries, Veins, Capillaries): closed tubes carrying blood. (4) Lymph: carries digested fats and drains excess tissue fluid.",
+          },
+          {
+            q: "2. Why is it necessary to separate oxygenated and deoxygenated blood in mammals and birds? (NCERT In-Text)",
+            a: "Mammals and birds are warm-blooded animals with very high energy needs because they constantly use energy to maintain a steady body temperature. Complete separation of oxygenated and deoxygenated blood ensures a highly efficient supply of oxygen to body cells.",
+          },
+          {
+            q: "3. Describe Double Circulation in human beings. Why is it necessary? (NCERT Exercise)",
+            a: "In humans, blood passes through the heart twice during one complete cycle: (1) Pulmonary Circulation (Right Ventricle → Lungs → Left Atrium) for oxygenation, and (2) Systemic Circulation (Left Ventricle → Body → Right Atrium) to deliver oxygen. It is necessary to prevent mixing of oxygenated and deoxygenated blood and meet high energy demands.",
+          },
+          {
+            q: "4. What is the role of Platelets in blood? (NCERT Concept)",
+            a: "Platelets are tiny blood cells that help clot blood at the site of an injury or wound. This plugs the leak, stops blood loss, and prevents a dangerous drop in circulatory pumping pressure.",
+          },
+          {
+            q: "5. Why do ventricles have thicker muscular walls than atria? (NCERT Concept)",
+            a: "Atria only need to push blood into the ventricles located just below them. Ventricles have to pump blood under high pressure to distant organs—the lungs and the entire body—so they require much thicker muscular walls.",
+          },
+        ],
+        quiz: {
+          title: "NCERT Chapter Assessment (8 Questions)",
+          correctMsg: "Correct! Well understood.",
+          wrongMsg: "Not quite — review the explanation below.",
+          nextBtn: "Next Question",
+          restartBtn: "Restart Assessment",
+          scoreLabel: "Score",
+          questions: [
+            {
+              q: "Which blood vessel carries oxygen-rich blood from the lungs into the Left Atrium of the heart?",
+              options: ["Pulmonary Artery", "Pulmonary Vein", "Vena Cava", "Aorta"],
+              answer: 1,
+              explain: "The Pulmonary Vein is the only vein that carries oxygenated blood from the lungs to the Left Atrium.",
+            },
+            {
+              q: "Which chamber of the human heart has the thickest muscular wall?",
+              options: ["Right Atrium", "Left Atrium", "Right Ventricle", "Left Ventricle"],
+              answer: 3,
+              explain: "The Left Ventricle pumps oxygenated blood under high pressure to the entire body via the Aorta.",
+            },
+            {
+              q: "What is the normal Systolic and Diastolic blood pressure of a healthy human adult?",
+              options: ["80 / 120 mmHg", "120 / 80 mmHg", "160 / 100 mmHg", "60 / 40 mmHg"],
+              answer: 1,
+              explain: "Normal systolic pressure (contraction) is ~120 mmHg and diastolic pressure (relaxation) is ~80 mmHg.",
+            },
+            {
+              q: "Which instrument is used to measure human blood pressure?",
+              options: ["Thermometer", "Barometer", "Sphygmomanometer", "Stethoscope"],
+              answer: 2,
+              explain: "Blood pressure is measured with a Sphygmomanometer.",
+            },
+            {
+              q: "Why do Veins possess internal valves while Arteries do not?",
+              options: [
+                "Veins carry blood at very high pressure",
+                "Veins carry blood at low pressure and valves prevent backflow",
+                "Arteries carry deoxygenated blood",
+                "Valves help veins absorb oxygen",
+              ],
+              answer: 1,
+              explain: "Blood in veins is no longer under high pressure, so valves ensure one-way flow back to the heart.",
+            },
+            {
+              q: "How many heart chambers do Fishes have, and how many times does blood pass through their heart in one cycle?",
+              options: ["4 chambers, twice", "3 chambers, twice", "2 chambers, once", "2 chambers, twice"],
+              answer: 2,
+              explain: "Fishes have a 2-chambered heart and blood passes through it only once per cycle (Single Circulation).",
+            },
+            {
+              q: "Which blood cells are responsible for clotting blood at the site of an injury?",
+              options: ["Red Blood Cells", "White Blood Cells", "Platelets", "Plasma proteins only"],
+              answer: 2,
+              explain: "Platelets circulate in the blood and clot it at injury sites to stop bleeding and maintain pressure.",
+            },
+            {
+              q: "What is the main function of Lymph (tissue fluid) in human beings?",
+              options: [
+                "Pumping blood to the lungs",
+                "Carrying digested fats from the intestine and draining excess fluid back to blood",
+                "Producing red blood cells",
+                "Digesting proteins in the stomach",
+              ],
+              answer: 1,
+              explain: "Lymph carries digested and absorbed fat from the intestine and drains excess fluid from extracellular space back into the blood.",
+            },
+          ],
+        },
+      },
+    },
+
+    hi: {
+      chapterBadge: "अध्याय 05 • संपूर्ण NCERT",
+      title: "मानव परिसंचरण तंत्र — संपूर्ण NCERT अध्याय",
+      subtitle:
+        "कक्षा 9–10 NCERT मानव हृदय (चित्र 5.10), दोहरा परिसंचरण (चित्र 5.11), रक्त वाहिकाएँ, रक्तदाब, प्लेटलेट्स, लसीका एवं परीक्षा तैयारी",
+      jump: {
+        guide: "1. मूल अवधारणाएँ",
+        heart: "2. मानव हृदय",
+        double: "3. दोहरा परिसंचरण",
+        vessels: "4. वाहिकाएँ व रक्तदाब",
+        vault: "5. सारणी, प्रश्न व मूल्यांकन",
+      },
+      toggles: {
+        pause: "रोकें",
+        play: "चलाएँ",
+        slowOn: "1× सामान्य",
+        slowOff: "0.5× धीमा",
+        fsEnter: "स्मार्टबोर्ड",
+        fsExit: "बाहर निकलें",
+      },
+      canvas: {
+        heartTitle: "मानव हृदय (4 कोष्ठक) • NCERT चित्र 5.10",
+        heartLabels: {
+          venaCava: "महाशिरा",
+          aorta: "महाधमनी",
+          pulmArt: "फुफ्फुस धमनी",
+          pulmVein: "फुफ्फुस शिरा",
+          ra: "दायाँ आलिंद",
+          rv: "दायाँ निलय",
+          la: "बायाँ आलिंद",
+          lv: "बायाँ निलय",
+          septum: "विभाजिका (Septum)",
+          valve: "वाल्व (कপাट)",
+          systole: "निलय संकुचन (पंपिंग)",
+          diastole: "आलिंद भराव (शिथिलन)",
+        },
+        heartHud: "नीला = विऑक्सीजनित रक्त (दायाँ भाग) • लाल = ऑक्सीजनित रक्त (बायाँ भाग)",
+
+        doubleTitle: "दोहरा परिसंचरण • NCERT चित्र 5.11",
+        doubleLabels: {
+          lungs: "फेफड़े (केशिकाएँ)",
+          heartBox: "हृदय",
+          body: "शरीर के अंग (केशिकाएँ)",
+          pulmArt: "फुफ्फुस धमनी (विऑक्सीजनित)",
+          pulmVein: "फुफ्फुस शिरा (ऑक्सीजनित)",
+          aorta: "महाधमनी (ऑक्सीजनित)",
+          venaCava: "महाशिरा (विऑक्सीजनित)",
+          pulmTag: "फुफ्फुसीय परिपथ",
+          sysTag: "दैहिक परिपथ",
+        },
+        doubleHud: "एक पूर्ण चक्र में रक्त हृदय से दो बार गुजरता है (फुफ्फुसीय + दैहिक)",
+
+        arteryTitle: "धमनी • मोटी लचीली भित्ति (उच्च दाब)",
+        arteryLabels: {
+          thickWall: "मोटी पेशीय लचीली भित्ति",
+          narrowLumen: "सँकरी गुहा",
+          highPress: "उच्च दाब प्रवाह",
+        },
+        arteryHud: "हृदय से अंगों की ओर उच्च दाब पर रक्त ले जाती है • वाल्व नहीं होते",
+
+        veinTitle: "शिरा • पतली भित्ति व एकदिशीय वाल्व",
+        veinLabels: {
+          thinWall: "पतली भित्ति",
+          wideLumen: "चौड़ी गुहा",
+          valve: "एकदिशीय वाल्व",
+          noBackflow: "उल्टा प्रवाह रोकता है",
+        },
+        veinHud: "अंगों से हृदय की ओर कम दाब पर रक्त लाती है • वाल्व एकदिशीय प्रवाह सुनिश्चित करते हैं",
+
+        capTitle: "केशिका (Capillary) • एक-कोशिकीय पतली भित्ति",
+        capLabels: {
+          thinWall: "एक-कोशिकीय पतली भित्ति",
+          o2Out: "O₂ व ग्लूकोज़ → कोशिकाएँ",
+          co2In: "CO₂ व अपशिष्ट → रक्त",
+          cells: "आसपास की शरीर कोशिकाएँ",
+        },
+        capHud: "सबसे पतली रक्त वाहिकाएँ जहाँ रक्त व कोशिकाओं के बीच पदार्थों का विनिमय होता है",
+      },
+      guide: {
+        eyebrow: "भाग 1 • मूल अवधारणाएँ",
+        heading: "मानव में वहन — रुधिर, हृदय एवं लसीका",
+        intro:
+          "रुधिर एक तरल संयोजी ऊतक है जो भोजन, ऑक्सीजन, कार्बन डाइऑक्साइड और नाइट्रोजनी अपशिष्टों का पूरे शरीर में वहन करता है। पेशीय हृदय इसे रक्त वाहिकाओं के बंद तंत्र में निरंतर पंप करता है।",
+        cards: [
+          {
+            tag: "अवधारणा 1 • प्लाज़्मा व रक्त कोशिकाएँ",
+            title: "तरल माध्यम और ऑक्सीजन वाहक",
+            body: "रुधिर में प्लाज़्मा (भोजन, CO₂ व अपशिष्ट का वहन) होता है जिसमें कोशिकाएँ निलंबित रहती हैं। लाल रक्त कोशिकाएँ (RBC) हीमोग्लोबिन द्वारा ऑक्सीजन का वहन करती हैं।",
+          },
+          {
+            tag: "अवधारणा 2 • पेशीय पंप",
+            title: "चार कोष्ठकों वाला मानव हृदय",
+            body: "हृदय हमारी मुट्ठी के आकार का एक पेशीय अंग है। इसके चार कोष्ठक ऑक्सीजन-प्रचुर रक्त को कार्बन डाइऑक्साइड-युक्त रक्त से मिलने से रोकते हैं।",
+          },
+          {
+            tag: "अवधारणा 3 • रक्त वाहिकाएँ",
+            title: "धमनी, शिरा व केशिकाएँ",
+            body: "धमनियाँ उच्च दाब पर हृदय से रक्त ले जाती हैं, शिराएँ वाल्व की मदद से रक्त वापस लाती हैं, और एक-कोशिकीय पतली केशिकाएँ कोशिकाओं से पदार्थों का विनिमय करती हैं।",
+          },
+          {
+            tag: "अवधारणा 4 • लसीका (ऊतक तरल)",
+            title: "दूसरा वहन तरल",
+            body: "केशिकाओं के छिद्रों से कुछ प्लाज़्मा, प्रोटीन व रक्त कोशिकाएँ बाहर निकलकर रंगहीन लसीका बनाती हैं। यह आंत्र से पचे हुए वसा का वहन करती है।",
+          },
+        ],
+      },
+      heartSec: {
+        eyebrow: "भाग 2 • NCERT चित्र 5.10",
+        heading: "मानव हृदय — चार कोष्ठक, विभाजिका एवं वाल्व",
+        subtitle:
+          "देखें कि प्रत्येक धड़कन के साथ विऑक्सीजनित (नीला) और ऑक्सीजनित (लाल) रक्त चारों कोष्ठकों से अलग-अलग कैसे बहता है",
+        bpmTitle: "हृदय स्पंदन दर (प्रति मिनट धड़कन)",
+        presets: {
+          sleep: "नींद (56)",
+          rest: "विश्राम (72)",
+          walk: "तेज़ चलना (110)",
+          run: "दौड़ना (136)",
+        },
+        bpmStates: {
+          low: "गहरा विश्राम",
+          normal: "सामान्य विश्राम",
+          elevated: "सक्रिय",
+          high: "अधिक श्रम",
+        },
+        readerHeading: "NCERT हृदय में रक्त प्रवाह का क्रमबद्ध विवरण",
+        card1: {
+          tag: "मुख्य विशेषता 1 • विभाजिका (Septum)",
+          title: "ऑक्सीजनित व विऑक्सीजनित रक्त का पूर्ण पृथक्करण",
+          summary:
+            "हृदय के दाएँ और बाएँ भाग के बीच एक मोटी पेशीय विभाजिका (Septum) होती है, जो फेफड़ों से आए ऑक्सीजनित रक्त को शरीर के विऑक्सीजनित रक्त से मिलने नहीं देती।",
+          fact: "इससे शरीर को उच्च दक्षता के साथ ऑक्सीजन मिलती है।",
+        },
+        card2: {
+          tag: "मुख्य विशेषता 2 • मोटे निलय व वाल्व",
+          title: "निलय की भित्ति आलिंद से मोटी क्यों होती है",
+          summary:
+            "आलिंद को रक्त केवल नीचे स्थित निलय में भेजना होता है। जबकि निलय को पूरे शरीर व फेफड़ों में रक्त पंप करना होता है, इसलिए निलय की पेशीय भित्ति मोटी होती है। वाल्व उल्टा प्रवाह रोकते हैं।",
+          fact: "बाएँ निलय की भित्ति सबसे मोटी होती है क्योंकि यह महाधमनी द्वारा पूरे शरीर में रक्त पंप करता है।",
+        },
+        notes: [
+          {
+            title: "1. ऑक्सीजनित रक्त का मार्ग (बायाँ भाग)",
+            html: `<p>फेफड़ों से ऑक्सीजन-प्रचुर रक्त <strong>फुफ्फुस शिरा</strong> द्वारा <strong>बाएँ आलिंद</strong> में आता है, फिर <strong>बाएँ निलय</strong> से संकुचित होकर <strong>महाधमनी</strong> द्वारा पूरे शरीर में पंप होता है।</p>`,
+          },
+          {
+            title: "2. विऑक्सीजनित रक्त का मार्ग (दायाँ भाग)",
+            html: `<p>शरीर से विऑक्सीजनित रक्त <strong>महाशिरा</strong> द्वारा <strong>दाएँ आलिंद</strong> में आता है, फिर <strong>दाएँ निलय</strong> से <strong>फुफ्फुस धमनी</strong> द्वारा ऑक्सीजन हेतु फेफड़ों में भेजा जाता है।</p>`,
+          },
+          {
+            title: "3. हृदय के वाल्व की भूमिका",
+            html: `<p>वाल्व सुनिश्चित करते हैं कि आलिंद या निलय के संकुचित होने पर रक्त कभी उल्टी दिशा में न बहे।</p>`,
+          },
+        ],
+      },
+      doubleSec: {
+        eyebrow: "भाग 3 • NCERT चित्र 5.11",
+        heading: "दोहरा परिसंचरण — फुफ्फुसीय एवं दैहिक परिपथ",
+        subtitle:
+          "देखें कि एक पूर्ण चक्र में रक्त हृदय से दो बार कैसे गुजरता है — ऑक्सीजनित व विऑक्सीजनित रक्त को अलग रखते हुए",
+        circuitTitle: "परिसंचरण मार्ग चुनें",
+        circuits: {
+          both: "दोनों परिपथ",
+          pulmonary: "फुफ्फुसीय (फेफड़े)",
+          systemic: "दैहिक (शरीर)",
+        },
+        pills: {
+          both: "संपूर्ण दोहरा परिसंचरण",
+          pulmonary: "फुफ्फुसीय: दायाँ निलय → फेफड़े → बायाँ आलिंद",
+          systemic: "दैहिक: बायाँ निलय → शरीर → दायाँ आलिंद",
+        },
+        card1: {
+          tag: "दोहरे परिसंचरण का महत्व",
+          title: "उच्च ऊर्जा की आवश्यकता वाले जीव",
+          summary:
+            "स्तनधारी और पक्षियों को अपने शरीर का तापक्रम बनाए रखने के लिए निरंतर उच्च ऊर्जा चाहिए। दोहरा परिसंचरण शरीर की कोशिकाओं को उच्च दक्षता से ऑक्सीजन की आपूर्ति सुनिश्चित करता है।",
+          fact: "दोहरा परिसंचरण = फुफ्फुसीय परिसंचरण + दैहिक परिसंचरण।",
+        },
+        card2: {
+          tag: "NCERT विकास • हृदय कोष्ठक",
+          title: "विभिन्न कशेरुकियों में हृदय के कोष्ठक",
+          summary:
+            "• मछली (2 कोष्ठक): रक्त क्लोम (गिल्स) में ऑक्सीजनित होकर सीधे शरीर में जाता है (एकल परिसंचरण)।\n• उभयचर व सरीसृप (3 कोष्ठक): ऑक्सीजनित व विऑक्सीजनित रक्त का कुछ मिलना सहन कर लेते हैं।\n• पक्षी व स्तनधारी (4 कोष्ठक): पूर्ण पृथक्करण।",
+          fact: "मछली में एक चक्र में रक्त हृदय से केवल एक बार गुजरता है।",
+        },
+      },
+      vesselsSec: {
+        eyebrow: "भाग 4 • रक्त वाहिकाएँ, रक्तदाब एवं रक्त थक्का",
+        heading: "धमनी, शिरा व केशिका — संरचना, रक्तदाब एवं प्लेटलेट्स",
+        subtitle:
+          "मोटी लचीली धमनी, वाल्व-युक्त शिरा और एक-कोशिकीय पतली केशिका की तुलना के साथ NCERT रक्तदाब व लसीका समझें",
+        selTitle: "रक्त वाहिका का प्रकार चुनें",
+        items: {
+          artery: { btn: "धमनी (Artery)", pill: "धमनी • उच्च दाब" },
+          vein: { btn: "शिरा (वाल्व युक्त)", pill: "शिरा • कम दाब + वाल्व" },
+          capillary: { btn: "केशिका (Capillary)", pill: "केशिका • पदार्थ विनिमय" },
+        },
+        card1: {
+          tag: "NCERT बॉक्स • रक्तदाब (Blood Pressure)",
+          title: "प्रकुंचन (120 mmHg) व अनुशिथिलन (80 mmHg)",
+          summary:
+            "रक्त वाहिकाओं की भित्ति के विरुद्ध लगने वाले दाब को रक्तदाब कहते हैं। निलय प्रकुंचन (संकुचन) के समय दाब लगभग 120 mmHg तथा निलय अनुशिथिलन (शिथिलन) के समय लगभग 80 mmHg होता है।",
+          fact: "रक्तदाब को 'स्फ़िग्मोमैनोमीटर (Sphygmomanometer)' नामक यंत्र से मापा जाता है।",
+        },
+        card2: {
+          tag: "अनुरक्षण • प्लेटलेट्स व लसीका",
+          title: "प्लेटलेट्स द्वारा रक्त का थक्का बनना व लसीका",
+          summary:
+            "चोट लगने पर रक्तस्राव से पंपिंग दाब कम हो सकता है। इसे रोकने के लिए रक्त में प्लेटलेट्स कोशिकाएँ होती हैं जो चोट के स्थान पर रक्त का थक्का बनाकर मार्ग अवरुद्ध कर देती हैं।",
+          fact: "प्लेटलेट्स रक्तस्राव रोककर परिसंचरण दाब को बनाए रखती हैं।",
+        },
+      },
+      vaultSec: {
+        eyebrow: "भाग 5 • पुनरावृत्ति एवं मूल्यांकन",
+        heading: "तुलनात्मक सारणी, आधिकारिक NCERT प्रश्न-उत्तर व अध्याय मूल्यांकन",
+        subtitle: "धमनी, शिरा और केशिका की स्पष्ट तुलना, पाठ्यपुस्तक प्रश्न-उत्तर और 8 प्रश्नों का मूल्यांकन",
+        compHeading: "धमनी, शिरा और केशिकाओं की तुलनात्मक सारणी",
+        compHeaders: ["विशेषता", "धमनी (Artery)", "शिरा (Vein)", "केशिका (Capillary)"],
+        compRows: [
+          ["रक्त प्रवाह की दिशा", "हृदय से शरीर के अंगों की ओर", "शरीर के अंगों से हृदय की ओर", "ऊतकों में धमनी को शिरा से जोड़ती है"],
+          ["भित्ति की मोटाई", "मोटी, पेशीय और लचीली", "पतली और कम पेशीय", "अत्यंत पतली (एक-कोशिकीय मोटी)"],
+          ["रक्तदाब", "उच्च दाब", "कम दाब", "अति निम्न दाब (विनिमय हेतु)"],
+          ["वाल्व", "अनुपस्थित", "उपस्थित (उल्टा प्रवाह रोकने हेतु)", "अनुपस्थित"],
+          ["रक्त का प्रकार", "ऑक्सीजनित (फुफ्फुस धमनी अपवाद)", "विऑक्सीजनित (फुफ्फुस शिरा अपवाद)", "O₂, CO₂ व पोषक तत्वों का विनिमय"],
+        ],
+        qaHeading: "आधिकारिक NCERT प्रश्न (उत्तर देखने के लिए टैप करें)",
+        qas: [
+          {
+            q: "1. मानव में वहन तंत्र के घटक कौन से हैं? इन घटकों के क्या कार्य हैं? (NCERT)",
+            a: "(1) हृदय: रक्त को पूरे शरीर में पंप करता है। (2) रुधिर: प्लाज़्मा भोजन, CO₂ व अपशिष्ट ले जाता है; RBC ऑक्सीजन ले जाती हैं; प्लेटलेट्स थक्का बनाती हैं। (3) रक्त वाहिकाएँ (धमनी, शिरा, केशिका): रक्त का परिवहन। (4) लसीका: पचे वसा का वहन व अतिरिक्त तरल की वापसी।",
+          },
+          {
+            q: "2. स्तनधारी तथा पक्षियों में ऑक्सीजनित तथा विऑक्सीजनित रुधिर को अलग करना क्यों आवश्यक है? (NCERT)",
+            a: "स्तनधारी और पक्षियों को शरीर का तापक्रम बनाए रखने के लिए निरंतर उच्च ऊर्जा की आवश्यकता होती है। दोनों प्रकार के रक्त को अलग रखने से शरीर को उच्च दक्षता के साथ ऑक्सीजन की आपूर्ति होती है।",
+          },
+          {
+            q: "3. मनुष्य में दोहरे परिसंचरण की व्याख्या कीजिए। यह क्यों आवश्यक है? (NCERT अभ्यास)",
+            a: "मनुष्य में प्रत्येक चक्र में रक्त हृदय से दो बार गुजरता है—फुफ्फुसीय परिसंचरण (फेफड़ों तक) और दैहिक परिसंचरण (पूरे शरीर तक)। यह ऑक्सीजनित व विऑक्सीजनित रक्त को मिलने से रोकता है और उच्च ऊर्जा आवश्यकताओं की पूर्ति करता है।",
+          },
+          {
+            q: "4. रुधिर में प्लेटलेट्स की क्या भूमिका है? (NCERT)",
+            a: "चोट लगने पर प्लेटलेट्स रक्त का थक्का बनाकर रक्तस्राव रोकती हैं और परिसंचरण तंत्र के पंपिंग दाब को गिरने से बचाती हैं।",
+          },
+          {
+            q: "5. निलय की पेशीय भित्ति आलिंद की तुलना में मोटी क्यों होती है? (NCERT)",
+            a: "निलय को पूरे शरीर और फेफड़ों में उच्च दाब के साथ रक्त पंप करना होता है, जबकि आलिंद केवल नीचे स्थित निलय में रक्त भेजते हैं।",
+          },
+        ],
+        quiz: {
+          title: "NCERT अध्याय मूल्यांकन (8 प्रश्न)",
+          correctMsg: "बिल्कुल सही! अवधारणा स्पष्ट है।",
+          wrongMsg: "सही नहीं — नीचे स्पष्टीकरण पढ़ें।",
+          nextBtn: "अगला प्रश्न",
+          restartBtn: "पुनः प्रारंभ करें",
+          scoreLabel: "स्कोर",
+          questions: [
+            {
+              q: "कौन-सी रक्त वाहिका फेफड़ों से ऑक्सीजनित रक्त को बाएँ आलिंद में लाती है?",
+              options: ["फुफ्फुस धमनी", "फुफ्फुस शिरा", "महाशिरा", "महाधमनी"],
+              answer: 1,
+              explain: "फुफ्फुस शिरा फेफड़ों से ऑक्सीजनित रक्त बाएँ आलिंद में लाती है।",
+            },
+            {
+              q: "मानव हृदय के किस कोष्ठक की पेशीय भित्ति सबसे मोटी होती है?",
+              options: ["दायाँ आलिंद", "बायाँ आलिंद", "दायाँ निलय", "बायाँ निलय"],
+              answer: 3,
+              explain: "बायाँ निलय महाधमनी द्वारा पूरे शरीर में रक्त पंप करता है।",
+            },
+            {
+              q: "स्वस्थ वयस्क मनुष्य का सामान्य प्रकुंचन व अनुशिथिलन रक्तदाब कितना होता है?",
+              options: ["80 / 120 mmHg", "120 / 80 mmHg", "160 / 100 mmHg", "60 / 40 mmHg"],
+              answer: 1,
+              explain: "सामान्य प्रकुंचन दाब ~120 mmHg और अनुशिथिलन दाब ~80 mmHg होता है।",
+            },
+            {
+              q: "रक्तदाब मापने के लिए किस यंत्र का उपयोग किया जाता है?",
+              options: ["थर्मामीटर", "बैरोमीटर", "स्फ़िग्मोमैनोमीटर", "स्टेथोस्कोप"],
+              answer: 2,
+              explain: "रक्तदाब को स्फ़िग्मोमैनोमीटर से मापा जाता है।",
+            },
+            {
+              q: "शिराओं में वाल्व क्यों होते हैं जबकि धमनियों में नहीं?",
+              options: [
+                "शिराओं में दाब अधिक होता है",
+                "शिराओं में दाब कम होता है और वाल्व उल्टा प्रवाह रोकते हैं",
+                "धमनियाँ अशुद्ध रक्त ले जाती हैं",
+                "वाल्व ऑक्सीजन सोखते हैं",
+              ],
+              answer: 1,
+              explain: "वाल्व सुनिश्चित करते हैं कि कम दाब वाला रक्त केवल हृदय की दिशा में बहे।",
+            },
+            {
+              q: "मछली के हृदय में कितने कोष्ठक होते हैं और एक चक्र में रक्त हृदय से कितनी बार गुजरता है?",
+              options: ["4 कोष्ठक, दो बार", "3 कोष्ठक, दो बार", "2 कोष्ठक, एक बार", "2 कोष्ठक, दो बार"],
+              answer: 2,
+              explain: "मछली में 2-कोष्ठकीय हृदय होता है और रक्त एक चक्र में केवल एक बार हृदय से गुजरता है।",
+            },
+            {
+              q: "चोट के स्थान पर रक्त का थक्का जमाने का कार्य कौन-सी कोशिकाएँ करती हैं?",
+              options: ["लाल रक्त कोशिकाएँ", "श्वेत रक्त कोशिकाएँ", "प्लेटलेट्स", "केवल प्लाज़्मा"],
+              answer: 2,
+              explain: "प्लेटलेट्स चोट के स्थान पर रक्त का थक्का बनाकर रक्तस्राव रोकती हैं।",
+            },
+            {
+              q: "मानव शरीर में लसीका (Lymph) का मुख्य कार्य क्या है?",
+              options: [
+                "फेफड़ों में रक्त पंप करना",
+                "आंत्र से पचे हुए वसा का वहन करना व अतिरिक्त तरल रक्त में लौटाना",
+                "RBC बनाना",
+                "आमाशय में प्रोटीन पचाना",
+              ],
+              answer: 1,
+              explain: "लसीका पचे व अवशोषित वसा का वहन करती है और अतिरिक्त ऊतक तरल को रक्त में वापस लाती है।",
+            },
+          ],
+        },
+      },
+    },
+
+    bn: {
+      chapterBadge: "অধ্যায় ০৫ • সম্পূর্ণ NCERT",
+      title: "মানব সংবহনতন্ত্র — সম্পূর্ণ NCERT অধ্যায়",
+      subtitle:
+        "নবম–দশম শ্রেণির NCERT মানব হৃৎপিণ্ড (চিত্র 5.10), দ্বিসংবহন (চিত্র 5.11), রক্তনালী, রক্তচাপ, অণুচক্রিকা, লসিকা ও পরীক্ষার প্রস্তুতি",
+      jump: {
+        guide: "১. মূল ধারণা",
+        heart: "২. মানব হৃৎপিণ্ড",
+        double: "৩. দ্বিসংবহন",
+        vessels: "৪. রক্তনালী ও চাপ",
+        vault: "৫. সারণি, প্রশ্নোত্তর ও মূল্যায়ন",
+      },
+      toggles: {
+        pause: "থামান",
+        play: "চালান",
+        slowOn: "1× স্বাভাবিক",
+        slowOff: "0.5× ধীর",
+        fsEnter: "স্মার্টবোর্ড",
+        fsExit: "বের হন",
+      },
+      canvas: {
+        heartTitle: "মানব হৃৎপিণ্ড (৪ প্রকোষ্ঠ) • NCERT চিত্র 5.10",
+        heartLabels: {
+          venaCava: "মহাশিরা",
+          aorta: "মহাধমনী",
+          pulmArt: "ফুসফুসীয় ধমনী",
+          pulmVein: "ফুসফুসীয় শিরা",
+          ra: "ডান অলিন্দ",
+          rv: "ডান নিলয়",
+          la: "বাম অলিন্দ",
+          lv: "বাম নিলয়",
+          septum: "বিভেদক প্রাচীর (Septum)",
+          valve: "কপাটিকা (Valves)",
+          systole: "নিলয়ের সংকোচন (পাম্পিং)",
+          diastole: "অলিন্দের পূরণ (প্রসারণ)",
+        },
+        heartHud: "নীল = অক্সিজেনবিহীন রক্ত (ডান দিক) • লাল = অক্সিজেনযুক্ত রক্ত (বাম দিক)",
+
+        doubleTitle: "দ্বিসংবহন (Double Circulation) • NCERT চিত্র 5.11",
+        doubleLabels: {
+          lungs: "ফুসফুস (কৈশিক জালিকা)",
+          heartBox: "হৃৎপিণ্ড",
+          body: "দেহের অঙ্গ (কৈশিক জালিকা)",
+          pulmArt: "ফুসফুসীয় ধমনী (O₂-বিহীন)",
+          pulmVein: "ফুসফুসীয় শিরা (O₂-যুক্ত)",
+          aorta: "মহাধমনী (O₂-যুক্ত)",
+          venaCava: "মহাশিরা (O₂-বিহীন)",
+          pulmTag: "ফুসফুসীয় সংবহন",
+          sysTag: "সিস্টেমিক সংবহন",
+        },
+        doubleHud: "একটি পূর্ণ চক্রে রক্ত হৃৎপিণ্ডের মধ্য দিয়ে দুইবার প্রবাহিত হয় (ফুসফুসীয় + সিস্টেমিক)",
+
+        arteryTitle: "ধমনী • পুরু স্থিতিস্থাপক প্রাচীর (উচ্চ চাপ)",
+        arteryLabels: {
+          thickWall: "পুরু পেশীবহুল স্থিতিস্থাপক প্রাচীর",
+          narrowLumen: "সরু গহ্বর",
+          highPress: "উচ্চ চাপে প্রবাহ",
+        },
+        arteryHud: "হৃৎপিণ্ড থেকে উচ্চ চাপে দেহের অঙ্গে রক্ত নিয়ে যায় • কপাটিকা থাকে না",
+
+        veinTitle: "শিরা • পাতলা প্রাচীর ও একমুখী কপাটিকা",
+        veinLabels: {
+          thinWall: "অপেক্ষাকৃত পাতলা প্রাচীর",
+          wideLumen: "চওড়া গহ্বর",
+          valve: "একমুখী কপাটিকা",
+          noBackflow: "বিপরীত প্রবাহ আটকায়",
+        },
+        veinHud: "দেহের অঙ্গ থেকে কম চাপে হৃৎপিণ্ডে রক্ত ফেরায় • কপাটিকা একমুখী প্রবাহ নিশ্চিত করে",
+
+        capTitle: "কৈশিক জালিকা • এক-কোষ পাতলা বিনিময় প্রাচীর",
+        capLabels: {
+          thinWall: "এক-কোষ পাতলা প্রাচীর",
+          o2Out: "O₂ ও গ্লুকোজ → কোষে",
+          co2In: "CO₂ ও বর্জ্য → রক্তে",
+          cells: "পার্শ্ববর্তী দেহকোষ",
+        },
+        capHud: "ক্ষুদ্রতম রক্তনালী যেখানে রক্ত ও কোষের মধ্যে পদার্থের বিনিময় ঘটে",
+      },
+      guide: {
+        eyebrow: "অংশ ১ • মূল ধারণা",
+        heading: "মানবদেহে পরিবহন — রক্ত, হৃৎপিণ্ড ও লসিকা",
+        intro:
+          "রক্ত হলো এক প্রকার তরল যোগকলা যা খাদ্য, অক্সিজেন, কার্বন ডাই-অক্সাইড ও নাইট্রোজেনঘটিত বর্জ্য সারা দেহে পরিবহন করে। পেশীবহুল হৃৎপিণ্ড রক্তনালীর বদ্ধ জালিকার মাধ্যমে রক্তকে নিরন্তর পাম্প করে চলে।",
+        cards: [
+          {
+            tag: "ধারণা ১ • রক্তরস ও রক্তকণিকা",
+            title: "তরল মাধ্যম ও অক্সিজেন বাহক",
+            body: "রক্তের তরল অংশ রক্তরস (Plasma) দ্রবীভূত খাদ্য, CO₂ ও বর্জ্য পরিবহন করে। লোহিত রক্তকণিকা (RBC) হিমোগ্লোবিনের সাহায্যে অক্সিজেন বহন করে।",
+          },
+          {
+            tag: "ধারণা ২ • পেশীবহুল পাম্প",
+            title: "চার প্রকোষ্ঠযুক্ত মানব হৃৎপিণ্ড",
+            body: "হৃৎপিণ্ড আমাদের মুষ্ঠিবদ্ধ হাতের সমান আকৃতির পেশীবহুল অঙ্গ। এর চারটি প্রকোষ্ঠ অক্সিজেনযুক্ত ও অক্সিজেনবিহীন রক্তকে মিশে যাওয়া থেকে রক্ষা করে।",
+          },
+          {
+            tag: "ধারণা ৩ • রক্তনালী",
+            title: "ধমনী, শিরা ও কৈশিক জালিকা",
+            body: "ধমনী উচ্চ চাপে হৃৎপিণ্ড থেকে রক্ত নিয়ে যায়, শিরা কপাটিকার সাহায্যে রক্ত ফিরিয়ে আনে এবং এক-কোষ পাতলা কৈশিক জালিকা কোষের সাথে পদার্থের বিনিময় ঘটায়।",
+          },
+          {
+            tag: "ধারণা ৪ • লসিকা (কলারস)",
+            title: "দ্বিতীয় পরিবহন তরল",
+            body: "কৈশিক জালিকার সূক্ষ্ম ছিদ্র দিয়ে কিছু রক্তরস, প্রোটিন ও কোষ বেরিয়ে বর্ণহীন লসিকা (Lymph) তৈরি করে। এটি অন্ত্র থেকে পাচিত ফ্যাট পরিবহন করে।",
+          },
+        ],
+      },
+      heartSec: {
+        eyebrow: "অংশ ২ • NCERT চিত্র 5.10",
+        heading: "মানব হৃৎপিণ্ড — চারটি প্রকোষ্ঠ, বিভেদক প্রাচীর ও কপাটিকা",
+        subtitle:
+          "পর্যবেক্ষণ করুন কীভাবে প্রতিটি হৃৎস্পন্দনে অক্সিজেনবিহীন (নীল) ও অক্সিজেনযুক্ত (লাল) রক্ত চারটি প্রকোষ্ঠ দিয়ে আলাদাভাবে প্রবাহিত হয়",
+        bpmTitle: "হৃৎস্পন্দনের হার (প্রতি মিনিটে স্পন্দন)",
+        presets: {
+          sleep: "ঘুম (56)",
+          rest: "বিশ্রাম (72)",
+          walk: "দ্রুত হাঁটা (110)",
+          run: "দৌড়ানো (136)",
+        },
+        bpmStates: {
+          low: "গভীর বিশ্রাম",
+          normal: "স্বাভাবিক বিশ্রাম",
+          elevated: "সক্রিয়",
+          high: "কঠিন পরিশ্রম",
+        },
+        readerHeading: "NCERT অনুযায়ী হৃৎপিণ্ডে রক্তপ্রবাহের ধাপসমূহ",
+        card1: {
+          tag: "মূল বৈশিষ্ট্য ১ • বিভেদক প্রাচীর (Septum)",
+          title: "অক্সিজেনযুক্ত ও অক্সিজেনবিহীন রক্তের পূর্ণ পৃথকীকরণ",
+          summary:
+            "হৃৎপিণ্ডের ডান ও বাম অংশের মাঝে পুরু পেশীবহুল বিভেদক প্রাচীর (Septum) থাকে, যা ফুসফুস থেকে আসা অক্সিজেনযুক্ত রক্তকে দেহের অক্সিজেনবিহীন রক্তের সাথে মিশতে দেয় না।",
+          fact: "এর ফলে দেহের কোষে অত্যন্ত দক্ষতার সাথে অক্সিজেন পৌঁছায়।",
+        },
+        card2: {
+          tag: "মূল বৈশিষ্ট্য ২ • পুরু নিলয় ও কপাটিকা",
+          title: "অলিন্দের চেয়ে নিলয়ের প্রাচীর পুরু হয় কেন",
+          summary:
+            "অলিন্দ কেবল নিচের নিলয়ে রক্ত পাঠায় বলে এদের প্রাচীর পাতলা। কিন্তু নিলয়কে ফুসফুস ও সারা দেহে উচ্চ চাপে রক্ত পাম্প করতে হয়, তাই এদের প্রাচীর পুরু ও পেশীবহুল। কপাটিকা রক্তের বিপরীত প্রবাহ আটকায়।",
+          fact: "বাম নিলয়ের প্রাচীর সবচেয়ে পুরু, কারণ এটি মহাধমনীর মাধ্যমে সারা দেহে রক্ত পাম্প করে।",
+        },
+        notes: [
+          {
+            title: "১. অক্সিজেনযুক্ত রক্তের পথ (বাম দিক)",
+            html: `<p>ফুসফুস থেকে অক্সিজেনযুক্ত রক্ত <strong>ফুসফুসীয় শিরা</strong> দিয়ে <strong>বাম অলিন্দে</strong> আসে, এরপর <strong>বাম নিলয়</strong> থেকে সংকুচিত হয়ে <strong>মহাধমনী</strong> পথে সারা দেহে প্রবাহিত হয়।</p>`,
+          },
+          {
+            title: "২. অক্সিজেনবিহীন রক্তের পথ (ডান দিক)",
+            html: `<p>দেহের বিভিন্ন অংশ থেকে অক্সিজেনবিহীন রক্ত <strong>মহাশিরা</strong> দিয়ে <strong>ডান অলিন্দে</strong> আসে, এরপর <strong>ডান নিলয়</strong> থেকে <strong>ফুসফুসীয় ধমনী</strong> পথে অক্সিজেন গ্রহণের জন্য ফুসফুসে যায়।</p>`,
+          },
+          {
+            title: "৩. কপাটিকার (Valves) ভূমিকা",
+            html: `<p>অলিন্দ ও নিলয়ের মাঝে থাকা একমুখী <strong>কপাটিকা</strong> সংকোচনের সময় রক্তকে কখনো পেছনে ফিরে যেতে দেয় না।</p>`,
+          },
+        ],
+      },
+      doubleSec: {
+        eyebrow: "অংশ ৩ • NCERT চিত্র 5.11",
+        heading: "দ্বিসংবহন — ফুসফুসীয় ও সিস্টেমিক সংবহন",
+        subtitle:
+          "দেখুন কীভাবে একটি পূর্ণ চক্রে রক্ত হৃৎপিণ্ডের মধ্য দিয়ে দুইবার প্রবাহিত হয়ে অক্সিজেনযুক্ত ও অক্সিজেনবিহীন রক্তকে সম্পূর্ণ আলাদা রাখে",
+        circuitTitle: "সংবহন পথ নির্বাচন করুন",
+        circuits: {
+          both: "উভয় সংবহন",
+          pulmonary: "ফুসফুসীয় (ফুসফুস)",
+          systemic: "সিস্টেমিক (সারা দেহ)",
+        },
+        pills: {
+          both: "সম্পূর্ণ দ্বিসংবহন",
+          pulmonary: "ফুসফুসীয়: ডান নিলয় → ফুসফুস → বাম অলিন্দ",
+          systemic: "সিস্টেমিক: বাম নিলয় → সারা দেহ → ডান অলিন্দ",
+        },
+        card1: {
+          tag: "দ্বিসংবহনের প্রয়োজনীয়তা",
+          title: "উষ্ণরক্তী প্রাণীদের উচ্চ শক্তির চাহিদা",
+          summary:
+            "পাখি ও স্তন্যপায়ী প্রাণীদের দেহের তাপমাত্রা স্থির রাখতে প্রচুর শক্তির প্রয়োজন হয়। দ্বিসংবহন পদ্ধতি অক্সিজেনযুক্ত ও অক্সিজেনবিহীন রক্তকে আলাদা রেখে কোষে সর্বাধিক অক্সিজেন সরবরাহ নিশ্চিত করে।",
+          fact: "দ্বিসংবহন = ফুসফুসীয় সংবহন + সিস্টেমিক সংবহন।",
+        },
+        card2: {
+          tag: "NCERT বিবর্তন • হৃৎপিণ্ডের প্রকোষ্ঠ",
+          title: "বিভিন্ন মেরুদণ্ডী প্রাণীতে হৃৎপিণ্ডের প্রকোষ্ঠ",
+          summary:
+            "• মাছ (২-প্রকোষ্ঠ): রক্ত ফুলকায় অক্সিজেনযুক্ত হয়ে সরাসরি দেহে যায় (একসংবহন)।\n• উভচর ও অধিকাংশ সরীসৃপ (৩-প্রকোষ্ঠ): অক্সিজেনযুক্ত ও অক্সিজেনবিহীন রক্তের সামান্য মিশ্রণ সহ্য করতে পারে।\n• পাখি ও স্তন্যপায়ী (৪-প্রকোষ্ঠ): সম্পূর্ণ পৃথকীকরণ।",
+          fact: "মাছের দেহে একটি চক্রে রক্ত হৃৎপিণ্ডের মধ্য দিয়ে কেবল একবারই প্রবাহিত হয়।",
+        },
+      },
+      vesselsSec: {
+        eyebrow: "অংশ ৪ • রক্তনালী, রক্তচাপ ও রক্ততঞ্চন",
+        heading: "ধমনী, শিরা ও কৈশিক জালিকা — গঠন, রক্তচাপ ও অণুচক্রিকা",
+        subtitle:
+          "পুরু স্থিতিস্থাপক ধমনী, কপাটিকাযুক্ত শিরা ও এক-কোষ পাতলা কৈশিক জালিকার সাথে NCERT রক্তচাপ ও লসিকা জানুন",
+        selTitle: "রক্তনালীর ধরন নির্বাচন করুন",
+        items: {
+          artery: { btn: "ধমনী (Artery)", pill: "ধমনী • উচ্চ চাপ" },
+          vein: { btn: "শিরা (কপাটিকাযুক্ত)", pill: "শিরা • কম চাপ + কপাটিকা" },
+          capillary: { btn: "কৈশিক জালিকা", pill: "কৈশিক জালিকা • পদার্থ বিনিময়" },
+        },
+        card1: {
+          tag: "NCERT বক্স • রক্তচাপ (Blood Pressure)",
+          title: "সিস্টোলিক (120 mmHg) ও ডায়াস্টোলিক (80 mmHg)",
+          summary:
+            "রক্তনালীর প্রাচীরের ওপর রক্ত যে চাপ প্রয়োগ করে তাকে রক্তচাপ বলে। নিলয়ের সংকোচনকালীন চাপকে সিস্টোলিক চাপ (~120 mmHg) এবং প্রসারণকালীন চাপকে ডায়াস্টোলিক চাপ (~80 mmHg) বলে।",
+          fact: "রক্তচাপ পরিমাপের যন্ত্রের নাম স্ফিগমোম্যানোমিটার (Sphygmomanometer)।",
+        },
+        card2: {
+          tag: "রক্ষণাবক্ষণ • অণুচক্রিকা ও লসিকা",
+          title: "অণুচক্রিকার রক্ততঞ্চন ও লসিকার কাজ",
+          summary:
+            "কোনো রক্তনালী কেটে গেলে রক্তক্ষরণের ফলে পাম্পিং চাপ কমে যেতে পারে। তা রুখতে রক্তের অণুচক্রিকা (Platelets) ক্ষতস্থানে রক্ত জমাট বাঁধিয়ে (Clotting) রক্তপাত বন্ধ করে।",
+          fact: "অণুচক্রিকা ক্ষতস্থান বন্ধ করে সংবহনতন্ত্রের স্বাভাবিক চাপ বজায় রাখে।",
+        },
+      },
+      vaultSec: {
+        eyebrow: "অংশ ৫ • পুনর্বিবেচনা ও মূল্যায়ন",
+        heading: "তুলনামূলক সারণি, সরকারি NCERT প্রশ্নোত্তর ও অধ্যায় মূল্যায়ন",
+        subtitle: "ধমনী, শিরা ও কৈশিক জালিকার স্পষ্ট তুলনা, পাঠ্যবইয়ের প্রশ্নোত্তর এবং ৮টি প্রশ্নের মূল্যায়ন",
+        compHeading: "ধমনী, শিরা ও কৈশিক জালিকার তুলনামূলক সারণি",
+        compHeaders: ["বৈশিষ্ট্য", "ধমনী (Artery)", "শিরা (Vein)", "কৈশিক জালিকা (Capillary)"],
+        compRows: [
+          ["রক্তপ্রবাহের দিক", "হৃৎপিণ্ড থেকে দেহের অঙ্গে", "দেহের অঙ্গ থেকে হৃৎপিণ্ডে", "কলার ভেতরে ধমনী ও শিরার সংযোগ"],
+          ["প্রাচীরের পুরুত্ব", "পুরু, পেশীবহুল ও স্থিতিস্থাপক", "অপেক্ষাকৃত পাতলা ও কম পেশীবহুল", "অত্যন্ত পাতলা (এক-কোষ পুরু)"],
+          ["রক্তচাপ", "উচ্চ চাপ", "কম চাপ", "অতি নিম্ন চাপ (বিনিময়ের জন্য)"],
+          ["কপাটিকা (Valves)", "অনুপস্থিত", "উপস্থিত (বিপরীত প্রবাহ রোধে)", "অনুপস্থিত"],
+          ["রক্তের প্রকৃতি", "অক্সিজেনযুক্ত (ফুসফুসীয় ধমনী ব্যতিক্রম)", "অক্সিজেনবিহীন (ফুসফুসীয় শিরা ব্যতিক্রম)", "O₂, CO₂, পুষ্টি ও বর্জ্যের বিনিময়"],
+        ],
+        qaHeading: "সরকারি NCERT প্রশ্নোত্তর (উত্তর দেখতে ট্যাপ করুন)",
+        qas: [
+          {
+            q: "১. মানবদেহে পরিবহন তন্ত্রের উপাদানগুলি কী কী এবং তাদের কাজ কী? (NCERT)",
+            a: "(১) হৃৎপিণ্ড: সারা দেহে রক্ত পাম্প করে। (২) রক্ত: রক্তরস খাদ্য, CO₂ ও বর্জ্য বহন করে; RBC অক্সিজেন বহন করে; অণুচক্রিকা রক্ত জমাট বাঁধায়। (৩) রক্তনালী (ধমনী, শিরা, কৈশিক জালিকা): রক্ত পরিবহন করে। (৪) লসিকা: পাচিত ফ্যাট পরিবহন ও অতিরিক্ত তরল রক্তে ফেরায়।",
+          },
+          {
+            q: "২. স্তন্যপায়ী ও পাখিদের দেহে অক্সিজেনযুক্ত ও অক্সিজেনবিহীন রক্ত পৃথক রাখা প্রয়োজন কেন? (NCERT)",
+            a: "স্তন্যপায়ী ও পাখিরা উষ্ণরক্তী প্রাণী; দেহের তাপমাত্রা স্থির রাখতে এদের প্রচুর শক্তির প্রয়োজন হয়। দুই ধরনের রক্ত আলাদা রাখলে কোষে অত্যন্ত দক্ষতার সাথে অক্সিজেন সরবরাহ হয়।",
+          },
+          {
+            q: "৩. মানবদেহে দ্বিসংবহন (Double Circulation) ব্যাখ্যা করো। এটি কেন প্রয়োজনীয়? (NCERT অনুশীলনী)",
+            a: "একটি পূর্ণ চক্রে রক্ত হৃৎপিণ্ডের মধ্য দিয়ে দুইবার প্রবাহিত হয়—ফুসফুসীয় সংবহন (ফুসফুসে অক্সিজেন গ্রহণের জন্য) এবং সিস্টেমিক সংবহন (সারা দেহে অক্সিজেন পৌঁছে দেওয়ার জন্য)। এটি অক্সিজেনযুক্ত ও অক্সিজেনবিহীন রক্তের মিশ্রণ রোধ করে।",
+          },
+          {
+            q: "৪. রক্তে অণুচক্রিকার (Platelets) ভূমিকা কী? (NCERT)",
+            a: "ক্ষতস্থানে রক্ত জমাট বাঁধিয়ে (Clotting) অণুচক্রিকা রক্তপাত বন্ধ করে এবং সংবহনতন্ত্রের চাপ বজায় রাখে।",
+          },
+          {
+            q: "৫. অলিন্দের তুলনায় নিলয়ের পেশীবহুল প্রাচীর পুরু হয় কেন? (NCERT)",
+            a: "নিলয়কে ফুসফুস এবং সারা দেহে উচ্চ চাপে রক্ত পাম্প করতে হয়, কিন্তু অলিন্দ কেবল নিচের নিলয়ে রক্ত পাঠায়।",
+          },
+        ],
+        quiz: {
+          title: "NCERT অধ্যায় মূল্যায়ন (৮টি প্রশ্ন)",
+          correctMsg: "একদম সঠিক! ধারণাটি পরিষ্কার।",
+          wrongMsg: "সঠিক নয় — নিচের ব্যাখ্যাটি দেখুন।",
+          nextBtn: "পরবর্তী প্রশ্ন",
+          restartBtn: "আবার শুরু করুন",
+          scoreLabel: "স্কোর",
+          questions: [
+            {
+              q: "কোন রক্তনালী ফুসফুস থেকে অক্সিজেনযুক্ত রক্ত বাম অলিন্দে নিয়ে আসে?",
+              options: ["ফুসফুসীয় ধমনী", "ফুসফুসীয় শিরা", "মহাশিরা", "মহাধমনী"],
+              answer: 1,
+              explain: "ফুসফুসীয় শিরা ফুসফুস থেকে অক্সিজেনযুক্ত রক্ত বাম অলিন্দে নিয়ে আসে।",
+            },
+            {
+              q: "মানব হৃৎপিণ্ডের কোন প্রকোষ্ঠের পেশীবহুল প্রাচীর সবচেয়ে পুরু?",
+              options: ["ডান অলিন্দ", "বাম অলিন্দ", "ডান নিলয়", "বাম নিলয়"],
+              answer: 3,
+              explain: "বাম নিলয় মহাধমনীর মাধ্যমে সারা দেহে রক্ত পাম্প করে।",
+            },
+            {
+              q: "সুস্থ প্রাপ্তবয়স্ক মানুষের স্বাভাবিক সিস্টোলিক ও ডায়াস্টোলিক রক্তচাপ কত?",
+              options: ["80 / 120 mmHg", "120 / 80 mmHg", "160 / 100 mmHg", "60 / 40 mmHg"],
+              answer: 1,
+              explain: "স্বাভাবিক সিস্টোলিক চাপ ~120 mmHg এবং ডায়াস্টোলিক চাপ ~80 mmHg।",
+            },
+            {
+              q: "মানুষের রক্তচাপ পরিমাপের যন্ত্রের নাম কী?",
+              options: ["থার্মোমিটার", "ব্যারোমিটার", "স্ফিগমোম্যানোমিটার", "স্টেথোস্কোপ"],
+              answer: 2,
+              explain: "স্ফিগমোম্যানোমিটার দিয়ে রক্তচাপ মাপা হয়।",
+            },
+            {
+              q: "শিরায় কপাটিকা (Valves) থাকে কিন্তু ধমনীতে থাকে না কেন?",
+              options: [
+                "শিরায় রক্তচাপ খুব বেশি",
+                "শিরায় রক্তচাপ কম থাকে এবং কপাটিকা রক্তের বিপরীত প্রবাহ আটকায়",
+                "ধমনী অশুদ্ধ রক্ত বহন করে",
+                "কপাটিকা অক্সিজেন শোষণ করে",
+              ],
+              answer: 1,
+              explain: "কপাটিকা কম চাপে থাকা রক্তকে কেবল হৃৎপিণ্ডের দিকেই প্রবাহিত হতে দেয়।",
+            },
+            {
+              q: "মাছের হৃৎপিণ্ডে কয়টি প্রকোষ্ঠ থাকে এবং একটি চক্রে রক্ত কতবার হৃৎপিণ্ডে প্রবেশ করে?",
+              options: ["৪টি প্রকোষ্ঠ, দুইবার", "৩টি প্রকোষ্ঠ, দুইবার", "২টি প্রকোষ্ঠ, একবার", "২টি প্রকোষ্ঠ, দুইবার"],
+              answer: 2,
+              explain: "মাছের ২-প্রকোষ্ঠযুক্ত হৃৎপিণ্ডে একটি চক্রে রক্ত কেবল একবারই প্রবেশ করে (একসংবহন)।",
+            },
+            {
+              q: "ক্ষতস্থানে রক্ত জমাট বাঁধাতে কোন রক্তকণিকা সাহায্য করে?",
+              options: ["লোহিত রক্তকণিকা", "শ্বেত রক্তকণিকা", "অণুচক্রিকা (Platelets)", "শুধু রক্তরস"],
+              answer: 2,
+              explain: "অণুচক্রিকা ক্ষতস্থানে রক্ততঞ্চন ঘটিয়ে রক্তপাত বন্ধ করে।",
+            },
+            {
+              q: "মানবদেহে লসিকার (Lymph) প্রধান কাজ কী?",
+              options: [
+                "ফুসফুসে রক্ত পাম্প করা",
+                "অন্ত্র থেকে পাচিত ফ্যাট পরিবহন ও অতিরিক্ত তরল রক্তে ফেরানো",
+                "RBC তৈরি করা",
+                "পাকস্থলীতে প্রোটিন হজম করা",
+              ],
+              answer: 1,
+              explain: "লসিকা অন্ত্র থেকে পাচিত ফ্যাট পরিবহন করে এবং অতিরিক্ত কলারস রক্তে ফিরিয়ে আনে।",
+            },
+          ],
+        },
+      },
+    },
+  };
 
   const ui = {
-    paused: false,
-    showElectrical: true,
-    showPins: true,
-    selectedHotspot: "leftVentricle",
-    activeTab: "inspect",
-    cardiacPhase: "diastole",
-    qIndex: 0,
-    selectedOption: null,
-    score: 0,
+    bpm: 72,
+    heartPaused: false,
+    heartSlow: false,
+
+    doublePaused: false,
+    circuit: "both", // "both" | "pulmonary" | "systemic"
+
+    vesselPaused: false,
+    vessel: "artery", // "artery" | "vein" | "capillary"
+
+    openQA: 0,
+    quizQ: 0,
+    quizOpt: null,
+    quizScore: 0,
     quizDone: false,
   };
 
-  function samplePolyline(points, t) {
+  function getCD() {
+    const lang = BL.getState().lang;
+    return CIR_DICT[lang] || CIR_DICT.en;
+  }
+
+  // =========================================================
+  // DRAWING HELPERS (LEADER LINES, PILLS, ARROWS, DOTS)
+  // =========================================================
+  function drawDot(ctx, x, y, r, fill, stroke, strokeW) {
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = strokeW || 1;
+      ctx.stroke();
+    }
+  }
+
+  function drawArrow(ctx, x1, y1, x2, y2, color, headSize) {
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    const hs = headSize || 5.5;
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2.1;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hs * Math.cos(ang - 0.5), y2 - hs * Math.sin(ang - 0.5));
+    ctx.lineTo(x2 - hs * Math.cos(ang + 0.5), y2 - hs * Math.sin(ang + 0.5));
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawPillTag(ctx, x, y, text, color, isLight, fontSize) {
+    ctx.save();
+    ctx.font = `700 ${fontSize || 8.5}px 'Plus Jakarta Sans', sans-serif`;
+    const w = ctx.measureText(text).width + 12;
+    const h = (fontSize || 8.5) + 7;
+    ctx.fillStyle = isLight ? "rgba(255,255,255,0.95)" : "rgba(8,16,30,0.90)";
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(x - w / 2, y - h / 2, w, h, h / 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = color;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y + 0.5);
+    ctx.restore();
+  }
+
+  function drawCallout(ctx, tx, ty, lx, ly, text, color, isLight, fontSize) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.moveTo(tx, ty);
+    ctx.lineTo(lx, ly);
+    ctx.stroke();
+    drawDot(ctx, tx, ty, 3, color, "#ffffff", 0.8);
+    drawPillTag(ctx, lx, ly, text, color, isLight, fontSize || 8);
+    ctx.restore();
+  }
+
+  function samplePolyline(pts, t) {
     const clamped = Math.max(0, Math.min(0.9999, t));
-    const segCount = points.length - 1;
-    const scaled = clamped * segCount;
+    const segs = pts.length - 1;
+    const scaled = clamped * segs;
     const idx = Math.floor(scaled);
     const localT = scaled - idx;
-    const p0 = points[idx];
-    const p1 = points[idx + 1];
-    return [
-      p0[0] + (p1[0] - p0[0]) * localT,
-      p0[1] + (p1[1] - p0[1]) * localT,
-    ];
+    const p0 = pts[idx];
+    const p1 = pts[idx + 1];
+    return [p0[0] + (p1[0] - p0[0]) * localT, p0[1] + (p1[1] - p0[1]) * localT];
   }
 
-  function drawSmoothCurve(ctx, points) {
-    if (points.length < 2) return;
-    ctx.beginPath();
-    ctx.moveTo(points[0][0], points[0][1]);
-    for (let i = 1; i < points.length - 1; i++) {
-      const xc = (points[i][0] + points[i + 1][0]) / 2;
-      const yc = (points[i][1] + points[i + 1][1]) / 2;
-      ctx.quadraticCurveTo(points[i][0], points[i][1], xc, yc);
-    }
-    const last = points[points.length - 1];
-    ctx.lineTo(last[0], last[1]);
-  }
-
-  function sampleECG(phase) {
-    const p = Math.exp(-Math.pow((phase - 0.11) / 0.032, 2)) * 0.22;
-    const q = -Math.exp(-Math.pow((phase - 0.225) / 0.012, 2)) * 0.2;
-    const r = Math.exp(-Math.pow((phase - 0.25) / 0.014, 2)) * 1.0;
-    const s = -Math.exp(-Math.pow((phase - 0.278) / 0.014, 2)) * 0.34;
-    const tw = Math.exp(-Math.pow((phase - 0.52) / 0.055, 2)) * 0.34;
-    return p + q + r + s + tw;
-  }
-
-  function renderPins() {
-    const layer = document.getElementById("hotspot-pins-layer");
-    if (!layer) return;
-    const hl = BL.dict().heartLab;
-
-    layer.classList.toggle("hidden", !ui.showPins);
-    layer.innerHTML = "";
-
-    HOTSPOTS.forEach((pin) => {
-      const data = hl.hotspots[pin.id];
-      const isSel = ui.selectedHotspot === pin.id;
-
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `hotspot-pin${isSel ? " selected" : ""}`;
-      btn.style.left = `${pin.x}%`;
-      btn.style.top = `${pin.y}%`;
-      btn.setAttribute("aria-label", BL.term(data));
-
-      btn.innerHTML = `
-        <span class="pin-dot pin-${pin.tone}"></span>
-        <span class="pin-label">${data.name}</span>
+  // =========================================================
+  // RENDER ALL 5 STRUCTURED NCERT SECTIONS
+  // =========================================================
+  function renderGuide() {
+    const cd = getCD();
+    const el = document.getElementById("guide-cards");
+    if (!el) return;
+    el.innerHTML = "";
+    cd.guide.cards.forEach((c) => {
+      const div = document.createElement("div");
+      div.className = "guide-card glass-panel";
+      div.innerHTML = `
+        <span class="micro-label" style="color:var(--accent)">${c.tag}</span>
+        <h3>${c.title}</h3>
+        <p>${c.body}</p>
       `;
-
-      btn.addEventListener("click", () => {
-        ui.selectedHotspot = pin.id;
-        ui.activeTab = "inspect";
-        syncHeartUI();
-      });
-
-      layer.appendChild(btn);
+      el.appendChild(div);
     });
   }
 
-  function renderReaderBody() {
-    const bodyEl = document.getElementById("reader-body");
-    if (!bodyEl) return;
-    const hl = BL.dict().heartLab;
-
-    document.querySelectorAll("#heart-reader-panel .tab-btn").forEach((b) => {
-      b.classList.toggle("active", b.getAttribute("data-tab") === ui.activeTab);
-    });
-
-    bodyEl.innerHTML = "";
-
-    if (ui.activeTab === "inspect") {
-      const hint = document.createElement("p");
-      hint.className = "heart-subtitle";
-      hint.textContent = hl.selectPrompt;
-      bodyEl.appendChild(hint);
-
-      const pillsWrap = document.createElement("div");
-      pillsWrap.className = "part-pills";
-      HOTSPOTS.forEach((pin) => {
-        const item = hl.hotspots[pin.id];
-        const pill = document.createElement("button");
-        pill.type = "button";
-        pill.className = `part-pill${ui.selectedHotspot === pin.id ? " active" : ""}`;
-        pill.textContent = item.name;
-        pill.addEventListener("click", () => {
-          ui.selectedHotspot = pin.id;
-          syncHeartUI();
-        });
-        pillsWrap.appendChild(pill);
-      });
-      bodyEl.appendChild(pillsWrap);
-
-      const activeItem = hl.hotspots[ui.selectedHotspot];
-      if (activeItem) {
-        const box = document.createElement("div");
-        box.className = "detail-box";
-        box.innerHTML = `
-          <span class="detail-type">${activeItem.bloodType}</span>
-          <h2 class="detail-title">${BL.term(activeItem)}</h2>
-          <p class="detail-summary">${activeItem.summary}</p>
-          <div class="detail-fact">💡 ${activeItem.keyFact}</div>
-        `;
-        bodyEl.appendChild(box);
-      }
-    } else if (ui.activeTab === "chapter") {
-      const heading = document.createElement("h2");
-      heading.className = "detail-title";
-      heading.textContent = hl.chapter.heading;
-      bodyEl.appendChild(heading);
-
-      hl.chapter.sections.forEach((sec) => {
-        const card = document.createElement("div");
-        card.className = "chapter-sec";
-        card.innerHTML = `<h3>${sec.title}</h3><p>${sec.body}</p>`;
-        bodyEl.appendChild(card);
-      });
-    } else if (ui.activeTab === "quiz") {
-      const qs = hl.quiz.questions;
-      const topBar = document.createElement("div");
-      topBar.className = "control-head";
-      topBar.innerHTML = `
-        <h2 class="detail-title" style="margin-top:0">${hl.quiz.title}</h2>
-        <span class="accent-pill">${hl.quiz.scoreLabel}: ${ui.score}/${qs.length}</span>
-      `;
-      bodyEl.appendChild(topBar);
-
-      if (ui.quizDone) {
-        const doneBox = document.createElement("div");
-        doneBox.className = "detail-box";
-        doneBox.style.textAlign = "center";
-        doneBox.style.marginTop = "12px";
-        doneBox.innerHTML = `
-          <p class="detail-title">${ui.score} / ${qs.length}</p>
-          <button id="btn-quiz-restart" type="button" class="secondary-cta" style="margin-top:14px">${hl.quiz.restartBtn}</button>
-        `;
-        bodyEl.appendChild(doneBox);
-        const rst = document.getElementById("btn-quiz-restart");
-        if (rst) {
-          rst.addEventListener("click", () => {
-            ui.qIndex = 0;
-            ui.selectedOption = null;
-            ui.score = 0;
-            ui.quizDone = false;
-            renderReaderBody();
-          });
-        }
-        return;
-      }
-
-      const cur = qs[ui.qIndex];
-      const qBox = document.createElement("div");
-      qBox.className = "chapter-sec";
-      qBox.innerHTML = `
-        <span class="micro-label">Q${ui.qIndex + 1} / ${qs.length}</span>
-        <p style="font-weight:700;color:var(--text);margin-top:4px">${cur.q}</p>
-      `;
-      bodyEl.appendChild(qBox);
-
-      cur.options.forEach((opt, idx) => {
-        const optBtn = document.createElement("button");
-        optBtn.type = "button";
-        optBtn.className = "quiz-option";
-        if (ui.selectedOption !== null) {
-          if (idx === cur.answer) optBtn.classList.add("correct");
-          else if (idx === ui.selectedOption) optBtn.classList.add("wrong");
-          optBtn.disabled = true;
-        }
-        optBtn.textContent = opt;
-        optBtn.addEventListener("click", () => {
-          if (ui.selectedOption !== null) return;
-          ui.selectedOption = idx;
-          if (idx === cur.answer) ui.score += 1;
-          renderReaderBody();
-        });
-        bodyEl.appendChild(optBtn);
-      });
-
-      if (ui.selectedOption !== null) {
-        const fb = document.createElement("div");
-        fb.className = "detail-fact";
-        const ok = ui.selectedOption === cur.answer;
-        fb.innerHTML = `
-          <strong style="color:${ok ? "#56c99b" : "var(--arterial)"}">${ok ? hl.quiz.correctMsg : hl.quiz.wrongMsg}</strong>
-          <p style="margin-top:4px">${cur.explain}</p>
-          <button id="btn-quiz-next" type="button" class="secondary-cta" style="margin-top:10px">${hl.quiz.nextBtn}</button>
-        `;
-        bodyEl.appendChild(fb);
-        const nxt = document.getElementById("btn-quiz-next");
-        if (nxt) {
-          nxt.addEventListener("click", () => {
-            if (ui.qIndex + 1 < qs.length) {
-              ui.qIndex += 1;
-              ui.selectedOption = null;
-            } else {
-              ui.quizDone = true;
-            }
-            renderReaderBody();
-          });
-        }
-      }
-    }
+  function renderDetailCard(elId, data, icon) {
+    const el = document.getElementById(elId);
+    if (!el || !data) return;
+    el.innerHTML = `
+      <span class="detail-type">${data.tag}</span>
+      <h3 class="detail-title">${data.title}</h3>
+      <p class="detail-summary" style="white-space:pre-line">${data.summary}</p>
+      <div class="detail-fact">${icon || "📌"} ${data.fact}</div>
+    `;
   }
 
-  function syncHeartUI() {
-    const st = BL.getState();
-    const hl = BL.dict().heartLab;
+  function renderHeartSection() {
+    const cd = getCD();
+    renderDetailCard("heart-card-1", cd.heartSec.card1, "❤️");
+    renderDetailCard("heart-card-2", cd.heartSec.card2, "🛡️");
 
-    const stroke = st.bpm <= 120 ? 70 : Math.min(76, Math.round(70 + (st.bpm - 120) * 0.15));
-    const output = ((st.bpm * stroke) / 1000).toFixed(1);
-
-    const mBpm = document.getElementById("metric-bpm");
-    const mOut = document.getElementById("metric-output");
-    const mStr = document.getElementById("metric-stroke");
-    const mPhs = document.getElementById("metric-phase");
+    const b = ui.bpm;
+    const stTxt =
+      b < 64
+        ? cd.heartSec.bpmStates.low
+        : b <= 85
+        ? cd.heartSec.bpmStates.normal
+        : b <= 120
+        ? cd.heartSec.bpmStates.elevated
+        : cd.heartSec.bpmStates.high;
     const pill = document.getElementById("bpm-pill");
+    if (pill) pill.textContent = `${stTxt} • ${b} BPM`;
+
     const slider = document.getElementById("bpm-slider");
+    if (slider && document.activeElement !== slider) slider.value = String(b);
 
-    if (mBpm) mBpm.textContent = String(st.bpm);
-    if (mOut) mOut.textContent = output;
-    if (mStr) mStr.textContent = String(stroke);
-    if (pill) pill.textContent = `${st.bpm} BPM`;
-    if (slider && document.activeElement !== slider) slider.value = String(st.bpm);
-
-    if (mPhs) {
-      const isSys = ui.cardiacPhase === "systole";
-      mPhs.textContent = isSys ? hl.metrics.systole : hl.metrics.diastole;
-      mPhs.className = `metric-phase${isSys ? " systole" : ""}`;
-    }
-
-    document.querySelectorAll(".preset-btn").forEach((b) => {
-      b.classList.toggle("active", Number(b.getAttribute("data-bpm")) === st.bpm);
+    document.querySelectorAll("[data-bpm]").forEach((btn) => {
+      const v = Number(btn.getAttribute("data-bpm"));
+      btn.classList.toggle("active", Math.abs(v - b) < 10);
     });
 
-    const pauseBtn = document.getElementById("btn-pause");
-    if (pauseBtn) {
-      pauseBtn.innerHTML = ui.paused
-        ? `▶ <span>${hl.toggles.play}</span>`
-        : `⏸ <span>${hl.toggles.pause}</span>`;
+    const reader = document.getElementById("heart-reader-body");
+    if (reader) {
+      reader.innerHTML = `<h3 class="detail-title" style="margin-top:0">${cd.heartSec.readerHeading}</h3>`;
+      cd.heartSec.notes.forEach((n) => {
+        const div = document.createElement("div");
+        div.className = "chapter-sec";
+        div.innerHTML = `<h3>${n.title}</h3><div style="margin-top:6px;font-size:13.5px;line-height:1.68">${n.html}</div>`;
+        reader.appendChild(div);
+      });
     }
-
-    const elecBtn = document.getElementById("btn-electric");
-    if (elecBtn) {
-      elecBtn.classList.toggle("active-electric", ui.showElectrical);
-      elecBtn.setAttribute("aria-pressed", String(ui.showElectrical));
-    }
-
-    const pinsBtn = document.getElementById("btn-pins");
-    if (pinsBtn) {
-      pinsBtn.classList.toggle("active-accent", ui.showPins);
-      pinsBtn.setAttribute("aria-pressed", String(ui.showPins));
-    }
-
-    renderPins();
-    renderReaderBody();
   }
 
+  function renderDoubleSection() {
+    const cd = getCD();
+    renderDetailCard("double-card-1", cd.doubleSec.card1, "🔄");
+    renderDetailCard("double-card-2", cd.doubleSec.card2, "🐟");
+
+    const pill = document.getElementById("circuit-pill");
+    if (pill) pill.textContent = cd.doubleSec.pills[ui.circuit];
+
+    ["both", "pulmonary", "systemic"].forEach((k) => {
+      const lbl = document.getElementById(`lbl-cir-${k}`);
+      if (lbl) lbl.textContent = cd.doubleSec.circuits[k];
+      const btn = document.getElementById(`btn-cir-${k}`);
+      if (btn) btn.classList.toggle("active", ui.circuit === k);
+    });
+  }
+
+  function renderVesselsSection() {
+    const cd = getCD();
+    renderDetailCard("vessel-card-1", cd.vesselsSec.card1, "🩺");
+    renderDetailCard("vessel-card-2", cd.vesselsSec.card2, "🩹");
+
+    const pill = document.getElementById("vessel-active-pill");
+    if (pill) pill.textContent = cd.vesselsSec.items[ui.vessel].pill;
+
+    ["artery", "vein", "capillary"].forEach((k) => {
+      const lbl = document.getElementById(`lbl-ves-${k}`);
+      if (lbl) lbl.textContent = cd.vesselsSec.items[k].btn;
+      const btn = document.getElementById(`btn-ves-${k}`);
+      if (btn) btn.classList.toggle("active", ui.vessel === k);
+    });
+  }
+
+  function renderVaultSection() {
+    const cd = getCD();
+
+    const tblWrap = document.getElementById("vessel-comp-table");
+    if (tblWrap) {
+      const h = cd.vaultSec.compHeaders;
+      const rowsHtml = cd.vaultSec.compRows
+        .map(
+          (r) =>
+            `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`
+        )
+        .join("");
+      tblWrap.innerHTML = `
+        <table class="ncert-table">
+          <thead><tr><th>${h[0]}</th><th>${h[1]}</th><th>${h[2]}</th><th>${h[3]}</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+    }
+
+    const qaList = document.getElementById("ncert-qa-list");
+    if (qaList) {
+      qaList.innerHTML = "";
+      cd.vaultSec.qas.forEach((item, idx) => {
+        const isOpen = ui.openQA === idx;
+        const card = document.createElement("div");
+        card.className = "qa-card";
+        card.innerHTML = `
+          <button type="button" class="qa-q-btn" aria-expanded="${isOpen}">
+            <span>${item.q}</span>
+            <span aria-hidden="true">${isOpen ? "▾" : "▸"}</span>
+          </button>
+          ${isOpen ? `<div class="qa-ans">${item.a}</div>` : ""}
+        `;
+        card.querySelector(".qa-q-btn").addEventListener("click", () => {
+          ui.openQA = isOpen ? -1 : idx;
+          renderVaultSection();
+        });
+        qaList.appendChild(card);
+      });
+    }
+
+    const qBoxEl = document.getElementById("cir-quiz-box");
+    if (!qBoxEl) return;
+    const quizObj = cd.vaultSec.quiz;
+    const qs = quizObj.questions;
+    qBoxEl.innerHTML = "";
+
+    const topBar = document.createElement("div");
+    topBar.className = "control-head";
+    topBar.innerHTML = `
+      <h3 class="detail-title" style="margin-top:0">${quizObj.title}</h3>
+      <span class="accent-pill">${quizObj.scoreLabel}: ${ui.quizScore}/${qs.length}</span>
+    `;
+    qBoxEl.appendChild(topBar);
+
+    if (ui.quizDone) {
+      const doneBox = document.createElement("div");
+      doneBox.className = "detail-box";
+      doneBox.style.textAlign = "center";
+      doneBox.style.marginTop = "14px";
+      doneBox.innerHTML = `
+        <p class="detail-title">${ui.quizScore} / ${qs.length}</p>
+        <button id="btn-cir-quiz-restart" type="button" class="secondary-cta" style="margin-top:14px">${quizObj.restartBtn}</button>
+      `;
+      qBoxEl.appendChild(doneBox);
+      const rst = document.getElementById("btn-cir-quiz-restart");
+      if (rst) {
+        rst.addEventListener("click", () => {
+          ui.quizQ = 0;
+          ui.quizOpt = null;
+          ui.quizScore = 0;
+          ui.quizDone = false;
+          renderVaultSection();
+        });
+      }
+      return;
+    }
+
+    const cur = qs[ui.quizQ];
+    const qBlock = document.createElement("div");
+    qBlock.className = "chapter-sec";
+    qBlock.innerHTML = `
+      <span class="micro-label">Q${ui.quizQ + 1} / ${qs.length}</span>
+      <p style="font-weight:700;color:var(--text);margin-top:4px">${cur.q}</p>
+    `;
+    qBoxEl.appendChild(qBlock);
+
+    cur.options.forEach((opt, idx) => {
+      const optBtn = document.createElement("button");
+      optBtn.type = "button";
+      optBtn.className = "quiz-option";
+      if (ui.quizOpt !== null) {
+        if (idx === cur.answer) optBtn.classList.add("correct");
+        else if (idx === ui.quizOpt) optBtn.classList.add("wrong");
+        optBtn.disabled = true;
+      }
+      optBtn.textContent = opt;
+      optBtn.addEventListener("click", () => {
+        if (ui.quizOpt !== null) return;
+        ui.quizOpt = idx;
+        if (idx === cur.answer) ui.quizScore += 1;
+        renderVaultSection();
+      });
+      qBoxEl.appendChild(optBtn);
+    });
+
+    if (ui.quizOpt !== null) {
+      const fb = document.createElement("div");
+      fb.className = "detail-fact";
+      const ok = ui.quizOpt === cur.answer;
+      fb.innerHTML = `
+        <strong style="color:${ok ? "#56c99b" : "var(--arterial)"}">${ok ? quizObj.correctMsg : quizObj.wrongMsg}</strong>
+        <p style="margin-top:4px">${cur.explain}</p>
+        <button id="btn-cir-quiz-next" type="button" class="secondary-cta" style="margin-top:10px">${quizObj.nextBtn}</button>
+      `;
+      qBoxEl.appendChild(fb);
+      const nxt = document.getElementById("btn-cir-quiz-next");
+      if (nxt) {
+        nxt.addEventListener("click", () => {
+          if (ui.quizQ + 1 < qs.length) {
+            ui.quizQ += 1;
+            ui.quizOpt = null;
+          } else {
+            ui.quizDone = true;
+          }
+          renderVaultSection();
+        });
+      }
+    }
+  }
+
+  function syncFullscreenLabels() {
+    const cd = getCD();
+    const isFs = Boolean(document.fullscreenElement);
+    document.querySelectorAll("[data-fs-label]").forEach((el) => {
+      el.textContent = isFs ? cd.toggles.fsExit : cd.toggles.fsEnter;
+    });
+  }
+
+  function syncCirUI() {
+    const cd = getCD();
+    const setText = (id, txt) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    };
+
+    setText("cir-chapter-badge", cd.chapterBadge);
+    setText("cir-title", cd.title);
+    setText("cir-subtitle", cd.subtitle);
+
+    setText("jmp-guide", cd.jump.guide);
+    setText("jmp-heart", cd.jump.heart);
+    setText("jmp-double", cd.jump.double);
+    setText("jmp-vessels", cd.jump.vessels);
+    setText("jmp-vault", cd.jump.vault);
+
+    setText("guide-eyebrow", cd.guide.eyebrow);
+    setText("guide-heading", cd.guide.heading);
+    setText("guide-intro", cd.guide.intro);
+
+    setText("heart-eyebrow", cd.heartSec.eyebrow);
+    setText("heart-heading", cd.heartSec.heading);
+    setText("heart-subtitle", cd.heartSec.subtitle);
+    setText("lbl-bpm-control", cd.heartSec.bpmTitle);
+    setText("preset-sleep", cd.heartSec.presets.sleep);
+    setText("preset-rest", cd.heartSec.presets.rest);
+    setText("preset-walk", cd.heartSec.presets.walk);
+    setText("preset-run", cd.heartSec.presets.run);
+
+    const spdBtn = document.getElementById("btn-heart-speed");
+    if (spdBtn) {
+      spdBtn.classList.toggle("active-accent", ui.heartSlow);
+      spdBtn.setAttribute("aria-pressed", String(ui.heartSlow));
+    }
+    setText("lbl-heart-speed", ui.heartSlow ? cd.toggles.slowOn : cd.toggles.slowOff);
+
+    setText("double-eyebrow", cd.doubleSec.eyebrow);
+    setText("double-heading", cd.doubleSec.heading);
+    setText("double-subtitle", cd.doubleSec.subtitle);
+    setText("lbl-circuit-title", cd.doubleSec.circuitTitle);
+
+    setText("vessels-eyebrow", cd.vesselsSec.eyebrow);
+    setText("vessels-heading", cd.vesselsSec.heading);
+    setText("vessels-subtitle", cd.vesselsSec.subtitle);
+    setText("lbl-vessel-sel-title", cd.vesselsSec.selTitle);
+
+    setText("vault-eyebrow", cd.vaultSec.eyebrow);
+    setText("vault-heading", cd.vaultSec.heading);
+    setText("vault-subtitle", cd.vaultSec.subtitle);
+    setText("comp-heading", cd.vaultSec.compHeading);
+    setText("qa-heading", cd.vaultSec.qaHeading);
+
+    const syncPause = (id, paused) => {
+      const b = document.getElementById(id);
+      if (b) {
+        b.innerHTML = paused
+          ? `▶ <span>${cd.toggles.play}</span>`
+          : `⏸ <span>${cd.toggles.pause}</span>`;
+      }
+    };
+    syncPause("btn-heart-pause", ui.heartPaused);
+    syncPause("btn-double-pause", ui.doublePaused);
+    syncPause("btn-vessel-pause", ui.vesselPaused);
+
+    syncFullscreenLabels();
+    renderGuide();
+    renderHeartSection();
+    renderDoubleSection();
+    renderVesselsSection();
+    renderVaultSection();
+  }
+
+  // =========================================================
+  // CANVAS 1: FOUR-CHAMBERED HUMAN HEART (NCERT FIG. 5.10)
+  // =========================================================
   function startHeartCanvas() {
     const canvas = document.getElementById("heart-canvas");
     const box = document.getElementById("heart-canvas-box");
@@ -331,14 +1387,16 @@
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let width = 420;
-    let height = 440;
+    const LOG_W = 500;
+    const LOG_H = 420;
+    let width = LOG_W;
+    let height = LOG_H;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const resize = () => {
       const r = box.getBoundingClientRect();
       width = Math.max(260, r.width);
-      height = Math.max(272, r.height);
+      height = Math.max(230, r.height);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
@@ -347,700 +1405,13 @@
     const ro = new ResizeObserver(resize);
     ro.observe(box);
 
-    const venousCells = [];
-    VENOUS_FLOW_PATHS.forEach((p, idx) => {
-      for (let i = 0; i < 18; i++) {
-        venousCells.push({ pathIdx: idx, t: i / 18, jitter: ((i % 5) - 2) * 1.4, radius: 2.8 + (i % 2) * 0.5 });
-      }
-    });
-
-    const arterialCells = [];
-    ARTERIAL_FLOW_PATHS.forEach((p, idx) => {
-      for (let i = 0; i < 20; i++) {
-        arterialCells.push({ pathIdx: idx, t: i / 20, jitter: ((i % 5) - 2) * 1.4, radius: 3.0 + (i % 2) * 0.5 });
-      }
-    });
-
-    let lastTime = performance.now();
-    let cyclePhase = 0;
-    let lastPhaseReported = "diastole";
-
-    function frame(now) {
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
-
-      const st = BL.getState();
-      if (!ui.paused) {
-        cyclePhase = (cyclePhase + dt * (st.bpm / 60)) % 1;
-      }
-
-      const atrialContract = cyclePhase < 0.2 ? Math.sin((cyclePhase / 0.2) * Math.PI) : 0;
-      const ventricularSystole =
-        cyclePhase >= 0.24 && cyclePhase <= 0.56
-          ? Math.sin(((cyclePhase - 0.24) / 0.32) * Math.PI)
-          : 0;
-
-      const nowPhase = ventricularSystole > 0.12 ? "systole" : "diastole";
-      if (nowPhase !== lastPhaseReported) {
-        lastPhaseReported = nowPhase;
-        ui.cardiacPhase = nowPhase;
-        const mPhs = document.getElementById("metric-phase");
-        if (mPhs) {
-          const hl = BL.dict().heartLab;
-          mPhs.textContent = nowPhase === "systole" ? hl.metrics.systole : hl.metrics.diastole;
-          mPhs.className = `metric-phase${nowPhase === "systole" ? " systole" : ""}`;
-        }
-      }
-
-      const isLight = st.theme === "light";
-      const artColor = isLight ? "#c24b65" : "#e0637d";
-      const venColor = isLight ? "#2c88a8" : "#52bed6";
-      const elecColor = isLight ? "#b58428" : "#dfb052";
-      const wallStroke = isLight ? "#334155" : "#475569";
-
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.setTransform((width / 420) * dpr, 0, 0, (height / 440) * dpr, 0, 0);
-
-      ctx.save();
-      ctx.translate(210, 224);
-      ctx.scale(1 - ventricularSystole * 0.055, 1 - ventricularSystole * 0.035);
-      ctx.translate(-210, -224);
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-
-      // Aortic Arch
-      ctx.strokeStyle =
-        ui.selectedHotspot === "aorta"
-          ? artColor
-          : isLight
-          ? "rgba(194,75,101,0.5)"
-          : "rgba(224,99,125,0.45)";
-      ctx.lineWidth = 34;
-      ctx.beginPath();
-      ctx.moveTo(222, 184);
-      ctx.bezierCurveTo(224, 102, 224, 58, 190, 58);
-      ctx.bezierCurveTo(162, 58, 158, 86, 158, 128);
-      ctx.stroke();
-
-      // Vena Cava
-      ctx.strokeStyle =
-        ui.selectedHotspot === "venaCava"
-          ? venColor
-          : isLight
-          ? "rgba(44,136,168,0.48)"
-          : "rgba(82,190,214,0.42)";
-      ctx.lineWidth = 28;
-      ctx.beginPath();
-      ctx.moveTo(118, 34);
-      ctx.lineTo(122, 162);
-      ctx.stroke();
-
-      ctx.lineWidth = 24;
-      ctx.beginPath();
-      ctx.moveTo(114, 348);
-      ctx.lineTo(122, 236);
-      ctx.stroke();
-
-      // Pulmonary Veins
-      ctx.strokeStyle = isLight ? "rgba(194,75,101,0.42)" : "rgba(224,99,125,0.38)";
-      ctx.lineWidth = 14;
-      ctx.beginPath();
-      ctx.moveTo(356, 166);
-      ctx.lineTo(298, 182);
-      ctx.moveTo(356, 204);
-      ctx.lineTo(298, 198);
-      ctx.stroke();
-
-      // Pulmonary Artery
-      ctx.strokeStyle =
-        ui.selectedHotspot === "pulmonaryArtery"
-          ? venColor
-          : isLight
-          ? "rgba(44,136,168,0.52)"
-          : "rgba(82,190,214,0.46)";
-      ctx.lineWidth = 24;
-      ctx.beginPath();
-      ctx.moveTo(188, 226);
-      ctx.lineTo(190, 134);
-      ctx.moveTo(122, 118);
-      ctx.quadraticCurveTo(190, 138, 258, 118);
-      ctx.stroke();
-
-      // Outer Myocardium
-      const hGrad = ctx.createRadialGradient(210, 236, 30, 210, 236, 155);
-      hGrad.addColorStop(0, isLight ? "rgba(254,226,226,0.92)" : "rgba(32,18,38,0.94)");
-      hGrad.addColorStop(1, isLight ? "rgba(226,232,240,0.95)" : "rgba(12,22,40,0.96)");
-      ctx.fillStyle = hGrad;
-      ctx.strokeStyle = isLight ? "#94a3b8" : "rgba(224,99,125,0.48)";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(210, 146);
-      ctx.bezierCurveTo(148, 122, 86, 152, 92, 222);
-      ctx.bezierCurveTo(96, 286, 144, 344, 214, 366);
-      ctx.bezierCurveTo(286, 348, 330, 284, 326, 212);
-      ctx.bezierCurveTo(324, 150, 266, 124, 210, 146);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      const drawChamber = (pathFn, fill, hiColor, sel) => {
-        ctx.save();
-        pathFn();
-        ctx.fillStyle = fill;
-        ctx.fill();
-        ctx.strokeStyle = sel ? hiColor : wallStroke;
-        ctx.lineWidth = sel ? 3.2 : 1.6;
-        if (sel && !isLight) {
-          ctx.shadowColor = hiColor;
-          ctx.shadowBlur = 16;
-        }
-        ctx.stroke();
-        ctx.restore();
-      };
-
-      const raS = atrialContract * 4;
-      drawChamber(
-        () => {
-          ctx.beginPath();
-          ctx.ellipse(138, 184, 34 - raS, 30 - raS * 0.6, -0.15, 0, Math.PI * 2);
-        },
-        isLight ? "rgba(44,136,168,0.22)" : "rgba(82,190,214,0.22)",
-        venColor,
-        ui.selectedHotspot === "rightAtrium"
-      );
-
-      drawChamber(
-        () => {
-          ctx.beginPath();
-          ctx.ellipse(282, 184, 32 - raS, 28 - raS * 0.6, 0.15, 0, Math.PI * 2);
-        },
-        isLight ? "rgba(194,75,101,0.22)" : "rgba(224,99,125,0.24)",
-        artColor,
-        ui.selectedHotspot === "leftAtrium"
-      );
-
-      const rvS = ventricularSystole * 8;
-      drawChamber(
-        () => {
-          ctx.beginPath();
-          ctx.moveTo(122 + rvS * 0.6, 224);
-          ctx.quadraticCurveTo(192, 220, 198, 236);
-          ctx.lineTo(198, 336 - rvS * 0.5);
-          ctx.quadraticCurveTo(132 + rvS, 324, 114 + rvS, 266);
-          ctx.closePath();
-        },
-        isLight ? "rgba(44,136,168,0.28)" : "rgba(82,190,214,0.26)",
-        venColor,
-        ui.selectedHotspot === "rightVentricle"
-      );
-
-      const lvS = ventricularSystole * 10;
-      ctx.save();
-      ctx.strokeStyle = isLight ? "rgba(185,28,28,0.28)" : "rgba(224,99,125,0.28)";
-      ctx.lineWidth = 14;
-      ctx.beginPath();
-      ctx.moveTo(304, 228);
-      ctx.quadraticCurveTo(306, 326, 222, 350);
-      ctx.stroke();
-      ctx.restore();
-
-      drawChamber(
-        () => {
-          ctx.beginPath();
-          ctx.moveTo(220, 234);
-          ctx.quadraticCurveTo(284 - lvS * 0.5, 220, 294 - lvS, 240);
-          ctx.quadraticCurveTo(290 - lvS, 316, 222, 338 - lvS * 0.4);
-          ctx.closePath();
-        },
-        isLight ? "rgba(194,75,101,0.28)" : "rgba(224,99,125,0.28)",
-        artColor,
-        ui.selectedHotspot === "leftVentricle"
-      );
-
-      // Septum
-      ctx.strokeStyle = isLight ? "#64748b" : "#94a3b8";
-      ctx.lineWidth = 8;
-      ctx.beginPath();
-      ctx.moveTo(208, 206);
-      ctx.quadraticCurveTo(210, 276, 211, 348);
-      ctx.stroke();
-
-      // Moving Valves
-      const avOpen = Math.max(0, 1 - ventricularSystole * 1.35);
-      const semiOpen = ventricularSystole;
-      const drawValve = (cx, cy, openAmt, color) => {
-        ctx.save();
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(cx - 12, cy);
-        ctx.lineTo(cx - 2 - openAmt * 4, cy + openAmt * 11);
-        ctx.moveTo(cx + 12, cy);
-        ctx.lineTo(cx + 2 + openAmt * 4, cy + openAmt * 11);
-        ctx.stroke();
-        ctx.restore();
-      };
-      drawValve(152, 222, avOpen, "#e0f2fe");
-      drawValve(268, 222, avOpen, "#ffe4e6");
-      drawValve(188, 214, -semiOpen, "#7dd3fc");
-      drawValve(224, 212, -semiOpen, "#fda4af");
-
-      // Blood Flow Particles
-      const spd = (st.bpm / 72) * (0.22 + ventricularSystole * 0.42);
-      ctx.fillStyle = venColor;
-      venousCells.forEach((c) => {
-        if (!ui.paused) c.t = (c.t + spd * dt) % 1;
-        const [px, py] = samplePolyline(VENOUS_FLOW_PATHS[c.pathIdx], c.t);
-        ctx.beginPath();
-        ctx.arc(px + c.jitter, py + c.jitter * 0.6, c.radius, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      ctx.fillStyle = artColor;
-      arterialCells.forEach((c) => {
-        if (!ui.paused) c.t = (c.t + spd * 1.08 * dt) % 1;
-        const [px, py] = samplePolyline(ARTERIAL_FLOW_PATHS[c.pathIdx], c.t);
-        ctx.beginPath();
-        ctx.arc(px + c.jitter, py + c.jitter * 0.6, c.radius, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      // Electrical Wave
-      if (ui.showElectrical) {
-        ctx.save();
-        ctx.strokeStyle = elecColor;
-        ctx.lineWidth = 2;
-        ctx.globalAlpha = 0.35;
-        ELECTRICAL_PATHS.forEach((pts) => {
-          drawSmoothCurve(ctx, pts);
-          ctx.stroke();
-        });
-
-        const saFlash = cyclePhase < 0.16 ? 1 : 0.35;
-        ctx.globalAlpha = saFlash;
-        ctx.fillStyle = elecColor;
-        ctx.beginPath();
-        ctx.arc(108, 154, 5.5 + saFlash * 3, 0, Math.PI * 2);
-        ctx.fill();
-
-        const avFlash = cyclePhase >= 0.14 && cyclePhase <= 0.28 ? 1 : 0.35;
-        ctx.globalAlpha = avFlash;
-        ctx.beginPath();
-        ctx.arc(196, 214, 4.5 + avFlash * 2.5, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.globalAlpha = 1;
-        if (cyclePhase < 0.2) {
-          const [sx, sy] = samplePolyline(ELECTRICAL_PATHS[0], cyclePhase / 0.2);
-          ctx.beginPath();
-          ctx.arc(sx, sy, 4.5, 0, Math.PI * 2);
-          ctx.fill();
-        } else if (cyclePhase >= 0.22 && cyclePhase <= 0.52) {
-          const tV = (cyclePhase - 0.22) / 0.3;
-          [1, 2].forEach((pIdx) => {
-            const [vx, vy] = samplePolyline(ELECTRICAL_PATHS[pIdx], tV);
-            ctx.beginPath();
-            ctx.arc(vx, vy, 4.5, 0, Math.PI * 2);
-            ctx.fill();
-          });
-        }
-        ctx.restore();
-      }
-      ctx.restore();
-
-      // Live ECG Strip
-      const ecgTop = 382;
-      const ecgHeight = 46;
-      const ecgLeft = 18;
-      const ecgWidth = 384;
-      const ecgMid = ecgTop + 30;
-
-      ctx.save();
-      ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.72)";
-      ctx.strokeStyle = isLight ? "rgba(15,23,42,0.12)" : "rgba(104,184,230,0.22)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.roundRect(ecgLeft, ecgTop, ecgWidth, ecgHeight, 10);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.strokeStyle = isLight ? "#059669" : "#56c99b";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      for (let i = 0; i <= 110; i++) {
-        const ratio = i / 110;
-        const x = ecgLeft + 10 + ratio * (ecgWidth - 20);
-        const ph = (ratio * 2 - cyclePhase + 4) % 1;
-        const y = ecgMid - sampleECG(ph) * 22;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-      ctx.restore();
-
-      requestAnimationFrame(frame);
-    }
-
-    requestAnimationFrame(frame);
-    void ro;
-  }
-
-  // =========================================================
-  // PART 2: BLOOD & BLOOD CELLS 60 FPS MICROSCOPE LAB
-  // =========================================================
-  const bloodUI = {
-    mode: "stream", // "stream" | "rbc" | "wbc" | "platelet"
-    paused: false,
-    selectedCell: "rbc", // "rbc" | "wbc" | "platelets" | "plasma"
-    activeTab: "inspect", // "inspect" | "lesson" | "quiz"
-    qIndex: 0,
-    selectedOption: null,
-    score: 0,
-    quizDone: false,
-  };
-
-  function renderBloodReader() {
-    const bodyEl = document.getElementById("blood-reader-body");
-    const chipsEl = document.getElementById("blood-name-chips");
-    const blData = BL.dict().bloodLab;
-    if (!blData || !bodyEl) return;
-
-    const cellOrder = ["rbc", "wbc", "platelets", "plasma"];
-
-    // Top name chips (always visible right at the start of Blood Cells section)
-    if (chipsEl) {
-      chipsEl.innerHTML = "";
-      cellOrder.forEach((cid) => {
-        const item = blData.cells[cid];
-        const chip = document.createElement("button");
-        chip.type = "button";
-        chip.className = `part-pill${bloodUI.selectedCell === cid ? " active" : ""}`;
-        chip.textContent = BL.term(item);
-        chip.addEventListener("click", () => {
-          bloodUI.selectedCell = cid;
-          bloodUI.activeTab = "inspect";
-          if (cid === "rbc") bloodUI.mode = "rbc";
-          else if (cid === "wbc") bloodUI.mode = "wbc";
-          else if (cid === "platelets") bloodUI.mode = "platelet";
-          else bloodUI.mode = "stream";
-          syncBloodUI();
-        });
-        chipsEl.appendChild(chip);
-      });
-    }
-
-    document.querySelectorAll("#blood-reader-panel .tab-btn").forEach((b) => {
-      b.classList.toggle("active", b.getAttribute("data-blood-tab") === bloodUI.activeTab);
-    });
-
-    bodyEl.innerHTML = "";
-
-    if (bloodUI.activeTab === "inspect") {
-      const hint = document.createElement("p");
-      hint.className = "heart-subtitle";
-      hint.textContent = blData.labels.selectPrompt;
-      bodyEl.appendChild(hint);
-
-      const pills = document.createElement("div");
-      pills.className = "part-pills";
-      cellOrder.forEach((cid) => {
-        const item = blData.cells[cid];
-        const p = document.createElement("button");
-        p.type = "button";
-        p.className = `part-pill${bloodUI.selectedCell === cid ? " active" : ""}`;
-        p.textContent = item.name;
-        p.addEventListener("click", () => {
-          bloodUI.selectedCell = cid;
-          if (cid === "rbc") bloodUI.mode = "rbc";
-          else if (cid === "wbc") bloodUI.mode = "wbc";
-          else if (cid === "platelets") bloodUI.mode = "platelet";
-          else bloodUI.mode = "stream";
-          syncBloodUI();
-        });
-        pills.appendChild(p);
-      });
-      bodyEl.appendChild(pills);
-
-      const cur = blData.cells[bloodUI.selectedCell] || blData.cells.rbc;
-      const box = document.createElement("div");
-      box.className = "detail-box";
-      box.innerHTML = `
-        <span class="detail-type">${cur.badge}</span>
-        <h3 class="detail-title">${BL.term(cur)}</h3>
-        <div style="margin-top:10px;font-size:13.5px;line-height:1.65;">
-          <p><strong>${blData.labels.shape}:</strong> ${cur.shape}</p>
-          <p style="margin-top:8px;"><strong>${blData.labels.characteristics}:</strong> ${cur.characteristics}</p>
-          <p style="margin-top:8px;"><strong>${blData.labels.work}:</strong> ${cur.work}</p>
-        </div>
-        <div class="detail-fact" style="white-space:pre-line;"><strong>${blData.labels.divisions}:</strong><br/>${cur.divisions}</div>
-      `;
-      bodyEl.appendChild(box);
-    } else if (bloodUI.activeTab === "lesson") {
-      const h = document.createElement("h3");
-      h.className = "detail-title";
-      h.style.marginTop = "0";
-      h.textContent = blData.lesson.heading;
-      bodyEl.appendChild(h);
-
-      blData.lesson.sections.forEach((sec) => {
-        const card = document.createElement("div");
-        card.className = "chapter-sec";
-        card.innerHTML = `<h3>${sec.title}</h3><div style="margin-top:6px;font-size:13.5px;line-height:1.68;">${sec.html}</div>`;
-        bodyEl.appendChild(card);
-      });
-    } else if (bloodUI.activeTab === "quiz") {
-      const qs = blData.quiz.questions;
-      const topBar = document.createElement("div");
-      topBar.className = "control-head";
-      topBar.innerHTML = `
-        <h3 class="detail-title" style="margin-top:0">${blData.quiz.title}</h3>
-        <span class="accent-pill">${blData.quiz.scoreLabel}: ${bloodUI.score}/${qs.length}</span>
-      `;
-      bodyEl.appendChild(topBar);
-
-      if (bloodUI.quizDone) {
-        const doneBox = document.createElement("div");
-        doneBox.className = "detail-box";
-        doneBox.style.textAlign = "center";
-        doneBox.style.marginTop = "12px";
-        doneBox.innerHTML = `
-          <p class="detail-title">${bloodUI.score} / ${qs.length}</p>
-          <button id="btn-blood-quiz-restart" type="button" class="secondary-cta" style="margin-top:14px">${blData.quiz.restartBtn}</button>
-        `;
-        bodyEl.appendChild(doneBox);
-        const rst = document.getElementById("btn-blood-quiz-restart");
-        if (rst) {
-          rst.addEventListener("click", () => {
-            bloodUI.qIndex = 0;
-            bloodUI.selectedOption = null;
-            bloodUI.score = 0;
-            bloodUI.quizDone = false;
-            renderBloodReader();
-          });
-        }
-        return;
-      }
-
-      const cur = qs[bloodUI.qIndex];
-      const qBox = document.createElement("div");
-      qBox.className = "chapter-sec";
-      qBox.innerHTML = `
-        <span class="micro-label">Q${bloodUI.qIndex + 1} / ${qs.length}</span>
-        <p style="font-weight:700;color:var(--text);margin-top:4px">${cur.q}</p>
-      `;
-      bodyEl.appendChild(qBox);
-
-      cur.options.forEach((opt, idx) => {
-        const optBtn = document.createElement("button");
-        optBtn.type = "button";
-        optBtn.className = "quiz-option";
-        if (bloodUI.selectedOption !== null) {
-          if (idx === cur.answer) optBtn.classList.add("correct");
-          else if (idx === bloodUI.selectedOption) optBtn.classList.add("wrong");
-          optBtn.disabled = true;
-        }
-        optBtn.textContent = opt;
-        optBtn.addEventListener("click", () => {
-          if (bloodUI.selectedOption !== null) return;
-          bloodUI.selectedOption = idx;
-          if (idx === cur.answer) bloodUI.score += 1;
-          renderBloodReader();
-        });
-        bodyEl.appendChild(optBtn);
-      });
-
-      if (bloodUI.selectedOption !== null) {
-        const fb = document.createElement("div");
-        fb.className = "detail-fact";
-        const ok = bloodUI.selectedOption === cur.answer;
-        fb.innerHTML = `
-          <strong style="color:${ok ? "#56c99b" : "var(--arterial)"}">${ok ? blData.quiz.correctMsg : blData.quiz.wrongMsg}</strong>
-          <p style="margin-top:4px">${cur.explain}</p>
-          <button id="btn-blood-quiz-next" type="button" class="secondary-cta" style="margin-top:10px">${blData.quiz.nextBtn}</button>
-        `;
-        bodyEl.appendChild(fb);
-        const nxt = document.getElementById("btn-blood-quiz-next");
-        if (nxt) {
-          nxt.addEventListener("click", () => {
-            if (bloodUI.qIndex + 1 < qs.length) {
-              bloodUI.qIndex += 1;
-              bloodUI.selectedOption = null;
-            } else {
-              bloodUI.quizDone = true;
-            }
-            renderBloodReader();
-          });
-        }
-      }
-    }
-  }
-
-  function syncBloodUI() {
-    const blData = BL.dict().bloodLab;
-    if (!blData) return;
-
-    document.querySelectorAll("[data-blood-mode]").forEach((btn) => {
-      const active = btn.getAttribute("data-blood-mode") === bloodUI.mode;
-      btn.classList.toggle("active-accent", active);
-      btn.setAttribute("aria-pressed", String(active));
-    });
-
-    const pBtn = document.getElementById("btn-blood-pause");
-    if (pBtn) {
-      pBtn.innerHTML = bloodUI.paused
-        ? `▶ <span>${blData.toggles.play}</span>`
-        : `⏸ <span>${blData.toggles.pause}</span>`;
-    }
-
-    renderBloodReader();
-  }
-
-  function drawBiconcaveRBC(ctx, x, y, r, angle, isLight, glowO2) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(angle);
-    ctx.fillStyle = glowO2
-      ? isLight ? "#c24b65" : "#e0637d"
-      : isLight ? "#9f364e" : "#b84661";
-    ctx.strokeStyle = "rgba(255,228,235,0.65)";
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.ellipse(0, 0, r, r * 0.66, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    // Central biconcave pallor dimple
-    ctx.fillStyle = isLight ? "rgba(255,230,235,0.45)" : "rgba(255,215,225,0.28)";
-    ctx.beginPath();
-    ctx.ellipse(0, 0, r * 0.45, r * 0.25, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function drawWBCSubtype(ctx, x, y, r, subtype, isLight, t) {
-    ctx.save();
-    ctx.translate(x, y);
-
-    // Soft amoeboid membrane
-    ctx.fillStyle = isLight ? "rgba(241,245,249,0.95)" : "rgba(226,238,252,0.88)";
-    ctx.strokeStyle = isLight ? "#2b7eb3" : "#68b8e6";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    for (let i = 0; i <= 16; i++) {
-      const a = (i / 16) * Math.PI * 2;
-      const wobble = 1 + Math.sin(a * 4 + t * 2.5) * 0.06;
-      const px = Math.cos(a) * r * wobble;
-      const py = Math.sin(a) * r * wobble;
-      if (i === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    }
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    const nucCol = isLight ? "#4338ca" : "#6366f1";
-    ctx.fillStyle = nucCol;
-
-    if (subtype === "neutrophil") {
-      // 3-lobed nucleus
-      ctx.beginPath();
-      ctx.arc(-r * 0.34, -r * 0.14, r * 0.22, 0, Math.PI * 2);
-      ctx.arc(0, r * 0.26, r * 0.22, 0, Math.PI * 2);
-      ctx.arc(r * 0.34, -r * 0.12, r * 0.22, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = nucCol;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.22, -r * 0.04);
-      ctx.lineTo(0, r * 0.18);
-      ctx.lineTo(r * 0.24, -r * 0.04);
-      ctx.stroke();
-    } else if (subtype === "eosinophil") {
-      // Bilobed headphone nucleus + reddish granules
-      ctx.beginPath();
-      ctx.arc(-r * 0.3, 0, r * 0.27, 0, Math.PI * 2);
-      ctx.arc(r * 0.3, 0, r * 0.27, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#e0637d";
-      for (let g = 0; g < 7; g++) {
-        ctx.beginPath();
-        ctx.arc(Math.cos(g * 1.1) * r * 0.55, Math.sin(g * 1.7) * r * 0.55, 1.8, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    } else if (subtype === "basophil") {
-      // S-shaped nucleus + dark blue granules
-      ctx.strokeStyle = nucCol;
-      ctx.lineWidth = r * 0.28;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.32, -r * 0.25);
-      ctx.bezierCurveTo(r * 0.4, -r * 0.3, -r * 0.4, r * 0.3, r * 0.32, r * 0.25);
-      ctx.stroke();
-      ctx.fillStyle = "#312e81";
-      for (let g = 0; g < 9; g++) {
-        ctx.beginPath();
-        ctx.arc(Math.cos(g * 0.9) * r * 0.58, Math.sin(g * 1.5) * r * 0.52, 2.2, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    } else if (subtype === "lymphocyte") {
-      // Huge round nucleus
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 0.68, 0, Math.PI * 2);
-      ctx.fill();
-    } else if (subtype === "monocyte") {
-      // Kidney/bean-shaped nucleus
-      ctx.beginPath();
-      ctx.arc(-r * 0.14, -r * 0.12, r * 0.38, 0, Math.PI * 2);
-      ctx.arc(-r * 0.14, r * 0.18, r * 0.36, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.restore();
-  }
-
-  function startBloodCanvas() {
-    const canvas = document.getElementById("blood-canvas");
-    const box = document.getElementById("blood-canvas-box");
-    if (!canvas || !box) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let width = 420;
-    let height = 440;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    const resize = () => {
-      const r = box.getBoundingClientRect();
-      width = Math.max(260, r.width);
-      height = Math.max(272, r.height);
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-    };
-    resize();
-    const ro = new ResizeObserver(resize);
-    ro.observe(box);
-
-    // Pre-allocated stream particles
-    const streamRbcs = Array.from({ length: 16 }, (_, i) => ({
-      x: (i / 16) * 440,
-      y: 112 + ((i * 47) % 190),
-      speed: 48 + (i % 4) * 14,
-      r: 13 + (i % 3) * 2,
-      rot: i * 0.7,
-    }));
-
-    const streamWbcs = [
-      { x: 90, y: 155, type: "neutrophil", speed: 24 },
-      { x: 260, y: 265, type: "lymphocyte", speed: 22 },
-      { x: 370, y: 195, type: "monocyte", speed: 20 },
+    // Blood paths strictly inside Right Side (Blue) and Left Side (Red)
+    const BLUE_PATH = [
+      [172, 64], [186, 128], [198, 174], [202, 246], [224, 260], [226, 134], [218, 72],
     ];
-
-    const streamPlatelets = Array.from({ length: 14 }, (_, i) => ({
-      x: (i / 14) * 420,
-      y: 100 + ((i * 59) % 210),
-      speed: 62 + (i % 3) * 12,
-    }));
+    const RED_PATH = [
+      [338, 138], [306, 162], [298, 248], [276, 260], [268, 134], [278, 64],
+    ];
 
     let lastTime = performance.now();
     let elapsed = 0;
@@ -1048,259 +1419,207 @@
     function frame(now) {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
-      if (!bloodUI.paused) elapsed += dt;
+      if (!ui.heartPaused) {
+        elapsed += dt * (ui.bpm / 60) * (ui.heartSlow ? 0.45 : 1.0);
+      }
 
       const isLight = BL.getState().theme === "light";
-      const blData = BL.dict().bloodLab;
+      const cv = getCD().canvas;
+      const hl = cv.heartLabels;
+      const blue = isLight ? "#0284c7" : "#38bdf8";
+      const rose = isLight ? "#c24b65" : "#e0637d";
+      const gold = "#fbbf24";
       const textCol = isLight ? "#162235" : "#e6effa";
-      const mutedCol = isLight ? "#556982" : "#8ca4c0";
+
+      const phase = elapsed % 1;
+      const systole = phase < 0.30 ? Math.sin((phase / 0.30) * Math.PI) : 0;
+      const scale = 1 - systole * 0.032;
 
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.setTransform((width / 420) * dpr, 0, 0, (height / 440) * dpr, 0, 0);
+      ctx.setTransform((width / LOG_W) * dpr, 0, 0, (height / LOG_H) * dpr, 0, 0);
 
-      // Warm Plasma Vessel Backdrop
-      const bgGrad = ctx.createLinearGradient(0, 60, 0, 360);
-      bgGrad.addColorStop(0, isLight ? "rgba(254,243,199,0.55)" : "rgba(42,22,34,0.68)");
-      bgGrad.addColorStop(0.5, isLight ? "rgba(253,230,138,0.28)" : "rgba(24,18,32,0.55)");
-      bgGrad.addColorStop(1, isLight ? "rgba(254,243,199,0.55)" : "rgba(42,22,34,0.68)");
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 74, 420, 286);
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
 
-      // Top & Bottom Blood Vessel Walls
-      ctx.strokeStyle = isLight ? "rgba(194,75,101,0.45)" : "rgba(224,99,125,0.45)";
-      ctx.lineWidth = 6;
+      drawPillTag(ctx, 184, 22, cv.heartTitle, rose, isLight, 8.2);
+      drawPillTag(
+        ctx,
+        250,
+        46,
+        systole > 0.2 ? hl.systole : hl.diastole,
+        systole > 0.2 ? gold : blue,
+        isLight,
+        7.8
+      );
+
+      // Animate whole heart with realistic systolic squeeze
+      ctx.save();
+      ctx.translate(250, 206);
+      ctx.scale(scale, 1 + systole * 0.02);
+      ctx.translate(-250, -206);
+
+      // 1. GREAT VESSELS (Behind Heart Body)
+      // Vena Cava (Blue, top-left)
+      ctx.strokeStyle = blue;
+      ctx.lineWidth = 18;
       ctx.beginPath();
-      ctx.moveTo(0, 74);
-      ctx.lineTo(420, 74);
-      ctx.moveTo(0, 360);
-      ctx.lineTo(420, 360);
+      ctx.moveTo(172, 68);
+      ctx.lineTo(186, 146);
       ctx.stroke();
 
-      let hudTitle = blData.canvasText.streamTitle;
-
-      if (bloodUI.mode === "stream") {
-        // 1. LIVE BLOODSTREAM (Plasma + RBC + WBC + Platelets)
-        streamRbcs.forEach((c) => {
-          if (!bloodUI.paused) {
-            c.x = (c.x + c.speed * dt) % 450;
-            c.rot += dt * 0.9;
-          }
-          drawBiconcaveRBC(ctx, c.x - 15, c.y, c.r, c.rot, isLight, true);
-        });
-
-        streamWbcs.forEach((w) => {
-          if (!bloodUI.paused) w.x = (w.x + w.speed * dt) % 460;
-          drawWBCSubtype(ctx, w.x - 20, w.y, 21, w.type, isLight, elapsed);
-        });
-
-        // Tiny glowing platelets
-        ctx.fillStyle = isLight ? "#b58428" : "#dfb052";
-        streamPlatelets.forEach((p) => {
-          if (!bloodUI.paused) p.x = (p.x + p.speed * dt) % 430;
-          ctx.beginPath();
-          ctx.ellipse(p.x - 5, p.y, 4.5, 2.4, elapsed * 2, 0, Math.PI * 2);
-          ctx.fill();
-        });
-      } else if (bloodUI.mode === "rbc") {
-        // 2. RBC OXYGEN DELIVERY & BICONCAVE FLEXING
-        hudTitle = blData.canvasText.rbcTitle;
-
-        // Large zoomed biconcave RBC cross-section (Top View + Side Profile)
-        drawBiconcaveRBC(ctx, 130, 185, 48, Math.sin(elapsed) * 0.15, isLight, true);
-
-        // Side profile showing dumbbell biconcave shape
-        ctx.save();
-        ctx.translate(290, 185);
-        ctx.fillStyle = isLight ? "#c24b65" : "#e0637d";
-        ctx.strokeStyle = "rgba(255,228,235,0.8)";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(-46, -16);
-        ctx.bezierCurveTo(-18, -22, -16, -6, 0, -6);
-        ctx.bezierCurveTo(16, -6, 18, -22, 46, -16);
-        ctx.bezierCurveTo(56, -8, 56, 8, 46, 16);
-        ctx.bezierCurveTo(18, 22, 16, 6, 0, 6);
-        ctx.bezierCurveTo(-16, 6, -18, 22, -46, 16);
-        ctx.bezierCurveTo(-56, 8, -56, -8, -46, -16);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-        ctx.restore();
-
-        // Orbiting O2 molecules binding to Hemoglobin
-        for (let i = 0; i < 6; i++) {
-          const a = elapsed * 1.8 + (i / 6) * Math.PI * 2;
-          const ox = 130 + Math.cos(a) * (28 + Math.sin(elapsed * 3 + i) * 14);
-          const oy = 185 + Math.sin(a) * (22 + Math.cos(elapsed * 2 + i) * 10);
-          ctx.fillStyle = "#7dd3fc";
-          ctx.beginPath();
-          ctx.arc(ox, oy, 5.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.font = "800 7.5px 'Plus Jakarta Sans', sans-serif";
-          ctx.fillStyle = "#040811";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText("O₂", ox, oy + 0.5);
-        }
-
-        // Labels
-        ctx.font = "700 11px 'Plus Jakarta Sans', sans-serif";
-        ctx.fillStyle = textCol;
-        ctx.textAlign = "center";
-        ctx.fillText("Top View (No Nucleus • HbO₂)", 130, 252);
-        ctx.fillText("Side View (Biconcave Flex)", 290, 252);
-
-        // Capillary squeeze demo at bottom of vessel
-        ctx.strokeStyle = isLight ? "rgba(194,75,101,0.35)" : "rgba(224,99,125,0.35)";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(30, 294);
-        ctx.lineTo(390, 294);
-        ctx.moveTo(30, 326);
-        ctx.lineTo(390, 326);
-        ctx.stroke();
-        for (let i = 0; i < 4; i++) {
-          const cx = 40 + ((elapsed * 68 + i * 95) % 340);
-          drawBiconcaveRBC(ctx, cx, 310, 14, 0, isLight, true);
-        }
-      } else if (bloodUI.mode === "wbc") {
-        // 3. ALL 5 WBC SUBTYPES (GRANULOCYTES vs AGRANULOCYTES) + LIVE PHAGOCYTOSIS
-        hudTitle = blData.canvasText.wbcTitle;
-
-        const row1 = [
-          { x: 82, y: 146, t: "neutrophil", lbl: "Neutrophil" },
-          { x: 210, y: 146, t: "eosinophil", lbl: "Eosinophil" },
-          { x: 338, y: 146, t: "basophil", lbl: "Basophil" },
-        ];
-        const row2 = [
-          { x: 112, y: 258, t: "lymphocyte", lbl: "Lymphocyte" },
-          { x: 230, y: 258, t: "monocyte", lbl: "Monocyte" },
-        ];
-
-        ctx.font = "800 9.5px 'Plus Jakarta Sans', sans-serif";
-        ctx.fillStyle = mutedCol;
-        ctx.textAlign = "left";
-        ctx.fillText("GRANULOCYTES (Lobed Nucleus)", 22, 98);
-        ctx.fillText("AGRANULOCYTES", 22, 212);
-
-        row1.forEach((w) => {
-          drawWBCSubtype(ctx, w.x, w.y, 26, w.t, isLight, elapsed);
-          ctx.font = "700 10.5px 'Plus Jakarta Sans', sans-serif";
-          ctx.fillStyle = textCol;
-          ctx.textAlign = "center";
-          ctx.fillText(w.lbl, w.x, w.y + 40);
-        });
-
-        row2.forEach((w) => {
-          drawWBCSubtype(ctx, w.x, w.y, w.t === "monocyte" ? 29 : 24, w.t, isLight, elapsed);
-          ctx.font = "700 10.5px 'Plus Jakarta Sans', sans-serif";
-          ctx.fillStyle = textCol;
-          ctx.textAlign = "center";
-          ctx.fillText(w.lbl, w.x, w.y + 42);
-        });
-
-        // Live Phagocytosis mini-action on bottom right
-        const chasePhase = (elapsed * 0.45) % 1;
-        const bactX = 352 - chasePhase * 22;
-        const bactAlpha = chasePhase > 0.78 ? Math.max(0, 1 - (chasePhase - 0.78) * 5) : 1;
-        ctx.save();
-        ctx.globalAlpha = bactAlpha;
-        ctx.fillStyle = "#56c99b";
-        ctx.beginPath();
-        ctx.ellipse(bactX, 260, 8, 4.5, 0.3, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-
-        drawWBCSubtype(ctx, 326 + chasePhase * 12, 260, 22, "neutrophil", isLight, elapsed * 1.8);
-        ctx.font = "700 9.5px 'Plus Jakarta Sans', sans-serif";
-        ctx.fillStyle = "#56c99b";
-        ctx.textAlign = "center";
-        ctx.fillText(blData.canvasText.phagoLabel, 336, 302);
-      } else if (bloodUI.mode === "platelet") {
-        // 4. PLATELET CLOTTING & FIBRIN MESH SEALING AN INJURY
-        hudTitle = blData.canvasText.plateletTitle;
-
-        const clotCycle = (elapsed * 0.28) % 1; // 0..1 repeating clotting sequence
-
-        // Gap / Injury in Top Vessel Wall
-        ctx.fillStyle = isLight ? "#f1f5fa" : "#050912";
-        ctx.fillRect(160, 62, 100, 24);
-
-        ctx.font = "700 10.5px 'Plus Jakarta Sans', sans-serif";
-        ctx.fillStyle = "#dfb052";
-        ctx.textAlign = "center";
-        ctx.fillText(blData.canvasText.injuryLabel, 210, 56);
-
-        // Platelets rushing to aggregate at injury site
-        ctx.fillStyle = "#dfb052";
-        for (let i = 0; i < 12; i++) {
-          const targetX = 172 + (i % 6) * 15;
-          const targetY = 84 + Math.floor(i / 6) * 16;
-          const startY = 210 + (i % 4) * 28;
-          const progress = Math.min(1, clotCycle * 2.2);
-          const px = targetX + Math.sin(elapsed * 4 + i) * (1 - progress) * 14;
-          const py = startY + (targetY - startY) * progress;
-
-          // Spiky activated platelet
-          ctx.beginPath();
-          for (let s = 0; s < 10; s++) {
-            const ang = (s / 10) * Math.PI * 2;
-            const rad = s % 2 === 0 ? 6.5 : 3;
-            const sx = px + Math.cos(ang) * rad;
-            const sy = py + Math.sin(ang) * rad;
-            if (s === 0) ctx.moveTo(sx, sy);
-            else ctx.lineTo(sx, sy);
-          }
-          ctx.closePath();
-          ctx.fill();
-        }
-
-        // Fibrin Protein Mesh weaving across the wound
-        if (clotCycle > 0.32) {
-          const meshAlpha = Math.min(1, (clotCycle - 0.32) * 2.2);
-          ctx.save();
-          ctx.strokeStyle = `rgba(223,176,82,${meshAlpha * 0.92})`;
-          ctx.lineWidth = 2;
-          for (let i = 0; i < 7; i++) {
-            ctx.beginPath();
-            ctx.moveTo(160 + i * 16, 76);
-            ctx.lineTo(175 + i * 13, 124);
-            ctx.moveTo(160, 82 + i * 6);
-            ctx.lineTo(260, 90 + i * 5);
-            ctx.stroke();
-          }
-          ctx.restore();
-        }
-
-        // Trapped RBCs sealing the fibrin clot + normal flowing RBCs below
-        if (clotCycle > 0.5) {
-          drawBiconcaveRBC(ctx, 192, 106, 13, 0.2, isLight, true);
-          drawBiconcaveRBC(ctx, 224, 108, 13, -0.3, isLight, true);
-        }
-
-        for (let i = 0; i < 6; i++) {
-          const rx = ((elapsed * 75 + i * 76) % 450) - 15;
-          drawBiconcaveRBC(ctx, rx, 240 + (i % 3) * 34, 13, elapsed + i, isLight, true);
-        }
-      }
-
-      // Top & Bottom HUD Strip
-      ctx.save();
-      ctx.fillStyle = isLight ? "rgba(15,23,42,0.06)" : "rgba(4,10,20,0.78)";
-      ctx.strokeStyle = isLight ? "rgba(15,23,42,0.12)" : "rgba(104,184,230,0.22)";
-      ctx.lineWidth = 1;
+      // Pulmonary Artery (Blue, exiting RV upward)
+      ctx.strokeStyle = blue;
+      ctx.lineWidth = 16;
       ctx.beginPath();
-      ctx.roundRect(14, 378, 392, 46, 10);
+      ctx.moveTo(226, 178);
+      ctx.lineTo(224, 86);
+      ctx.lineTo(202, 72);
+      ctx.stroke();
+
+      // Aorta Arch (Red, exiting LV upward)
+      ctx.strokeStyle = rose;
+      ctx.lineWidth = 18;
+      ctx.beginPath();
+      ctx.moveTo(268, 178);
+      ctx.lineTo(270, 82);
+      ctx.quadraticCurveTo(286, 62, 306, 82);
+      ctx.stroke();
+
+      // Pulmonary Vein (Red, entering LA from right)
+      ctx.strokeStyle = rose;
+      ctx.lineWidth = 14;
+      ctx.beginPath();
+      ctx.moveTo(342, 138);
+      ctx.lineTo(304, 154);
+      ctx.stroke();
+
+      // 2. OUTER MUSCULAR HEART SILHOUETTE (3D Radial Shading)
+      const hGrad = ctx.createRadialGradient(238, 190, 20, 250, 210, 128);
+      hGrad.addColorStop(0, isLight ? "rgba(224,99,125,0.28)" : "rgba(224,99,125,0.34)");
+      hGrad.addColorStop(1, isLight ? "rgba(136,19,55,0.48)" : "rgba(136,19,55,0.58)");
+      ctx.fillStyle = hGrad;
+      ctx.strokeStyle = "#fda4af";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(250, 124);
+      ctx.bezierCurveTo(164, 112, 148, 224, 248, 316);
+      ctx.bezierCurveTo(352, 224, 336, 112, 250, 124);
+      ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      ctx.font = "700 10.2px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillStyle = textCol;
-      ctx.textAlign = "center";
-      ctx.fillText(hudTitle, 210, 405);
+      // 3. FOUR DISTINCT CHAMBERS (Viewer-Left = Heart's Right [Blue], Viewer-Right = Heart's Left [Red])
+      // Right Atrium (RA)
+      ctx.fillStyle = "rgba(56,189,248,0.28)";
+      ctx.strokeStyle = blue;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(174, 144, 62, 48, 18);
+      ctx.fill();
+      ctx.stroke();
+
+      // Right Ventricle (RV)
+      ctx.beginPath();
+      ctx.moveTo(178, 200);
+      ctx.lineTo(240, 200);
+      ctx.lineTo(240, 294);
+      ctx.quadraticCurveTo(186, 266, 178, 200);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Left Atrium (LA)
+      ctx.fillStyle = "rgba(224,99,125,0.32)";
+      ctx.strokeStyle = rose;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(264, 144, 62, 48, 18);
+      ctx.fill();
+      ctx.stroke();
+
+      // Left Ventricle (LV — Visually Thicker Muscular Wall!)
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.moveTo(260, 200);
+      ctx.lineTo(322, 200);
+      ctx.quadraticCurveTo(314, 268, 260, 296);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 4. THICK CENTRAL SEPTUM (Complete Separation Wall)
+      ctx.strokeStyle = gold;
+      ctx.lineWidth = 6.5;
+      ctx.beginPath();
+      ctx.moveTo(250, 140);
+      ctx.lineTo(250, 304);
+      ctx.stroke();
+
+      // 5. ONE-WAY AV VALVES (Open during Diastole, Snap Shut during Systole!)
+      const vOpen = systole < 0.25 ? 8 : 0;
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      // Tricuspid (Right)
+      ctx.moveTo(192, 196);
+      ctx.lineTo(208, 196 + vOpen);
+      ctx.moveTo(226, 196);
+      ctx.lineTo(210, 196 + vOpen);
+      // Bicuspid (Left)
+      ctx.moveTo(274, 196);
+      ctx.lineTo(290, 196 + vOpen);
+      ctx.moveTo(308, 196);
+      ctx.lineTo(292, 196 + vOpen);
+      ctx.stroke();
+
+      // 6. ANIMATED BLOOD FLOW PARTICLES & APPROVED DIRECTIONAL ARROWS
+      for (let i = 0; i < 6; i++) {
+        const bt = (elapsed * 0.35 + i / 6) % 1;
+        const [bx, by] = samplePolyline(BLUE_PATH, bt);
+        drawDot(ctx, bx, by, 3.6, blue, "#ffffff", 0.7);
+
+        const rt = (elapsed * 0.35 + i / 6 + 0.15) % 1;
+        const [rx, ry] = samplePolyline(RED_PATH, rt);
+        drawDot(ctx, rx, ry, 3.6, rose, "#ffffff", 0.7);
+      }
+
+      // Approved flow arrows
+      drawArrow(ctx, 206, 186, 206, 214, blue, 4.8);
+      drawArrow(ctx, 294, 186, 294, 214, rose, 4.8);
+      drawArrow(ctx, 224, 122, 224, 94, blue, 4.8);
+      drawArrow(ctx, 270, 122, 270, 94, rose, 4.8);
+
       ctx.restore();
 
+      // 7. CLEAN LEADER-LINE CALLOUTS (Zero overlap)
+      drawCallout(ctx, 174, 86, 76, 86, hl.venaCava, blue, isLight, 7.8);
+      drawCallout(ctx, 202, 72, 92, 124, hl.pulmArt, blue, isLight, 7.8);
+      drawCallout(ctx, 184, 168, 72, 176, hl.ra, blue, isLight, 7.8);
+      drawCallout(ctx, 194, 246, 78, 254, hl.rv, blue, isLight, 7.8);
+
+      drawCallout(ctx, 296, 74, 412, 82, hl.aorta, rose, isLight, 7.8);
+      drawCallout(ctx, 336, 138, 424, 134, hl.pulmVein, rose, isLight, 7.8);
+      drawCallout(ctx, 318, 174, 424, 182, hl.la, rose, isLight, 7.8);
+      drawCallout(ctx, 306, 248, 420, 254, hl.lv, rose, isLight, 7.8);
+      drawCallout(ctx, 250, 292, 250, 336, hl.septum, gold, isLight, 7.8);
+
+      // Bottom HUD
+      ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.84)";
+      ctx.strokeStyle = isLight ? "rgba(15,23,42,0.12)" : "rgba(104,184,230,0.22)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(12, 364, 476, 42, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.font = "700 9.4px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = textCol;
+      ctx.textAlign = "center";
+      ctx.fillText(`❤️ ${cv.heartHud}`, 250, 389);
+
+      ctx.restore();
       requestAnimationFrame(frame);
     }
 
@@ -1309,86 +1628,448 @@
   }
 
   // =========================================================
-  // BOOTSTRAP BOTH HEART & BLOOD CELLS LABS
+  // CANVAS 2: DOUBLE CIRCULATION SCHEMATIC (NCERT FIG. 5.11)
+  // =========================================================
+  function startDoubleCanvas() {
+    const canvas = document.getElementById("double-canvas");
+    const box = document.getElementById("double-canvas-box");
+    if (!canvas || !box) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const LOG_W = 480;
+    const LOG_H = 380;
+    let width = LOG_W;
+    let height = LOG_H;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const resize = () => {
+      const r = box.getBoundingClientRect();
+      width = Math.max(260, r.width);
+      height = Math.max(210, r.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(box);
+
+    // Pulmonary Loop: Heart Right -> Left side up -> Lungs -> Right side down -> Heart Left
+    const PULM_BLUE = [[218, 174], [116, 174], [116, 86], [204, 86]];
+    const PULM_RED = [[276, 86], [364, 86], [364, 174], [262, 174]];
+
+    // Systemic Loop: Heart Left -> Right side down -> Body -> Left side up -> Heart Right
+    const SYS_RED = [[262, 206], [364, 206], [364, 294], [276, 294]];
+    const SYS_BLUE = [[204, 294], [116, 294], [116, 206], [218, 206]];
+
+    let lastTime = performance.now();
+    let elapsed = 0;
+
+    function frame(now) {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      if (!ui.doublePaused) elapsed += dt;
+
+      const isLight = BL.getState().theme === "light";
+      const cv = getCD().canvas;
+      const dl = cv.doubleLabels;
+      const blue = isLight ? "#0284c7" : "#38bdf8";
+      const rose = isLight ? "#c24b65" : "#e0637d";
+      const gold = "#fbbf24";
+      const textCol = isLight ? "#162235" : "#e6effa";
+
+      const showPulm = ui.circuit === "both" || ui.circuit === "pulmonary";
+      const showSys = ui.circuit === "both" || ui.circuit === "systemic";
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.setTransform((width / LOG_W) * dpr, 0, 0, (height / LOG_H) * dpr, 0, 0);
+
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      drawPillTag(ctx, 180, 22, cv.doubleTitle, gold, isLight, 8.2);
+
+      const drawTube = (pts, col, active) => {
+        ctx.save();
+        ctx.globalAlpha = active ? 0.92 : 0.2;
+        ctx.strokeStyle = col;
+        ctx.lineWidth = active ? 8 : 5;
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      drawTube(PULM_BLUE, blue, showPulm);
+      drawTube(PULM_RED, rose, showPulm);
+      drawTube(SYS_RED, rose, showSys);
+      drawTube(SYS_BLUE, blue, showSys);
+
+      // Animated Blood Cells along active circuits
+      for (let i = 0; i < 4; i++) {
+        const t = (elapsed * 0.28 + i / 4) % 1;
+        if (showPulm) {
+          const [pbx, pby] = samplePolyline(PULM_BLUE, t);
+          drawDot(ctx, pbx, pby, 3.6, "#bae6fd", blue, 0.8);
+          const [prx, pry] = samplePolyline(PULM_RED, t);
+          drawDot(ctx, prx, pry, 3.6, "#fda4af", rose, 0.8);
+        }
+        if (showSys) {
+          const [srx, sry] = samplePolyline(SYS_RED, t);
+          drawDot(ctx, srx, sry, 3.6, "#fda4af", rose, 0.8);
+          const [sbx, sby] = samplePolyline(SYS_BLUE, t);
+          drawDot(ctx, sbx, sby, 3.6, "#bae6fd", blue, 0.8);
+        }
+      }
+
+      // Approved Directional Arrows on Circuits
+      if (showPulm) {
+        drawArrow(ctx, 116, 146, 116, 114, blue, 5.5);
+        drawArrow(ctx, 364, 114, 364, 146, rose, 5.5);
+      }
+      if (showSys) {
+        drawArrow(ctx, 364, 234, 364, 266, rose, 5.5);
+        drawArrow(ctx, 116, 266, 116, 234, blue, 5.5);
+      }
+
+      // Top Box: LUNGS
+      ctx.fillStyle = isLight ? "rgba(2,132,199,0.12)" : "rgba(56,189,248,0.16)";
+      ctx.strokeStyle = blue;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(170, 62, 140, 44, 12);
+      ctx.fill();
+      ctx.stroke();
+      ctx.font = "800 9.5px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = textCol;
+      ctx.textAlign = "center";
+      ctx.fillText(dl.lungs, 240, 88);
+
+      // Center Box: 4-CHAMBERED HEART
+      ctx.fillStyle = isLight ? "rgba(224,99,125,0.18)" : "rgba(224,99,125,0.22)";
+      ctx.strokeStyle = gold;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.roundRect(194, 154, 92, 72, 14);
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = gold;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(240, 154);
+      ctx.lineTo(240, 226);
+      ctx.stroke();
+      ctx.fillStyle = textCol;
+      ctx.fillText(dl.heartBox, 240, 194);
+
+      // Bottom Box: BODY ORGANS
+      ctx.fillStyle = isLight ? "rgba(15,23,42,0.08)" : "rgba(148,163,184,0.16)";
+      ctx.strokeStyle = rose;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(162, 272, 156, 44, 12);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = textCol;
+      ctx.fillText(dl.body, 240, 298);
+
+      // Side Circuit Tags
+      drawPillTag(ctx, 74, 130, dl.pulmTag, blue, isLight, 7.4);
+      drawPillTag(ctx, 406, 250, dl.sysTag, rose, isLight, 7.4);
+
+      // Bottom HUD
+      ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.84)";
+      ctx.strokeStyle = isLight ? "rgba(15,23,42,0.12)" : "rgba(104,184,230,0.22)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(12, 328, 456, 40, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.font = "700 9px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = textCol;
+      ctx.fillText(`🔄 ${cv.doubleHud}`, 240, 352);
+
+      ctx.restore();
+      requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+    void ro;
+  }
+
+  // =========================================================
+  // CANVAS 3: ARTERY, VEIN (VALVES) & CAPILLARY EXCHANGE
+  // =========================================================
+  function startVesselCanvas() {
+    const canvas = document.getElementById("vessel-canvas");
+    const box = document.getElementById("vessel-canvas-box");
+    if (!canvas || !box) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const LOG_W = 480;
+    const LOG_H = 360;
+    let width = LOG_W;
+    let height = LOG_H;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const resize = () => {
+      const r = box.getBoundingClientRect();
+      width = Math.max(260, r.width);
+      height = Math.max(200, r.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(box);
+
+    let lastTime = performance.now();
+    let elapsed = 0;
+
+    function frame(now) {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      if (!ui.vesselPaused) elapsed += dt;
+
+      const isLight = BL.getState().theme === "light";
+      const cv = getCD().canvas;
+      const rose = isLight ? "#c24b65" : "#e0637d";
+      const blue = isLight ? "#0284c7" : "#38bdf8";
+      const mint = "#56c99b";
+      const gold = "#fbbf24";
+      const textCol = isLight ? "#162235" : "#e6effa";
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.setTransform((width / LOG_W) * dpr, 0, 0, (height / LOG_H) * dpr, 0, 0);
+
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      let hudTxt = "";
+
+      if (ui.vessel === "artery") {
+        drawPillTag(ctx, 186, 22, cv.arteryTitle, rose, isLight, 8);
+        const pulse = Math.sin(elapsed * 5.2) * 3.5;
+
+        // Thick Elastic Muscular Outer Wall
+        ctx.fillStyle = isLight ? "rgba(194,75,101,0.34)" : "rgba(224,99,125,0.36)";
+        ctx.strokeStyle = rose;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(42, 110 - pulse, 396, 136 + pulse * 2, 22);
+        ctx.fill();
+        ctx.stroke();
+
+        // Narrow High-Pressure Inner Lumen
+        ctx.fillStyle = isLight ? "#fff1f2" : "#2d0b16";
+        ctx.beginPath();
+        ctx.roundRect(42, 152 - pulse * 0.5, 396, 52 + pulse, 10);
+        ctx.fill();
+
+        // Fast High-Pressure RBCs
+        for (let i = 0; i < 8; i++) {
+          const x = 52 + ((elapsed * 180 + i * 50) % 376);
+          const y = 178 + Math.sin(i * 2.1) * 12;
+          drawDot(ctx, x, y, 5.2, rose, "#ffffff", 0.9);
+        }
+
+        drawCallout(ctx, 140, 128, 122, 68, cv.arteryLabels.thickWall, rose, isLight, 7.8);
+        drawCallout(ctx, 292, 178, 356, 68, cv.arteryLabels.narrowLumen, gold, isLight, 7.8);
+        hudTxt = cv.arteryHud;
+      } else if (ui.vessel === "vein") {
+        drawPillTag(ctx, 186, 22, cv.veinTitle, blue, isLight, 8);
+
+        // Thinner Wall + Wide Lumen
+        ctx.fillStyle = isLight ? "rgba(2,132,199,0.20)" : "rgba(56,189,248,0.22)";
+        ctx.strokeStyle = blue;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.roundRect(42, 118, 396, 120, 18);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = isLight ? "#f0f9ff" : "#081c2e";
+        ctx.beginPath();
+        ctx.roundRect(42, 134, 396, 88, 10);
+        ctx.fill();
+
+        // One-Way Pocket Valve in Center opening & closing smoothly
+        const vOpen = (Math.sin(elapsed * 3.2) + 1) / 2; // 0 = closed, 1 = open
+        const gap = 4 + vOpen * 26;
+        ctx.strokeStyle = gold;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(212, 134);
+        ctx.quadraticCurveTo(234, 152, 248, 178 - gap * 0.5);
+        ctx.moveTo(212, 222);
+        ctx.quadraticCurveTo(234, 204, 248, 178 + gap * 0.5);
+        ctx.stroke();
+
+        // Approved One-Way Flow Arrow through Valve
+        drawArrow(ctx, 176, 178, 286, 178, gold, 5.8);
+
+        // Steady Low-Pressure Blood Cells
+        for (let i = 0; i < 7; i++) {
+          const x = 52 + ((elapsed * 95 + i * 56) % 376);
+          const y = 178 + Math.sin(i * 1.9) * 18;
+          drawDot(ctx, x, y, 4.8, blue, "#ffffff", 0.8);
+        }
+
+        drawCallout(ctx, 134, 126, 116, 68, cv.veinLabels.thinWall, blue, isLight, 7.8);
+        drawCallout(ctx, 244, 162, 344, 68, cv.veinLabels.valve, gold, isLight, 7.8);
+        hudTxt = cv.veinHud;
+      } else {
+        drawPillTag(ctx, 186, 22, cv.capTitle, mint, isLight, 8);
+
+        // Surrounding Body Cells above & below Capillary
+        for (let cx = 86; cx <= 394; cx += 62) {
+          ctx.fillStyle = isLight ? "rgba(86,201,155,0.16)" : "rgba(86,201,155,0.14)";
+          ctx.strokeStyle = mint;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.roundRect(cx - 24, 72, 48, 34, 10);
+          ctx.roundRect(cx - 24, 232, 48, 34, 10);
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        // 1-Cell Thin Capillary Wall
+        const capGrad = ctx.createLinearGradient(42, 170, 438, 170);
+        capGrad.addColorStop(0, "rgba(224,99,125,0.26)");
+        capGrad.addColorStop(1, "rgba(56,189,248,0.26)");
+        ctx.fillStyle = capGrad;
+        ctx.strokeStyle = "#fda4af";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([8, 4]);
+        ctx.beginPath();
+        ctx.roundRect(42, 146, 396, 46, 12);
+        ctx.fill();
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Single-File RBCs changing from Red -> Blue as O₂ leaves!
+        for (let i = 0; i < 6; i++) {
+          const t = (elapsed * 0.22 + i / 6) % 1;
+          const x = 56 + t * 368;
+          drawDot(ctx, x, 169, 6.2, t < 0.5 ? rose : blue, "#ffffff", 0.9);
+        }
+
+        // Approved Exchange Arrows (O₂/Glucose Out -> Cells, CO₂/Waste In -> Blood)
+        drawArrow(ctx, 166, 144, 166, 112, rose, 5);
+        drawArrow(ctx, 314, 228, 314, 196, blue, 5);
+        drawPillTag(ctx, 166, 126, cv.capLabels.o2Out, rose, isLight, 7.5);
+        drawPillTag(ctx, 314, 212, cv.capLabels.co2In, blue, isLight, 7.5);
+
+        hudTxt = cv.capHud;
+      }
+
+      // Bottom HUD
+      ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.84)";
+      ctx.strokeStyle = isLight ? "rgba(15,23,42,0.12)" : "rgba(104,184,230,0.22)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(12, 304, 456, 42, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.font = "700 9px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = textCol;
+      ctx.textAlign = "center";
+      ctx.fillText(`🩸 ${hudTxt}`, 240, 329);
+
+      ctx.restore();
+      requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+    void ro;
+  }
+
+  // =========================================================
+  // BOOTSTRAP & EVENT WIRING
   // =========================================================
   document.addEventListener("DOMContentLoaded", () => {
-    // Heart Controls
-    const slider = document.getElementById("bpm-slider");
-    if (slider) {
-      slider.value = String(BL.getState().bpm);
-      slider.addEventListener("input", (e) => BL.setBpm(e.target.value));
-    }
+    const bindPause = (id, key) => {
+      const b = document.getElementById(id);
+      if (b) {
+        b.addEventListener("click", () => {
+          ui[key] = !ui[key];
+          syncCirUI();
+        });
+      }
+    };
+    bindPause("btn-heart-pause", "heartPaused");
+    bindPause("btn-double-pause", "doublePaused");
+    bindPause("btn-vessel-pause", "vesselPaused");
 
-    document.querySelectorAll(".preset-btn").forEach((b) => {
-      b.addEventListener("click", () => BL.setBpm(Number(b.getAttribute("data-bpm"))));
-    });
-
-    const pauseBtn = document.getElementById("btn-pause");
-    if (pauseBtn) {
-      pauseBtn.addEventListener("click", () => {
-        ui.paused = !ui.paused;
-        syncHeartUI();
+    const spdBtn = document.getElementById("btn-heart-speed");
+    if (spdBtn) {
+      spdBtn.addEventListener("click", () => {
+        ui.heartSlow = !ui.heartSlow;
+        syncCirUI();
       });
     }
 
-    const elecBtn = document.getElementById("btn-electric");
-    if (elecBtn) {
-      elecBtn.addEventListener("click", () => {
-        ui.showElectrical = !ui.showElectrical;
-        syncHeartUI();
+    const bpmSlider = document.getElementById("bpm-slider");
+    if (bpmSlider) {
+      bpmSlider.addEventListener("input", (e) => {
+        ui.bpm = Math.max(48, Math.min(140, Number(e.target.value) || 72));
+        renderHeartSection();
       });
     }
 
-    const pinsBtn = document.getElementById("btn-pins");
-    if (pinsBtn) {
-      pinsBtn.addEventListener("click", () => {
-        ui.showPins = !ui.showPins;
-        syncHeartUI();
-      });
-    }
-
-    document.querySelectorAll("#heart-reader-panel .tab-btn").forEach((b) => {
+    document.querySelectorAll("[data-bpm]").forEach((b) => {
       b.addEventListener("click", () => {
-        ui.activeTab = b.getAttribute("data-tab");
-        renderReaderBody();
+        ui.bpm = Number(b.getAttribute("data-bpm")) || 72;
+        renderHeartSection();
       });
     });
 
-    // Blood Cells Lab Controls
-    document.querySelectorAll("[data-blood-mode]").forEach((btn) => {
+    document.querySelectorAll("[data-circuit]").forEach((b) => {
+      b.addEventListener("click", () => {
+        ui.circuit = b.getAttribute("data-circuit") || "both";
+        renderDoubleSection();
+      });
+    });
+
+    document.querySelectorAll("[data-vessel]").forEach((b) => {
+      b.addEventListener("click", () => {
+        ui.vessel = b.getAttribute("data-vessel") || "artery";
+        renderVesselsSection();
+      });
+    });
+
+    const bindFullscreen = (btnId, boxId) => {
+      const btn = document.getElementById(btnId);
+      const box = document.getElementById(boxId);
+      if (!btn || !box) return;
       btn.addEventListener("click", () => {
-        const mode = btn.getAttribute("data-blood-mode");
-        bloodUI.mode = mode;
-        if (mode === "rbc") bloodUI.selectedCell = "rbc";
-        else if (mode === "wbc") bloodUI.selectedCell = "wbc";
-        else if (mode === "platelet") bloodUI.selectedCell = "platelets";
-        syncBloodUI();
+        if (document.fullscreenElement === box) {
+          document.exitFullscreen?.();
+        } else {
+          box.requestFullscreen?.();
+        }
       });
-    });
+    };
+    bindFullscreen("btn-heart-fs", "heart-canvas-box");
+    bindFullscreen("btn-double-fs", "double-canvas-box");
+    bindFullscreen("btn-vessel-fs", "vessel-canvas-box");
+    document.addEventListener("fullscreenchange", syncFullscreenLabels);
 
-    const bloodPauseBtn = document.getElementById("btn-blood-pause");
-    if (bloodPauseBtn) {
-      bloodPauseBtn.addEventListener("click", () => {
-        bloodUI.paused = !bloodUI.paused;
-        syncBloodUI();
-      });
-    }
-
-    document.querySelectorAll("#blood-reader-panel .tab-btn").forEach((b) => {
-      b.addEventListener("click", () => {
-        bloodUI.activeTab = b.getAttribute("data-blood-tab");
-        renderBloodReader();
-      });
-    });
-
-    syncHeartUI();
-    syncBloodUI();
-    BL.subscribe(() => {
-      syncHeartUI();
-      syncBloodUI();
-    });
+    syncCirUI();
+    BL.subscribe(syncCirUI);
 
     startHeartCanvas();
-    startBloodCanvas();
+    startDoubleCanvas();
+    startVesselCanvas();
   });
 })();

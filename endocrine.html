@@ -3,12 +3,337 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Endocrine System, 9 Glands, Pancreas &amp; Thyroid Feedback — BioLume</title>
-  <meta name="description" content="Class 9-10 interactive human endocrine system: all 9 endocrine glands with live hormone delivery, Adrenaline fight-or-flight simulator, 3D flippable Pancreas Insulin/Glucagon and Pituitary-Thyroid Goitre lab, and trilingual lesson plan." />
+  <title>Human Endocrine System — Guided NCERT Chapter | BioLume</title>
+  <meta name="description" content="Complete Class 9-10 NCERT Human Endocrine System in English, Hindi, and Bengali: Endocrine Glands Map (NCERT Fig. 6.7), Individual Anatomical Glands (Pituitary, Thyroid, Adrenal, Pancreas with Islets of Langerhans, Testes & Ovaries), Feedback Mechanism (Insulin & Glucagon), Adrenaline Fight-or-Flight Response, Comparative Table, NCERT Q&A, and Assessment." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .chapter-jump-bar {
+      position: sticky;
+      top: 64px;
+      z-index: 25;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      margin-bottom: 24px;
+      border-radius: 14px;
+      align-items: center;
+      justify-content: center;
+    }
+    .jump-link {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(104, 184, 230, 0.08);
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .jump-link:hover {
+      border-color: var(--accent);
+      background: rgba(104, 184, 230, 0.18);
+      transform: translateY(-1px);
+    }
+    .ncert-section {
+      margin-top: 42px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 128px;
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .guide-card {
+      padding: 17px 18px;
+      border-radius: 16px;
+    }
+    .guide-card h3 {
+      margin: 6px 0 8px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .guide-card p {
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--muted);
+    }
+    .single-section-block {
+      padding: 20px;
+      border-radius: 20px;
+    }
+    .single-lab-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .two-card-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .two-card-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .two-btn-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .three-btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .six-btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    /* Interactive Left-Side Select & Glow Panel + Canvas Split */
+    .stage-with-panel {
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+    .label-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px;
+      border-radius: 16px;
+      overflow-y: auto;
+      max-height: 440px;
+    }
+    .label-panel-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2px;
+    }
+    .glow-sel-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(104, 184, 230, 0.05);
+      color: var(--text);
+      font-size: 11.8px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+    .glow-sel-btn:hover {
+      border-color: var(--accent);
+      background: rgba(104, 184, 230, 0.14);
+    }
+    .glow-sel-btn.active {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: #fbbf24;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.25);
+      color: var(--text);
+    }
+    .sub-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(104, 184, 230, 0.06);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+    .sub-btn:hover {
+      border-color: var(--accent);
+    }
+    .sub-btn.active {
+      background: rgba(104, 184, 230, 0.22);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent) inset;
+    }
+    .sub-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .ncert-table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .ncert-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.62;
+    }
+    .ncert-table th,
+    .ncert-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .ncert-table th {
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(104, 184, 230, 0.09);
+    }
+    .qa-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: rgba(104, 184, 230, 0.04);
+    }
+    .qa-q-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: inherit;
+    }
+    .qa-ans {
+      padding: 10px 16px 14px;
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+    }
+    .stage-fs-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 15;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(8, 16, 30, 0.78);
+      color: #e6effa;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      backdrop-filter: blur(8px);
+      transition: all 0.18s ease;
+    }
+    [data-theme="light"] .stage-fs-btn {
+      background: rgba(255, 255, 255, 0.92);
+      color: #162235;
+    }
+    .stage-fs-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    /* Guaranteed Visible Canvas Sizing on Mobile & Desktop */
+    .flip-stage,
+    .heart-stage {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+    .flip-stage canvas,
+    .heart-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .heart-stage:fullscreen,
+    .flip-stage:fullscreen {
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      max-height: none;
+      border-radius: 0;
+      background: var(--bg, #071120);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .heart-stage:fullscreen canvas,
+    .flip-stage:fullscreen canvas {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    @media (max-width: 760px) {
+      .two-card-row {
+        grid-template-columns: 1fr;
+      }
+      .six-btn-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .stage-with-panel {
+        grid-template-columns: 132px minmax(0, 1fr);
+        gap: 8px;
+      }
+      .label-panel {
+        padding: 8px;
+      }
+      .glow-sel-btn {
+        font-size: 11px;
+        padding: 6px 7px;
+      }
+      .three-btn-row,
+      .two-btn-row {
+        grid-template-columns: 1fr;
+      }
+      .single-section-block {
+        padding: 14px;
+      }
+    }
+  </style>
 </head>
 <body class="lab-grid-bg">
   <!-- TOP NAVIGATION BAR -->
@@ -30,7 +355,7 @@
           <span class="brand-text">
             <span class="brand-row">
               <strong data-i18n="brand">BioLume</strong>
-              <span id="endo-chapter-badge" class="chapter-badge">Chapter 08 • Class 9–10 Lab</span>
+              <span id="end-chapter-badge" class="chapter-badge">Chapter 06 • NCERT Complete</span>
             </span>
             <span class="brand-tagline" data-i18n="tagline">Living Human Biology Atlas</span>
           </span>
@@ -57,194 +382,307 @@
     </div>
   </header>
 
-  <!-- SECTION 1: ALL 9 ENDOCRINE GLANDS & ADRENALINE FIGHT-OR-FLIGHT LAB -->
   <main class="heart-view">
-    <div class="heart-header">
+    <!-- PAGE TITLE -->
+    <div class="heart-header" style="margin-bottom:14px;">
       <div>
-        <h1 id="endo-title" class="heart-title">Human Endocrine System — Live Lab</h1>
-        <p id="endo-subtitle" class="heart-subtitle">Tap any of the 9 endocrine glands to trace hormone delivery, or trigger the Adrenaline Fight-or-Flight simulator</p>
-      </div>
-
-      <div class="heart-toggles">
-        <button id="btn-view-glands" class="pill-btn active-accent" type="button" aria-pressed="true">
-          <span aria-hidden="true">✨</span>
-          <span id="lbl-view-glands">9 Endocrine Glands</span>
-        </button>
-        <button id="btn-view-adrenaline" class="pill-btn" type="button" aria-pressed="false">
-          <span aria-hidden="true">⚡</span>
-          <span id="lbl-view-adrenaline">Adrenaline Fight-or-Flight</span>
-        </button>
-        <button id="btn-endo-sex" class="pill-btn" type="button">
-          <span aria-hidden="true">⚥</span>
-          <span id="lbl-endo-sex">Male (Testes)</span>
-        </button>
-        <button id="btn-endo-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
-        <button id="btn-endo-pins" class="pill-btn active-accent" type="button" aria-pressed="true">
-          <span aria-hidden="true">📍</span>
-          <span id="lbl-endo-pins">Hotspot Pins</span>
-        </button>
+        <h1 id="end-title" class="heart-title">Human Endocrine System — Guided NCERT Chapter</h1>
+        <p id="end-subtitle" class="heart-subtitle">Class 9–10 NCERT Chemical Coordination (Fig. 6.7), Individual Anatomical Glands &amp; Hormones, Blood Sugar Feedback Mechanism, Adrenaline Emergency Response &amp; Exam Preparation</p>
       </div>
     </div>
 
-    <div class="heart-grid">
-      <!-- LEFT: 60 FPS 9-Gland Map / Fight-or-Flight Canvas + Telemetry + Stress Slider -->
-      <div class="heart-left">
-        <div id="endo-canvas-box" class="heart-stage glass-panel">
-          <canvas id="endo-canvas" class="heart-canvas" aria-label="Interactive Human Endocrine Glands and Adrenaline Simulation"></canvas>
-          <div id="endo-pins-layer" class="pins-layer"></div>
-        </div>
-
-        <!-- Live Endocrine Telemetry -->
-        <div class="metrics-grid">
-          <div class="glass-panel metric-card">
-            <span id="lbl-m-gland" class="metric-label">Active Gland</span>
-            <div id="metric-endo-gland" class="metric-phase">Pituitary</div>
-          </div>
-          <div class="glass-panel metric-card">
-            <span id="lbl-m-hormone" class="metric-label">Key Hormone</span>
-            <div id="metric-endo-hormone" class="metric-phase systole">Growth Hormone</div>
-          </div>
-          <div class="glass-panel metric-card">
-            <span id="lbl-m-target" class="metric-label">Target Organ</span>
-            <div id="metric-endo-target" class="metric-phase">Bones &amp; Glands</div>
-          </div>
-          <div class="glass-panel metric-card">
-            <span id="lbl-m-stress" class="metric-label">Adrenaline</span>
-            <div id="metric-endo-stress" class="metric-phase">Calm</div>
-          </div>
-        </div>
-
-        <!-- Adrenaline / Stress Level Simulator Control -->
-        <div class="glass-panel control-card">
-          <div class="control-head">
-            <span id="lbl-stress-control" class="control-title">Stress &amp; Adrenaline Response Level</span>
-            <span id="stress-pill" class="accent-pill">Calm • Baseline</span>
-          </div>
-          <input id="stress-slider" class="lab-slider lab-slider-arterial" type="range" min="0" max="100" value="15" aria-label="Stress and Adrenaline Level" />
-          <div class="preset-grid">
-            <button class="preset-btn active" type="button" data-stress="10" id="preset-calm">Calm (Rest)</button>
-            <button class="preset-btn" type="button" data-stress="45" id="preset-exam">Exam Alert</button>
-            <button class="preset-btn" type="button" data-stress="78" id="preset-danger">Sudden Danger</button>
-            <button class="preset-btn" type="button" data-stress="100" id="preset-flight">Fight-or-Flight!</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- RIGHT: Gland Inspector / Class 9–10 Lesson Plan / Quick Check -->
-      <div id="endo-reader-panel" class="glass-panel reader-panel">
-        <div class="reader-tabs" role="tablist">
-          <button id="tab-endo-inspect" class="tab-btn active" type="button" data-endo-tab="inspect">9 Glands Guide</button>
-          <button id="tab-endo-lesson" class="tab-btn" type="button" data-endo-tab="lesson">Class 9–10 Lesson</button>
-          <button id="tab-endo-quiz" class="tab-btn" type="button" data-endo-tab="quiz">Quick Check</button>
-        </div>
-        <div id="endo-reader-body" class="reader-body atlas-scroll"></div>
-      </div>
-    </div>
+    <!-- STICKY CHAPTER JUMP BAR -->
+    <nav class="chapter-jump-bar glass-panel" aria-label="Chapter Sections">
+      <a href="#sec-guide" id="jmp-guide" class="jump-link">1. Core Concepts</a>
+      <a href="#sec-map" id="jmp-map" class="jump-link">2. Endocrine Map</a>
+      <a href="#sec-glands" id="jmp-glands" class="jump-link">3. Anatomical Glands</a>
+      <a href="#sec-mech" id="jmp-mech" class="jump-link">4. Feedback &amp; Adrenaline</a>
+      <a href="#sec-vault" id="jmp-vault" class="jump-link">5. Table, Q&amp;A &amp; Assessment</a>
+    </nav>
 
     <!-- ================================================================== -->
-    <!-- SECTION 2: 3D FLIPPABLE PANCREAS <-> PITUITARY-THYROID FEEDBACK    -->
+    <!-- SECTION 1: CORE CONCEPTS — HORMONES & CHEMICAL COORDINATION        -->
     <!-- ================================================================== -->
-    <section id="feedback-lab-section" style="margin-top:42px;padding-top:32px;border-top:1px solid var(--border);" aria-label="Flippable Pancreas Blood Sugar and Thyroid Feedback Lab">
+    <section id="sec-guide" style="scroll-margin-top:128px;" aria-label="Core Concepts">
+      <div class="glass-panel" style="padding:20px 22px;border-radius:18px;">
+        <span id="guide-eyebrow" class="accent-pill">PART 1 • CORE CONCEPTS</span>
+        <h2 id="guide-heading" class="detail-title" style="margin-top:10px;">Chemical Coordination in Animals — Hormones &amp; Endocrine Glands</h2>
+        <p id="guide-intro" class="detail-summary" style="margin-top:6px;"></p>
+        <div id="guide-cards" class="guide-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 2: HUMAN ENDOCRINE SYSTEM MAP (NCERT FIG. 6.7)             -->
+    <!-- ================================================================== -->
+    <section id="sec-map" class="ncert-section" aria-label="Human Endocrine Glands Body Map">
       <div class="heart-header">
         <div>
-          <h2 id="fb-sec-title" class="heart-title">Pancreas Sugar Balance &amp; Thyroid Feedback — 3D Flippable Lab</h2>
-          <p id="fb-sec-subtitle" class="heart-subtitle">Front side: Detailed Pancreas (Islets of Langerhans) Insulin vs. Glucagon • Flip the card for Pituitary–Thyroid Feedback &amp; Goitre</p>
+          <span id="map-eyebrow" class="accent-pill">PART 2 • NCERT FIG. 6.7</span>
+          <h2 id="map-heading" class="heart-title" style="margin-top:8px;">Endocrine Glands in the Human Body — Select &amp; Glow Atlas</h2>
+          <p id="map-subtitle" class="heart-subtitle">Select any gland on the left panel to glow its exact anatomical location and watch hormones enter the bloodstream toward target organs</p>
         </div>
 
         <div class="heart-toggles">
-          <button id="btn-endo-flip-main" class="pill-btn active-electric" type="button" aria-pressed="false">
-            <span aria-hidden="true">🔄</span>
-            <span id="lbl-endo-flip-main">Flip Card: Pancreas Sugar ↔ Thyroid Goitre</span>
-          </button>
-          <button id="btn-fb-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
+          <button id="btn-map-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
         </div>
       </div>
 
-      <!-- 3D FLIPPABLE CARD SCENE -->
-      <div class="flip-scene">
-        <div id="endo-flip-card" class="flip-card">
-          <!-- FRONT FACE: DETAILED PANCREAS (ISLETS OF LANGERHANS) & BLOOD SUGAR -->
-          <div class="flip-face flip-front glass-panel">
-            <div class="flip-face-bar">
-              <span id="lbl-fb-front-badge" class="accent-pill">FRONT • PANCREAS (ISLETS OF LANGERHANS) &amp; BLOOD SUGAR</span>
-              <button id="btn-flip-to-thyroid" class="pill-btn active-electric" type="button">
-                <span id="lbl-flip-to-thyroid">Flip to Thyroid &amp; Goitre Loop</span>
-                <span aria-hidden="true">↻</span>
+      <div class="heart-grid">
+        <!-- LEFT: [Select-and-Glow Gland List | Human Body Endocrine Canvas] -->
+        <div class="heart-left">
+          <div class="stage-with-panel">
+            <aside id="map-label-panel" class="label-panel glass-panel atlas-scroll" aria-label="Endocrine Glands Selector"></aside>
+            <div id="map-canvas-box" class="heart-stage glass-panel" style="min-height:430px;">
+              <button id="btn-map-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
+                <span aria-hidden="true">⛶</span>
+                <span data-fs-label>Smartboard</span>
               </button>
-            </div>
-
-            <div class="flip-inner-grid">
-              <!-- Left: Live 60 FPS Pancreas + Insulin/Glucagon Canvas + Meal/Exercise Triggers -->
-              <div class="flip-canvas-col">
-                <div id="pancreas-canvas-box" class="flip-stage glass-panel">
-                  <canvas id="pancreas-canvas" class="heart-canvas" aria-label="Live 60 FPS Pancreas Islets of Langerhans Insulin and Glucagon Simulation"></canvas>
-                </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
-                  <button id="btn-eat-sweet" class="primary-cta" type="button" style="margin-top:0;padding:10px 12px;font-size:12.5px;">
-                    <span aria-hidden="true">🍰</span>
-                    <span id="lbl-eat-sweet">Eat Sweet Meal (Insulin)</span>
-                  </button>
-                  <button id="btn-fast-exercise" class="secondary-cta" type="button" style="margin-top:0;justify-content:center;padding:10px 12px;font-size:12.5px;">
-                    <span aria-hidden="true">🏃</span>
-                    <span id="lbl-fast-exercise">Exercise / Fast (Glucagon)</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Right: Interactive Pancreas Structure & Diabetes Breakdown -->
-              <div class="flip-info-col">
-                <p id="lbl-pancreas-prompt" class="heart-subtitle">Tap any part of the Pancreas below to see how Beta &amp; Alpha cells keep blood sugar balanced:</p>
-                <div id="pancreas-parts-chips" class="part-pills"></div>
-                <div id="pancreas-part-detail" class="detail-box"></div>
-              </div>
+              <canvas id="map-canvas" class="heart-canvas" aria-label="Interactive Human Endocrine System Body Map"></canvas>
             </div>
           </div>
 
-          <!-- BACK FACE: PITUITARY–THYROID NEGATIVE FEEDBACK & GOITRE -->
-          <div class="flip-face flip-back glass-panel">
-            <div class="flip-face-bar">
-              <span id="lbl-fb-back-badge" class="arterial-pill">BACK • PITUITARY–THYROID FEEDBACK &amp; GOITRE</span>
-              <button id="btn-flip-to-pancreas" class="pill-btn active-accent" type="button">
-                <span aria-hidden="true">↺</span>
-                <span id="lbl-flip-to-pancreas">Flip Back to Pancreas Lab</span>
+          <!-- Male / Female Body Map Toggle (NCERT Fig. 6.7 a & b) -->
+          <div class="glass-panel control-card" style="margin-top:12px;">
+            <div class="control-head">
+              <span id="lbl-sex-title" class="control-title">NCERT Fig. 6.7 Body View</span>
+              <span id="sex-active-pill" class="accent-pill">Male (a) • Testes</span>
+            </div>
+            <div class="two-btn-row">
+              <button class="sub-btn active" type="button" data-sex="male" id="btn-sex-male">
+                <span class="sub-dot" style="background:#38bdf8;"></span>
+                <span id="lbl-sex-male">Male — Fig. 6.7(a)</span>
+              </button>
+              <button class="sub-btn" type="button" data-sex="female" id="btn-sex-female">
+                <span class="sub-dot" style="background:#e0637d;"></span>
+                <span id="lbl-sex-female">Female — Fig. 6.7(b)</span>
               </button>
             </div>
+          </div>
 
-            <div class="flip-inner-grid">
-              <!-- Left: Live 60 FPS Pituitary-Thyroid Feedback & Goitre Swelling Canvas -->
-              <div class="flip-canvas-col">
-                <div id="thyroid-canvas-box" class="flip-stage glass-panel">
-                  <canvas id="thyroid-canvas" class="heart-canvas" aria-label="Live 60 FPS Pituitary Thyroid Negative Feedback and Goitre Animation"></canvas>
-                </div>
-                <button id="btn-toggle-iodine" class="primary-cta" type="button" style="margin-top:12px;">
-                  <span aria-hidden="true">🧂</span>
-                  <span id="lbl-toggle-iodine">Toggle Iodine Deficiency (Trigger Goitre!)</span>
+          <div class="two-card-row">
+            <div id="map-card-1" class="glass-panel detail-box"></div>
+            <div id="map-card-2" class="glass-panel detail-box"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Complete Sequential NCERT Overview -->
+        <div class="glass-panel reader-panel">
+          <div id="map-reader-body" class="reader-body atlas-scroll"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 3: INDIVIDUAL ANATOMICAL GLANDS & LIVE HORMONE SECRETION   -->
+    <!-- ================================================================== -->
+    <section id="sec-glands" class="ncert-section" aria-label="Individual Anatomical Endocrine Glands">
+      <div class="heart-header">
+        <div>
+          <span id="gland-eyebrow" class="accent-pill">PART 3 • INDIVIDUAL GLAND ANATOMY</span>
+          <h2 id="gland-heading" class="heart-title" style="margin-top:8px;">Anatomical Structure, Hormone Secretion &amp; Disorders of Each Gland</h2>
+          <p id="gland-subtitle" class="heart-subtitle">Select any gland to inspect its true anatomical form, live hormone release into capillaries, NCERT functions, and deficiency or excess disorders</p>
+        </div>
+
+        <div class="heart-toggles">
+          <button id="btn-gland-speed" class="pill-btn" type="button" aria-pressed="false">
+            <span aria-hidden="true">🐢</span>
+            <span id="lbl-gland-speed">0.5× Slow</span>
+          </button>
+          <button id="btn-gland-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
+        </div>
+      </div>
+
+      <div class="glass-panel single-section-block">
+        <div class="heart-grid">
+          <div class="heart-left">
+            <div id="gland-canvas-box" class="flip-stage glass-panel" style="min-height:390px;">
+              <button id="btn-gland-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
+                <span aria-hidden="true">⛶</span>
+                <span data-fs-label>Smartboard</span>
+              </button>
+              <canvas id="gland-canvas" class="heart-canvas" aria-label="Detailed Anatomical View and Hormone Secretion Animation of Selected Endocrine Gland"></canvas>
+            </div>
+
+            <div class="glass-panel control-card" style="margin-top:12px;">
+              <div class="control-head">
+                <span id="lbl-gland-sel-title" class="control-title">Select Endocrine Gland</span>
+                <span id="gland-active-pill" class="accent-pill">Pituitary • Growth Hormone</span>
+              </div>
+              <div class="six-btn-row">
+                <button class="sub-btn active" type="button" data-gland="pituitary" id="btn-gl-pituitary">
+                  <span class="sub-dot" style="background:#a78bfa;"></span>
+                  <span id="lbl-gl-pituitary">Hypothalamus &amp; Pituitary</span>
+                </button>
+                <button class="sub-btn" type="button" data-gland="thyroid" id="btn-gl-thyroid">
+                  <span class="sub-dot" style="background:#f59e0b;"></span>
+                  <span id="lbl-gl-thyroid">Thyroid</span>
+                </button>
+                <button class="sub-btn" type="button" data-gland="adrenal" id="btn-gl-adrenal">
+                  <span class="sub-dot" style="background:#fb7185;"></span>
+                  <span id="lbl-gl-adrenal">Adrenal</span>
+                </button>
+                <button class="sub-btn" type="button" data-gland="pancreas" id="btn-gl-pancreas">
+                  <span class="sub-dot" style="background:#56c99b;"></span>
+                  <span id="lbl-gl-pancreas">Pancreas</span>
+                </button>
+                <button class="sub-btn" type="button" data-gland="testes" id="btn-gl-testes">
+                  <span class="sub-dot" style="background:#38bdf8;"></span>
+                  <span id="lbl-gl-testes">Testes (Male)</span>
+                </button>
+                <button class="sub-btn" type="button" data-gland="ovaries" id="btn-gl-ovaries">
+                  <span class="sub-dot" style="background:#f472b6;"></span>
+                  <span id="lbl-gl-ovaries">Ovaries (Female)</span>
                 </button>
               </div>
+            </div>
+          </div>
 
-              <!-- Right: Step-by-Step Negative Feedback & Goitre Explanation -->
-              <div class="flip-info-col">
-                <p id="lbl-thyroid-prompt" class="heart-subtitle">Understand how Negative Feedback works like a thermostat—and why lack of Iodine causes Goitre:</p>
-                <div id="thyroid-steps-chips" class="part-pills"></div>
-                <div id="thyroid-step-detail" class="detail-box"></div>
+          <!-- 2 Detailed NCERT Cards (Dynamically updated for every gland) -->
+          <div class="two-card-stack">
+            <div id="gland-card-1" class="glass-panel detail-box"></div>
+            <div id="gland-card-2" class="glass-panel detail-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 4: FEEDBACK MECHANISM & ADRENALINE EMERGENCY RESPONSE      -->
+    <!-- ================================================================== -->
+    <section id="sec-mech" class="ncert-section" aria-label="Feedback Mechanism and Adrenaline Response">
+      <div class="heart-header">
+        <div>
+          <span id="mech-eyebrow" class="arterial-pill">PART 4 • HORMONAL REGULATION &amp; EMERGENCY ACTION</span>
+          <h2 id="mech-heading" class="heart-title" style="margin-top:8px;">Feedback Mechanism (Blood Sugar) &amp; Adrenaline Emergency Response</h2>
+          <p id="mech-subtitle" class="heart-subtitle">Understand how the Feedback Mechanism regulates Insulin and Glucagon to keep blood sugar balanced, and how Adrenaline prepares the body for emergency action</p>
+        </div>
+      </div>
+
+      <div class="single-lab-stack">
+        <!-- BLOCK A: FEEDBACK MECHANISM (BLOOD SUGAR — INSULIN & GLUCAGON) -->
+        <div class="glass-panel single-section-block">
+          <div class="control-head" style="margin-bottom:12px;">
+            <span id="lbl-fb-title" class="accent-pill">A • FEEDBACK MECHANISM — BLOOD SUGAR REGULATION (NCERT)</span>
+            <button id="btn-fb-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
+          </div>
+          <div class="heart-grid">
+            <div class="heart-left">
+              <div id="fb-canvas-box" class="flip-stage glass-panel" style="min-height:370px;">
+                <button id="btn-fb-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
+                  <span aria-hidden="true">⛶</span>
+                  <span data-fs-label>Smartboard</span>
+                </button>
+                <canvas id="fb-canvas" class="heart-canvas" aria-label="Animation of Blood Sugar Feedback Mechanism with Pancreas, Insulin, and Glucagon"></canvas>
               </div>
+
+              <div class="glass-panel control-card" style="margin-top:12px;">
+                <div class="control-head">
+                  <span id="lbl-fb-ctrl" class="control-title">Blood Sugar Condition</span>
+                  <span id="fb-status-pill" class="accent-pill">High Blood Sugar → Insulin Released</span>
+                </div>
+                <div class="three-btn-row">
+                  <button class="sub-btn" type="button" data-fb="high" id="btn-fb-high">
+                    <span class="sub-dot" style="background:#f97316;"></span>
+                    <span id="lbl-fb-high">High Sugar (After Meal)</span>
+                  </button>
+                  <button class="sub-btn" type="button" data-fb="low" id="btn-fb-low">
+                    <span class="sub-dot" style="background:#38bdf8;"></span>
+                    <span id="lbl-fb-low">Low Sugar (Fasting)</span>
+                  </button>
+                  <button class="sub-btn active" type="button" id="btn-fb-auto">
+                    <span class="sub-dot" style="background:#56c99b;"></span>
+                    <span id="lbl-fb-auto">Auto Cycle</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="two-card-stack">
+              <div id="fb-card-1" class="glass-panel detail-box"></div>
+              <div id="fb-card-2" class="glass-panel detail-box"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOCK B: ADRENALINE & EMERGENCY RESPONSE ("FIGHT OR FLIGHT") -->
+        <div class="glass-panel single-section-block">
+          <div class="control-head" style="margin-bottom:12px;">
+            <span id="lbl-adr-title" class="arterial-pill">B • ADRENALINE — EMERGENCY ("FIGHT OR FLIGHT") RESPONSE</span>
+            <button id="btn-adr-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
+          </div>
+          <div class="heart-grid">
+            <div class="heart-left">
+              <div id="adr-canvas-box" class="flip-stage glass-panel" style="min-height:360px;">
+                <button id="btn-adr-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
+                  <span aria-hidden="true">⛶</span>
+                  <span data-fs-label>Smartboard</span>
+                </button>
+                <canvas id="adr-canvas" class="heart-canvas" aria-label="Animation of Adrenaline Increasing Heart Rate, Breathing Rate, and Muscle Blood Supply"></canvas>
+              </div>
+
+              <div class="glass-panel control-card" style="margin-top:12px;">
+                <div class="control-head">
+                  <span id="lbl-adr-ctrl" class="control-title">Body State</span>
+                  <span id="adr-status-pill" class="accent-pill">Emergency Alert • Adrenaline Surge</span>
+                </div>
+                <div class="two-btn-row">
+                  <button class="sub-btn" type="button" data-adr="calm" id="btn-adr-calm">
+                    <span class="sub-dot" style="background:#56c99b;"></span>
+                    <span id="lbl-adr-calm">Normal Rest State</span>
+                  </button>
+                  <button class="sub-btn active" type="button" data-adr="alert" id="btn-adr-alert">
+                    <span class="sub-dot" style="background:#fb7185;"></span>
+                    <span id="lbl-adr-alert">Emergency (Adrenaline Surge)</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="two-card-stack">
+              <div id="adr-card-1" class="glass-panel detail-box"></div>
+              <div id="adr-card-2" class="glass-panel detail-box"></div>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- FEEDBACK MECHANISM & DISORDERS CLASS 9–10 MASTER NOTES + QUIZ -->
-      <div id="fb-reader-panel" class="glass-panel reader-panel" style="margin-top:22px;">
-        <div class="reader-tabs" role="tablist" style="grid-template-columns: repeat(2, 1fr);">
-          <button id="tab-fb-lesson" class="tab-btn active" type="button" data-fb-tab="lesson">Feedback Loop &amp; Hormonal Disorders (Class 9–10)</button>
-          <button id="tab-fb-quiz" class="tab-btn" type="button" data-fb-tab="quiz">Pancreas &amp; Thyroid Quiz</button>
+    <!-- ================================================================== -->
+    <!-- SECTION 5: MASTER TABLE, OFFICIAL NCERT Q&A & ASSESSMENT           -->
+    <!-- ================================================================== -->
+    <section id="sec-vault" class="ncert-section" aria-label="Master Comparative Table, NCERT Questions and Assessment">
+      <div class="heart-header">
+        <div>
+          <span id="vault-eyebrow" class="accent-pill">PART 5 • REVISION &amp; ASSESSMENT</span>
+          <h2 id="vault-heading" class="heart-title" style="margin-top:8px;">Master Endocrine Table, Official NCERT Q&amp;A &amp; Chapter Assessment</h2>
+          <p id="vault-subtitle" class="heart-subtitle">Complete NCERT Table 6.1 overview of glands, hormones, functions, and disorders, official textbook questions, and an 8-question evaluation</p>
         </div>
-        <div id="fb-reader-body" class="reader-body atlas-scroll"></div>
+      </div>
+
+      <!-- 5A: Master Endocrine Table (NCERT Table 6.1) -->
+      <div class="glass-panel" style="padding:20px 22px;border-radius:18px;margin-bottom:22px;">
+        <h3 id="comp-heading" class="detail-title" style="margin-top:0;">Master Comparative Table of Human Endocrine Glands &amp; Hormones (NCERT Table 6.1)</h3>
+        <div id="endocrine-comp-table" class="ncert-table-wrap"></div>
+      </div>
+
+      <!-- 5B: Official NCERT Q&A + 8-Question Assessment -->
+      <div class="heart-grid">
+        <div class="glass-panel reader-panel">
+          <div class="reader-body atlas-scroll">
+            <h3 id="qa-heading" class="detail-title" style="margin-top:0;">Official NCERT Questions (Tap to Reveal Answer)</h3>
+            <div id="ncert-qa-list" style="margin-top:12px;"></div>
+          </div>
+        </div>
+
+        <div class="glass-panel reader-panel">
+          <div id="end-quiz-box" class="reader-body atlas-scroll"></div>
+        </div>
       </div>
     </section>
   </main>
 
   <script src="lang.js"></script>
-  <script src="endocrine.js"></script>
+  <script src="endocrine.js?v=2"></script>
 </body>
 </html>

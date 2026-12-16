@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Human Respiratory System — Guided NCERT Chapter | BioLume</title>
-  <meta name="description" content="Complete Class 9-10 NCERT Human Respiratory System in English, Hindi, and Bengali: Connected Respiratory Atlas (NCERT Fig. 5.9), 60fps Inhalation & Exhalation Mechanics, Alveolar Gas Exchange, Mitochondria & Carbon Breakdown Pathways (NCERT Fig. 5.8), Dedicated Aerobic vs. Anaerobic Respiration Segment, NCERT Q&A, and Assessment." />
+  <meta name="description" content="Complete Class 9-10 NCERT Human Respiratory System in English, Hindi, and Bengali: Connected Respiratory Atlas (NCERT Fig. 5.9), 60fps Inhalation & Exhalation Mechanics, Alveolar Gas Exchange, Interactive Clickable Krebs Cycle (Citric Acid Cycle), Dedicated Aerobic vs. Anaerobic Segment, NCERT Q&A, and Assessment." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -130,7 +130,7 @@
       padding: 10px;
       border-radius: 16px;
       overflow-y: auto;
-      max-height: 450px;
+      max-height: 460px;
     }
     .label-panel-title {
       font-size: 11px;
@@ -152,7 +152,7 @@
       border: 1px solid var(--border);
       background: rgba(104, 184, 230, 0.05);
       color: var(--text);
-      font-size: 11.8px;
+      font-size: 11.6px;
       font-weight: 700;
       text-align: left;
       cursor: pointer;
@@ -297,6 +297,9 @@
       height: 100%;
       display: block;
     }
+    #krebs-canvas {
+      cursor: pointer;
+    }
     .heart-stage:fullscreen,
     .flip-stage:fullscreen {
       width: 100vw;
@@ -332,7 +335,7 @@
         padding: 8px;
       }
       .glow-sel-btn {
-        font-size: 11px;
+        font-size: 10.8px;
         padding: 6px 7px;
       }
       .three-btn-row {
@@ -396,7 +399,7 @@
     <div class="heart-header" style="margin-bottom:14px;">
       <div>
         <h1 id="resp-title" class="heart-title">Human Respiratory System — Guided NCERT Chapter</h1>
-        <p id="resp-subtitle" class="heart-subtitle">Class 9–10 NCERT Respiration (Fig. 5.9), 60fps Inhalation &amp; Exhalation Mechanics, Alveolar Gas Exchange, Mitochondria &amp; Carbon Breakdown Pathways (Fig. 5.8), Dedicated Aerobic vs. Anaerobic Segment &amp; Assessment</p>
+        <p id="resp-subtitle" class="heart-subtitle">Class 9–10 NCERT Respiration (Fig. 5.9), 60fps Inhalation &amp; Exhalation Mechanics, Alveolar Gas Exchange, Interactive Clickable Krebs Cycle (Citric Acid Cycle), Dedicated Aerobic vs. Anaerobic Segment &amp; Assessment</p>
       </div>
     </div>
 
@@ -405,7 +408,7 @@
       <a href="#sec-guide" id="jmp-guide" class="jump-link">1. Core Concepts</a>
       <a href="#sec-atlas" id="jmp-atlas" class="jump-link">2. Respiratory Atlas</a>
       <a href="#sec-breath" id="jmp-breath" class="jump-link">3. Breathing Mechanics</a>
-      <a href="#sec-alveoli" id="jmp-alveoli" class="jump-link">4. Alveoli &amp; Mitochondria</a>
+      <a href="#sec-alveoli" id="jmp-alveoli" class="jump-link">4. Alveoli &amp; Krebs Cycle</a>
       <a href="#sec-aerobic" id="jmp-aerobic" class="jump-link">5. Aerobic vs. Anaerobic</a>
       <a href="#sec-vault" id="jmp-vault" class="jump-link">6. Q&amp;A &amp; Assessment</a>
     </nav>
@@ -539,14 +542,14 @@
     </section>
 
     <!-- ================================================================== -->
-    <!-- SECTION 4: ALVEOLAR GAS EXCHANGE & MITOCHONDRIA CARBON CYCLE       -->
+    <!-- SECTION 4: ALVEOLAR GAS EXCHANGE & CLICKABLE KREBS CYCLE           -->
     <!-- ================================================================== -->
-    <section id="sec-alveoli" class="ncert-section" aria-label="Alveolar Gas Exchange and Mitochondria Glucose Breakdown">
+    <section id="sec-alveoli" class="ncert-section" aria-label="Alveolar Gas Exchange and Interactive Krebs Cycle">
       <div class="heart-header">
         <div>
-          <span id="alv-eyebrow" class="arterial-pill">PART 4 • ALVEOLI &amp; CELLULAR RESPIRATION</span>
-          <h2 id="alv-heading" class="heart-title" style="margin-top:8px;">Alveolar Gas Exchange &amp; Mitochondria Carbon Breakdown (NCERT Fig. 5.8)</h2>
-          <p id="alv-subtitle" class="heart-subtitle">Zoom into a balloon-like Alveolus wrapped in blood capillaries, then watch 6-Carbon Glucose split into 3-Carbon Pyruvate and enter the Mitochondria Carbon Cycle</p>
+          <span id="alv-eyebrow" class="arterial-pill">PART 4 • ALVEOLI &amp; KREBS CYCLE</span>
+          <h2 id="alv-heading" class="heart-title" style="margin-top:8px;">Alveolar Gas Exchange &amp; Krebs Cycle (Citric Acid Cycle)</h2>
+          <p id="alv-subtitle" class="heart-subtitle">Zoom into a balloon-like Alveolus wrapped in blood capillaries, then click through all 8 glowing reaction steps of the Krebs Cycle inside the Mitochondrial Matrix</p>
         </div>
       </div>
 
@@ -596,47 +599,40 @@
           </div>
         </div>
 
-        <!-- BLOCK B: MITOCHONDRIA CARBON CYCLE & GLUCOSE BREAKDOWN (NCERT FIG. 5.8) -->
+        <!-- BLOCK B: CLICKABLE, STATIC GLOWING KREBS CYCLE (CITRIC ACID CYCLE) -->
         <div class="glass-panel single-section-block">
           <div class="control-head" style="margin-bottom:12px;">
-            <span id="lbl-gluc-title" class="arterial-pill">B • GLUCOSE BREAKDOWN, MITOCHONDRIA &amp; CARBON CYCLE (NCERT FIG. 5.8)</span>
-            <button id="btn-gluc-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
+            <span id="lbl-krebs-title" class="arterial-pill">B • KREBS CYCLE (CITRIC ACID CYCLE) — CLICKABLE REACTION STEPS</span>
+            <span id="krebs-status-pill" class="accent-pill">All 8 Steps Visible • Tap Any Step to Glow</span>
           </div>
           <div class="heart-grid">
             <div class="heart-left">
-              <div id="gluc-canvas-box" class="flip-stage glass-panel" style="min-height:430px;">
-                <button id="btn-gluc-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
-                  <span aria-hidden="true">⛶</span>
-                  <span data-fs-label>Smartboard</span>
-                </button>
-                <canvas id="gluc-canvas" class="heart-canvas" aria-label="Interactive Diagram of Glucose 6-Carbon Split, Mitochondria Cross-Section with Animated Carbon Cycle, Muscle Lactic Acid, and Yeast Fermentation"></canvas>
+              <div class="stage-with-panel">
+                <aside id="krebs-step-panel" class="label-panel glass-panel atlas-scroll" aria-label="Krebs Cycle Reaction Steps Selector"></aside>
+                <div id="krebs-canvas-box" class="flip-stage glass-panel" style="min-height:460px;">
+                  <button id="btn-krebs-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
+                    <span aria-hidden="true">⛶</span>
+                    <span data-fs-label>Smartboard</span>
+                  </button>
+                  <canvas id="krebs-canvas" class="heart-canvas" aria-label="Interactive Static Krebs Cycle Diagram — Click Any Reaction Step to Glow Its Pathway"></canvas>
+                </div>
               </div>
 
               <div class="glass-panel control-card" style="margin-top:12px;">
                 <div class="control-head">
-                  <span id="lbl-gluc-ctrl" class="control-title">Select Pyruvate Pathway</span>
-                  <span id="gluc-status-pill" class="accent-pill">Presence of O₂ (Mitochondria Carbon Cycle)</span>
+                  <span id="lbl-krebs-ctrl" class="control-title">Step-by-Step Navigation (Click Diagram or Use Buttons)</span>
                 </div>
                 <div class="three-btn-row">
-                  <button class="sub-btn active" type="button" data-gpath="aerobic" id="btn-gp-aerobic">
-                    <span class="sub-dot" style="background:#56c99b;"></span>
-                    <span id="lbl-gp-aerobic">Presence of O₂ (Mitochondria)</span>
-                  </button>
-                  <button class="sub-btn" type="button" data-gpath="muscle" id="btn-gp-muscle">
-                    <span class="sub-dot" style="background:#fb7185;"></span>
-                    <span id="lbl-gp-muscle">Lack of O₂ (Muscle)</span>
-                  </button>
-                  <button class="sub-btn" type="button" data-gpath="yeast" id="btn-gp-yeast">
-                    <span class="sub-dot" style="background:#fbbf24;"></span>
-                    <span id="lbl-gp-yeast">Absence of O₂ (Yeast)</span>
-                  </button>
+                  <button class="sub-btn" type="button" id="btn-krebs-prev">◀ <span id="lbl-krebs-prev">Prev Step</span></button>
+                  <button class="sub-btn active" type="button" id="btn-krebs-all"><span id="lbl-krebs-all">Show All Steps</span></button>
+                  <button class="sub-btn" type="button" id="btn-krebs-next"><span id="lbl-krebs-next">Next Step</span> ▶</button>
                 </div>
               </div>
             </div>
 
             <div class="two-card-stack">
-              <div id="gluc-card-1" class="glass-panel detail-box"></div>
-              <div id="gluc-card-2" class="glass-panel detail-box"></div>
+              <div id="krebs-card-1" class="glass-panel detail-box"></div>
+              <div id="krebs-card-2" class="glass-panel detail-box"></div>
             </div>
           </div>
         </div>
@@ -701,6 +697,6 @@
   </main>
 
   <script src="lang.js"></script>
-  <script src="respiratory.js?v=2"></script>
+  <script src="respiratory.js?v=3"></script>
 </body>
 </html>

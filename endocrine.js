@@ -11,7 +11,7 @@
       chapterBadge: "Chapter 06 • NCERT Complete",
       title: "Human Endocrine System — Guided NCERT Chapter",
       subtitle:
-        "Class 9–10 NCERT Chemical Coordination (Fig. 6.7), Individual Anatomical Glands & Hormones, Blood Sugar Feedback Mechanism, Adrenaline Emergency Response & Exam Preparation",
+        "Class 9–10 NCERT Chemical Coordination (Fig. 6.7), Individual Anatomical Glands & Islets of Langerhans (Insulin/Glucagon), Live Feedback Mechanism & Adrenaline Response",
       jump: {
         guide: "1. Core Concepts",
         map: "2. Endocrine Map",
@@ -29,66 +29,83 @@
       },
       panelTitle: "Tap Gland to Glow",
       canvas: {
-        mapTitleMale: "HUMAN ENDOCRINE GLANDS (MALE) • NCERT FIG. 6.7(a)",
-        mapTitleFemale: "HUMAN ENDOCRINE GLANDS (FEMALE) • NCERT FIG. 6.7(b)",
-        mapHudDefault: "Select any gland on the left to glow its location and trace hormone release into blood",
+        mapTitleMale: "ENDOCRINE GLANDS (MALE) • NCERT FIG. 6.7(a)",
+        mapTitleFemale: "ENDOCRINE GLANDS (FEMALE) • NCERT FIG. 6.7(b)",
+        mapHudDefault: "Select any gland on the left to glow it & trace its hormone pathway to target organs",
         mapGlands: {
-          hypothalamus: { name: "Hypothalamus", info: "Hypothalamus (Brain): Secretes Releasing Hormones that control the Pituitary Gland" },
-          pituitary: { name: "Pituitary Gland", info: "Pituitary (Base of Brain): Secretes Growth Hormone — regulates overall body growth" },
-          thyroid: { name: "Thyroid Gland", info: "Thyroid (Neck): Secretes Thyroxine — regulates carbohydrate, protein & fat metabolism" },
-          adrenal: { name: "Adrenal Glands", info: "Adrenals (Above Kidneys): Secrete Adrenaline — prepares body for emergency action" },
-          pancreas: { name: "Pancreas", info: "Pancreas (Below Stomach): Secretes Insulin & Glucagon — regulates blood sugar level" },
-          testes: { name: "Testes (Male)", info: "Testes (Male): Secrete Testosterone — controls male puberty changes & sperm production" },
-          ovaries: { name: "Ovaries (Female)", info: "Ovaries (Female): Secrete Oestrogen — controls female puberty changes & menstrual cycle" },
+          hypothalamus: { name: "Hypothalamus", info: "Hypothalamus → Pituitary: Releasing Hormones control Pituitary secretion" },
+          pituitary: { name: "Pituitary Gland", info: "Pituitary → Whole Body: Growth Hormone travels via blood to regulate body growth" },
+          thyroid: { name: "Thyroid Gland", info: "Thyroid → All Body Cells: Thyroxine regulates carbohydrate, protein & fat metabolism" },
+          adrenal: { name: "Adrenal Glands", info: "Adrenals → Heart, Lungs & Muscles: Adrenaline prepares body for emergency" },
+          pancreas: { name: "Pancreas", info: "Pancreas → Liver & Body Cells: Insulin & Glucagon regulate blood sugar" },
+          testes: { name: "Testes (Male)", info: "Testes → Male Body: Testosterone drives male puberty & sperm production" },
+          ovaries: { name: "Ovaries (Female)", info: "Ovaries → Female Body: Oestrogen drives female puberty & menstrual cycle" },
         },
         glandTitles: {
-          pituitary: "HYPOTHALAMUS & PITUITARY GLAND (BRAIN BASE)",
-          thyroid: "THYROID GLAND (BUTTERFLY-SHAPED AROUND TRACHEA)",
-          adrenal: "ADRENAL GLAND (CAP-SHAPED ABOVE KIDNEY)",
-          pancreas: "PANCREAS (LEAF-SHAPED WITH ISLETS OF LANGERHANS)",
-          testes: "TESTES (MALE REPRODUCTIVE ENDOCRINE GLAND)",
-          ovaries: "OVARIES (FEMALE REPRODUCTIVE ENDOCRINE GLAND)",
+          pituitary: "HYPOTHALAMUS & PITUITARY (ANTERIOR & POSTERIOR LOBES)",
+          thyroid: "THYROID GLAND (LARYNX, TRACHEA & FOLLICLES)",
+          adrenal: "ADRENAL GLAND (CORTEX & MEDULLA ABOVE KIDNEY)",
+          pancreas: "LOBULATED PANCREAS & ISLETS OF LANGERHANS ZOOM",
+          testes: "TESTIS (SEMINIFEROUS LOBULES & EPIDIDYMIS)",
+          ovaries: "OVARY (DEVELOPING FOLLICLES & OESTROGEN)",
         },
         glandLabels: {
           hypothalamus: "Hypothalamus",
           stalk: "Stalk",
-          pituitary: "Pituitary Lobes",
-          bloodVessel: "Blood Capillary",
-          gh: "Growth Hormone → Blood",
-          trachea: "Trachea (Windpipe)",
+          antLobe: "Anterior Lobe",
+          postLobe: "Posterior Lobe",
+          gh: "Growth Hormone → Bloodstream → Body Growth",
+          larynx: "Larynx",
+          trachea: "Trachea Rings",
           thyroidLobe: "Butterfly Lobes",
-          iodine: "Iodine + Thyroxine → Blood",
-          kidney: "Bean-Shaped Kidney",
-          adrenalCap: "Adrenal Gland",
-          adrenaline: "Adrenaline → Bloodstream",
-          islets: "Islets of Langerhans",
-          insulinGluc: "Insulin & Glucagon → Blood",
-          testisBody: "Oval Testis",
-          testosterone: "Testosterone → Blood",
-          ovaryBody: "Almond-Shaped Ovary",
-          oestrogen: "Oestrogen → Blood",
+          iodine: "Iodine + Thyroxine → Bloodstream → Metabolism",
+          kidney: "Kidney",
+          cortexMedulla: "Adrenal (Cortex/Medulla)",
+          adrenaline: "Adrenaline → Bloodstream → Heart & Muscles",
+          duodenum: "Duodenum",
+          panHead: "Lobulated Pancreas",
+          isletZoom: "Islet of Langerhans (Zoom)",
+          betaCell: "Beta Cells (Insulin)",
+          alphaCell: "Alpha Cells (Glucagon)",
+          liverTarget: "Liver & Cells",
+          insulinPath: "Beta Cells → Insulin → Blood → Liver & Cells absorb Glucose",
+          glucagonPath: "Alpha Cells → Glucagon → Blood → Liver releases Glucose",
+          testisBody: "Testis Lobules",
+          epididymis: "Epididymis",
+          testosterone: "Testosterone → Bloodstream → Male Puberty",
+          ovaryBody: "Ovary & Follicles",
+          oestrogen: "Oestrogen → Bloodstream → Female Puberty",
         },
-        fbTitle: "FEEDBACK MECHANISM • BLOOD SUGAR REGULATION (NCERT)",
+        fbTitle: "LIVE FEEDBACK MECHANISM • BLOOD SUGAR (NCERT)",
         fbLabels: {
-          highBanner: "HIGH BLOOD SUGAR (After Meal)",
-          lowBanner: "LOW BLOOD SUGAR (Fasting)",
-          pancreas: "Pancreas (Islets)",
-          insulin: "Releases Insulin",
-          glucagon: "Releases Glucagon",
-          cells: "Body Cells & Liver",
-          highAction: "Cells absorb Glucose → Sugar drops to normal → Insulin stops!",
-          lowAction: "Liver releases Glucose → Sugar rises to normal → Glucagon stops!",
+          bloodstream: "BLOODSTREAM",
+          highMeter: "HIGH SUGAR (After Meal)",
+          lowMeter: "LOW SUGAR (Fasting)",
+          pancreas: "Pancreas",
+          liverCells: "Liver & Cells",
+          insulinTag: "Insulin ↑",
+          glucagonTag: "Glucagon ↑",
+          highAction: "High Sugar → Pancreas releases Insulin → Cells absorb Glucose → Sugar normalizes!",
+          lowAction: "Low Sugar → Pancreas releases Glucagon → Liver releases Glucose → Sugar normalizes!",
         },
-        adrTitle: "ADRENALINE • EMERGENCY ('FIGHT OR FLIGHT') RESPONSE",
+        adrTitle: "ADRENALINE • LIVE ORGAN RESPONSE ('FIGHT OR FLIGHT')",
         adrLabels: {
           calmBanner: "NORMAL REST STATE",
           alertBanner: "EMERGENCY ALERT • ADRENALINE SURGE!",
-          heart: "Heart Rate",
-          lungs: "Breathing Rate",
-          muscles: "Skeletal Muscles",
-          digest: "Digestive System",
-          calmHud: "Normal rest: Steady heartbeat, calm breathing, normal blood flow to digestion",
-          alertHud: "Adrenaline: Heart beats faster, breathing quickens, blood diverted to skeletal muscles!",
+          heart: "Heart",
+          lungs: "Lungs",
+          muscles: "Skeletal Muscle",
+          digest: "Digestive Tract",
+          heartCalm: "72 BPM (Steady)",
+          heartAlert: "135 BPM (Fast ↑)",
+          lungCalm: "15/min (Calm)",
+          lungAlert: "32/min (Rapid ↑)",
+          musCalm: "Normal Flow",
+          musAlert: "MAX Blood Flow ↑",
+          digCalm: "Normal Flow",
+          digAlert: "Constricted ↓",
+          calmHud: "Rest: Steady heartbeat, calm breathing, normal blood flow to digestion",
+          alertHud: "Adrenaline: Faster heart & lungs, blood diverted from digestion to skeletal muscles!",
         },
       },
       guide: {
@@ -123,7 +140,7 @@
         eyebrow: "PART 2 • NCERT FIG. 6.7",
         heading: "Endocrine Glands in the Human Body — Select & Glow Atlas",
         subtitle:
-          "Select any gland on the left panel to glow its exact anatomical location and watch hormones enter the bloodstream toward target organs",
+          "Select any gland on the left panel to glow its anatomical location and trace its exact hormone pathway through blood vessels to target organs",
         sexTitle: "NCERT Fig. 6.7 Body View",
         maleBtn: "Male — Fig. 6.7(a)",
         femaleBtn: "Female — Fig. 6.7(b)",
@@ -167,8 +184,13 @@
         eyebrow: "PART 3 • INDIVIDUAL GLAND ANATOMY",
         heading: "Anatomical Structure, Hormone Secretion & Disorders of Each Gland",
         subtitle:
-          "Select any gland to inspect its true anatomical form, live hormone release into capillaries, NCERT functions, and deficiency or excess disorders",
+          "Select any gland to inspect its detailed anatomical structure, live hormone release into blood vessels, and target organ pathway",
         selTitle: "Select Endocrine Gland",
+        panHormoneTitle: "Islets of Langerhans — Select Hormone Pathway",
+        panInsulinBtn: "Insulin (Lowers Sugar)",
+        panGlucagonBtn: "Glucagon (Raises Sugar)",
+        panInsulinPill: "Insulin (Beta Cells → Blood → Liver & Cells)",
+        panGlucagonPill: "Glucagon (Alpha Cells → Blood → Liver)",
         items: {
           pituitary: {
             btn: "Hypothalamus & Pituitary",
@@ -177,7 +199,7 @@
               tag: "STRUCTURE & HORMONE FUNCTION",
               title: "Hypothalamus & Pea-Sized Pituitary Gland",
               summary:
-                "The Pituitary is a pea-sized, two-lobed gland suspended by a stalk directly beneath the Hypothalamus at the base of the brain. The Hypothalamus secretes Releasing Hormones that stimulate the Pituitary to secrete Growth Hormone (GH), which regulates growth and development of the entire body.",
+                "The Pituitary is a pea-sized, two-lobed gland (Anterior & Posterior lobes) suspended by a stalk directly beneath the Hypothalamus at the base of the brain. The Hypothalamus secretes Releasing Hormones that stimulate the Pituitary to secrete Growth Hormone (GH), which regulates growth and development of the entire body.",
               fact: "Often called the Master Gland because it regulates several other endocrine glands.",
             },
             card2: {
@@ -195,7 +217,7 @@
               tag: "STRUCTURE & HORMONE FUNCTION",
               title: "Butterfly-Shaped Thyroid Gland",
               summary:
-                "Located in the front of the neck wrapped around the Trachea (windpipe), the Thyroid has two lobes joined by a narrow bridge. It secretes Thyroxine hormone, which regulates carbohydrate, protein, and fat metabolism in the body to provide the best balance for growth.",
+                "Located in the front of the neck below the Larynx and wrapped around the ringed Trachea, the Thyroid has two lobes joined by a narrow bridge. It secretes Thyroxine hormone, which regulates carbohydrate, protein, and fat metabolism in the body to provide the best balance for growth.",
               fact: "Iodine is strictly required by the Thyroid Gland to manufacture Thyroxine.",
             },
             card2: {
@@ -213,7 +235,7 @@
               tag: "STRUCTURE & HORMONE FUNCTION",
               title: "Cap-Shaped Adrenal Glands Above Kidneys",
               summary:
-                "A pair of triangular, cap-shaped glands sitting directly on top of each bean-shaped kidney. During stress, fear, or excitement, they secrete Adrenaline directly into the bloodstream to reach target organs like the heart, lungs, and skeletal muscles.",
+                "A pair of triangular, cap-shaped glands (with outer Cortex and inner Medulla) sitting directly on top of each bean-shaped kidney. During stress, fear, or excitement, they secrete Adrenaline directly into the bloodstream to reach target organs like the heart, lungs, and skeletal muscles.",
               fact: "Adrenaline is called the 'Emergency Hormone' or 'Fight-or-Flight Hormone'.",
             },
             card2: {
@@ -225,20 +247,20 @@
             },
           },
           pancreas: {
-            btn: "Pancreas",
-            pill: "Pancreas • Insulin & Glucagon",
+            btn: "Pancreas (Islets)",
+            pill: "Pancreas • Islets of Langerhans",
             card1: {
               tag: "STRUCTURE & HORMONE FUNCTION",
-              title: "Leaf-Shaped Pancreas & Islets of Langerhans",
+              title: "Lobulated Pancreas & Islets of Langerhans",
               summary:
-                "Located just below the stomach, the leaf-shaped Pancreas is a mixed gland (both exocrine for digestion and endocrine for hormones). Its specialized endocrine cell clusters—Islets of Langerhans—secrete Insulin (lowers blood sugar by helping cells absorb glucose) and Glucagon (raises blood sugar when low).",
-              fact: "Insulin and Glucagon work as an opposing pair to keep blood glucose steady.",
+                "Nestled in the C-shaped curve of the duodenum below the stomach, the lobulated leaf-shaped Pancreas is a mixed gland. Its endocrine cell clusters—Islets of Langerhans—contain Beta cells that secrete Insulin (lowers blood sugar by helping cells & liver absorb glucose) and Alpha cells that secrete Glucagon (signals liver to release glucose when blood sugar is low).",
+              fact: "Both hormones enter the bloodstream directly and travel to the Liver and body cells.",
             },
             card2: {
               tag: "DEFICIENCY DISORDER",
               title: "Diabetes Mellitus (High Blood Sugar)",
               summary:
-                "If the Pancreas fails to secrete sufficient Insulin, blood sugar levels rise abnormally, causing Diabetes. Excess sugar is lost in urine and cells lack energy. Diabetic patients are advised to reduce sugar intake and may need Insulin injections.",
+                "If Beta cells of the Pancreas fail to secrete sufficient Insulin, blood sugar levels rise abnormally, causing Diabetes Mellitus. Excess sugar is lost in urine and cells lack energy. Diabetic patients are advised to reduce sugar intake and may need Insulin injections.",
               fact: "NCERT Q&A: Insulin injections help diabetic patients lower and regulate their blood sugar.",
             },
           },
@@ -249,7 +271,7 @@
               tag: "STRUCTURE & HORMONE FUNCTION",
               title: "Oval Testes (Male Gonads)",
               summary:
-                "A pair of oval glands located in the scrotum outside the abdominal cavity. They produce male germ cells (sperms) and secrete the male sex hormone Testosterone directly into the bloodstream.",
+                "A pair of oval glands with internal lobules and coiled epididymis located in the scrotum outside the abdominal cavity. They produce male germ cells (sperms) and secrete the male sex hormone Testosterone directly into the bloodstream.",
               fact: "Testosterone secretion rises sharply at puberty (around ages 11–13).",
             },
             card2: {
@@ -267,7 +289,7 @@
               tag: "STRUCTURE & HORMONE FUNCTION",
               title: "Almond-Shaped Ovaries (Female Gonads)",
               summary:
-                "A pair of almond-shaped glands located in the lower abdomen on either side of the uterus. They produce female germ cells (eggs/ova) and secrete the female sex hormone Oestrogen (and Progesterone).",
+                "A pair of almond-shaped glands containing developing follicles located in the lower abdomen on either side of the uterus. They produce female germ cells (eggs/ova) and secrete the female sex hormone Oestrogen (and Progesterone).",
               fact: "Oestrogen regulates the development of female reproductive organs and the menstrual cycle.",
             },
             card2: {
@@ -284,7 +306,7 @@
         eyebrow: "PART 4 • HORMONAL REGULATION & EMERGENCY ACTION",
         heading: "Feedback Mechanism (Blood Sugar) & Adrenaline Emergency Response",
         subtitle:
-          "Understand how the Feedback Mechanism regulates Insulin and Glucagon to keep blood sugar balanced, and how Adrenaline prepares the body for emergency action",
+          "Watch how the Feedback Mechanism regulates Insulin and Glucagon inside the bloodstream, and see Adrenaline transform the heart, lungs, muscles, and digestion",
         fbTitle: "A • FEEDBACK MECHANISM — BLOOD SUGAR REGULATION (NCERT)",
         fbCtrlTitle: "Blood Sugar Condition",
         fbHighBtn: "High Sugar (After Meal)",
@@ -296,7 +318,7 @@
           tag: "NCERT SIMPLE EXPLANATION • HIGH SUGAR",
           title: "How Feedback Stops Excess Insulin",
           summary:
-            "After a meal, sugar level in the blood rises. Cells of the Pancreas (Islets of Langerhans) detect this rise and respond by producing more Insulin. As cells absorb glucose and blood sugar falls back to normal, Insulin secretion is automatically reduced.",
+            "After a meal, sugar level in the blood rises. Cells of the Pancreas (Islets of Langerhans) detect this rise and respond by producing more Insulin. As cells and the liver absorb glucose and blood sugar falls back to normal, Insulin secretion is automatically reduced.",
           fact: "NCERT Rule: The timing and amount of hormone released are regulated by Feedback Mechanisms.",
         },
         fbCard2: {
@@ -390,7 +412,7 @@
               q: "Which specialized cell clusters inside the Pancreas secrete Insulin and Glucagon?",
               options: ["Alveoli", "Nephrons", "Islets of Langerhans", "Villi"],
               answer: 2,
-              explain: "Islets of Langerhans are the endocrine cell clusters inside the leaf-shaped Pancreas.",
+              explain: "Islets of Langerhans are the endocrine cell clusters inside the lobulated Pancreas.",
             },
             {
               q: "Which hormone is secreted directly into the blood during an emergency to increase heart rate and breathing?",
@@ -436,7 +458,7 @@
       chapterBadge: "अध्याय 06 • संपूर्ण NCERT",
       title: "मानव अंतःस्रावी तंत्र — संपूर्ण NCERT अध्याय",
       subtitle:
-        "कक्षा 9–10 NCERT रासायनिक समन्वय (चित्र 6.7), प्रत्येक ग्रंथि की संरचना व हार्मोन, रक्त शर्करा पुनर्भरण क्रियाविधि, एड्रीनैलिन आपात प्रतिक्रिया एवं परीक्षा तैयारी",
+        "कक्षा 9–10 NCERT रासायनिक समन्वय (चित्र 6.7), प्रत्येक ग्रंथि की संरचना व लैंगरहैंस की द्वीपिकाएँ (इंसुलिन/ग्लूकागॉन), जीवंत पुनर्भरण क्रियाविधि एवं एड्रीनैलिन प्रतिक्रिया",
       jump: {
         guide: "1. मूल अवधारणाएँ",
         map: "2. अंतःस्रावी मानचित्र",
@@ -454,66 +476,83 @@
       },
       panelTitle: "ग्रंथि चुनें (ग्लो)",
       canvas: {
-        mapTitleMale: "मानव अंतःस्रावी ग्रंथियाँ (नर) • NCERT चित्र 6.7(a)",
-        mapTitleFemale: "मानव अंतःस्रावी ग्रंथियाँ (मादा) • NCERT चित्र 6.7(b)",
-        mapHudDefault: "बाएँ पैनल से किसी भी ग्रंथि को चुनें — उसका स्थान चमकेगा और हार्मोन प्रवाह दिखेगा",
+        mapTitleMale: "अंतःस्रावी ग्रंथियाँ (नर) • NCERT चित्र 6.7(a)",
+        mapTitleFemale: "अंतःस्रावी ग्रंथियाँ (मादा) • NCERT चित्र 6.7(b)",
+        mapHudDefault: "बाएँ पैनल से ग्रंथि चुनें — उसका स्थान चमकेगा और लक्ष्य अंग तक हार्मोन मार्ग दिखेगा",
         mapGlands: {
-          hypothalamus: { name: "हाइपोथैलेमस", info: "हाइपोथैलेमस (मस्तिष्क): मोचक हार्मोन स्रावित कर पीयूष ग्रंथि को नियंत्रित करता है" },
-          pituitary: { name: "पीयूष ग्रंथि", info: "पीयूष ग्रंथि: वृद्धि हार्मोन स्रावित करती है — शरीर की वृद्धि नियंत्रित करती है" },
-          thyroid: { name: "अवटु (थायरॉइड)", info: "थायरॉइड (गर्दन): थायरॉक्सिन स्रावित करती है — उपापचय का नियमन करती है" },
-          adrenal: { name: "अधिवृक्क (एड्रीनल)", info: "अधिवृक्क (वृक्क के ऊपर): एड्रीनैलिन स्रावित करती है — आपात स्थिति हेतु तैयार करती है" },
-          pancreas: { name: "अग्न्याशय", info: "अग्न्याशय (आमाशय के नीचे): इंसुलिन व ग्लूकागॉन द्वारा रक्त शर्करा नियंत्रित करता है" },
-          testes: { name: "वृषण (नर)", info: "वृषण (नर): टेस्टोस्टेरॉन स्रावित करते हैं — यौवनारंभ के लक्षण नियंत्रित करते हैं" },
-          ovaries: { name: "अंडाशय (मादा)", info: "अंडाशय (मादा): एस्ट्रोजन स्रावित करते हैं — मादा यौवनारंभ व ऋतुस्राव चक्र नियंत्रित करते हैं" },
+          hypothalamus: { name: "हाइपोथैलेमस", info: "हाइपोथैलेमस → पीयूष ग्रंथि: मोचक हार्मोन पीयूष स्राव को नियंत्रित करते हैं" },
+          pituitary: { name: "पीयूष ग्रंथि", info: "पीयूष → संपूर्ण शरीर: वृद्धि हार्मोन रक्त द्वारा शारीरिक वृद्धि नियंत्रित करता है" },
+          thyroid: { name: "थायरॉइड (अवटु)", info: "थायरॉइड → शरीर कोशिकाएँ: थायरॉक्सिन उपापचय का नियमन करता है" },
+          adrenal: { name: "अधिवृक्क (एड्रीनल)", info: "अधिवृक्क → हृदय, फेफड़े व पेशियाँ: एड्रीनैलिन आपात स्थिति हेतु तैयार करता है" },
+          pancreas: { name: "अग्न्याशय", info: "अग्न्याशय → यकृत व कोशिकाएँ: इंसुलिन व ग्लूकागॉन रक्त शर्करा नियंत्रित करते हैं" },
+          testes: { name: "वृषण (नर)", info: "वृषण → नर शरीर: टेस्टोस्टेरॉन यौवनारंभ के लक्षण नियंत्रित करता है" },
+          ovaries: { name: "अंडाशय (मादा)", info: "अंडाशय → मादा शरीर: एस्ट्रोजन यौवनारंभ व ऋतुस्राव चक्र नियंत्रित करता है" },
         },
         glandTitles: {
-          pituitary: "हाइपोथैलेमस एवं पीयूष ग्रंथि (मस्तिष्क का आधार)",
-          thyroid: "थायरॉइड ग्रंथि (श्वासनली पर तितली-आकार)",
-          adrenal: "अधिवृक्क ग्रंथि (वृक्क के ऊपर टोपी-आकार)",
-          pancreas: "अग्न्याशय (पत्ती-आकार व लैंगरहैंस की द्वीपिकाएँ)",
-          testes: "वृषण (नर अंतःस्रावी ग्रंथि)",
-          ovaries: "अंडाशय (मादा अंतःस्रावी ग्रंथि)",
+          pituitary: "हाइपोथैलेमस एवं पीयूष ग्रंथि (अग्र व पश्च पालि)",
+          thyroid: "थायरॉइड ग्रंथि (स्वरयंत्र, श्वासनली व पुटिकाएँ)",
+          adrenal: "अधिवृक्क ग्रंथि (वृक्क के ऊपर कॉर्टेक्स व मेडुला)",
+          pancreas: "खंडयुक्त अग्न्याशय एवं लैंगरहैंस की द्वीपिकाएँ (ज़ूम)",
+          testes: "वृषण (शुक्रजनक नलिकाएँ व अधिवृषण)",
+          ovaries: "अंडाशय (विकसित पुटिकाएँ व एस्ट्रोजन)",
         },
         glandLabels: {
           hypothalamus: "हाइपोथैलेमस",
-          stalk: "वृंत (Stalk)",
-          pituitary: "पीयूष ग्रंथि",
-          bloodVessel: "रक्त केशिका",
-          gh: "वृद्धि हार्मोन → रक्त",
-          trachea: "श्वासनली (Trachea)",
+          stalk: "वृंत",
+          antLobe: "अग्र पालि",
+          postLobe: "पश्च पालि",
+          gh: "वृद्धि हार्मोन → रक्तधारा → शारीरिक वृद्धि",
+          larynx: "स्वरयंत्र",
+          trachea: "श्वासनली वलय",
           thyroidLobe: "तितली-आकार पालियाँ",
-          iodine: "आयोडीन + थायरॉक्सिन → रक्त",
-          kidney: "सेम-आकार वृक्क",
-          adrenalCap: "अधिवृक्क ग्रंथि",
-          adrenaline: "एड्रीनैलिन → रक्तधारा",
-          islets: "लैंगरहैंस की द्वीपिकाएँ",
-          insulinGluc: "इंसुलिन व ग्लूकागॉन → रक्त",
-          testisBody: "अंडाकार वृषण",
-          testosterone: "टेस्टोस्टेरॉन → रक्त",
-          ovaryBody: "बादाम-आकार अंडाशय",
-          oestrogen: "एस्ट्रोजन → रक्त",
+          iodine: "आयोडीन + थायरॉक्सिन → रक्तधारा → उपापचय",
+          kidney: "वृक्क (Kidney)",
+          cortexMedulla: "अधिवृक्क (कॉर्टेक्स/मेडुला)",
+          adrenaline: "एड्रीनैलिन → रक्तधारा → हृदय व पेशियाँ",
+          duodenum: "ग्रहणी (Duodenum)",
+          panHead: "खंडयुक्त अग्न्याशय",
+          isletZoom: "लैंगरहैंस की द्वीपिका (ज़ूम)",
+          betaCell: "बीटा कोशिका (इंसुलिन)",
+          alphaCell: "अल्फा कोशिका (ग्लूकागॉन)",
+          liverTarget: "यकृत व कोशिकाएँ",
+          insulinPath: "बीटा कोशिका → इंसुलिन → रक्त → यकृत व कोशिकाएँ ग्लूकोज़ सोखती हैं",
+          glucagonPath: "अल्फा कोशिका → ग्लूकागॉन → रक्त → यकृत ग्लूकोज़ छोड़ता है",
+          testisBody: "वृषण पालिकाएँ",
+          epididymis: "अधिवृषण",
+          testosterone: "टेस्टोस्टेरॉन → रक्तधारा → नर यौवनारंभ",
+          ovaryBody: "अंडाशय व पुटिकाएँ",
+          oestrogen: "एस्ट्रोजन → रक्तधारा → मादा यौवनारंभ",
         },
-        fbTitle: "पुनर्भरण क्रियाविधि • रक्त शर्करा नियमन (NCERT)",
+        fbTitle: "जीवंत पुनर्भरण क्रियाविधि • रक्त शर्करा (NCERT)",
         fbLabels: {
-          highBanner: "उच्च रक्त शर्करा (भोजन के बाद)",
-          lowBanner: "निम्न रक्त शर्करा (उपवास)",
-          pancreas: "अग्न्याशय (द्वीपिकाएँ)",
-          insulin: "इंसुलिन स्राव",
-          glucagon: "ग्लूकागॉन स्राव",
-          cells: "शरीर कोशिकाएँ व यकृत",
-          highAction: "कोशिकाएँ ग्लूकोज़ सोखती हैं → शर्करा सामान्य → इंसुलिन स्राव कम!",
-          lowAction: "यकृत ग्लूकोज़ छोड़ता है → शर्करा सामान्य → ग्लूकागॉन स्राव कम!",
+          bloodstream: "रक्तधारा",
+          highMeter: "उच्च शर्करा (भोजन बाद)",
+          lowMeter: "निम्न शर्करा (उपवास)",
+          pancreas: "अग्न्याशय",
+          liverCells: "यकृत व कोशिकाएँ",
+          insulinTag: "इंसुलिन ↑",
+          glucagonTag: "ग्लूकागॉन ↑",
+          highAction: "उच्च शर्करा → अग्न्याशय से इंसुलिन → कोशिकाएँ ग्लूकोज़ सोखती हैं → स्तर सामान्य!",
+          lowAction: "निम्न शर्करा → अग्न्याशय से ग्लूकागॉन → यकृत ग्लूकोज़ छोड़ता है → स्तर सामान्य!",
         },
-        adrTitle: "एड्रीनैलिन • आपातकालीन ('लड़ो या भागो') प्रतिक्रिया",
+        adrTitle: "एड्रीनैलिन • जीवंत अंग प्रतिक्रिया ('लड़ो या भागो')",
         adrLabels: {
           calmBanner: "सामान्य विश्राम अवस्था",
           alertBanner: "आपातकालीन स्थिति • एड्रीनैलिन स्राव!",
-          heart: "हृदय की धड़कन",
-          lungs: "श्वसन दर",
-          muscles: "कंकाल पेशियाँ",
+          heart: "हृदय",
+          lungs: "फेफड़े",
+          muscles: "कंकाल पेशी",
           digest: "पाचन तंत्र",
-          calmHud: "सामान्य अवस्था: संतुलित धड़कन, शांत श्वसन और पाचन अंगों को सामान्य रक्त प्रवाह",
-          alertHud: "एड्रीनैलिन: धड़कन व श्वसन दर बढ़ती है, रक्त पाचन तंत्र से कंकाल पेशियों की ओर मुड़ता है!",
+          heartCalm: "72 BPM (सामान्य)",
+          heartAlert: "135 BPM (तेज़ ↑)",
+          lungCalm: "15/मि. (शांत)",
+          lungAlert: "32/मि. (तेज़ ↑)",
+          musCalm: "सामान्य प्रवाह",
+          musAlert: "अधिकतम रक्त ↑",
+          digCalm: "सामान्य प्रवाह",
+          digAlert: "संकुचित ↓",
+          calmHud: "विश्राम: संतुलित धड़कन, शांत श्वसन और पाचन अंगों को सामान्य रक्त प्रवाह",
+          alertHud: "एड्रीनैलिन: हृदय व फेफड़े तेज़, रक्त पाचन तंत्र से कंकाल पेशियों की ओर मुड़ता है!",
         },
       },
       guide: {
@@ -548,7 +587,7 @@
         eyebrow: "भाग 2 • NCERT चित्र 6.7",
         heading: "मानव शरीर में अंतःस्रावी ग्रंथियाँ — सेलेक्ट व ग्लो मानचित्र",
         subtitle:
-          "बाएँ पैनल से किसी भी ग्रंथि को चुनकर उसका सटीक स्थान चमकते देखें और रक्त में हार्मोन का प्रवाह समझें",
+          "बाएँ पैनल से किसी भी ग्रंथि को चुनकर उसका सटीक स्थान चमकते देखें और रक्त वाहिकाओं से लक्ष्य अंग तक हार्मोन मार्ग समझें",
         sexTitle: "NCERT चित्र 6.7 शरीर दृश्य",
         maleBtn: "नर — चित्र 6.7(a)",
         femaleBtn: "मादा — चित्र 6.7(b)",
@@ -592,8 +631,13 @@
         eyebrow: "भाग 3 • प्रत्येक ग्रंथि की संरचना",
         heading: "प्रत्येक अंतःस्रावी ग्रंथि की संरचना, हार्मोन स्राव एवं रोग",
         subtitle:
-          "किसी भी ग्रंथि को चुनकर उसका वास्तविक आकार, केशिकाओं में हार्मोन का स्राव, NCERT कार्य तथा कमी/अधिकता से होने वाले रोग देखें",
+          "किसी भी ग्रंथि को चुनकर उसकी विस्तृत संरचना, रक्त में हार्मोन का स्राव और लक्ष्य अंग तक मार्ग देखें",
         selTitle: "अंतःस्रावी ग्रंथि चुनें",
+        panHormoneTitle: "लैंगरहैंस की द्वीपिकाएँ — हार्मोन मार्ग चुनें",
+        panInsulinBtn: "इंसुलिन (शर्करा घटाता है)",
+        panGlucagonBtn: "ग्लूकागॉन (शर्करा बढ़ाता है)",
+        panInsulinPill: "इंसुलिन (बीटा कोशिका → रक्त → यकृत व कोशिकाएँ)",
+        panGlucagonPill: "ग्लूकागॉन (अल्फा कोशिका → रक्त → यकृत)",
         items: {
           pituitary: {
             btn: "हाइपोथैलेमस व पीयूष",
@@ -602,7 +646,7 @@
               tag: "संरचना एवं हार्मोन कार्य",
               title: "हाइपोथैलेमस व मटर के दाने जैसी पीयूष ग्रंथि",
               summary:
-                "मस्तिष्क के आधार में हाइपोथैलेमस के नीचे एक वृंत से लटकी मटर के दाने जैसी ग्रंथि। हाइपोथैलेमस के मोचक हार्मोन से प्रेरित होकर पीयूष ग्रंथि 'वृद्धि हार्मोन (Growth Hormone)' स्रावित करती है जो शरीर की वृद्धि व विकास नियंत्रित करता है।",
+                "मस्तिष्क के आधार में हाइपोथैलेमस के नीचे एक वृंत से लटकी दो पालियों (अग्र व पश्च) वाली ग्रंथि। हाइपोथैलेमस के मोचक हार्मोन से प्रेरित होकर पीयूष ग्रंथि 'वृद्धि हार्मोन (Growth Hormone)' स्रावित करती है।",
               fact: "अन्य ग्रंथियों को नियंत्रित करने के कारण इसे मास्टर ग्रंथि भी कहते हैं।",
             },
             card2: {
@@ -620,14 +664,14 @@
               tag: "संरचना एवं हार्मोन कार्य",
               title: "तितली-आकार की थायरॉइड ग्रंथि",
               summary:
-                "गर्दन में श्वासनली के दोनों ओर लिपटी तितली-आकार की ग्रंथि। यह थायरॉक्सिन हार्मोन स्रावित करती है, जो शरीर में कार्बोहाइड्रेट, प्रोटीन और वसा के उपापचय का नियमन करके वृद्धि का संतुलन बनाती है।",
+                "गर्दन में स्वरयंत्र के नीचे श्वासनली के दोनों ओर लिपटी तितली-आकार की ग्रंथि। यह थायरॉक्सिन हार्मोन स्रावित करती है, जो कार्बोहाइड्रेट, प्रोटीन और वसा के उपापचय का नियमन करती है।",
               fact: "थायरॉक्सिन संश्लेषण के लिए आयोडीन अनिवार्य है।",
             },
             card2: {
               tag: "कमी से होने वाला रोग",
               title: "गॉयटर / घेंघा (फूली हुई गर्दन)",
               summary:
-                "आहार में आयोडीन की कमी होने पर थायरॉइड ग्रंथि पर्याप्त थायरॉक्सिन नहीं बना पाती और आकार में बढ़ जाती है, जिससे घेंघा (Goitre) रोग होता है। इसका मुख्य लक्षण फूली हुई गर्दन है।",
+                "आहार में आयोडीन की कमी होने पर थायरॉइड ग्रंथि पर्याप्त थायरॉक्सिन नहीं बना पाती और आकार में बढ़ जाती है, जिससे घेंघा (Goitre) रोग होता है।",
               fact: "दैनिक भोजन में आयोडीनयुक्त नमक का उपयोग घेंघा से बचाता है।",
             },
           },
@@ -638,26 +682,26 @@
               tag: "संरचना एवं हार्मोन कार्य",
               title: "वृक्क के ऊपर टोपी-आकार की अधिवृक्क ग्रंथियाँ",
               summary:
-                "दोनों सेम-आकार वृक्कों के ऊपरी सिरे पर टोपी की तरह स्थित। भय, तनाव या संकट के समय ये सीधे रक्त में 'एड्रीनैलिन' हार्मोन स्रावित करती हैं।",
+                "दोनों सेम-आकार वृक्कों के ऊपरी सिरे पर स्थित (बाहरी कॉर्टेक्स व भीतरी मेडुला)। भय या संकट के समय ये सीधे रक्त में 'एड्रीनैलिन' हार्मोन स्रावित करती हैं।",
               fact: "एड्रीनैलिन को 'आपातकालीन हार्मोन' या 'लड़ो या भागो हार्मोन' कहते हैं।",
             },
             card2: {
               tag: "शारीरिक प्रभाव",
               title: "एड्रीनैलिन शरीर को कैसे तैयार करता है",
               summary:
-                "यह हृदय की धड़कन बढ़ाता है ताकि पेशियों को अधिक ऑक्सीजन मिले, डायाफ्राम व पसलियों के संकुचन से श्वसन दर बढ़ाता है और पाचन तंत्र व त्वचा से रक्त मोड़कर कंकाल पेशियों को भेजता है।",
+                "यह हृदय की धड़कन और श्वसन दर बढ़ाता है तथा पाचन तंत्र व त्वचा से रक्त मोड़कर कंकाल पेशियों को भेजता है।",
               fact: "ये सभी परिवर्तन मिलकर शरीर को संकट से निपटने योग्य बनाते हैं।",
             },
           },
           pancreas: {
-            btn: "अग्न्याशय",
-            pill: "अग्न्याशय • इंसुलिन व ग्लूकागॉन",
+            btn: "अग्न्याशय (द्वीपिकाएँ)",
+            pill: "अग्न्याशय • लैंगरहैंस की द्वीपिकाएँ",
             card1: {
               tag: "संरचना एवं हार्मोन कार्य",
-              title: "पत्ती-आकार अग्न्याशय व लैंगरहैंस की द्वीपिकाएँ",
+              title: "खंडयुक्त अग्न्याशय व लैंगरहैंस की द्वीपिकाएँ",
               summary:
-                "आमाशय के नीचे स्थित पत्ती-आकार की मिश्रित ग्रंथि। इसके भीतर स्थित 'लैंगरहैंस की द्वीपिकाएँ' रक्त में इंसुलिन (रक्त शर्करा कम करता है) और ग्लूकागॉन (कम शर्करा को बढ़ाता है) स्रावित करती हैं।",
-              fact: "इंसुलिन और ग्लूकागॉन विपरीत कार्य करके रक्त में ग्लूकोज़ का संतुलन रखते हैं।",
+                "ग्रहणी (Duodenum) के मोड़ में स्थित खंडयुक्त पत्ती-आकार की मिश्रित ग्रंथि। इसके भीतर 'लैंगरहैंस की द्वीपिकाएँ' होती हैं जिनकी बीटा कोशिकाएँ इंसुलिन (शर्करा घटाता है) और अल्फा कोशिकाएँ ग्लूकागॉन (शर्करा बढ़ाता है) सीधे रक्त में स्रावित करती हैं।",
+              fact: "दोनों हार्मोन रक्त के माध्यम से यकृत व शरीर कोशिकाओं तक पहुँचते हैं।",
             },
             card2: {
               tag: "कमी से होने वाला रोग",
@@ -674,7 +718,7 @@
               tag: "संरचना एवं हार्मोन कार्य",
               title: "अंडाकार वृषण (नर जनन ग्रंथि)",
               summary:
-                "उदर गुहा के बाहर वृषणकोष में स्थित अंडाकार ग्रंथियाँ। ये शुक्राणु निर्माण के साथ-साथ नर लिंग हार्मोन 'टेस्टोस्टेरॉन' रक्त में स्रावित करती हैं।",
+                "वृषणकोष में स्थित अंडाकार ग्रंथियाँ जिनमें शुक्रजनक नलिकाएँ व अधिवृषण होते हैं। ये शुक्राणु निर्माण के साथ नर लिंग हार्मोन 'टेस्टोस्टेरॉन' रक्त में स्रावित करती हैं।",
               fact: "यौवनारंभ में टेस्टोस्टेरॉन का स्राव तेज़ी से बढ़ता है।",
             },
             card2: {
@@ -692,7 +736,7 @@
               tag: "संरचना एवं हार्मोन कार्य",
               title: "बादाम-आकार अंडाशय (मादा जनन ग्रंथि)",
               summary:
-                "निचले उदर में गर्भाशय के दोनों ओर स्थित बादाम के आकार की ग्रंथियाँ। ये अंडाणु बनाती हैं और मादा लिंग हार्मोन 'एस्ट्रोजन' स्रावित करती हैं।",
+                "निचले उदर में गर्भाशय के दोनों ओर स्थित बादाम के आकार की ग्रंथियाँ जिनमें विकसित पुटिकाएँ होती हैं। ये अंडाणु बनाती हैं और मादा लिंग हार्मोन 'एस्ट्रोजन' स्रावित करती हैं।",
               fact: "एस्ट्रोजन मादा जनन अंगों के विकास व ऋतुस्राव चक्र का नियमन करता है।",
             },
             card2: {
@@ -709,7 +753,7 @@
         eyebrow: "भाग 4 • हार्मोन नियमन एवं आपात क्रिया",
         heading: "पुनर्भरण क्रियाविधि (रक्त शर्करा) एवं एड्रीनैलिन आपात प्रतिक्रिया",
         subtitle:
-          "समझें कि पुनर्भरण क्रियाविधि इंसुलिन व ग्लूकागॉन से रक्त शर्करा कैसे संतुलित रखती है, और एड्रीनैलिन संकट में शरीर को कैसे तैयार करता है",
+          "देखें कि पुनर्भरण क्रियाविधि रक्तधारा में इंसुलिन व ग्लूकागॉन को कैसे नियंत्रित करती है, और एड्रीनैलिन हृदय, फेफड़े व पेशियों को कैसे बदलता है",
         fbTitle: "A • पुनर्भरण क्रियाविधि — रक्त शर्करा नियमन (NCERT)",
         fbCtrlTitle: "रक्त शर्करा की स्थिति",
         fbHighBtn: "उच्च शर्करा (भोजन बाद)",
@@ -860,7 +904,7 @@
       chapterBadge: "অধ্যায় ০৬ • সম্পূর্ণ NCERT",
       title: "মানব অন্তঃক্ষরা তন্ত্র — সম্পূর্ণ NCERT অধ্যায়",
       subtitle:
-        "নবম–দশম শ্রেণির NCERT রাসায়নিক সমন্বয় (চিত্র 6.7), প্রতিটি গ্রন্থির অ্যানাটমিক্যাল গঠন ও হরমোন, রক্তশর্করা ফিডব্যাক প্রক্রিয়া, অ্যাড্রেনালিন জরুরি প্রতিক্রিয়া ও পরীক্ষার প্রস্তুতি",
+        "নবম–দশম শ্রেণির NCERT রাসায়নিক সমন্বয় (চিত্র 6.7), প্রতিটি গ্রন্থির অ্যানাটমিক্যাল গঠন ও আইলেটস অব ল্যাঙ্গারহ্যান্স (ইনসুলিন/গ্লুকাগন), জীবন্ত ফিডব্যাক ও অ্যাড্রেনালিন প্রতিক্রিয়া",
       jump: {
         guide: "১. মূল ধারণা",
         map: "২. অন্তঃক্ষরা মানচিত্র",
@@ -878,66 +922,83 @@
       },
       panelTitle: "গ্রন্থি বাছুন (গ্লো)",
       canvas: {
-        mapTitleMale: "মানব অন্তঃক্ষরা গ্রন্থি (পুরুষ) • NCERT চিত্র 6.7(a)",
-        mapTitleFemale: "মানব অন্তঃক্ষরা গ্রন্থি (নারী) • NCERT চিত্র 6.7(b)",
-        mapHudDefault: "বাঁ-পাশের প্যানেল থেকে যেকোনো গ্রন্থি বাছুন — অবস্থান গ্লো করবে ও হরমোন প্রবাহ দেখাবে",
+        mapTitleMale: "অন্তঃক্ষরা গ্রন্থি (পুরুষ) • NCERT চিত্র 6.7(a)",
+        mapTitleFemale: "অন্তঃক্ষরা গ্রন্থি (নারী) • NCERT চিত্র 6.7(b)",
+        mapHudDefault: "বাঁ-পাশের প্যানেল থেকে গ্রন্থি বাছুন — অবস্থান গ্লো করবে ও লক্ষ্য অঙ্গে হরমোন পথ দেখাবে",
         mapGlands: {
-          hypothalamus: { name: "হাইপোথ্যালামাস", info: "হাইপোথ্যালামাস (মস্তিষ্ক): রিলিজিং হরমোন ক্ষরণ করে পিটুইটারিকে নিয়ন্ত্রণ করে" },
-          pituitary: { name: "পিটুইটারি গ্রন্থি", info: "পিটুইটারি (মস্তিষ্কের নিচে): বৃদ্ধি হরমোন ক্ষরণ করে দেহের বৃদ্ধি নিয়ন্ত্রণ করে" },
-          thyroid: { name: "থাইরয়েড গ্রন্থি", info: "থাইরয়েড (গলা): থাইরক্সিন ক্ষরণ করে শর্করা, প্রোটিন ও ফ্যাট বিপাক নিয়ন্ত্রণ করে" },
-          adrenal: { name: "অ্যাড্রেনাল গ্রন্থি", info: "অ্যাড্রেনাল (বৃক্কের ওপর): অ্যাড্রেনালিন ক্ষরণ করে জরুরি অবস্থার জন্য প্রস্তুত করে" },
-          pancreas: { name: "অগ্ন্যাশয়", info: "অগ্ন্যাশয় (পাকস্থলীর নিচে): ইনসুলিন ও গ্লুকাগন ক্ষরণ করে রক্তে শর্করা নিয়ন্ত্রণ করে" },
-          testes: { name: "শুক্রাশয় (পুরুষ)", info: "শুক্রাশয় (পুরুষ): টেস্টোস্টেরন ক্ষরণ করে বয়ঃসন্ধির পরিবর্তন নিয়ন্ত্রণ করে" },
-          ovaries: { name: "ডিম্বাশয় (নারী)", info: "ডিম্বাশয় (নারী): ইস্ট্রোজেন ক্ষরণ করে বয়ঃসন্ধির পরিবর্তন ও ঋতুচক্র নিয়ন্ত্রণ করে" },
+          hypothalamus: { name: "হাইপোথ্যালামাস", info: "হাইপোথ্যালামাস → পিটুইটারি: রিলিজিং হরমোন পিটুইটারি ক্ষরণ নিয়ন্ত্রণ করে" },
+          pituitary: { name: "পিটুইটারি গ্রন্থি", info: "পিটুইটারি → সারা দেহ: বৃদ্ধি হরমোন রক্তে মিশে দেহের বৃদ্ধি নিয়ন্ত্রণ করে" },
+          thyroid: { name: "থাইরয়েড গ্রন্থি", info: "থাইরয়েড → দেহকোষ: থাইরক্সিন শর্করা, প্রোটিন ও ফ্যাট বিপাক নিয়ন্ত্রণ করে" },
+          adrenal: { name: "অ্যাড্রেনাল গ্রন্থি", info: "অ্যাড্রেনাল → হৃৎপিণ্ড, ফুসফুস ও পেশী: অ্যাড্রেনালিন জরুরি প্রস্তুতি ঘটায়" },
+          pancreas: { name: "অগ্ন্যাশয়", info: "অগ্ন্যাশয় → যকৃৎ ও দেহকোষ: ইনসুলিন ও গ্লুকাগন রক্তশর্করা নিয়ন্ত্রণ করে" },
+          testes: { name: "শুক্রাশয় (পুরুষ)", info: "শুক্রাশয় → পুরুষ দেহ: টেস্টোস্টেরন বয়ঃসন্ধির পরিবর্তন নিয়ন্ত্রণ করে" },
+          ovaries: { name: "ডিম্বাশয় (নারী)", info: "ডিম্বাশয় → নারী দেহ: ইস্ট্রোজেন বয়ঃসন্ধি ও ঋতুচক্র নিয়ন্ত্রণ করে" },
         },
         glandTitles: {
-          pituitary: "হাইপোথ্যালামাস ও পিটুইটারি গ্রন্থি (মস্তিষ্কের নিম্নভাগ)",
-          thyroid: "থাইরয়েড গ্রন্থি (শ্বাসনালীর চারপাশে প্রজাপতি-আকৃতির)",
-          adrenal: "অ্যাড্রেনাল গ্রন্থি (বৃক্কের ওপর টুপি-আকৃতির)",
-          pancreas: "অগ্ন্যাশয় (পাতার মতো আকৃতি ও আইলেটস অব ল্যাঙ্গারহ্যান্স)",
-          testes: "শুক্রাশয় (পুরুষ অন্তঃক্ষরা গ্রন্থি)",
-          ovaries: "ডিম্বাশয় (নারী অন্তঃক্ষরা গ্রন্থি)",
+          pituitary: "হাইপোথ্যালামাস ও পিটুইটারি (অগ্র ও পশ্চাৎ খণ্ড)",
+          thyroid: "থাইরয়েড গ্রন্থি (স্বরযন্ত্র, শ্বাসনালী ও ফলিকল)",
+          adrenal: "অ্যাড্রেনাল গ্রন্থি (বৃক্কের ওপর কর্টেক্স ও মেডুলা)",
+          pancreas: "খণ্ডযুক্ত অগ্ন্যাশয় ও আইলেটস অব ল্যাঙ্গারহ্যান্স (জুম)",
+          testes: "শুক্রাশয় (লোবিউল ও এপিডিডাইমিস)",
+          ovaries: "ডিম্বাশয় (ক্রমবিকাশমান ফলিকল ও ইস্ট্রোজেন)",
         },
         glandLabels: {
           hypothalamus: "হাইপোথ্যালামাস",
-          stalk: "বৃন্ত (Stalk)",
-          pituitary: "পিটুইটারি খণ্ড",
-          bloodVessel: "রক্ত কৈশিক",
-          gh: "বৃদ্ধি হরমোন → রক্তে",
-          trachea: "শ্বাসনালী (Trachea)",
-          thyroidLobe: "প্রজাপতি-আকৃতির খণ্ড",
-          iodine: "আয়োডিন + থাইরক্সিন → রক্তে",
-          kidney: "শিমবীজ-আকৃতির বৃক্ক",
-          adrenalCap: "অ্যাড্রেনাল গ্রন্থি",
-          adrenaline: "অ্যাড্রেনালিন → রক্তস্রোতে",
-          islets: "আইলেটস অব ল্যাঙ্গারহ্যান্স",
-          insulinGluc: "ইনসুলিন ও গ্লুকাগন → রক্তে",
-          testisBody: "ডিম্বাকৃতি শুক্রাশয়",
-          testosterone: "টেস্টোস্টেরন → রক্তে",
-          ovaryBody: "বাদাম-আকৃতির ডিম্বাশয়",
-          oestrogen: "ইস্ট্রোজেন → রক্তে",
+          stalk: "বৃন্ত",
+          antLobe: "অগ্র খণ্ড",
+          postLobe: "পশ্চাৎ খণ্ড",
+          gh: "বৃদ্ধি হরমোন → রক্তস্রোত → দেহের বৃদ্ধি",
+          larynx: "স্বরযন্ত্র",
+          trachea: "শ্বাসনালীর বলয়",
+          thyroidLobe: "প্রজাপতি খণ্ড",
+          iodine: "আয়োডিন + থাইরক্সিন → রক্তস্রোত → বিপাক",
+          kidney: "বৃক্ক (Kidney)",
+          cortexMedulla: "অ্যাড্রেনাল (কর্টেক্স/মেডুলা)",
+          adrenaline: "অ্যাড্রেনালিন → রক্তস্রোত → হৃৎপিণ্ড ও পেশী",
+          duodenum: "ডিওডেনাম",
+          panHead: "খণ্ডযুক্ত অগ্ন্যাশয়",
+          isletZoom: "আইলেটস অব ল্যাঙ্গারহ্যান্স (জুম)",
+          betaCell: "বিটা কোষ (ইনসুলিন)",
+          alphaCell: "আলফা কোষ (গ্লুকাগন)",
+          liverTarget: "যকৃৎ ও দেহকোষ",
+          insulinPath: "বিটা কোষ → ইনসুলিন → রক্ত → যকৃৎ ও কোষ গ্লুকোজ শোষণ করে",
+          glucagonPath: "আলফা কোষ → গ্লুকাগন → রক্ত → যকৃৎ গ্লুকোজ রক্তে ছাড়ে",
+          testisBody: "শুক্রাশয় লোবিউল",
+          epididymis: "এপিডিডাইমিস",
+          testosterone: "টেস্টোস্টেরন → রক্তস্রোত → পুরুষ বয়ঃসন্ধি",
+          ovaryBody: "ডিম্বাশয় ও ফলিকল",
+          oestrogen: "ইস্ট্রোজেন → রক্তস্রোত → নারী বয়ঃসন্ধি",
         },
-        fbTitle: "ফিডব্যাক প্রক্রিয়া • রক্তে শর্করা নিয়ন্ত্রণ (NCERT)",
+        fbTitle: "জীবন্ত ফিডব্যাক প্রক্রিয়া • রক্তশর্করা (NCERT)",
         fbLabels: {
-          highBanner: "উচ্চ রক্তশর্করা (খাওয়ার পর)",
-          lowBanner: "নিম্ন রক্তশর্করা (উপবাসে)",
-          pancreas: "অগ্ন্যাশয় (আইলেটস)",
-          insulin: "ইনসুলিন ক্ষরণ",
-          glucagon: "গ্লুকাগন ক্ষরণ",
-          cells: "দেহকোষ ও যকৃৎ",
-          highAction: "কোষ গ্লুকোজ শোষণ করে → শর্করা স্বাভাবিক → ইনসুলিন ক্ষরণ কমে!",
-          lowAction: "যকৃৎ গ্লুকোজ ছাড়ে → শর্করা স্বাভাবিক → গ্লুকাগন ক্ষরণ কমে!",
+          bloodstream: "রক্তস্রোত",
+          highMeter: "উচ্চ শর্করা (খাওয়ার পর)",
+          lowMeter: "নিম্ন শর্করা (উপবাসে)",
+          pancreas: "অগ্ন্যাশয়",
+          liverCells: "যকৃৎ ও কোষ",
+          insulinTag: "ইনসুলিন ↑",
+          glucagonTag: "গ্লুকাগন ↑",
+          highAction: "উচ্চ শর্করা → অগ্ন্যাশয় থেকে ইনসুলিন → কোষ গ্লুকোজ শোষণ করে → মাত্রা স্বাভাবিক!",
+          lowAction: "নিম্ন শর্করা → অগ্ন্যাশয় থেকে গ্লুকাগন → যকৃৎ গ্লুকোজ ছাড়ে → মাত্রা স্বাভাবিক!",
         },
-        adrTitle: "অ্যাড্রেনালিন • জরুরি ('লড়ো অথবা পালাও') প্রতিক্রিয়া",
+        adrTitle: "অ্যাড্রেনালিন • জীবন্ত অঙ্গ প্রতিক্রিয়া ('লড়ো বা পালাও')",
         adrLabels: {
           calmBanner: "স্বাভাবিক বিশ্রাম অবস্থা",
           alertBanner: "জরুরি অবস্থা • অ্যাড্রেনালিন ক্ষরণ!",
-          heart: "হৃৎস্পন্দন",
-          lungs: "শ্বাসপ্রশ্বাসের হার",
+          heart: "হৃৎপিণ্ড",
+          lungs: "ফুসফুস",
           muscles: "কঙ্কাল পেশী",
           digest: "পরিপাকতন্ত্র",
-          calmHud: "স্বাভাবিক বিশ্রাম: স্থির হৃৎস্পন্দন, শান্ত শ্বাসপ্রশ্বাস ও পরিপাকতন্ত্রে স্বাভাবিক রক্তপ্রবাহ",
-          alertHud: "অ্যাড্রেনালিন: হৃৎস্পন্দন ও শ্বাসহার বাড়ে, পরিপাকতন্ত্র থেকে রক্ত কঙ্কাল পেশীতে যায়!",
+          heartCalm: "72 BPM (স্থির)",
+          heartAlert: "135 BPM (দ্রুত ↑)",
+          lungCalm: "15/মি. (শান্ত)",
+          lungAlert: "32/মি. (দ্রুত ↑)",
+          musCalm: "স্বাভাবিক প্রবাহ",
+          musAlert: "সর্বাধিক রক্ত ↑",
+          digCalm: "স্বাভাবিক প্রবাহ",
+          digAlert: "সংকুচিত ↓",
+          calmHud: "বিশ্রাম: স্থির হৃৎস্পন্দন, শান্ত শ্বাসপ্রশ্বাস ও পরিপাকতন্ত্রে স্বাভাবিক রক্তপ্রবাহ",
+          alertHud: "অ্যাড্রেনালিন: হৃৎপিণ্ড ও ফুসফুস দ্রুত, পরিপাকতন্ত্র থেকে রক্ত কঙ্কাল পেশীতে যায়!",
         },
       },
       guide: {
@@ -972,7 +1033,7 @@
         eyebrow: "অংশ ২ • NCERT চিত্র 6.7",
         heading: "মানবদেহে অন্তঃক্ষরা গ্রন্থির অবস্থান — সিলেক্ট ও গ্লো মানচিত্র",
         subtitle:
-          "বাঁ-পাশের প্যানেল থেকে যেকোনো গ্রন্থি নির্বাচন করে তার সঠিক অবস্থান গ্লো হতে দেখুন এবং রক্তে হরমোন প্রবাহ পর্যবেক্ষণ করুন",
+          "বাঁ-পাশের প্যানেল থেকে যেকোনো গ্রন্থি নির্বাচন করে তার সঠিক অবস্থান গ্লো হতে দেখুন এবং রক্তনালী দিয়ে লক্ষ্য অঙ্গে হরমোন প্রবাহ পর্যবেক্ষণ করুন",
         sexTitle: "NCERT চিত্র 6.7 দেহ মানচিত্র",
         maleBtn: "পুরুষ — চিত্র 6.7(a)",
         femaleBtn: "নারী — চিত্র 6.7(b)",
@@ -1016,8 +1077,13 @@
         eyebrow: "অংশ ৩ • প্রতিটি গ্রন্থির গঠন",
         heading: "প্রতিটি অন্তঃক্ষরা গ্রন্থির অ্যানাটমিক্যাল গঠন, হরমোন ক্ষরণ ও রোগ",
         subtitle:
-          "যেকোনো গ্রন্থি নির্বাচন করে তার প্রকৃত অ্যানাটমিক্যাল গঠন, রক্ত কৈশিকে হরমোন ক্ষরণ, NCERT কাজ এবং অভাব বা আধিক্যজনিত রোগ জানুন",
+          "যেকোনো গ্রন্থি নির্বাচন করে তার বিস্তারিত অ্যানাটমিক্যাল গঠন, রক্তনালীতে হরমোন ক্ষরণ এবং লক্ষ্য অঙ্গে যাওয়ার পথ দেখুন",
         selTitle: "অন্তঃক্ষরা গ্রন্থি নির্বাচন করুন",
+        panHormoneTitle: "আইলেটস অব ল্যাঙ্গারহ্যান্স — হরমোন পথ বাছুন",
+        panInsulinBtn: "ইনসুলিন (শর্করা কমায়)",
+        panGlucagonBtn: "গ্লুকাগন (শর্করা বাড়ায়)",
+        panInsulinPill: "ইনসুলিন (বিটা কোষ → রক্ত → যকৃৎ ও দেহকোষ)",
+        panGlucagonPill: "গ্লুকাগন (আলফা কোষ → রক্ত → যকৃৎ)",
         items: {
           pituitary: {
             btn: "হাইপোথ্যালামাস ও পিটুইটারি",
@@ -1026,7 +1092,7 @@
               tag: "গঠন ও হরমোনের কাজ",
               title: "হাইপোথ্যালামাস ও মটরদানার মতো পিটুইটারি",
               summary:
-                "মস্তিষ্কের নিচে হাইপোথ্যালামাসের সাথে একটি সরু বৃন্ত দিয়ে ঝুলে থাকা মটরদানার মতো দ্বি-খণ্ডযুক্ত গ্রন্থি। হাইপোথ্যালামাসের রিলিজিং হরমোনের প্রভাবে পিটুইটারি 'বৃদ্ধি হরমোন (Growth Hormone)' ক্ষরণ করে, যা সমগ্র দেহের বৃদ্ধি ও বিকাশ নিয়ন্ত্রণ করে।",
+                "মস্তিষ্কের নিচে হাইপোথ্যালামাসের সাথে একটি সরু বৃন্ত দিয়ে ঝুলে থাকা অগ্র ও পশ্চাৎ খণ্ডযুক্ত গ্রন্থি। হাইপোথ্যালামাসের রিলিজিং হরমোনের প্রভাবে পিটুইটারি 'বৃদ্ধি হরমোন (Growth Hormone)' ক্ষরণ করে।",
               fact: "অন্যান্য অন্তঃক্ষরা গ্রন্থিকে নিয়ন্ত্রণ করে বলে একে প্রভু গ্রন্থি (Master Gland) বলে।",
             },
             card2: {
@@ -1044,14 +1110,14 @@
               tag: "গঠন ও হরমোনের কাজ",
               title: "প্রজাপতি-আকৃতির থাইরয়েড গ্রন্থি",
               summary:
-                "গলার সামনের দিকে শ্বাসনালীর দুই পাশে জড়িয়ে থাকা প্রজাপতি-আকৃতির (H-আকৃতির) গ্রন্থি। এটি থাইরক্সিন হরমোন ক্ষরণ করে, যা দেহের সুষম বৃদ্ধির জন্য শর্করা, প্রোটিন ও ফ্যাটের বিপাক নিয়ন্ত্রণ করে।",
+                "গলার সামনের দিকে স্বরযন্ত্রের নিচে শ্বাসনালীর দুই পাশে জড়িয়ে থাকা প্রজাপতি-আকৃতির গ্রন্থি। এটি থাইরক্সিন হরমোন ক্ষরণ করে, যা দেহের সুষম বৃদ্ধির জন্য শর্করা, প্রোটিন ও ফ্যাটের বিপাক নিয়ন্ত্রণ করে।",
               fact: "থাইরক্সিন তৈরির জন্য খাদ্যে আয়োডিন থাকা অপরিহার্য।",
             },
             card2: {
               tag: "অভাবজনিত রোগ",
               title: "গলগণ্ড / গয়টার (ফোলা গলা)",
               summary:
-                "খাদ্যে আয়োডিনের ঘাটতি হলে থাইরয়েড গ্রন্থি পর্যাপ্ত থাইরক্সিন তৈরি করতে পারে না এবং আকারে ফুলে ওঠে—একে গলগণ্ড (Goitre) বলে। এর প্রধান লক্ষণ হলো গলার সামনের দিক ফুলে যাওয়া।",
+                "খাদ্যে আয়োডিনের ঘাটতি হলে থাইরয়েড গ্রন্থি পর্যাপ্ত থাইরক্সিন তৈরি করতে পারে না এবং আকারে ফুলে ওঠে—একে গলগণ্ড (Goitre) বলে।",
               fact: "প্রতিদিনের খাবারে আয়োডিনযুক্ত লবণ ব্যবহার করলে গলগণ্ড সহজেই প্রতিরোধ করা যায়।",
             },
           },
@@ -1062,26 +1128,26 @@
               tag: "গঠন ও হরমোনের কাজ",
               title: "বৃক্কের ওপর টুপি-আকৃতির অ্যাড্রেনাল গ্রন্থি",
               summary:
-                "দুটি শিমবীজ-আকৃতির বৃক্কের (Kidney) একদম মাথায় টুপির মতো বসানো একজোড়া গ্রন্থি। ভয়, রাগ বা জরুরি অবস্থায় এরা সরাসরি রক্তস্রোতে 'অ্যাড্রেনালিন' হরমোন ক্ষরণ করে।",
+                "দুটি শিমবীজ-আকৃতির বৃক্কের (Kidney) একদম মাথায় টুপির মতো বসানো (বাইরে কর্টেক্স ও ভেতরে মেডুলা) একজোড়া গ্রন্থি। ভয়, রাগ বা জরুরি অবস্থায় এরা সরাসরি রক্তস্রোতে 'অ্যাড্রেনালিন' হরমোন ক্ষরণ করে।",
               fact: "অ্যাড্রেনালিনকে 'জরুরি হরমোন' বা 'লড়ো অথবা পালাও হরমোন' বলা হয়।",
             },
             card2: {
               tag: "শারীরবৃত্তীয় প্রভাব",
               title: "অ্যাড্রেনালিন কীভাবে দেহকে প্রস্তুত করে",
               summary:
-                "এটি হৃৎস্পন্দন বাড়িয়ে পেশীতে বেশি অক্সিজেন পাঠায়, মধ্যচ্ছদা ও পাঁজরের পেশীর সংকোচন বাড়িয়ে শ্বাসহার দ্রুত করে এবং পরিপাকতন্ত্র ও ত্বক থেকে রক্ত ঘুরিয়ে কঙ্কাল পেশীতে পৌঁছে দেয়।",
+                "এটি হৃৎস্পন্দন ও শ্বাসহার বাড়িয়ে দেয় এবং পরিপাকতন্ত্র ও ত্বক থেকে রক্ত ঘুরিয়ে কঙ্কাল পেশীতে পৌঁছে দেয়।",
               fact: "এই সমস্ত পরিবর্তন একসাথে ঘটে দেহকে তাৎক্ষণিক পদক্ষেপের জন্য প্রস্তুত করে।",
             },
           },
           pancreas: {
-            btn: "অগ্ন্যাশয়",
-            pill: "অগ্ন্যাশয় • ইনসুলিন ও গ্লুকাগন",
+            btn: "অগ্ন্যাশয় (আইলেটস)",
+            pill: "অগ্ন্যাশয় • আইলেটস অব ল্যাঙ্গারহ্যান্স",
             card1: {
               tag: "গঠন ও হরমোনের কাজ",
-              title: "পাতার মতো অগ্ন্যাশয় ও আইলেটস অব ল্যাঙ্গারহ্যান্স",
+              title: "খণ্ডযুক্ত অগ্ন্যাশয় ও আইলেটস অব ল্যাঙ্গারহ্যান্স",
               summary:
-                "পাকস্থলীর নিচে অবস্থিত পাতার মতো আকৃতির মিশ্র গ্রন্থি। এর ভেতরে থাকা 'আইলেটস অব ল্যাঙ্গারহ্যান্স' কোষগুচ্ছ রক্তে ইনসুলিন (রক্তশর্করা কমায়) ও গ্লুকাগন (কম শর্করা বাড়ায়) ক্ষরণ করে।",
-              fact: "ইনসুলিন ও গ্লুকাগন পরস্পর বিপরীত কাজ করে রক্তে গ্লুকোজের ভারসাম্য বজায় রাখে।",
+                "ডিওডেনামের C-আকৃতির বাঁকে অবস্থিত খণ্ডযুক্ত পাতার মতো মিশ্র গ্রন্থি। এর ভেতরের 'আইলেটস অব ল্যাঙ্গারহ্যান্স' কোষগুচ্ছের বিটা কোষ ইনসুলিন (রক্তশর্করা কমায়) এবং আলফা কোষ গ্লুকাগন (কম শর্করা বাড়ায়) সরাসরি রক্তস্রোতে ক্ষরণ করে।",
+              fact: "উভয় হরমোনই রক্তের মাধ্যমে যকৃৎ (Liver) ও দেহকোষে পৌঁছে কাজ করে।",
             },
             card2: {
               tag: "অভাবজনিত রোগ",
@@ -1098,7 +1164,7 @@
               tag: "গঠন ও হরমোনের কাজ",
               title: "ডিম্বাকৃতি শুক্রাশয় (পুরুষ জনন গ্রন্থি)",
               summary:
-                "উদর গহ্বরের বাইরে স্ক্রোটামের মধ্যে অবস্থিত একজোড়া ডিম্বাকৃতি গ্রন্থি। এরা শুক্রাণু উৎপাদনের পাশাপাশি পুরুষ যৌন হরমোন 'টেস্টোস্টেরন' রক্তে ক্ষরণ করে।",
+                "স্ক্রোটামের মধ্যে অবস্থিত লোবিউল ও এপিডিডাইমিসযুক্ত ডিম্বাকৃতি গ্রন্থি। এরা শুক্রাণু উৎপাদনের পাশাপাশি পুরুষ যৌন হরমোন 'টেস্টোস্টেরন' রক্তে ক্ষরণ করে।",
               fact: "বয়ঃসন্ধিকালে টেস্টোস্টেরনের ক্ষরণ দ্রুত বৃদ্ধি পায়।",
             },
             card2: {
@@ -1116,7 +1182,7 @@
               tag: "গঠন ও হরমোনের কাজ",
               title: "বাদাম-আকৃতির ডিম্বাশয় (নারী জনন গ্রন্থি)",
               summary:
-                "তলপেটে জরায়ুর দুই পাশে অবস্থিত একজোড়া বাদাম-আকৃতির গ্রন্থি। এরা ডিম্বাণু তৈরি করে এবং স্ত্রী যৌন হরমোন 'ইস্ট্রোজেন' ক্ষরণ করে।",
+                "তলপেটে জরায়ুর দুই পাশে অবস্থিত ক্রমবিকাশমান ফলিকলযুক্ত বাদাম-আকৃতির গ্রন্থি। এরা ডিম্বাণু তৈরি করে এবং স্ত্রী যৌন হরমোন 'ইস্ট্রোজেন' ক্ষরণ করে।",
               fact: "ইস্ট্রোজেন স্ত্রী জনন অঙ্গের বিকাশ ও মাসিক ঋতুচক্র নিয়ন্ত্রণ করে।",
             },
             card2: {
@@ -1133,7 +1199,7 @@
         eyebrow: "অংশ ৪ • হরমোন নিয়ন্ত্রণ ও জরুরি ক্রিয়া",
         heading: "ফিডব্যাক প্রক্রিয়া (রক্তশর্করা) ও অ্যাড্রেনালিন জরুরি প্রতিক্রিয়া",
         subtitle:
-          "সহজ NCERT ভাষায় বুঝুন কীভাবে ফিডব্যাক প্রক্রিয়া ইনসুলিন ও গ্লুকাগন নিয়ন্ত্রণ করে এবং অ্যাড্রেনালিন জরুরি অবস্থায় দেহকে প্রস্তুত করে",
+          "দেখুন কীভাবে ফিডব্যাক প্রক্রিয়া রক্তস্রোতে ইনসুলিন ও গ্লুকাগন নিয়ন্ত্রণ করে এবং অ্যাড্রেনালিন হৃৎপিণ্ড, ফুসফুস, পেশী ও পরিপাকতন্ত্রে পরিবর্তন ঘটায়",
         fbTitle: "A • ফিডব্যাক প্রক্রিয়া — রক্তে শর্করা নিয়ন্ত্রণ (NCERT)",
         fbCtrlTitle: "রক্তে শর্করার অবস্থা",
         fbHighBtn: "উচ্চ শর্করা (খাওয়ার পর)",
@@ -1282,19 +1348,20 @@
   };
 
   const ui = {
-    sex: "male", // "male" | "female"
-    mapGlow: "pituitary",
+    sex: "male",
+    mapGlow: "pancreas",
     mapPaused: false,
 
-    gland: "pituitary", // "pituitary" | "thyroid" | "adrenal" | "pancreas" | "testes" | "ovaries"
+    gland: "pancreas", // Default to Pancreas so user sees the upgraded Islets zoom immediately
+    panHormone: "insulin", // "insulin" | "glucagon"
     glandPaused: false,
     glandSlow: false,
 
-    fbMode: "high", // "high" | "low"
+    fbMode: "high",
     fbAuto: true,
     fbPaused: false,
 
-    adrMode: "alert", // "calm" | "alert"
+    adrMode: "alert",
     adrPaused: false,
 
     openQA: 0,
@@ -1346,9 +1413,9 @@
 
   function drawPillTag(ctx, x, y, text, color, isLight, fontSize) {
     ctx.save();
-    ctx.font = `700 ${fontSize || 8.3}px 'Plus Jakarta Sans', sans-serif`;
+    ctx.font = `700 ${fontSize || 8.2}px 'Plus Jakarta Sans', sans-serif`;
     const w = ctx.measureText(text).width + 12;
-    const h = (fontSize || 8.3) + 7;
+    const h = (fontSize || 8.2) + 7;
     ctx.fillStyle = isLight ? "rgba(255,255,255,0.95)" : "rgba(8,16,30,0.92)";
     ctx.strokeStyle = color;
     ctx.lineWidth = 1;
@@ -1372,7 +1439,62 @@
     ctx.lineTo(lx, ly);
     ctx.stroke();
     drawDot(ctx, tx, ty, 3, color, "#ffffff", 0.8);
-    drawPillTag(ctx, lx, ly, text, color, isLight, fontSize || 7.6);
+    drawPillTag(ctx, lx, ly, text, color, isLight, fontSize || 7.5);
+    ctx.restore();
+  }
+
+  function samplePolyline(pts, t) {
+    const clamped = Math.max(0, Math.min(0.9999, t));
+    const segs = pts.length - 1;
+    const scaled = clamped * segs;
+    const idx = Math.floor(scaled);
+    const localT = scaled - idx;
+    const p0 = pts[idx];
+    const p1 = pts[idx + 1];
+    return [p0[0] + (p1[0] - p0[0]) * localT, p0[1] + (p1[1] - p0[1]) * localT];
+  }
+
+  // Helper: Draw a true Lobulated (Acinar) Leaf-Shaped Pancreas
+  function drawLobulatedPancreas(ctx, ox, oy, scale) {
+    ctx.save();
+    ctx.translate(ox, oy);
+    ctx.scale(scale, scale);
+
+    // Clustered acinar lobules forming head (left) -> body -> tapering tail (right)
+    const lobules = [
+      [0, 12, 22], [14, -4, 21], [24, 18, 20], [38, 2, 20],
+      [56, 12, 18], [72, -2, 18], [90, 8, 17], [108, -4, 16],
+      [126, 2, 15], [144, -6, 14], [162, -4, 12], [178, -8, 10],
+    ];
+    lobules.forEach(([lx, ly, lr]) => {
+      const g = ctx.createRadialGradient(lx - lr * 0.25, ly - lr * 0.25, 2, lx, ly, lr);
+      g.addColorStop(0, "#fde68a");
+      g.addColorStop(0.55, "#f59e0b");
+      g.addColorStop(1, "#b45309");
+      ctx.fillStyle = g;
+      ctx.strokeStyle = "#fef3c7";
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.arc(lx, ly, lr, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    });
+
+    // Main Pancreatic Duct & Fine Side Branches
+    ctx.strokeStyle = "rgba(255,255,255,0.62)";
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(-6, 14);
+    ctx.quadraticCurveTo(80, 4, 174, -8);
+    ctx.stroke();
+    ctx.lineWidth = 1.3;
+    [[32, 8, 28, -8], [62, 6, 60, 20], [96, 2, 92, -12], [132, -2, 128, 12]].forEach(([x1, y1, x2, y2]) => {
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    });
+
     ctx.restore();
   }
 
@@ -1465,7 +1587,7 @@
 
   function renderGlandSection() {
     const ed = getED();
-    const gObj = ed.glandSec.items[ui.gland] || ed.glandSec.items.pituitary;
+    const gObj = ed.glandSec.items[ui.gland] || ed.glandSec.items.pancreas;
 
     const pill = document.getElementById("gland-active-pill");
     if (pill) pill.textContent = gObj.pill;
@@ -1476,6 +1598,20 @@
       const btn = document.getElementById(`btn-gl-${k}`);
       if (btn) btn.classList.toggle("active", ui.gland === k);
     });
+
+    // Show dedicated Insulin vs Glucagon selector only when Pancreas is active
+    const panBar = document.getElementById("pancreas-hormone-bar");
+    if (panBar) panBar.classList.toggle("hidden", ui.gland !== "pancreas");
+
+    const panPill = document.getElementById("pan-hormone-pill");
+    if (panPill) {
+      panPill.textContent =
+        ui.panHormone === "insulin" ? ed.glandSec.panInsulinPill : ed.glandSec.panGlucagonPill;
+    }
+    const bIns = document.getElementById("btn-pan-insulin");
+    const bGlu = document.getElementById("btn-pan-glucagon");
+    if (bIns) bIns.classList.toggle("active", ui.panHormone === "insulin");
+    if (bGlu) bGlu.classList.toggle("active", ui.panHormone === "glucagon");
 
     renderDetailCard("gland-card-1", gObj.card1, "🔬");
     renderDetailCard("gland-card-2", gObj.card2, "🩺");
@@ -1679,6 +1815,9 @@
     setText("gland-heading", ed.glandSec.heading);
     setText("gland-subtitle", ed.glandSec.subtitle);
     setText("lbl-gland-sel-title", ed.glandSec.selTitle);
+    setText("lbl-pan-hormone-title", ed.glandSec.panHormoneTitle);
+    setText("lbl-pan-insulin", ed.glandSec.panInsulinBtn);
+    setText("lbl-pan-glucagon", ed.glandSec.panGlucagonBtn);
 
     const spdBtn = document.getElementById("btn-gland-speed");
     if (spdBtn) {
@@ -1729,7 +1868,7 @@
   }
 
   // =========================================================
-  // CANVAS 1: HUMAN ENDOCRINE BODY MAP (NCERT FIG. 6.7)
+  // CANVAS 1: REALISTIC HUMAN ENDOCRINE BODY MAP & TARGET PATHWAYS
   // =========================================================
   function startMapCanvas() {
     const canvas = document.getElementById("map-canvas");
@@ -1739,7 +1878,7 @@
     if (!ctx) return;
 
     const LOG_W = 400;
-    const LOG_H = 430;
+    const LOG_H = 440;
     let width = LOG_W;
     let height = LOG_H;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1755,6 +1894,17 @@
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(box);
+
+    // Curved hormone-to-target vascular pathways
+    const PATHS = {
+      hypothalamus: [[200, 68], [200, 82]],
+      pituitary: [[200, 82], [200, 148], [156, 178], [148, 256]],
+      thyroid: [[200, 128], [200, 166], [244, 194], [250, 260]],
+      adrenal: [[176, 232], [198, 212], [206, 176]], // Adrenal -> Heart!
+      pancreas: [[212, 246], [198, 224], [174, 206]], // Pancreas -> Liver!
+      testes: [[200, 342], [200, 270], [164, 218]],
+      ovaries: [[176, 318], [200, 274], [234, 220]],
+    };
 
     let lastTime = performance.now();
     let elapsed = 0;
@@ -1783,114 +1933,133 @@
 
         drawPillTag(
           ctx,
-          156,
+          152,
           20,
           ui.sex === "male" ? cv.mapTitleMale : cv.mapTitleFemale,
           ui.sex === "male" ? "#38bdf8" : "#f472b6",
           isLight,
-          7.4
+          7.3
         );
 
-        // Clean Human Torso & Head Silhouette
-        ctx.fillStyle = isLight ? "rgba(15,23,42,0.06)" : "rgba(104,184,230,0.08)";
+        // Smooth Anatomical Human Head, Shoulders & Torso Silhouette
+        ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(104,184,230,0.07)";
         ctx.strokeStyle = isLight ? "rgba(15,23,42,0.28)" : "rgba(104,184,230,0.34)";
         ctx.lineWidth = 2;
         ctx.beginPath();
-        // Head
-        ctx.arc(200, 76, 30, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        // Neck & Torso
-        ctx.beginPath();
-        ctx.moveTo(186, 104);
-        ctx.lineTo(186, 128);
-        ctx.quadraticCurveTo(132, 134, 122, 174);
-        ctx.lineTo(134, 344);
-        ctx.quadraticCurveTo(200, 362, 266, 344);
-        ctx.lineTo(278, 174);
-        ctx.quadraticCurveTo(268, 134, 214, 128);
-        ctx.lineTo(214, 104);
+        // Cranium & Jaw
+        ctx.moveTo(176, 94);
+        ctx.bezierCurveTo(164, 72, 174, 42, 200, 42);
+        ctx.bezierCurveTo(226, 42, 236, 72, 224, 94);
+        ctx.quadraticCurveTo(212, 108, 212, 124);
+        // Right Shoulder & Torso
+        ctx.bezierCurveTo(256, 130, 286, 146, 284, 188);
+        ctx.bezierCurveTo(280, 236, 266, 286, 266, 344);
+        ctx.quadraticCurveTo(200, 368, 134, 344);
+        // Left Torso & Shoulder
+        ctx.bezierCurveTo(134, 286, 120, 236, 116, 188);
+        ctx.bezierCurveTo(114, 146, 144, 130, 188, 124);
+        ctx.quadraticCurveTo(188, 108, 176, 94);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
 
-        // Subtle Central Bloodstream Line (Hormone Transport Highway)
-        ctx.strokeStyle = "rgba(224,99,125,0.28)";
-        ctx.lineWidth = 4;
+        // Subtle Organ Silhouettes (Brain, Heart, Liver, Kidneys) for Anatomical Context
+        ctx.save();
+        ctx.globalAlpha = 0.24;
+        // Brain
+        ctx.fillStyle = "#c084fc";
         ctx.beginPath();
-        ctx.moveTo(200, 82);
-        ctx.lineTo(200, 336);
+        ctx.ellipse(200, 64, 22, 16, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Heart (Target of Adrenaline)
+        ctx.fillStyle = "#e0637d";
+        ctx.beginPath();
+        ctx.ellipse(206, 176, 14, 17, 0.25, 0, Math.PI * 2);
+        ctx.fill();
+        // Liver (Target of Insulin/Glucagon)
+        ctx.fillStyle = "#b45309";
+        ctx.beginPath();
+        ctx.moveTo(156, 208);
+        ctx.quadraticCurveTo(178, 192, 206, 206);
+        ctx.quadraticCurveTo(178, 222, 156, 208);
+        ctx.fill();
+        // Kidneys
+        ctx.fillStyle = "#92400e";
+        ctx.beginPath();
+        ctx.ellipse(174, 246, 10, 15, 0, 0, Math.PI * 2);
+        ctx.ellipse(226, 246, 10, 15, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Subtle Curved Vascular Network (Aorta & Vena Cava)
+        ctx.strokeStyle = "rgba(224,99,125,0.28)";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(202, 82);
+        ctx.lineTo(202, 336);
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(56,189,248,0.22)";
+        ctx.beginPath();
+        ctx.moveTo(195, 86);
+        ctx.lineTo(195, 336);
         ctx.stroke();
 
-        // Gland Coordinates
-        const pts = {
-          hypothalamus: [200, 68, "#c084fc"],
-          pituitary: [200, 82, "#a78bfa"],
-          thyroid: [200, 124, "#f59e0b"],
-          adrenal: [176, 224, "#fb7185"],
-          pancreas: [208, 242, "#56c99b"],
-          testes: [200, 336, "#38bdf8"],
-          ovaries: [176, 314, "#f472b6"],
-        };
-
-        // 1. Hypothalamus (Brain)
+        // 1. Hypothalamus
         ctx.save();
         if (isG("hypothalamus")) { ctx.shadowColor = "#fef08a"; ctx.shadowBlur = glowPulse; }
         drawDot(ctx, 200, 68, isG("hypothalamus") ? 8 : 5.5, "#c084fc", "#ffffff", 1.2);
         ctx.restore();
 
-        // 2. Pituitary (Pea-sized below Hypothalamus)
+        // 2. Pituitary
         ctx.save();
         if (isG("pituitary")) { ctx.shadowColor = "#fef08a"; ctx.shadowBlur = glowPulse; }
         drawDot(ctx, 200, 82, isG("pituitary") ? 7.5 : 5, "#a78bfa", "#ffffff", 1.2);
         ctx.restore();
 
-        // 3. Butterfly Thyroid (Neck)
+        // 3. Butterfly Thyroid
         ctx.save();
         if (isG("thyroid")) { ctx.shadowColor = "#fef08a"; ctx.shadowBlur = glowPulse; }
         ctx.fillStyle = isG("thyroid") ? gold : "#f59e0b";
         ctx.strokeStyle = "#ffffff";
         ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.ellipse(190, 124, 9, 12, -0.2, 0, Math.PI * 2);
-        ctx.ellipse(210, 124, 9, 12, 0.2, 0, Math.PI * 2);
+        ctx.ellipse(190, 128, 8.5, 11, -0.2, 0, Math.PI * 2);
+        ctx.ellipse(210, 128, 8.5, 11, 0.2, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
         ctx.restore();
 
-        // 4. Pair of Adrenal Caps (Above Kidneys)
+        // 4. Adrenal Caps
         ctx.save();
         if (isG("adrenal")) { ctx.shadowColor = "#fef08a"; ctx.shadowBlur = glowPulse; }
         ctx.fillStyle = isG("adrenal") ? gold : "#fb7185";
         ctx.strokeStyle = "#ffffff";
         ctx.lineWidth = 1.2;
-        [[176, 224], [224, 224]].forEach(([ax, ay]) => {
+        [[174, 232], [226, 232]].forEach(([ax, ay]) => {
           ctx.beginPath();
-          ctx.moveTo(ax - 9, ay + 6);
-          ctx.quadraticCurveTo(ax, ay - 9, ax + 9, ay + 6);
+          ctx.moveTo(ax - 9, ay + 5);
+          ctx.quadraticCurveTo(ax, ay - 9, ax + 9, ay + 5);
           ctx.closePath();
           ctx.fill();
           ctx.stroke();
         });
         ctx.restore();
 
-        // 5. Leaf-Shaped Pancreas (Below Stomach)
+        // 5. Lobulated Pancreas
         ctx.save();
         if (isG("pancreas")) { ctx.shadowColor = "#fef08a"; ctx.shadowBlur = glowPulse; }
         ctx.fillStyle = isG("pancreas") ? gold : "#56c99b";
         ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.moveTo(182, 244);
-        ctx.quadraticCurveTo(206, 232, 234, 240);
-        ctx.quadraticCurveTo(206, 254, 182, 244);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
+        ctx.lineWidth = 1.1;
+        [[190, 248, 6], [202, 246, 6], [214, 244, 5.5], [225, 242, 4.5]].forEach(([px, py, pr]) => {
+          ctx.beginPath();
+          ctx.arc(px, py, pr, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        });
         ctx.restore();
 
-        // 6. Gonads: Testes (Male) OR Ovaries (Female)
+        // 6. Gonads
         if (ui.sex === "male") {
           ctx.save();
           if (isG("testes")) { ctx.shadowColor = "#fef08a"; ctx.shadowBlur = glowPulse; }
@@ -1898,8 +2067,8 @@
           ctx.strokeStyle = "#ffffff";
           ctx.lineWidth = 1.2;
           ctx.beginPath();
-          ctx.ellipse(192, 336, 7, 10, 0, 0, Math.PI * 2);
-          ctx.ellipse(208, 336, 7, 10, 0, 0, Math.PI * 2);
+          ctx.ellipse(192, 342, 7, 9.5, 0, 0, Math.PI * 2);
+          ctx.ellipse(208, 342, 7, 9.5, 0, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
           ctx.restore();
@@ -1910,23 +2079,31 @@
           ctx.strokeStyle = "#ffffff";
           ctx.lineWidth = 1.2;
           ctx.beginPath();
-          ctx.ellipse(176, 314, 9, 6, 0.3, 0, Math.PI * 2);
-          ctx.ellipse(224, 314, 9, 6, -0.3, 0, Math.PI * 2);
+          ctx.ellipse(176, 318, 8.5, 5.5, 0.3, 0, Math.PI * 2);
+          ctx.ellipse(224, 318, 8.5, 5.5, -0.3, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
           ctx.restore();
         }
 
-        // Animated Hormone Particles flowing from Selected Gland into Bloodstream!
-        if (g && pts[g]) {
-          const [gx, gy, gcol] = pts[g];
-          for (let i = 0; i < 6; i++) {
-            const t = (elapsed * 0.65 + i / 6) % 1;
-            const px = gx + (200 - gx) * Math.min(1, t * 2);
-            const py = gy + (i % 2 === 0 ? 1 : -1) * t * 90;
-            const clampedY = Math.max(70, Math.min(340, py));
-            drawDot(ctx, px, clampedY, 3.2, gold, gcol, 0.8);
+        // Animated Hormone Pathway from Selected Gland -> Target Organ!
+        if (g && PATHS[g]) {
+          const pts = PATHS[g];
+          ctx.save();
+          ctx.strokeStyle = "rgba(251,191,36,0.55)";
+          ctx.lineWidth = 2.4;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          for (let i = 0; i < 4; i++) {
+            const t = (elapsed * 0.55 + i / 4) % 1;
+            const [hx, hy] = samplePolyline(pts, t);
+            drawDot(ctx, hx, hy, 3.6, gold, "#ffffff", 0.8);
           }
+          ctx.restore();
         }
 
         // Bottom Live Info HUD
@@ -1935,14 +2112,14 @@
         ctx.strokeStyle = g ? gold : isLight ? "rgba(15,23,42,0.12)" : "rgba(104,184,230,0.22)";
         ctx.lineWidth = g ? 1.4 : 1;
         ctx.beginPath();
-        ctx.roundRect(8, 374, 384, 46, 10);
+        ctx.roundRect(8, 384, 384, 46, 10);
         ctx.fill();
         ctx.stroke();
 
         ctx.font = "700 8.2px 'Plus Jakarta Sans', sans-serif";
         ctx.fillStyle = textCol;
         ctx.textAlign = "center";
-        ctx.fillText(`🧬 ${hudTxt}`, 200, 401);
+        ctx.fillText(`🧬 ${hudTxt}`, 200, 411);
 
         ctx.restore();
       } catch (err) {}
@@ -1954,7 +2131,7 @@
   }
 
   // =========================================================
-  // CANVAS 2: 6 INDIVIDUAL ANATOMICAL GLANDS & LIVE SECRETION
+  // CANVAS 2: DETAILED ANATOMICAL GLANDS + PANCREAS ISLETS ZOOM
   // =========================================================
   function startGlandCanvas() {
     const canvas = document.getElementById("gland-canvas");
@@ -1964,7 +2141,7 @@
     if (!ctx) return;
 
     const LOG_W = 480;
-    const LOG_H = 390;
+    const LOG_H = 420;
     let width = LOG_W;
     let height = LOG_H;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1972,7 +2149,7 @@
     const resize = () => {
       const r = box.getBoundingClientRect();
       width = Math.max(260, r.width || LOG_W);
-      height = Math.max(220, r.height || LOG_H);
+      height = Math.max(240, r.height || LOG_H);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
@@ -1984,21 +2161,20 @@
     let lastTime = performance.now();
     let elapsed = 0;
 
-    function drawBloodCapillary(ctx, y, t, col, label, isLight) {
-      ctx.fillStyle = isLight ? "rgba(224,99,125,0.16)" : "rgba(224,99,125,0.20)";
+    function drawBloodStreamBar(ctx, y, t, col, label, isLight) {
+      ctx.fillStyle = isLight ? "rgba(224,99,125,0.16)" : "rgba(224,99,125,0.22)";
       ctx.strokeStyle = "#e0637d";
       ctx.lineWidth = 2.4;
       ctx.beginPath();
-      ctx.roundRect(36, y - 16, 408, 32, 16);
+      ctx.roundRect(24, y - 16, 432, 32, 16);
       ctx.fill();
       ctx.stroke();
 
-      // Flowing hormone molecules inside blood capillary
-      for (let i = 0; i < 7; i++) {
-        const x = 52 + ((t * 90 + i * 56) % 376);
+      for (let i = 0; i < 8; i++) {
+        const x = 40 + ((t * 95 + i * 52) % 400);
         drawDot(ctx, x, y + Math.sin(t * 4 + i) * 5, 4.2, col, "#ffffff", 0.8);
       }
-      drawPillTag(ctx, 240, y + 32, label, col, isLight, 8);
+      drawPillTag(ctx, 240, y + 32, label, col, isLight, 7.8);
     }
 
     function frame(now) {
@@ -2014,6 +2190,9 @@
         const gl = cv.glandLabels;
         const g = ui.gland;
         const gold = "#fbbf24";
+        const mint = "#56c99b";
+        const blue = isLight ? "#0284c7" : "#38bdf8";
+        const rose = isLight ? "#c24b65" : "#e0637d";
         const textCol = isLight ? "#162235" : "#e6effa";
 
         ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -2026,241 +2205,314 @@
 
         const titleCol =
           g === "pituitary" ? "#a78bfa" : g === "thyroid" ? "#f59e0b" : g === "adrenal" ? "#fb7185" :
-          g === "pancreas" ? "#56c99b" : g === "testes" ? "#38bdf8" : "#f472b6";
-        drawPillTag(ctx, 196, 22, cv.glandTitles[g], titleCol, isLight, 7.8);
+          g === "pancreas" ? mint : g === "testes" ? blue : "#f472b6";
+        drawPillTag(ctx, 194, 22, cv.glandTitles[g], titleCol, isLight, 7.6);
 
-        if (g === "pituitary") {
-          // Hypothalamus brain base arch
-          const hGrad = ctx.createLinearGradient(140, 64, 340, 128);
-          hGrad.addColorStop(0, "rgba(192,132,252,0.55)");
-          hGrad.addColorStop(1, "rgba(139,92,246,0.35)");
+        if (g === "pancreas") {
+          // 1. C-Shaped Duodenum framing the Pancreas Head
+          ctx.strokeStyle = isLight ? "rgba(217,119,6,0.45)" : "rgba(251,191,36,0.32)";
+          ctx.lineWidth = 22;
+          ctx.beginPath();
+          ctx.arc(100, 146, 44, Math.PI * 0.55, Math.PI * 1.45);
+          ctx.stroke();
+
+          // 2. True Lobulated Leaf-Shaped Pancreas
+          drawLobulatedPancreas(ctx, 84, 134, 1.0);
+
+          // 3. Magnifying Zoom Lens Inset: ISLET OF LANGERHANS (Beta & Alpha Cells!)
+          const zx = 368;
+          const zy = 136;
+          const zr = 58;
+          // Zoom connector lines from pancreas body to zoom lens
+          ctx.strokeStyle = "rgba(251,191,36,0.55)";
+          ctx.lineWidth = 1.4;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.moveTo(212, 134);
+          ctx.lineTo(zx - 32, zy - 44);
+          ctx.moveTo(212, 148);
+          ctx.lineTo(zx - 32, zy + 44);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Zoom Circle Background
+          ctx.fillStyle = isLight ? "rgba(255,255,255,0.96)" : "rgba(10,22,40,0.96)";
+          ctx.strokeStyle = gold;
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.arc(zx, zy, zr, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          const isIns = ui.panHormone === "insulin";
+          const glowPulse = 10 + Math.sin(elapsed * 8) * 4;
+
+          // Beta Cells (Green — Secrete Insulin)
+          ctx.save();
+          if (isIns) { ctx.shadowColor = mint; ctx.shadowBlur = glowPulse; }
+          [[zx - 18, zy - 12], [zx - 2, zy - 22], [zx + 14, zy - 8], [zx - 10, zy + 10]].forEach(([bx, by]) => {
+            drawDot(ctx, bx, by, 10, isIns ? mint : "rgba(86,201,155,0.45)", "#ffffff", 1.1);
+          });
+          ctx.restore();
+
+          // Alpha Cells (Cyan — Secrete Glucagon)
+          ctx.save();
+          if (!isIns) { ctx.shadowColor = blue; ctx.shadowBlur = glowPulse; }
+          [[zx + 22, zy + 12], [zx + 6, zy + 24], [zx - 24, zy + 22]].forEach(([ax, ay]) => {
+            drawDot(ctx, ax, ay, 9, !isIns ? blue : "rgba(56,189,248,0.45)", "#ffffff", 1.1);
+          });
+          ctx.restore();
+
+          drawPillTag(ctx, zx, zy - 68, gl.isletZoom, gold, isLight, 7.2);
+          drawPillTag(ctx, zx, zy + 70, isIns ? gl.betaCell : gl.alphaCell, isIns ? mint : blue, isLight, 7.2);
+
+          // 4. Direct Hormone Pathway: Islet -> Bloodstream -> Liver & Cells Target!
+          const pCol = isIns ? mint : blue;
+          drawArrow(ctx, 214, 178, 214, 286, pCol, 5.5);
+          for (let i = 0; i < 4; i++) {
+            const pt = (elapsed * 0.75 + i / 4) % 1;
+            drawDot(ctx, 214, 180 + pt * 116, 4.2, pCol, "#ffffff", 0.8);
+          }
+
+          // Target Liver silhouette on bottom-right of bloodstream
+          ctx.fillStyle = "rgba(180,83,9,0.75)";
+          ctx.strokeStyle = "#fdba74";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(356, 260);
+          ctx.quadraticCurveTo(396, 232, 444, 254);
+          ctx.quadraticCurveTo(404, 282, 356, 260);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          drawPillTag(ctx, 400, 234, gl.liverTarget, "#fdba74", isLight, 7.3);
+          drawArrow(ctx, 350, 294, 386, 272, pCol, 5);
+
+          drawCallout(ctx, 64, 150, 74, 82, gl.duodenum, gold, isLight, 7.3);
+          drawCallout(ctx, 146, 124, 182, 74, gl.panHead, "#f59e0b", isLight, 7.3);
+          drawBloodStreamBar(ctx, 316, elapsed, pCol, isIns ? gl.insulinPath : gl.glucagonPath, isLight);
+        } else if (g === "pituitary") {
+          // Sagittal Brain Base + Hypothalamus
+          const hGrad = ctx.createLinearGradient(120, 56, 360, 128);
+          hGrad.addColorStop(0, "rgba(192,132,252,0.58)");
+          hGrad.addColorStop(1, "rgba(124,58,237,0.34)");
           ctx.fillStyle = hGrad;
           ctx.strokeStyle = "#c084fc";
           ctx.lineWidth = 2.4;
           ctx.beginPath();
-          ctx.moveTo(136, 108);
-          ctx.bezierCurveTo(156, 62, 324, 62, 344, 108);
-          ctx.quadraticCurveTo(240, 134, 136, 108);
+          ctx.moveTo(116, 114);
+          ctx.bezierCurveTo(138, 56, 342, 56, 364, 114);
+          ctx.quadraticCurveTo(240, 140, 116, 114);
           ctx.closePath();
           ctx.fill();
           ctx.stroke();
 
-          // Stalk (Infundibulum)
+          // Infundibulum Stalk
           ctx.strokeStyle = "#a78bfa";
-          ctx.lineWidth = 10;
+          ctx.lineWidth = 11;
           ctx.beginPath();
-          ctx.moveTo(240, 118);
-          ctx.lineTo(240, 174);
+          ctx.moveTo(240, 122);
+          ctx.lineTo(240, 180);
           ctx.stroke();
 
-          // Two-Lobed Pea-Shaped Pituitary Gland
-          const pGrad = ctx.createRadialGradient(232, 194, 6, 240, 196, 44);
-          pGrad.addColorStop(0, "#ddd6fe");
-          pGrad.addColorStop(1, "#7c3aed");
-          ctx.fillStyle = pGrad;
-          ctx.strokeStyle = "#e9d5ff";
+          // Distinct Anterior (Larger) & Posterior Pituitary Lobes
+          const antGrad = ctx.createRadialGradient(216, 206, 6, 220, 206, 36);
+          antGrad.addColorStop(0, "#ede9fe");
+          antGrad.addColorStop(1, "#7c3aed");
+          ctx.fillStyle = antGrad;
+          ctx.strokeStyle = "#ddd6fe";
           ctx.lineWidth = 2.2;
           ctx.beginPath();
-          ctx.ellipse(222, 196, 24, 28, -0.15, 0, Math.PI * 2);
-          ctx.ellipse(258, 196, 20, 26, 0.15, 0, Math.PI * 2);
+          ctx.ellipse(220, 208, 28, 32, -0.15, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
 
-          // Secreting Growth Hormone particles down into Capillary
-          drawArrow(ctx, 240, 226, 240, 258, gold, 5.2);
+          ctx.fillStyle = "#a78bfa";
+          ctx.beginPath();
+          ctx.ellipse(260, 208, 20, 26, 0.15, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          drawArrow(ctx, 224, 244, 224, 286, gold, 5.2);
           for (let i = 0; i < 4; i++) {
             const pt = (elapsed * 0.7 + i / 4) % 1;
-            drawDot(ctx, 232 + (i % 2) * 16, 220 + pt * 56, 3.6, gold, "#ffffff", 0.7);
+            drawDot(ctx, 224, 238 + pt * 72, 3.8, gold, "#ffffff", 0.7);
           }
 
-          drawCallout(ctx, 186, 86, 98, 72, gl.hypothalamus, "#c084fc", isLight, 7.6);
-          drawCallout(ctx, 240, 146, 366, 136, gl.stalk, "#a78bfa", isLight, 7.6);
-          drawCallout(ctx, 268, 196, 372, 196, gl.pituitary, "#a78bfa", isLight, 7.6);
-          drawBloodCapillary(ctx, 288, elapsed, gold, gl.gh, isLight);
+          drawCallout(ctx, 186, 86, 98, 72, gl.hypothalamus, "#c084fc", isLight, 7.5);
+          drawCallout(ctx, 212, 208, 102, 208, gl.antLobe, "#c084fc", isLight, 7.5);
+          drawCallout(ctx, 266, 208, 374, 208, gl.postLobe, "#a78bfa", isLight, 7.5);
+          drawBloodStreamBar(ctx, 316, elapsed, gold, gl.gh, isLight);
         } else if (g === "thyroid") {
-          // Trachea (Windpipe with C-shaped cartilage rings)
-          ctx.fillStyle = isLight ? "rgba(148,163,184,0.28)" : "rgba(148,163,184,0.22)";
+          // Larynx Shield Cartilage + Ringed Trachea
+          ctx.fillStyle = isLight ? "rgba(148,163,184,0.34)" : "rgba(148,163,184,0.24)";
           ctx.strokeStyle = "#94a3b8";
           ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.roundRect(214, 62, 52, 194, 12);
+          ctx.roundRect(204, 58, 72, 36, 10);
+          ctx.roundRect(214, 94, 52, 182, 10);
           ctx.fill();
           ctx.stroke();
-          for (let ry = 78; ry <= 240; ry += 18) {
+          for (let ry = 108; ry <= 262; ry += 16) {
             ctx.beginPath();
             ctx.moveTo(216, ry);
             ctx.lineTo(264, ry);
             ctx.stroke();
           }
 
-          // Proper Butterfly-Shaped Thyroid Gland (Two Lobes + Central Isthmus)
-          const tGrad = ctx.createRadialGradient(240, 162, 12, 240, 162, 74);
+          // Butterfly Thyroid Lobes + Isthmus + Internal Follicles
+          const tGrad = ctx.createRadialGradient(240, 174, 14, 240, 174, 80);
           tGrad.addColorStop(0, "#fcd34d");
           tGrad.addColorStop(1, "#d97706");
           ctx.fillStyle = tGrad;
           ctx.strokeStyle = "#fef08a";
           ctx.lineWidth = 2.4;
           ctx.beginPath();
-          // Left Lobe -> Isthmus -> Right Lobe
-          ctx.moveTo(222, 152);
-          ctx.bezierCurveTo(192, 94, 156, 128, 166, 184);
-          ctx.bezierCurveTo(174, 224, 208, 222, 222, 184);
-          ctx.lineTo(258, 184);
-          ctx.bezierCurveTo(272, 222, 306, 224, 314, 184);
-          ctx.bezierCurveTo(324, 128, 288, 94, 258, 152);
+          ctx.moveTo(222, 162);
+          ctx.bezierCurveTo(190, 104, 152, 138, 164, 198);
+          ctx.bezierCurveTo(172, 238, 208, 236, 222, 198);
+          ctx.lineTo(258, 198);
+          ctx.bezierCurveTo(272, 236, 308, 238, 316, 198);
+          ctx.bezierCurveTo(328, 138, 290, 104, 258, 162);
           ctx.closePath();
           ctx.fill();
           ctx.stroke();
 
-          drawArrow(ctx, 240, 198, 240, 258, "#f59e0b", 5.2);
+          // Thyroid Follicles texture
+          [[186, 162], [194, 192], [294, 162], [286, 192]].forEach(([fx, fy]) => {
+            drawDot(ctx, fx, fy, 6, "rgba(255,255,255,0.28)", "#fef08a", 0.9);
+          });
+
+          drawArrow(ctx, 240, 210, 240, 286, "#f59e0b", 5.2);
           for (let i = 0; i < 4; i++) {
             const pt = (elapsed * 0.7 + i / 4) % 1;
-            drawDot(ctx, 224 + (i % 3) * 16, 196 + pt * 80, 3.6, "#fde047", "#b45309", 0.8);
+            drawDot(ctx, 240, 206 + pt * 102, 3.8, "#fde047", "#b45309", 0.8);
           }
 
-          drawCallout(ctx, 240, 82, 366, 78, gl.trachea, "#94a3b8", isLight, 7.6);
-          drawCallout(ctx, 174, 162, 92, 148, gl.thyroidLobe, "#f59e0b", isLight, 7.6);
-          drawBloodCapillary(ctx, 288, elapsed, "#f59e0b", gl.iodine, isLight);
+          drawCallout(ctx, 240, 74, 366, 74, gl.larynx, "#94a3b8", isLight, 7.5);
+          drawCallout(ctx, 174, 176, 88, 158, gl.thyroidLobe, "#f59e0b", isLight, 7.5);
+          drawBloodStreamBar(ctx, 316, elapsed, "#f59e0b", gl.iodine, isLight);
         } else if (g === "adrenal") {
-          // Bean-Shaped Kidney
-          const kGrad = ctx.createRadialGradient(232, 186, 14, 240, 186, 72);
+          // Bean-Shaped Kidney + Renal Artery & Vein
+          ctx.strokeStyle = rose;
+          ctx.lineWidth = 8;
+          ctx.beginPath();
+          ctx.moveTo(234, 196);
+          ctx.lineTo(318, 196);
+          ctx.stroke();
+          ctx.strokeStyle = blue;
+          ctx.beginPath();
+          ctx.moveTo(234, 212);
+          ctx.lineTo(318, 212);
+          ctx.stroke();
+
+          const kGrad = ctx.createRadialGradient(220, 196, 14, 226, 196, 74);
           kGrad.addColorStop(0, "#b45309");
           kGrad.addColorStop(1, "#78350f");
           ctx.fillStyle = kGrad;
           ctx.strokeStyle = "#fdba74";
           ctx.lineWidth = 2.4;
           ctx.beginPath();
-          ctx.moveTo(222, 126);
-          ctx.bezierCurveTo(156, 118, 156, 254, 224, 246);
-          ctx.bezierCurveTo(264, 240, 252, 206, 236, 186);
-          ctx.bezierCurveTo(252, 166, 264, 132, 222, 126);
+          ctx.moveTo(212, 134);
+          ctx.bezierCurveTo(144, 126, 144, 266, 214, 258);
+          ctx.bezierCurveTo(254, 252, 242, 216, 226, 196);
+          ctx.bezierCurveTo(242, 176, 254, 140, 212, 134);
           ctx.closePath();
           ctx.fill();
           ctx.stroke();
 
-          // Triangular Cap-Shaped Adrenal Gland sitting cleanly atop Kidney!
-          const aGrad = ctx.createRadialGradient(204, 108, 6, 204, 114, 42);
-          aGrad.addColorStop(0, "#fda4af");
-          aGrad.addColorStop(1, "#e11d48");
-          ctx.fillStyle = aGrad;
+          // Adrenal Gland with Outer Cortex & Inner Medulla
+          ctx.fillStyle = "#fb7185";
           ctx.strokeStyle = "#ffe4e6";
-          ctx.lineWidth = 2.4;
+          ctx.lineWidth = 2.2;
           ctx.beginPath();
-          ctx.moveTo(170, 124);
-          ctx.quadraticCurveTo(206, 68, 242, 120);
-          ctx.quadraticCurveTo(206, 132, 170, 124);
+          ctx.moveTo(160, 132);
+          ctx.quadraticCurveTo(198, 72, 236, 128);
+          ctx.quadraticCurveTo(198, 140, 160, 132);
           ctx.closePath();
           ctx.fill();
           ctx.stroke();
 
-          drawArrow(ctx, 252, 124, 304, 258, "#fb7185", 5.2);
+          // Inner Medulla (Secreting Adrenaline)
+          ctx.fillStyle = "#be123c";
+          ctx.beginPath();
+          ctx.moveTo(178, 128);
+          ctx.quadraticCurveTo(198, 96, 218, 126);
+          ctx.closePath();
+          ctx.fill();
+
+          drawArrow(ctx, 240, 128, 304, 286, "#fb7185", 5.2);
           for (let i = 0; i < 4; i++) {
             const pt = (elapsed * 0.8 + i / 4) % 1;
-            drawDot(ctx, 244 + pt * 62, 116 + pt * 162, 3.8, "#fb7185", "#ffffff", 0.8);
+            drawDot(ctx, 236 + pt * 72, 124 + pt * 184, 3.8, "#fb7185", "#ffffff", 0.8);
           }
 
-          drawCallout(ctx, 206, 94, 356, 86, gl.adrenalCap, "#fb7185", isLight, 7.6);
-          drawCallout(ctx, 180, 190, 94, 190, gl.kidney, "#fdba74", isLight, 7.6);
-          drawBloodCapillary(ctx, 288, elapsed, "#fb7185", gl.adrenaline, isLight);
-        } else if (g === "pancreas") {
-          // Proper Leaf-Shaped Lobulated Pancreas (Head on left, tapering tail on right)
-          const pGrad = ctx.createLinearGradient(86, 146, 394, 178);
-          pGrad.addColorStop(0, "#6ee7b7");
-          pGrad.addColorStop(0.5, "#10b981");
-          pGrad.addColorStop(1, "#047857");
-          ctx.fillStyle = pGrad;
-          ctx.strokeStyle = "#a7f3d0";
-          ctx.lineWidth = 2.6;
-          ctx.beginPath();
-          ctx.moveTo(118, 212);
-          ctx.bezierCurveTo(84, 196, 86, 138, 138, 134);
-          ctx.bezierCurveTo(208, 126, 304, 114, 386, 132);
-          ctx.bezierCurveTo(400, 136, 396, 160, 366, 168);
-          ctx.bezierCurveTo(294, 184, 212, 196, 164, 216);
-          ctx.quadraticCurveTo(138, 224, 118, 212);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-
-          // Central Pancreatic Duct
-          ctx.strokeStyle = "rgba(255,255,255,0.45)";
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.moveTo(126, 180);
-          ctx.quadraticCurveTo(240, 162, 370, 144);
-          ctx.stroke();
-
-          // Distinct Glowing Islets of Langerhans (Endocrine Cell Clusters!)
-          const islets = [
-            [156, 158], [214, 152], [272, 146], [326, 144], [192, 184], [248, 174],
-          ];
-          islets.forEach(([ix, iy], idx) => {
-            const pulse = 7.5 + Math.sin(elapsed * 4 + idx) * 1.4;
-            drawDot(ctx, ix, iy, pulse, "rgba(251,191,36,0.88)", "#ffffff", 1.2);
-          });
-
-          drawArrow(ctx, 240, 194, 240, 258, "#56c99b", 5.2);
-          for (let i = 0; i < 4; i++) {
-            const pt = (elapsed * 0.7 + i / 4) % 1;
-            drawDot(ctx, 218 + (i % 3) * 20, 184 + pt * 96, 3.8, i % 2 === 0 ? "#56c99b" : "#38bdf8", "#ffffff", 0.8);
-          }
-
-          drawCallout(ctx, 272, 146, 344, 82, gl.islets, gold, isLight, 7.6);
-          drawBloodCapillary(ctx, 288, elapsed, "#56c99b", gl.insulinGluc, isLight);
+          drawCallout(ctx, 198, 102, 356, 86, gl.cortexMedulla, "#fb7185", isLight, 7.5);
+          drawCallout(ctx, 168, 202, 86, 202, gl.kidney, "#fdba74", isLight, 7.5);
+          drawBloodStreamBar(ctx, 316, elapsed, "#fb7185", gl.adrenaline, isLight);
         } else if (g === "testes") {
-          // Oval Testis with Epididymis Cap
-          const tGrad = ctx.createRadialGradient(232, 154, 10, 240, 162, 56);
+          const tGrad = ctx.createRadialGradient(232, 164, 10, 240, 172, 58);
           tGrad.addColorStop(0, "#7dd3fc");
           tGrad.addColorStop(1, "#0284c7");
           ctx.fillStyle = tGrad;
           ctx.strokeStyle = "#bae6fd";
           ctx.lineWidth = 2.4;
           ctx.beginPath();
-          ctx.ellipse(240, 164, 42, 54, 0, 0, Math.PI * 2);
+          ctx.ellipse(240, 174, 44, 56, 0, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
 
-          // Coiled Epididymis cap on side
-          ctx.strokeStyle = "#38bdf8";
-          ctx.lineWidth = 10;
-          ctx.beginPath();
-          ctx.arc(240, 164, 52, -1.3, 1.0);
-          ctx.stroke();
-
-          drawArrow(ctx, 240, 224, 240, 258, "#38bdf8", 5.2);
-          for (let i = 0; i < 4; i++) {
-            const pt = (elapsed * 0.7 + i / 4) % 1;
-            drawDot(ctx, 228 + (i % 2) * 24, 216 + pt * 64, 3.8, "#38bdf8", "#ffffff", 0.8);
+          // Internal Testicular Lobules
+          ctx.strokeStyle = "rgba(255,255,255,0.38)";
+          ctx.lineWidth = 1.6;
+          for (let a = -0.8; a <= 0.8; a += 0.4) {
+            ctx.beginPath();
+            ctx.moveTo(240, 174);
+            ctx.lineTo(240 - Math.cos(a) * 38, 174 + Math.sin(a) * 48);
+            ctx.stroke();
           }
 
-          drawCallout(ctx, 208, 154, 106, 134, gl.testisBody, "#38bdf8", isLight, 7.6);
-          drawBloodCapillary(ctx, 288, elapsed, "#38bdf8", gl.testosterone, isLight);
+          // Coiled Epididymis
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 11;
+          ctx.beginPath();
+          ctx.arc(240, 174, 54, -1.35, 1.05);
+          ctx.stroke();
+
+          drawArrow(ctx, 240, 236, 240, 286, blue, 5.2);
+          for (let i = 0; i < 4; i++) {
+            const pt = (elapsed * 0.7 + i / 4) % 1;
+            drawDot(ctx, 240, 232 + pt * 76, 3.8, blue, "#ffffff", 0.8);
+          }
+
+          drawCallout(ctx, 206, 162, 102, 142, gl.testisBody, blue, isLight, 7.5);
+          drawCallout(ctx, 292, 162, 384, 142, gl.epididymis, "#7dd3fc", isLight, 7.5);
+          drawBloodStreamBar(ctx, 316, elapsed, blue, gl.testosterone, isLight);
         } else {
-          // Almond-Shaped Ovary with Follicles inside
-          const oGrad = ctx.createRadialGradient(232, 156, 10, 240, 162, 62);
+          // Almond-Shaped Ovary with Developing Follicles
+          const oGrad = ctx.createRadialGradient(232, 166, 10, 240, 172, 66);
           oGrad.addColorStop(0, "#fbcfe8");
           oGrad.addColorStop(1, "#db2777");
           ctx.fillStyle = oGrad;
           ctx.strokeStyle = "#f9a8d4";
           ctx.lineWidth = 2.4;
           ctx.beginPath();
-          ctx.ellipse(240, 164, 62, 38, -0.1, 0, Math.PI * 2);
+          ctx.ellipse(240, 174, 66, 40, -0.08, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
 
-          // Developing follicles inside ovary
-          [[204, 166, 8], [234, 152, 11], [268, 166, 14]].forEach(([fx, fy, fr]) => {
-            drawDot(ctx, fx, fy, fr, "rgba(255,255,255,0.35)", "#fdf2f8", 1.2);
+          [[198, 176, 8], [228, 162, 11], [262, 172, 15], [286, 184, 9]].forEach(([fx, fy, fr]) => {
+            drawDot(ctx, fx, fy, fr, "rgba(255,255,255,0.34)", "#fdf2f8", 1.2);
           });
 
-          drawArrow(ctx, 240, 208, 240, 258, "#f472b6", 5.2);
+          drawArrow(ctx, 240, 220, 240, 286, "#f472b6", 5.2);
           for (let i = 0; i < 4; i++) {
             const pt = (elapsed * 0.7 + i / 4) % 1;
-            drawDot(ctx, 226 + (i % 2) * 28, 202 + pt * 76, 3.8, "#f472b6", "#ffffff", 0.8);
+            drawDot(ctx, 240, 216 + pt * 92, 3.8, "#f472b6", "#ffffff", 0.8);
           }
 
-          drawCallout(ctx, 194, 144, 104, 112, gl.ovaryBody, "#f472b6", isLight, 7.6);
-          drawBloodCapillary(ctx, 288, elapsed, "#f472b6", gl.oestrogen, isLight);
+          drawCallout(ctx, 228, 162, 112, 114, gl.ovaryBody, "#f472b6", isLight, 7.5);
+          drawBloodStreamBar(ctx, 316, elapsed, "#f472b6", gl.oestrogen, isLight);
         }
 
         ctx.restore();
@@ -2273,7 +2525,7 @@
   }
 
   // =========================================================
-  // CANVAS 3: FEEDBACK MECHANISM (BLOOD SUGAR — INSULIN & GLUCAGON)
+  // CANVAS 3: LIVE FEEDBACK MECHANISM (BLOODSTREAM + PANCREAS + LIVER/CELLS)
   // =========================================================
   function startFeedbackCanvas() {
     const canvas = document.getElementById("fb-canvas");
@@ -2283,7 +2535,7 @@
     if (!ctx) return;
 
     const LOG_W = 480;
-    const LOG_H = 370;
+    const LOG_H = 390;
     let width = LOG_W;
     let height = LOG_H;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -2310,7 +2562,7 @@
         if (!ui.fbPaused) {
           elapsed += dt;
           if (ui.fbAuto) {
-            const nextMode = Math.floor(elapsed / 4.5) % 2 === 0 ? "high" : "low";
+            const nextMode = Math.floor(elapsed / 4.8) % 2 === 0 ? "high" : "low";
             if (nextMode !== ui.fbMode) {
               ui.fbMode = nextMode;
               const ed = getED();
@@ -2327,6 +2579,7 @@
         const orange = "#f97316";
         const blue = isLight ? "#0284c7" : "#38bdf8";
         const mint = "#56c99b";
+        const rose = isLight ? "#c24b65" : "#e0637d";
         const gold = "#fbbf24";
         const textCol = isLight ? "#162235" : "#e6effa";
 
@@ -2340,51 +2593,66 @@
 
         drawPillTag(ctx, 186, 22, cv.fbTitle, isHigh ? orange : blue, isLight, 7.8);
 
-        // Top Box: Blood Sugar Status
-        ctx.fillStyle = isHigh ? "rgba(249,115,22,0.18)" : "rgba(56,189,248,0.18)";
-        ctx.strokeStyle = isHigh ? orange : blue;
-        ctx.lineWidth = 2.2;
+        // 1. TOP LIVING BLOODSTREAM WITH GLUCOSE MOLECULES
+        ctx.fillStyle = isLight ? "rgba(224,99,125,0.14)" : "rgba(224,99,125,0.20)";
+        ctx.strokeStyle = rose;
+        ctx.lineWidth = 2.6;
         ctx.beginPath();
-        ctx.roundRect(126, 52, 228, 42, 12);
+        ctx.roundRect(24, 52, 432, 64, 18);
         ctx.fill();
         ctx.stroke();
-        ctx.font = "800 9.5px 'Plus Jakarta Sans', sans-serif";
-        ctx.fillStyle = textCol;
-        ctx.textAlign = "center";
-        ctx.fillText(isHigh ? fl.highBanner : fl.lowBanner, 240, 77);
 
-        // Left Box: Pancreas (Islets of Langerhans)
-        ctx.fillStyle = "rgba(86,201,155,0.18)";
-        ctx.strokeStyle = mint;
-        ctx.lineWidth = 2.2;
+        // Glucose molecules in blood (Many in High Sugar, Few in Low Sugar)
+        const gCount = isHigh ? 12 : 4;
+        for (let i = 0; i < gCount; i++) {
+          const gx = 40 + ((elapsed * 68 + i * (396 / gCount)) % 396);
+          const gy = 84 + Math.sin(elapsed * 3 + i * 1.4) * 16;
+          drawDot(ctx, gx, gy, 4.4, isHigh ? orange : gold, "#ffffff", 0.8);
+        }
+        drawPillTag(ctx, 240, 52, isHigh ? fl.highMeter : fl.lowMeter, isHigh ? orange : blue, isLight, 7.6);
+
+        // 2. BOTTOM-LEFT: ANATOMICAL LOBULATED PANCREAS
+        drawLobulatedPancreas(ctx, 48, 224, 0.72);
+        drawPillTag(ctx, 118, 266, fl.pancreas, "#f59e0b", isLight, 7.6);
+
+        // 3. BOTTOM-RIGHT: ANATOMICAL LIVER & BODY CELLS
+        ctx.fillStyle = "rgba(180,83,9,0.72)";
+        ctx.strokeStyle = "#fdba74";
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.roundRect(36, 152, 148, 66, 14);
+        ctx.moveTo(302, 228);
+        ctx.quadraticCurveTo(364, 182, 442, 212);
+        ctx.quadraticCurveTo(384, 258, 302, 228);
+        ctx.closePath();
         ctx.fill();
         ctx.stroke();
-        ctx.fillStyle = textCol;
-        ctx.fillText(fl.pancreas, 110, 178);
-        drawPillTag(ctx, 110, 200, isHigh ? fl.insulin : fl.glucagon, isHigh ? mint : blue, isLight, 7.5);
+        drawPillTag(ctx, 372, 266, fl.liverCells, "#fdba74", isLight, 7.6);
 
-        // Right Box: Body Cells & Liver
-        ctx.fillStyle = "rgba(251,191,36,0.14)";
-        ctx.strokeStyle = gold;
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.roundRect(296, 152, 148, 66, 14);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = textCol;
-        ctx.fillText(fl.cells, 370, 188);
-
-        // Circular Feedback Arrows (Top -> Pancreas -> Cells -> Back to Top Normal!)
-        drawArrow(ctx, 144, 98, 110, 148, isHigh ? orange : blue, 5.5);
-        drawArrow(ctx, 188, 185, 290, 185, isHigh ? mint : blue, 5.5);
-        drawArrow(ctx, 370, 148, 336, 98, gold, 5.5);
-
-        // Animated Hormone Particles travelling across from Pancreas to Cells
+        // 4. LIVE FEEDBACK ARROWS & HORMONE / GLUCOSE MOVEMENT
+        // Bloodstream detects sugar -> Pancreas
+        drawArrow(ctx, 108, 122, 108, 192, isHigh ? orange : blue, 5.2);
+        // Pancreas releases Insulin (green) or Glucagon (blue) -> Bloodstream -> Liver
+        const hCol = isHigh ? mint : blue;
+        drawArrow(ctx, 168, 198, 294, 198, hCol, 5.5);
+        drawPillTag(ctx, 230, 182, isHigh ? fl.insulinTag : fl.glucagonTag, hCol, isLight, 7.5);
         for (let i = 0; i < 4; i++) {
-          const t = (elapsed * 0.55 + i / 4) % 1;
-          drawDot(ctx, 192 + t * 94, 185, 4, isHigh ? mint : blue, "#ffffff", 0.8);
+          const t = (elapsed * 0.65 + i / 4) % 1;
+          drawDot(ctx, 172 + t * 116, 198, 3.8, hCol, "#ffffff", 0.8);
+        }
+
+        // Glucose enters Liver (High/Insulin) OR leaves Liver into Blood (Low/Glucagon)
+        if (isHigh) {
+          drawArrow(ctx, 372, 122, 372, 184, mint, 5.5);
+          for (let i = 0; i < 3; i++) {
+            const t = (elapsed * 0.7 + i / 3) % 1;
+            drawDot(ctx, 372, 124 + t * 62, 4.2, orange, "#ffffff", 0.8);
+          }
+        } else {
+          drawArrow(ctx, 372, 184, 372, 122, blue, 5.5);
+          for (let i = 0; i < 3; i++) {
+            const t = (elapsed * 0.7 + i / 3) % 1;
+            drawDot(ctx, 372, 186 - t * 62, 4.2, gold, "#ffffff", 0.8);
+          }
         }
 
         // Bottom Simple NCERT Explanation Banner
@@ -2392,13 +2660,14 @@
         ctx.strokeStyle = isHigh ? mint : blue;
         ctx.lineWidth = 1.3;
         ctx.beginPath();
-        ctx.roundRect(12, 290, 456, 56, 10);
+        ctx.roundRect(12, 308, 456, 58, 10);
         ctx.fill();
         ctx.stroke();
 
-        ctx.font = "700 9.4px 'Plus Jakarta Sans', sans-serif";
+        ctx.font = "700 9px 'Plus Jakarta Sans', sans-serif";
         ctx.fillStyle = textCol;
-        ctx.fillText(`🔄 ${isHigh ? fl.highAction : fl.lowAction}`, 240, 322);
+        ctx.textAlign = "center";
+        ctx.fillText(`🔄 ${isHigh ? fl.highAction : fl.lowAction}`, 240, 341);
 
         ctx.restore();
       } catch (err) {}
@@ -2410,7 +2679,7 @@
   }
 
   // =========================================================
-  // CANVAS 4: ADRENALINE EMERGENCY ("FIGHT OR FLIGHT") RESPONSE
+  // CANVAS 4: ANATOMICAL ADRENALINE ORGAN RESPONSE
   // =========================================================
   function startAdrenalineCanvas() {
     const canvas = document.getElementById("adr-canvas");
@@ -2420,7 +2689,7 @@
     if (!ctx) return;
 
     const LOG_W = 480;
-    const LOG_H = 360;
+    const LOG_H = 390;
     let width = LOG_W;
     let height = LOG_H;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -2428,7 +2697,7 @@
     const resize = () => {
       const r = box.getBoundingClientRect();
       width = Math.max(260, r.width || LOG_W);
-      height = Math.max(210, r.height || LOG_H);
+      height = Math.max(220, r.height || LOG_H);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
@@ -2464,60 +2733,109 @@
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
 
-        drawPillTag(ctx, 186, 22, isAlert ? al.alertBanner : al.calmBanner, isAlert ? rose : mint, isLight, 8);
+        drawPillTag(ctx, 186, 22, isAlert ? al.alertBanner : al.calmBanner, isAlert ? rose : mint, isLight, 7.8);
 
-        // 4 Live Organ Response Cards on Canvas
-        const heartPulse = Math.sin(elapsed * (isAlert ? 12 : 4.5)) * (isAlert ? 5 : 2);
-        const lungPulse = Math.sin(elapsed * (isAlert ? 6.5 : 2.2)) * (isAlert ? 5 : 2);
-
-        const drawMeterCard = (x, y, title, valTxt, barPct, col, pulse) => {
-          ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(104,184,230,0.08)";
+        const drawOrganBox = (x, y, col, title, subTxt) => {
+          ctx.fillStyle = isLight ? "rgba(15,23,42,0.04)" : "rgba(104,184,230,0.07)";
           ctx.strokeStyle = col;
-          ctx.lineWidth = 1.8;
+          ctx.lineWidth = 1.6;
           ctx.beginPath();
-          ctx.roundRect(x - pulse * 0.25, y - pulse * 0.25, 200 + pulse * 0.5, 92 + pulse * 0.5, 14);
+          ctx.roundRect(x, y, 206, 114, 14);
           ctx.fill();
           ctx.stroke();
 
-          ctx.font = "800 10px 'Plus Jakarta Sans', sans-serif";
+          ctx.font = "800 9.5px 'Plus Jakarta Sans', sans-serif";
           ctx.fillStyle = textCol;
           ctx.textAlign = "left";
-          ctx.fillText(title, x + 14, y + 26);
-
-          ctx.font = "700 9px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillText(title, x + 12, y + 20);
+          ctx.font = "700 8.5px 'Plus Jakarta Sans', sans-serif";
           ctx.fillStyle = col;
-          ctx.fillText(valTxt, x + 14, y + 48);
-
-          // Progress bar
-          ctx.fillStyle = isLight ? "rgba(15,23,42,0.12)" : "rgba(255,255,255,0.12)";
-          ctx.beginPath();
-          ctx.roundRect(x + 14, y + 62, 172, 12, 6);
-          ctx.fill();
-
-          ctx.fillStyle = col;
-          ctx.beginPath();
-          ctx.roundRect(x + 14, y + 62, 172 * barPct, 12, 6);
-          ctx.fill();
+          ctx.fillText(subTxt, x + 12, y + 102);
         };
 
-        drawMeterCard(28, 58, `❤️ ${al.heart}`, isAlert ? "135 BPM ↑" : "72 BPM", isAlert ? 0.92 : 0.45, isAlert ? rose : mint, heartPulse);
-        drawMeterCard(252, 58, `🫁 ${al.lungs}`, isAlert ? "32 / min ↑" : "15 / min", isAlert ? 0.88 : 0.42, isAlert ? blue : mint, lungPulse);
-        drawMeterCard(28, 174, `💪 ${al.muscles}`, isAlert ? "MAX Blood Flow ↑" : "Normal Flow", isAlert ? 0.94 : 0.40, isAlert ? gold : mint, 0);
-        drawMeterCard(252, 174, `🍽️ ${al.digest}`, isAlert ? "Reduced Flow ↓" : "Normal Flow", isAlert ? 0.22 : 0.65, isAlert ? "#94a3b8" : mint, 0);
+        // 1. BEATING ANATOMICAL HEART
+        const hCol = isAlert ? rose : mint;
+        drawOrganBox(24, 52, hCol, al.heart, isAlert ? al.heartAlert : al.heartCalm);
+        const hScale = 1 + Math.sin(elapsed * (isAlert ? 14 : 5)) * (isAlert ? 0.12 : 0.04);
+        ctx.save();
+        ctx.translate(148, 108);
+        ctx.scale(hScale, hScale);
+        ctx.fillStyle = hCol;
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, -14);
+        ctx.bezierCurveTo(-22, -26, -28, 6, 0, 24);
+        ctx.bezierCurveTo(28, 6, 22, -26, 0, -14);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // 2. EXPANDING / CONTRACTING LUNGS
+        const lCol = isAlert ? blue : mint;
+        drawOrganBox(250, 52, lCol, al.lungs, isAlert ? al.lungAlert : al.lungCalm);
+        const lScale = 1 + Math.sin(elapsed * (isAlert ? 7.5 : 2.5)) * (isAlert ? 0.14 : 0.05);
+        ctx.save();
+        ctx.translate(376, 108);
+        ctx.scale(lScale, lScale);
+        ctx.fillStyle = isAlert ? "rgba(56,189,248,0.55)" : "rgba(86,201,155,0.45)";
+        ctx.strokeStyle = lCol;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.ellipse(-14, 0, 12, 22, 0.15, 0, Math.PI * 2);
+        ctx.ellipse(14, 0, 12, 22, -0.15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // 3. SKELETAL MUSCLE WITH DILATED BLOOD VESSEL (MAX FLOW!)
+        const mCol = isAlert ? gold : mint;
+        drawOrganBox(24, 180, mCol, al.muscles, isAlert ? al.musAlert : al.musCalm);
+        ctx.fillStyle = isAlert ? "rgba(224,99,125,0.65)" : "rgba(224,99,125,0.35)";
+        ctx.strokeStyle = rose;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(134, 232, 46, 18, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Flowing blood cells (Fast & many in Alert!)
+        const mCount = isAlert ? 6 : 2;
+        for (let i = 0; i < mCount; i++) {
+          const mx = 96 + ((elapsed * (isAlert ? 130 : 45) + i * (76 / mCount)) % 76);
+          drawDot(ctx, mx, 232, 3.6, gold, "#ffffff", 0.7);
+        }
+
+        // 4. DIGESTIVE TRACT WITH CONSTRICTED ARTERY (REDUCED FLOW!)
+        const dCol = isAlert ? "#94a3b8" : mint;
+        drawOrganBox(250, 180, dCol, al.digest, isAlert ? al.digAlert : al.digCalm);
+        // J-shaped Stomach outline
+        ctx.fillStyle = isAlert ? "rgba(148,163,184,0.22)" : "rgba(86,201,155,0.28)";
+        ctx.strokeStyle = dCol;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(366, 232, 20, -0.4, Math.PI * 1.2);
+        ctx.stroke();
+        // Artery narrowing visibly in Alert mode
+        ctx.strokeStyle = rose;
+        ctx.lineWidth = isAlert ? 2.2 : 6.5;
+        ctx.beginPath();
+        ctx.moveTo(312, 232);
+        ctx.lineTo(352, 232);
+        ctx.stroke();
 
         // Bottom HUD
         ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.88)";
         ctx.strokeStyle = isAlert ? rose : mint;
         ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.roundRect(12, 294, 456, 48, 10);
+        ctx.roundRect(12, 314, 456, 54, 10);
         ctx.fill();
         ctx.stroke();
 
         ctx.font = "700 8.8px 'Plus Jakarta Sans', sans-serif";
         ctx.fillStyle = textCol;
         ctx.textAlign = "center";
-        ctx.fillText(isAlert ? `⚡ ${al.alertHud}` : `🌿 ${al.calmHud}`, 240, 322);
+        ctx.fillText(isAlert ? `⚡ ${al.alertHud}` : `🌿 ${al.calmHud}`, 240, 345);
 
         ctx.restore();
       } catch (err) {}
@@ -2565,7 +2883,14 @@
 
     document.querySelectorAll("[data-gland]").forEach((b) => {
       b.addEventListener("click", () => {
-        ui.gland = b.getAttribute("data-gland") || "pituitary";
+        ui.gland = b.getAttribute("data-gland") || "pancreas";
+        renderGlandSection();
+      });
+    });
+
+    document.querySelectorAll("[data-panh]").forEach((b) => {
+      b.addEventListener("click", () => {
+        ui.panHormone = b.getAttribute("data-panh") || "insulin";
         renderGlandSection();
       });
     });

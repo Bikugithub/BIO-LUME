@@ -3,911 +3,1420 @@
   if (!BL) return;
 
   // =========================================================
-  // TRILINGUAL CLASS 9-10 CONTENT (EN / HI / BN)
+  // COMPLETE TRILINGUAL NCERT RESPIRATORY SYSTEM DICTIONARY
+  // (Class 9–10 Academic Standard • English, Hindi & Bengali)
   // =========================================================
   const RESP_DICT = {
     en: {
-      chapterBadge: "Chapter 02 • Class 9–10 Lab",
-      title: "Human Respiratory System — Live Lab",
+      chapterBadge: "Chapter 05 • NCERT Complete",
+      title: "Human Respiratory System — Guided NCERT Chapter",
       subtitle:
-        "Watch breathing mechanics, the Heart–Lung blood loop, and microscopic Alveoli O₂ / CO₂ gas exchange",
-      views: {
-        lungs: "Lungs & Heart Loop",
-        alveoli: "Alveoli O₂ / CO₂ Zoom",
+        "Class 9–10 NCERT Respiration (Fig. 5.9), 60fps Inhalation & Exhalation Mechanics, Alveolar Gas Exchange, Breakdown of Glucose Pathways (Fig. 5.8), Comparative Tables & Exam Assessment",
+      jump: {
+        guide: "1. Core Concepts",
+        atlas: "2. Respiratory Atlas",
+        breath: "3. Breathing Mechanics",
+        alveoli: "4. Alveoli & Glucose Pathways",
+        vault: "5. Tables, Q&A & Assessment",
       },
       toggles: {
         pause: "Pause",
         play: "Resume",
-        pins: "Hotspot Pins",
+        slowOn: "1× Normal",
+        slowOff: "0.5× Slow",
+        fsEnter: "Smartboard",
+        fsExit: "Exit Full",
       },
-      metrics: {
-        rate: "Breathing Rate",
-        tidal: "Tidal Volume",
-        vent: "Air / Minute",
-        phase: "Breathing Phase",
-        inhale: "Inhalation (Air In)",
-        exhale: "Exhalation (Air Out)",
-        perMin: "/min",
-        lMin: "L/min",
-      },
-      brpmControl: "Breathing Rate (Breaths / Min)",
-      presets: {
-        yoga: "Deep Rest (12)",
-        normal: "Normal (16)",
-        walk: "Brisk Walk (24)",
-        run: "Sprint (36)",
-      },
-      tabs: {
-        inspect: "Anatomy Inspector",
-        lesson: "Class 9–10 Lesson",
-        quiz: "Quick Check",
-      },
-      selectPrompt:
-        "Tap any glowing pin on the diagram (or switch to Alveoli Zoom) to inspect its structure and science.",
-      canvasLabels: {
-        pulmArt: "From Heart (CO₂ Blood)",
-        pulmVein: "To Heart (O₂ Blood)",
-        rightVent: "Right Ventricle",
-        leftAtr: "Left Atrium",
-        diaphragm: "Diaphragm",
-        pressureIn: "Chest Vol ↑ • Pressure ↓ (Air In)",
-        pressureOut: "Chest Vol ↓ • Pressure ↑ (Air Out)",
-        alvAir: "ALVEOLAR AIR SAC (High O₂)",
-        capIn: "From Heart (CO₂-rich)",
-        capOut: "To Heart (O₂-rich HbO₂)",
-        o2Diff: "O₂ diffuses into blood",
-        co2Diff: "CO₂ diffuses out to air",
-      },
-      hotspots: {
-        trachea: {
-          name: "Trachea (Windpipe)",
-          en: "Trachea",
-          role: "Airway • C-Shaped Cartilage Rings",
-          summary:
-            "A 10–12 cm tube connecting the larynx (voice box) to the bronchi. Its C-shaped rings of cartilage keep the airway permanently open so it never collapses when air pressure drops.",
-          keyFact:
-            "Lined with mucus and microscopic hair-like cilia that trap dust and sweep germs upward away from the lungs.",
-        },
-        bronchi: {
-          name: "Bronchi & Bronchioles",
-          en: "Bronchi & Bronchioles",
-          role: "Branching Air Tubes",
-          summary:
-            "The trachea splits into left and right primary bronchi entering each lung, which divide repeatedly like tree branches into finer bronchioles ending in tiny air sacs.",
-          keyFact:
-            "This branching tree distributes fresh inhaled air evenly across ~300 million alveoli.",
-        },
-        lungs: {
-          name: "Lungs (Spongy Organs)",
-          en: "Lungs",
-          role: "Primary Respiratory Organs",
-          summary:
-            "A pair of elastic, spongy organs protected by the ribcage and double-layered pleural membrane. The right lung has 3 lobes; the left lung has 2 lobes to leave room for the heart.",
-          keyFact:
-            "Lungs have no muscles of their own—they expand and shrink strictly due to pressure changes created by the diaphragm and rib muscles.",
-        },
-        diaphragm: {
-          name: "Diaphragm",
-          en: "Diaphragm",
-          role: "Dome-Shaped Breathing Muscle",
-          summary:
-            "A strong dome-shaped muscular sheet separating the chest (thoracic) cavity from the abdomen. When it contracts, it flattens downward to pull air in; when it relaxes, it domes upward to push air out.",
-          keyFact:
-            "Accounts for roughly 70–75% of air movement during normal quiet breathing.",
-        },
-        heartLoop: {
-          name: "Heart–Lung Blood Loop",
-          en: "Pulmonary Circulation",
-          role: "CO₂ Blood In • O₂ Blood Out",
-          summary:
-            "The Heart's Right Ventricle pumps deoxygenated (CO₂-rich) blood via the Pulmonary Artery to the lungs. After gas exchange in the alveoli, oxygenated (O₂-rich) blood returns through Pulmonary Veins to the Heart's Left Atrium.",
-          keyFact:
-            "Watch the cyan particles leaving the heart for the lungs and crimson particles returning from the lungs to the heart!",
-        },
-        alveolus: {
-          name: "Alveolus (Air Sac)",
-          en: "Alveolus",
-          role: "Site of O₂ / CO₂ Gas Exchange",
-          summary:
-            "Microscopic balloon-like sac with a wall only ONE cell thick, covered by a dense net of blood capillaries. Together, all alveoli create a massive ~70–80 m² surface area (nearly a tennis court) for rapid diffusion.",
-          keyFact:
-            "A thin film of moisture inside every alveolus dissolves O₂ before it diffuses into the blood.",
-        },
-        capillary: {
-          name: "Pulmonary Capillary & RBCs",
-          en: "Pulmonary Capillary",
-          role: "Hemoglobin Transport (Hb + O₂ → HbO₂)",
-          summary:
-            "Tiny 1-cell-thick blood vessel wrapping the alveolus. Red Blood Cells (RBCs) squeeze through single-file, dumping CO₂ and binding O₂ to iron-containing Hemoglobin to form bright red Oxyhemoglobin.",
-          keyFact:
-            "Oxygen moves from high concentration (alveolus) to low concentration (blood) purely by passive diffusion—no ATP energy is spent.",
-        },
-        membrane: {
-          name: "Diffusion Membrane",
-          en: "Respiratory Membrane",
-          role: "High → Low Concentration",
-          summary:
-            "The ultra-thin barrier (~0.5 micrometres) formed by the alveolar wall and capillary wall together. Gases cross it in less than 0.25 seconds strictly down their concentration gradients.",
-          keyFact:
-            "CO₂ diffuses about 20× more easily through this moist membrane than O₂.",
-        },
-      },
-      lesson: {
-        heading: "Class 9–10 Lesson Plan: Human Respiratory System",
-        sections: [
+      panelTitle: "Tap Part to Glow",
+      guide: {
+        eyebrow: "PART 1 • CORE CONCEPTS (NCERT CLASS 10 CH. 5)",
+        heading: "Respiration in Human Beings — Energy, Airway & Gas Transport",
+        intro:
+          "Respiration is the biochemical process by which living cells break down food (such as glucose) to release energy in the form of ATP. In humans, a specialized respiratory system brings oxygen-rich air into the lungs and removes carbon dioxide efficiently.",
+        cards: [
           {
-            title: "1. Definition: Breathing vs. Cellular Respiration",
-            html: `<p><strong>Breathing (External Respiration):</strong> A physical process of inhaling O₂-rich air into the lungs and exhaling CO₂-rich air out. It releases <em>no energy</em>.</p>
-            <p style="margin-top:6px"><strong>Cellular Respiration:</strong> A biochemical process inside every living cell (mitochondria) where glucose breaks down using O₂ to release usable energy (<strong>ATP</strong>).</p>
-            <div class="detail-fact" style="margin-top:8px"><strong>Aerobic Equation:</strong><br/>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (Glucose) + 6O<sub>2</sub> → 6CO<sub>2</sub> + 6H<sub>2</sub>O + Energy (38 ATP)</div>`,
+            tag: "CONCEPT 1 • ATP ENERGY CURRENCY",
+            title: "30.5 kJ/mol Energy Storage",
+            body: "Energy released during cellular respiration is immediately used to synthesize ATP from ADP and inorganic phosphate. Breaking the terminal phosphate linkage in water releases ~30.5 kJ/mol of energy to drive cellular work.",
           },
           {
-            title: "2. Complete Pathway of Air",
-            html: `<p>Nostrils (filters &amp; warms air) → Nasal Cavity → Pharynx (common passage) → Larynx (voice box) → <strong>Trachea</strong> (C-shaped cartilage rings prevent collapse) → Left &amp; Right <strong>Bronchi</strong> → <strong>Bronchioles</strong> → <strong>Alveoli</strong> (gas exchange sacs).</p>`,
+            tag: "CONCEPT 2 • AQUATIC VS. TERRESTRIAL",
+            title: "Why Fishes Breathe Much Faster",
+            body: "Dissolved oxygen in water is fairly low compared to oxygen in air. Therefore, aquatic organisms like fishes breathe much faster than terrestrial animals to extract enough oxygen.",
           },
           {
-            title: "3. Science of Breathing (Pressure & Volume)",
-            html: `<p>Air always flows from <strong>higher pressure to lower pressure</strong> (Boyle's Law):</p>
-            <p style="margin-top:6px">• <strong>Inhalation (Active):</strong> Diaphragm contracts &amp; flattens ↓; ribs move up &amp; outward → Chest cavity volume <strong>increases</strong> → Lung pressure drops below atmospheric pressure → Fresh air rushes <strong>IN</strong>.</p>
-            <p style="margin-top:6px">• <strong>Exhalation (Passive):</strong> Diaphragm relaxes &amp; domes upward ↑; ribs move down &amp; inward → Chest volume <strong>decreases</strong> → Lung pressure rises above atmospheric pressure → CO₂-rich air is pushed <strong>OUT</strong>.</p>`,
+            tag: "CONCEPT 3 • RESIDUAL VOLUME",
+            title: "Air Always Retained in Lungs",
+            body: "During the breathing cycle, the lungs always retain a Residual Volume of air so that there is sufficient time for oxygen to be absorbed into blood and carbon dioxide to be released.",
           },
           {
-            title: "4. How Heart & Lungs Exchange O₂ and CO₂",
-            html: `<p><strong>Step A (Arrival from Heart):</strong> Body cells produce CO₂. Venous blood reaches the heart's <strong>Right Ventricle</strong>, which pumps this <strong>deoxygenated (CO₂-rich, cyan)</strong> blood through the <strong>Pulmonary Artery</strong> into lung capillaries.</p>
-            <p style="margin-top:6px"><strong>Step B (Diffusion in Alveoli):</strong> Inside the alveolus, O₂ concentration is HIGH and CO₂ is LOW. In incoming capillary blood, CO₂ is HIGH and O₂ is LOW. By <strong>diffusion</strong>, O₂ enters RBCs and binds to <strong>Hemoglobin (Hb + O₂ → HbO₂)</strong>, turning blood bright red, while CO₂ enters the alveolus to be exhaled.</p>
-            <p style="margin-top:6px"><strong>Step C (Return to Heart):</strong> The freshly <strong>oxygenated (crimson)</strong> blood flows via <strong>Pulmonary Veins</strong> into the heart's <strong>Left Atrium</strong> → Left Ventricle → Aorta to feed the entire body.</p>`,
-          },
-          {
-            title: "5. High-Yield Class 9–10 Exam Points",
-            html: `<p>• <strong>Residual Volume:</strong> Lungs always keep ~1100–1200 mL of air even after forceful exhalation so alveoli never collapse and gas exchange stays continuous.<br/>
-            • <strong>Carbon Monoxide (CO) Hazard:</strong> CO binds to hemoglobin ~200× more strongly than O₂, blocking oxygen transport.<br/>
-            • <strong>Transport:</strong> ~97% of O₂ travels as Oxyhemoglobin; most CO₂ travels dissolved as bicarbonate ions (HCO<sub>3</sub><sup>−</sup>) in plasma.</p>`,
+            tag: "CONCEPT 4 • HEMOGLOBIN PIGMENT",
+            title: "Why Diffusion Alone Is Not Enough",
+            body: "In large animals, simple diffusion alone would take about 3 years for an O₂ molecule to reach our toes from our lungs. Respiratory pigment Hemoglobin in RBCs binds O₂ with high affinity.",
           },
         ],
       },
-      quiz: {
-        title: "Class 9–10 Quick Check",
-        correctMsg: "Correct! Clear scientific concept.",
-        wrongMsg: "Not quite — read the explanation below.",
-        nextBtn: "Next Question",
-        restartBtn: "Restart Quiz",
-        scoreLabel: "Score",
-        questions: [
+      atlasSec: {
+        eyebrow: "PART 2 • NCERT FIG. 5.9",
+        heading: "Human Respiratory System — Select & Glow Anatomical Atlas",
+        subtitle:
+          "Select any respiratory structure on the left panel to glow it in place, trace directional airflow, and read its exact NCERT function",
+        readerHeading: "NCERT Pathway of Air (Nostrils → Alveoli)",
+        hudDefault: "Tap any structure on the left to glow it & trace O₂ / CO₂ airflow",
+        parts: {
+          nasal: {
+            name: "Nasal Passage",
+            hud: "Nasal Passage: Fine hairs & mucus filter dust, warm & moisten incoming air",
+          },
+          pharynx: {
+            name: "Pharynx & Larynx",
+            hud: "Pharynx & Larynx (Voice Box): Common throat passage & sound-producing cartilage box",
+          },
+          trachea: {
+            name: "Trachea (Rings)",
+            hud: "Trachea (Windpipe): Supported by C-shaped rings of cartilage so air passage never collapses",
+          },
+          bronchi: {
+            name: "Bronchi & Bronchioles",
+            hud: "Bronchi & Bronchioles: Divide inside lungs into smaller tubes ending in balloon-like alveoli",
+          },
+          alveoli: {
+            name: "Alveolar Sacs",
+            hud: "Alveoli (~80 m² surface area): Thin-walled air sacs surrounded by dense blood capillaries",
+          },
+          lungs: {
+            name: "Lungs & Rib Cage",
+            hud: "Lungs & Rib Cage: Spongy elastic lungs protected inside the bony thoracic rib cage",
+          },
+          diaphragm: {
+            name: "Diaphragm",
+            hud: "Diaphragm: Muscular dome-shaped floor of the chest cavity that flattens during inhalation",
+          },
+        },
+        card1: {
+          tag: "NCERT HIGHLIGHT • CARTILAGE RINGS",
+          title: "Why the Trachea Does Not Collapse",
+          summary:
+            "Rings of cartilage are present in the throat (Trachea). These C-shaped incomplete cartilaginous rings keep the airway open and ensure that the air-passage does not collapse even when there is little or no air in it.",
+          fact: "NCERT Question: Rings of cartilage ensure the air-passage does not collapse.",
+        },
+        card2: {
+          tag: "MAXIMIZING EXCHANGE SURFACE",
+          title: "Millions of Balloon-Like Alveoli",
+          summary:
+            "Within the lungs, the passage divides into smaller and smaller tubes (bronchioles) which finally terminate in balloon-like structures called Alveoli. If spread out, human alveolar walls would cover about 80 m²—maximizing gas exchange.",
+          fact: "Alveolar walls are 1-cell thin and wrapped in an extensive network of blood vessels.",
+        },
+        notes: [
           {
-            q: "Why does the trachea (windpipe) not collapse even when air pressure drops inside it?",
-            options: [
-              "Because it is made of solid bone",
-              "Because it is supported by C-shaped rings of cartilage",
-              "Because it is filled with blood",
-              "Because the diaphragm holds it open",
-            ],
-            answer: 1,
-            explain:
-              "Incomplete C-shaped hyaline cartilage rings keep the trachea rigid and open during inhalation and exhalation.",
+            title: "1. Nostrils & Nasal Passage (Filtration)",
+            html: `<p>Air enters through the nostrils, where fine hairs and mucus line the passage to filter dust and microbes while warming the air.</p>`,
           },
           {
-            q: "Which blood vessel brings deoxygenated (CO₂-rich) blood from the heart's Right Ventricle to the lungs?",
-            options: ["Aorta", "Pulmonary Vein", "Pulmonary Artery", "Superior Vena Cava"],
-            answer: 2,
-            explain:
-              "The Pulmonary Artery carries CO₂-rich blood from the Right Ventricle to the alveolar capillaries for oxygenation.",
+            title: "2. Pharynx, Larynx & Trachea",
+            html: `<p>Air passes through the throat (<strong>Pharynx</strong> and <strong>Larynx</strong>) into the <strong>Trachea</strong>, which is reinforced by C-shaped <strong>rings of cartilage</strong>.</p>`,
           },
           {
-            q: "During inhalation, what happens to the diaphragm and the air pressure inside the lungs?",
-            options: [
-              "Diaphragm flattens downward; lung pressure decreases",
-              "Diaphragm domes upward; lung pressure increases",
-              "Diaphragm flattens downward; lung pressure increases",
-              "Diaphragm does not move during breathing",
-            ],
-            answer: 0,
-            explain:
-              "When the diaphragm contracts and flattens, thoracic volume increases, lowering lung pressure below atmospheric pressure so air rushes in.",
+            title: "3. Bronchi → Bronchioles → Alveoli",
+            html: `<p>The trachea divides into left and right <strong>Bronchi</strong> entering each lung, branching into fine <strong>Bronchioles</strong> that end in cluster-like <strong>Alveoli</strong>.</p>`,
           },
           {
-            q: "By which physical process do O₂ and CO₂ cross between the alveoli and blood capillaries?",
-            options: ["Osmosis", "Active Transport", "Diffusion", "Filtration"],
-            answer: 2,
-            explain:
-              "Gases move passively by diffusion from a region of higher concentration (partial pressure) to lower concentration.",
-          },
-          {
-            q: "Which respiratory pigment in Red Blood Cells binds O₂ to form Oxyhemoglobin?",
-            options: ["Chlorophyll", "Hemoglobin", "Melanin", "Platelets"],
-            answer: 1,
-            explain:
-              "Iron-containing Hemoglobin (Hb) inside RBCs reversibly binds oxygen (Hb + O₂ → HbO₂) to transport it throughout the body.",
+            title: "4. Role of Ribs & Diaphragm",
+            html: `<p>Muscles between the <strong>Ribs</strong> and the dome-shaped <strong>Diaphragm</strong> change the volume of the chest cavity to draw air in and push air out.</p>`,
           },
         ],
+      },
+      breathSec: {
+        eyebrow: "PART 3 • MECHANISM OF BREATHING",
+        heading: "Inhalation & Exhalation — Rib Cage, Diaphragm & Residual Volume",
+        subtitle:
+          "Watch synchronized rib elevation, diaphragm flattening, and lung expansion during Inhalation vs. dome relaxation during Exhalation",
+        phaseTitle: "Breathing Phase Control",
+        rateTitle: "Breathing Rate (Breaths / Min)",
+        modes: {
+          auto: "Auto Cycle",
+          inhale: "Inhalation (In)",
+          exhale: "Exhalation (Out)",
+        },
+        presets: {
+          sleep: "Sleep (12)",
+          rest: "Rest (15)",
+          exercise: "Exercise (32)",
+        },
+        rateStates: {
+          low: "Deep Rest",
+          normal: "Normal Rest",
+          high: "Active Exercise",
+        },
+        canvasLabels: {
+          inhaleBanner: "INHALATION • CHEST CAVITY EXPANDS (O₂ IN)",
+          exhaleBanner: "EXHALATION • CHEST CAVITY CONTRACTS (CO₂ OUT)",
+          ribsUp: "Ribs Lift Up & Out",
+          ribsDown: "Ribs Move Down & In",
+          diaphFlat: "Diaphragm Flattens ↓",
+          diaphDome: "Diaphragm Relaxes (Dome) ↑",
+          resVol: "Residual Volume (Always Retained)",
+          inhaleHud: "Inhalation: Ribs lift up & out + Diaphragm flattens → Chest volume ↑ → Air rushes into lungs",
+          exhaleHud: "Exhalation: Ribs move down & in + Diaphragm arches up → Chest volume ↓ → CO₂ pushed out",
+        },
+        card1: {
+          tag: "STEP 1 • INHALATION (TAKING AIR IN)",
+          title: "Ribs Lift Upward & Diaphragm Flattens",
+          summary:
+            "When we breathe in, muscles between the ribs contract to lift the ribs upward and outward, while the dome-shaped Diaphragm contracts and flattens downward. As a result, the chest cavity becomes larger and air is sucked into the lungs, filling the expanded alveoli.",
+          fact: "Increased chest volume lowers air pressure inside the lungs below atmospheric pressure.",
+        },
+        card2: {
+          tag: "STEP 2 • EXHALATION & RESIDUAL VOLUME",
+          title: "Elastic Recoil & Why Lungs Never Empty Completely",
+          summary:
+            "When we breathe out, the ribs move downward and inward and the Diaphragm relaxes back into its dome shape, reducing chest volume and pushing air out. Crucially, the lungs always keep a Residual Volume of air so gas exchange continues uninterrupted.",
+          fact: "Typical adult resting breathing rate is ~12–16 breaths per minute, rising to 30+ during exercise.",
+        },
+      },
+      alvSec: {
+        eyebrow: "PART 4 • ALVEOLI & CELLULAR RESPIRATION",
+        heading: "Alveolar Gas Exchange & Breakdown of Glucose Pathways (NCERT Fig. 5.8)",
+        subtitle:
+          "Zoom into a balloon-like Alveolus wrapped in blood capillaries, then compare the 3 NCERT pathways of Pyruvate breakdown",
+        alvTitle: "A • ALVEOLAR GAS EXCHANGE (ALVEOLUS ↔ BLOOD CAPILLARY)",
+        alvCtrlTitle: "Focus Gas Diffusion",
+        alvModes: {
+          both: { btn: "Both Gases", pill: "O₂ Uptake & CO₂ Release" },
+          o2: { btn: "O₂ → Hemoglobin", pill: "O₂ Diffuses Into RBC Hemoglobin" },
+          co2: { btn: "CO₂ → Alveolus", pill: "CO₂ Diffuses From Plasma to Alveolus" },
+        },
+        alvCanvas: {
+          title: "ALVEOLUS & BLOOD CAPILLARY EXCHANGE",
+          alveolus: "Alveolar Air Sac (High O₂)",
+          capillary: "Blood Capillary",
+          o2Label: "O₂ → Binds Hemoglobin (RBC)",
+          co2Label: "CO₂ → Dissolved in Plasma",
+          hud: "O₂ diffuses from Alveolus into RBCs (forming Oxyhemoglobin); CO₂ diffuses from Plasma into Alveolus",
+        },
+        alvCard1: {
+          tag: "DIFFUSION GRADIENT • ALVEOLI",
+          title: "How O₂ Enters Blood & CO₂ Leaves Blood",
+          summary:
+            "Blood brings carbon dioxide from the rest of the body for release into the alveoli, and the oxygen in the alveolar air is taken up by blood in the alveolar blood vessels to be transported to all cells in the body.",
+          fact: "Gases move from higher concentration to lower concentration across the 1-cell-thin alveolar wall.",
+        },
+        alvCard2: {
+          tag: "TRANSPORT OF O₂ VS. CO₂",
+          title: "Hemoglobin (for O₂) vs. Blood Plasma (for CO₂)",
+          summary:
+            "• Oxygen (O₂): Has low solubility in water, so it is carried mainly by Hemoglobin inside Red Blood Cells.\n• Carbon Dioxide (CO₂): Is more soluble in water than O₂ and is therefore transported mostly in dissolved form in our blood plasma.",
+          fact: "NCERT Important Point: CO₂ is transported mostly in dissolved form in blood.",
+        },
+        glucTitle: "B • BREAKDOWN OF GLUCOSE BY VARIOUS PATHWAYS (NCERT FIG. 5.8)",
+        glucCtrlTitle: "Select Pyruvate Pathway",
+        glucModes: {
+          aerobic: { btn: "Presence of O₂", pill: "Presence of O₂ (Mitochondria)" },
+          muscle: { btn: "Lack of O₂ (Muscle)", pill: "Lack of O₂ (Human Muscle Cells)" },
+          yeast: { btn: "Absence of O₂ (Yeast)", pill: "Absence of O₂ (Yeast Fermentation)" },
+        },
+        glucCanvas: {
+          title: "BREAKDOWN OF GLUCOSE BY VARIOUS PATHWAYS (NCERT FIG. 5.8)",
+          glucose: "Glucose (6-Carbon)",
+          cytoplasm: "In Cytoplasm",
+          pyruvate: "Pyruvate (3-Carbon) + Energy",
+          p1Title: "Absence of O₂ (Yeast)",
+          p1Out: "Ethanol (2-C) + CO₂ + Energy",
+          p2Title: "Lack of O₂ (Muscle Cells)",
+          p2Out: "Lactic Acid (3-C) + Energy",
+          p3Title: "Presence of O₂ (Mitochondria)",
+          p3Out: "CO₂ + Water + High Energy (38 ATP)",
+          hud: {
+            aerobic: "Aerobic (Mitochondria): Complete breakdown of Pyruvate into CO₂ + H₂O + High Energy",
+            muscle: "Lack of O₂ (Muscle): Pyruvate converts to 3-carbon Lactic Acid + Energy (causes muscle cramps)",
+            yeast: "Fermentation (Yeast): Pyruvate converts to 2-carbon Ethanol + CO₂ + Energy",
+          },
+        },
+        glucCard1: {
+          tag: "STEP 1 • COMMON IN ALL ORGANISMS",
+          title: "Glycolysis in Cytoplasm (Glucose → Pyruvate)",
+          summary:
+            "The first step in all organisms is the breakdown of Glucose (a 6-carbon molecule) into a 3-carbon molecule called Pyruvate, releasing a small amount of energy. This step takes place in the Cytoplasm and does not require oxygen.",
+          fact: "After Pyruvate is formed, its fate depends on the presence or absence of oxygen.",
+        },
+        glucCard2: {
+          tag: "THREE FATES OF PYRUVATE • NCERT FIG. 5.8",
+          title: "Mitochondria vs. Muscle Cells vs. Yeast",
+          summary:
+            "1. Presence of O₂ (Mitochondria): Breaks down Pyruvate completely into 3 molecules of CO₂ + Water + High Energy.\n2. Lack of O₂ (Human Muscle Cells): Converts Pyruvate into Lactic Acid (3-carbon), causing cramps during sudden exercise.\n3. Absence of O₂ (Yeast): Converts Pyruvate into Ethanol (2-carbon) + CO₂ (Fermentation).",
+          fact: "Aerobic respiration releases much greater energy than anaerobic respiration.",
+        },
+      },
+      vaultSec: {
+        eyebrow: "PART 5 • REVISION & ASSESSMENT",
+        heading: "Comparative Tables, Official NCERT Q&A & Chapter Assessment",
+        subtitle:
+          "Master NCERT comparisons of Aerobic vs. Anaerobic Respiration and Inhalation vs. Exhalation, official textbook Q&A, and an 8-question evaluation",
+        compHeading1: "1. Aerobic Respiration vs. Anaerobic Respiration",
+        compHeaders1: ["Feature", "Aerobic Respiration", "Anaerobic Respiration"],
+        compRows1: [
+          ["Presence of Oxygen", "Takes place in the presence of O₂", "Takes place in the absence or lack of O₂"],
+          ["Site in Cell", "Begins in Cytoplasm; completes in Mitochondria", "Occurs entirely in the Cytoplasm"],
+          ["End Products", "Carbon dioxide (CO₂) and Water (H₂O)", "Ethanol + CO₂ (in Yeast) or Lactic Acid (in Muscles)"],
+          ["Breakdown of Glucose", "Complete breakdown of glucose", "Incomplete breakdown of glucose"],
+          ["Energy Released", "Very high amount of energy (38 ATP)", "Much less energy (2 ATP)"],
+        ],
+        compHeading2: "2. Mechanism of Breathing: Inhalation vs. Exhalation",
+        compHeaders2: ["Feature", "Inhalation (Breathing In)", "Exhalation (Breathing Out)"],
+        compRows2: [
+          ["Rib Cage Movement", "Ribs lift upward and outward", "Ribs move downward and inward"],
+          ["Diaphragm Shape", "Contracts and flattens downward", "Relaxes and arches upward into a dome"],
+          ["Chest Cavity Volume", "Increases (expands)", "Decreases (contracts)"],
+          ["Air Flow Direction", "Air rushes from outside into the alveoli", "Air is pushed out from alveoli through nostrils"],
+        ],
+        qaHeading: "Official NCERT Questions (Tap to Reveal Answer)",
+        qas: [
+          {
+            q: "1. What advantage over an aquatic organism does a terrestrial organism have with regard to obtaining oxygen for respiration? (NCERT In-Text)",
+            a: "Terrestrial organisms breathe oxygen directly from the atmosphere, which contains about 21% oxygen. Aquatic organisms use oxygen dissolved in water, where the concentration is very low—so aquatic animals must breathe much faster.",
+          },
+          {
+            q: "2. What are the different ways in which glucose is oxidised to provide energy in various organisms? (NCERT In-Text)",
+            a: "First, 6-carbon Glucose breaks down into 3-carbon Pyruvate in the cytoplasm. Then: (1) In presence of O₂ (Mitochondria) → CO₂ + Water + High Energy. (2) In lack of O₂ (Human Muscles) → Lactic Acid + Energy. (3) In absence of O₂ (Yeast) → Ethanol + CO₂ + Energy.",
+          },
+          {
+            q: "3. How is oxygen and carbon dioxide transported in human beings? (NCERT In-Text)",
+            a: "Oxygen is bound to the respiratory pigment Hemoglobin present in Red Blood Cells and carried to tissues. Carbon dioxide is more soluble in water and is transported mostly in dissolved form in our blood plasma.",
+          },
+          {
+            q: "4. How are the lungs designed in human beings to maximise the area for exchange of gases? (NCERT In-Text)",
+            a: "Inside the lungs, bronchi divide into smaller bronchioles ending in millions of balloon-like Alveoli. Their folded, 1-cell-thin walls provide an enormous surface area (~80 m²) and are surrounded by a dense network of blood capillaries.",
+          },
+          {
+            q: "5. Why do the walls of the trachea not collapse when there is less air in it? (NCERT Exemplar)",
+            a: "The walls of the trachea are supported by C-shaped rings of cartilage which keep the air passage open and prevent it from collapsing.",
+          },
+        ],
+        quiz: {
+          title: "NCERT Chapter Assessment (8 Questions)",
+          correctMsg: "Correct! Well understood.",
+          wrongMsg: "Not quite — review the explanation below.",
+          nextBtn: "Next Question",
+          restartBtn: "Restart Assessment",
+          scoreLabel: "Score",
+          questions: [
+            {
+              q: "The breakdown of Pyruvate to give carbon dioxide, water, and energy takes place in:",
+              options: ["Cytoplasm", "Mitochondria", "Chloroplast", "Nucleus"],
+              answer: 1,
+              explain: "NCERT Exercise Q.2: Aerobic breakdown of Pyruvate occurs inside Mitochondria.",
+            },
+            {
+              q: "Which structure prevents the trachea (windpipe) from collapsing when there is little air inside?",
+              options: ["Alveoli", "Rings of cartilage", "Diaphragm", "Villi"],
+              answer: 1,
+              explain: "C-shaped rings of cartilage keep the trachea open at all times.",
+            },
+            {
+              q: "During sudden vigorous exercise, lack of oxygen in human muscle cells converts Pyruvate into:",
+              options: ["Ethanol (2-carbon)", "Lactic Acid (3-carbon)", "Glucose (6-carbon)", "Urea"],
+              answer: 1,
+              explain: "Lack of O₂ in muscle cells forms 3-carbon Lactic Acid, which can cause muscle cramps.",
+            },
+            {
+              q: "How is Carbon Dioxide (CO₂) mostly transported in human blood?",
+              options: ["Bound to platelets", "Dissolved in blood plasma", "Inside lymph only", "As solid crystals"],
+              answer: 1,
+              explain: "Because CO₂ is more soluble in water than O₂, it is mostly transported dissolved in blood plasma.",
+            },
+            {
+              q: "What happens to the Diaphragm and Ribs during Inhalation?",
+              options: [
+                "Diaphragm flattens downward; ribs lift upward & outward",
+                "Diaphragm arches upward; ribs move downward",
+                "Both remain completely stationary",
+                "Lungs shrink completely",
+              ],
+              answer: 0,
+              explain: "During inhalation, ribs lift up/out and the diaphragm flattens, expanding the chest cavity.",
+            },
+            {
+              q: "Why do lungs always retain a Residual Volume of air during the breathing cycle?",
+              options: [
+                "To make the chest heavier",
+                "To provide sufficient time for O₂ absorption and CO₂ release",
+                "To stop blood circulation",
+                "To digest food",
+              ],
+              answer: 1,
+              explain: "Residual volume ensures continuous gas exchange between breaths.",
+            },
+            {
+              q: "In Yeast fermentation (absence of O₂), Pyruvate breaks down into:",
+              options: ["Lactic acid + Water", "Ethanol + CO₂ + Energy", "Glucose + O₂", "Starch + Water"],
+              answer: 1,
+              explain: "Yeast converts 3-carbon Pyruvate into 2-carbon Ethanol and Carbon Dioxide.",
+            },
+            {
+              q: "How much energy is released when the terminal phosphate linkage in ATP is broken using water?",
+              options: ["3.05 kJ/mol", "30.5 kJ/mol", "305 kJ/mol", "0.35 kJ/mol"],
+              answer: 1,
+              explain: "NCERT Class 10 Ch. 5 states that breaking the terminal phosphate linkage in ATP releases 30.5 kJ/mol.",
+            },
+          ],
+        },
       },
     },
 
     hi: {
-      chapterBadge: "अध्याय 02 • कक्षा 9–10 लैब",
-      title: "मानव श्वसन तंत्र — लाइव लैब",
+      chapterBadge: "अध्याय 05 • संपूर्ण NCERT",
+      title: "मानव श्वसन तंत्र — संपूर्ण NCERT अध्याय",
       subtitle:
-        "श्वास क्रिया, हृदय–फेफड़ा रक्त परिपथ और सूक्ष्म कूपिकाओं (Alveoli) में O₂ / CO₂ विनिमय लाइव देखें",
-      views: {
-        lungs: "फेफड़े और हृदय परिपथ",
-        alveoli: "कूपिका O₂ / CO₂ ज़ूम",
+        "कक्षा 9–10 NCERT श्वसन (चित्र 5.9), 60fps अंतःश्वसन व उच्छ्वसन यांत्रिकी, कूपिका गैस विनिमय, ग्लूकोज़ विखंडन के विभिन्न पथ (चित्र 5.8), तुलनात्मक सारणी व मूल्यांकन",
+      jump: {
+        guide: "1. मूल अवधारणाएँ",
+        atlas: "2. श्वसन एटलस",
+        breath: "3. श्वास क्रियाविधि",
+        alveoli: "4. कूपिका व ग्लूकोज़ पथ",
+        vault: "5. सारणी, प्रश्न व मूल्यांकन",
       },
       toggles: {
         pause: "रोकें",
         play: "चलाएँ",
-        pins: "हॉटस्पॉट पिन",
+        slowOn: "1× सामान्य",
+        slowOff: "0.5× धीमा",
+        fsEnter: "स्मार्टबोर्ड",
+        fsExit: "बाहर निकलें",
       },
-      metrics: {
-        rate: "श्वसन दर",
-        tidal: "ज्वारीय आयतन",
-        vent: "वायु / मिनट",
-        phase: "श्वास चरण",
-        inhale: "निःश्वसन (अंदर)",
-        exhale: "उच्छ्वसन (बाहर)",
-        perMin: "/मिनट",
-        lMin: "ली/मिनट",
-      },
-      brpmControl: "श्वसन दर (श्वास / मिनट)",
-      presets: {
-        yoga: "गहरा विश्राम (12)",
-        normal: "सामान्य (16)",
-        walk: "तेज़ चाल (24)",
-        run: "दौड़ (36)",
-      },
-      tabs: {
-        inspect: "अंग निरीक्षक",
-        lesson: "कक्षा 9–10 पाठ",
-        quiz: "त्वरित जाँच",
-      },
-      selectPrompt:
-        "संरचना और विज्ञान समझने के लिए चित्र के किसी भी पिन पर टैप करें (या कूपिका ज़ूम खोलें)।",
-      canvasLabels: {
-        pulmArt: "हृदय से (CO₂ रक्त)",
-        pulmVein: "हृदय की ओर (O₂ रक्त)",
-        rightVent: "दायाँ निलय",
-        leftAtr: "बायाँ अलिंद",
-        diaphragm: "डायाफ्राम",
-        pressureIn: "वक्ष आयतन ↑ • दाब ↓ (वायु अंदर)",
-        pressureOut: "वक्ष आयतन ↓ • दाब ↑ (वायु बाहर)",
-        alvAir: "कूपिका वायुकोष (अधिक O₂)",
-        capIn: "हृदय से (CO₂ युक्त)",
-        capOut: "हृदय की ओर (O₂ युक्त HbO₂)",
-        o2Diff: "O₂ रक्त में विसरित होती है",
-        co2Diff: "CO₂ वायु में बाहर जाती है",
-      },
-      hotspots: {
-        trachea: {
-          name: "श्वासनली",
-          en: "Trachea",
-          role: "वायु मार्ग • C-आकार के उपास्थि वलय",
-          summary:
-            "लगभग 10–12 सेमी लंबी नलिका जो स्वरयंत्र को श्वसनी से जोड़ती है। इसमें C-आकार के उपास्थि (Cartilage) वलय होते हैं जो वायु दाब कम होने पर इसे चिपकने से रोकते हैं।",
-          keyFact: "इसकी भीतरी सतह पर श्लेष्मा और रोमक (Cilia) धूल व रोगाणुओं को फेफड़ों में जाने से रोकते हैं।",
-        },
-        bronchi: {
-          name: "श्वसनी व श्वसनिकाएँ",
-          en: "Bronchi & Bronchioles",
-          role: "शाखित वायु नलिकाएँ",
-          summary:
-            "श्वासनली दोनों फेफड़ों में दाईं और बाईं श्वसनी में बंटती है, जो पेड़ की शाखाओं की तरह पतली श्वसनिकाओं में विभाजित होकर कूपिकाओं तक जाती हैं।",
-          keyFact: "यह तंत्र लगभग 30 करोड़ कूपिकाओं तक ताज़ी वायु पहुँचाता है।",
-        },
-        lungs: {
-          name: "फेफड़े",
-          en: "Lungs",
-          role: "मुख्य श्वसन अंग",
-          summary:
-            "पसलियों के पिंजरे में सुरक्षित एक जोड़ी स्पंजी और लचीले अंग। दाएँ फेफड़े में 3 खंड और बाएँ फेफड़े में हृदय के स्थान के कारण 2 खंड होते हैं।",
-          keyFact: "फेफड़ों में अपनी पेशियाँ नहीं होतीं—वे डायाफ्राम और पसलियों के दाब अंतर से फैलते-सिकुड़ते हैं।",
-        },
-        diaphragm: {
-          name: "डायाफ्राम",
-          en: "Diaphragm",
-          role: "गुंबद के आकार की श्वसन पेशी",
-          summary:
-            "वक्ष गुहा को उदर गुहा से अलग करने वाली मजबूत पेशीय परत। सिकुड़कर नीचे चपटा होने पर वायु अंदर आती है और शिथिल होकर ऊपर उठने पर वायु बाहर निकलती है।",
-          keyFact: "सामान्य श्वसन का लगभग 70–75% कार्य डायाफ्राम करता है।",
-        },
-        heartLoop: {
-          name: "हृदय–फेफड़ा रक्त परिपथ",
-          en: "Pulmonary Circulation",
-          role: "CO₂ रक्त अंदर • O₂ रक्त बाहर",
-          summary:
-            "हृदय का दायाँ निलय फुफ्फुसीय धमनी द्वारा ऑक्सीजनरहित (CO₂ युक्त) रक्त फेफड़ों में भेजता है। गैस विनिमय के बाद ऑक्सीजनयुक्त रक्त फुफ्फुसीय शिराओं द्वारा बाएँ अलिंद में लौटता है।",
-          keyFact: "नीले कण हृदय से फेफड़ों में जाते और लाल कण फेफड़ों से हृदय में लौटते देखें!",
-        },
-        alveolus: {
-          name: "कूपिका (वायुकोष)",
-          en: "Alveolus",
-          role: "O₂ / CO₂ गैस विनिमय स्थल",
-          summary:
-            "गुब्बारे जैसी सूक्ष्म थैली जिसकी दीवार केवल एक कोशिका मोटी होती है और केशिकाओं के जाल से घिरी होती है। सभी कूपिकाएँ मिलकर ~70–80 वर्ग मीटर सतह बनाती हैं।",
-          keyFact: "कूपिका की नम परत O₂ को घोलकर तेज़ी से रक्त में विसरित करती है।",
-        },
-        capillary: {
-          name: "फुफ्फुसीय केशिका व RBC",
-          en: "Pulmonary Capillary",
-          role: "हीमोग्लोबिन परिवहन (Hb + O₂ → HbO₂)",
-          summary:
-            "कूपिका को घेरने वाली अत्यंत पतली रक्त नलिका। इसमें RBC एक कतार में गुजरते हुए CO₂ छोड़ते हैं और हीमोग्लोबिन से O₂ जोड़कर चमकदार लाल ऑक्सीहीमोग्लोबिन बनाते हैं।",
-          keyFact: "यह विनिमय बिना ऊर्जा खर्च किए शुद्ध विसरण (Diffusion) द्वारा होता है।",
-        },
-        membrane: {
-          name: "विसरण झिल्ली",
-          en: "Respiratory Membrane",
-          role: "उच्च से निम्न सांद्रता",
-          summary:
-            "कूपिका और केशिका की दीवार से बनी ~0.5 माइक्रोमीटर पतली झिल्ली। गैसें 0.25 सेकंड से कम समय में अपनी सांद्रता प्रवणता के अनुसार इसे पार कर लेती हैं।",
-          keyFact: "नम झिल्ली में CO₂, O₂ की तुलना में लगभग 20 गुना अधिक आसानी से विसरित होती है।",
-        },
-      },
-      lesson: {
-        heading: "कक्षा 9–10 पाठ योजना: मानव श्वसन तंत्र",
-        sections: [
+      panelTitle: "भाग चुनें (ग्लो)",
+      guide: {
+        eyebrow: "भाग 1 • मूल अवधारणाएँ (NCERT कक्षा 10 अध्याय 5)",
+        heading: "मानव में श्वसन — ऊर्जा, वायुमार्ग एवं गैस परिवहन",
+        intro:
+          "श्वसन वह जैव-रासायनिक प्रक्रिया है जिसमें जीवित कोशिकाएँ ग्लूकोज़ का विखंडन करके ATP के रूप में ऊर्जा उत्पन्न करती हैं। मानव श्वसन तंत्र फेफड़ों तक ऑक्सीजन पहुँचाता है और कार्बन डाइऑक्साइड बाहर निकालता है।",
+        cards: [
           {
-            title: "1. परिभाषा: श्वासोच्छ्वास बनाम कोशिकीय श्वसन",
-            html: `<p><strong>श्वासोच्छ्वास (Breathing):</strong> O₂ युक्त वायु को फेफड़ों में लेना और CO₂ युक्त वायु को बाहर छोड़ना एक भौतिक प्रक्रिया है। इसमें ऊर्जा मुक्त नहीं होती।</p>
-            <p style="margin-top:6px"><strong>कोशिकीय श्वसन (Cellular Respiration):</strong> कोशिका (माइटोकॉन्ड्रिया) के भीतर ग्लूकोज़ का ऑक्सीकरण होकर उपयोगी ऊर्जा (<strong>ATP</strong>) मुक्त होने की जैव-रासायनिक प्रक्रिया।</p>
-            <div class="detail-fact" style="margin-top:8px"><strong>वायवीय समीकरण:</strong><br/>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (ग्लूकोज़) + 6O<sub>2</sub> → 6CO<sub>2</sub> + 6H<sub>2</sub>O + ऊर्जा (38 ATP)</div>`,
+            tag: "अवधारणा 1 • ATP ऊर्जा मुद्रा",
+            title: "30.5 kJ/mol ऊर्जा संचय",
+            body: "कोशिकीय श्वसन में मुक्त ऊर्जा से ADP और अकार्बनिक फॉस्फेट मिलकर ATP बनाते हैं। जल की उपस्थिति में अंत्य फॉस्फेट सहलग्नता टूटने पर 30.5 kJ/mol ऊर्जा मुक्त होती है।",
           },
           {
-            title: "2. वायु का संपूर्ण मार्ग",
-            html: `<p>नासाछिद्र → नासागुहा → ग्रसनी (Pharynx) → स्वरयंत्र (Larynx) → <strong>श्वासनली (Trachea)</strong> (C-आकार के उपास्थि वलय) → <strong>श्वसनी (Bronchi)</strong> → <strong>श्वसनिकाएँ (Bronchioles)</strong> → <strong>कूपिकाएँ (Alveoli)</strong>।</p>`,
+            tag: "अवधारणा 2 • जलीय बनाम स्थलीय जीव",
+            title: "मछलियों की श्वास दर तेज़ क्यों होती है",
+            body: "जल में विलेय ऑक्सीजन की मात्रा वायु की तुलना में बहुत कम होती है। इसलिए जलीय जीवों की श्वास दर स्थलीय जीवों की अपेक्षा कहीं अधिक तेज़ होती है।",
           },
           {
-            title: "3. श्वसन की कार्यविधि (दाब और आयतन का विज्ञान)",
-            html: `<p>वायु सदैव <strong>उच्च दाब से निम्न दाब</strong> की ओर बहती है:</p>
-            <p style="margin-top:6px">• <strong>अंतःश्वसन (Inhalation):</strong> डायाफ्राम सिकुड़कर चपटा ↓ होता है और पसलियाँ ऊपर-बाहर उठती हैं → वक्ष आयतन <strong>बढ़ता है</strong> → फेफड़ों में दाब घटता है → वायु <strong>अंदर</strong> आती है।</p>
-            <p style="margin-top:6px">• <strong>निःश्वसन (Exhalation):</strong> डायाफ्राम शिथिल होकर ऊपर ↑ गुंबद बनाता है और पसलियाँ नीचे आती हैं → वक्ष आयतन <strong>घटता है</strong> → दाब बढ़ता है → CO₂ युक्त वायु <strong>बाहर</strong> जाती है।</p>`,
+            tag: "अवधारणा 3 • अवशिष्ट आयतन (Residual Volume)",
+            title: "फेफड़ों में सदैव वायु का शेष रहना",
+            body: "श्वास चक्र के समय फेफड़ों में सदैव वायु का अवशिष्ट आयतन रहता है जिससे ऑक्सीजन के अवशोषण तथा कार्बन डाइऑक्साइड के मोचन के लिए पर्याप्त समय मिल जाता है।",
           },
           {
-            title: "4. हृदय और फेफड़ों के बीच O₂ व CO₂ का आदान-प्रदान",
-            html: `<p><strong>चरण 1 (हृदय से आगमन):</strong> शरीर से आया CO₂ युक्त रक्त हृदय के <strong>दाएँ निलय</strong> से <strong>फुफ्फुसीय धमनी</strong> द्वारा फेफड़ों की केशिकाओं में पहुँचता है।</p>
-            <p style="margin-top:6px"><strong>चरण 2 (कूपिका में विसरण):</strong> कूपिका में O₂ अधिक और रक्त में CO₂ अधिक होती है। <strong>विसरण (Diffusion)</strong> द्वारा O₂ RBC के <strong>हीमोग्लोबिन (Hb + O₂ → HbO₂)</strong> से जुड़कर रक्त को लाल बनाती है और CO₂ बाहर निकलने हेतु कूपिका में चली जाती है।</p>
-            <p style="margin-top:6px"><strong>चरण 3 (हृदय में वापसी):</strong> शुद्ध O₂ युक्त रक्त <strong>फुफ्फुसीय शिराओं</strong> द्वारा हृदय के <strong>बाएँ अलिंद</strong> → बाएँ निलय → महाधमनी से पूरे शरीर में भेजा जाता है।</p>`,
-          },
-          {
-            title: "5. बोर्ड परीक्षा के महत्वपूर्ण तथ्य",
-            html: `<p>• <strong>अवशिष्ट आयतन (Residual Volume):</strong> बलपूर्वक श्वास छोड़ने के बाद भी फेफड़ों में ~1100–1200 mL वायु शेष रहती है ताकि गैस विनिमय निरंतर चलता रहे।<br/>
-            • <strong>कार्बन मोनोऑक्साइड (CO):</strong> हीमोग्लोबिन से O₂ की तुलना में ~200 गुना तेज़ी से जुड़ती है, इसलिए जहरीली होती है।</p>`,
+            tag: "अवधारणा 4 • श्वसन वर्णक हीमोग्लोबिन",
+            title: "केवल विसरण पर्याप्त क्यों नहीं",
+            body: "केवल विसरण द्वारा फेफड़ों से पैरों के अँगूठे तक ऑक्सीजन के एक अणु को पहुँचने में लगभग 3 वर्ष लग जाएँगे। RBC में उपस्थित हीमोग्लोबिन ऑक्सीजन का तेज़ी से वहन करता है।",
           },
         ],
       },
-      quiz: {
-        title: "कक्षा 9–10 त्वरित अभ्यास",
-        correctMsg: "बिल्कुल सही! वैज्ञानिक अवधारणा स्पष्ट है।",
-        wrongMsg: "सही नहीं — नीचे दिया गया स्पष्टीकरण पढ़ें।",
-        nextBtn: "अगला प्रश्न",
-        restartBtn: "फिर से शुरू करें",
-        scoreLabel: "स्कोर",
-        questions: [
+      atlasSec: {
+        eyebrow: "भाग 2 • NCERT चित्र 5.9",
+        heading: "मानव श्वसन तंत्र — सेलेक्ट व ग्लो एटलस",
+        subtitle:
+          "बाएँ पैनल से किसी भी श्वसन अंग को चुनें — वह चमकने लगेगा, वायु प्रवाह दिखेगा और उसका NCERT कार्य सामने आएगा",
+        readerHeading: "NCERT वायु मार्ग (नासाद्वार → कूपिका)",
+        hudDefault: "बाएँ पैनल से किसी भी भाग को चुनें — वह चमकने लगेगा और O₂ / CO₂ प्रवाह दिखेगा",
+        parts: {
+          nasal: { name: "नासाद्वार व मार्ग", hud: "नासामार्ग: महीन बाल व श्लेष्मा धूलकणों को छानते हैं और वायु को नम बनाते हैं" },
+          pharynx: { name: "ग्रसनी व कंठ", hud: "ग्रसनी व कंठ (Larynx): वायु को श्वासनली में भेजने वाला मार्ग एवं ध्वनि पेटिका" },
+          trachea: { name: "श्वासनली (वलय)", hud: "श्वासनली (Trachea): C-आकार के उपास्थि वलय जो वायुमार्ग को निपातित (पिचकने) नहीं देते" },
+          bronchi: { name: "श्वसनी व श्वसनिका", hud: "श्वसनी (Bronchi) व श्वसनिकाएँ: फेफड़ों के भीतर छोटी नलिकाओं में विभाजित होकर कूपिकाओं में खुलती हैं" },
+          alveoli: { name: "कूपिका कोष", hud: "कूपिकाएँ (~80 m² क्षेत्रफल): गुब्बारे जैसी पतली भित्ति वाली संरचनाएँ जो रक्त केशिकाओं से घिरी हैं" },
+          lungs: { name: "फेफड़े व पसली पिंजर", hud: "फेफड़े व पसली पिंजर: वक्ष गुहा में सुरक्षित स्पंजी व लचीले फेफड़े" },
+          diaphragm: { name: "मध्यपट (डायफ्राम)", hud: "डायफ्राम: वक्ष गुहा के नीचे पेशीय गुंबदाकार परत जो अंतःश्वसन में चपटी हो जाती है" },
+        },
+        card1: {
+          tag: "NCERT मुख्य बिंदु • उपास्थि वलय",
+          title: "श्वासनली (Trachea) पिचकती क्यों नहीं",
+          summary:
+            "कंठ व श्वासनली में उपास्थि के वलय (Rings of Cartilage) उपस्थित होते हैं। यह सुनिश्चित करते हैं कि वायु कम होने पर भी वायुमार्ग निपातित (पिचक) न हो।",
+          fact: "NCERT प्रश्न: उपास्थि वलय वायुमार्ग को पिचकने से बचाते हैं।",
+        },
+        card2: {
+          tag: "अधिकतम विनिमय सतह",
+          title: "लाखों गुब्बारे जैसी कूपिकाएँ (Alveoli)",
+          summary:
+            "फेफड़ों के अंदर मार्ग छोटी-छोटी नलिकाओं में विभाजित हो जाता है जो अंत में गुब्बारे जैसी रचनाओं में अंतकृत हो जाता है जिन्हें कूपिका कहते हैं। यदि कूपिकाओं की सतह को फैला दिया जाए तो यह लगभग 80 वर्ग मीटर क्षेत्र ढक लेगी।",
+          fact: "कूपिका की भित्ति अत्यंत पतली होती है और रुधिर वाहिकाओं के विस्तृत जाल से घिरी रहती है।",
+        },
+        notes: [
           {
-            q: "वायु दाब कम होने पर भी श्वासनली (Trachea) क्यों नहीं चिपकती?",
-            options: [
-              "क्योंकि यह ठोस हड्डी से बनी है",
-              "क्योंकि इसमें C-आकार के उपास्थि (Cartilage) वलय होते हैं",
-              "क्योंकि इसमें रक्त भरा होता है",
-              "क्योंकि डायाफ्राम इसे पकड़े रहता है",
-            ],
-            answer: 1,
-            explain: "C-आकार के उपास्थि वलय श्वासनली को हमेशा खुला बनाए रखते हैं।",
+            title: "1. नासाद्वार एवं नासामार्ग (छानना)",
+            html: `<p>वायु नासाद्वार से प्रवेश करती है, जहाँ महीन बाल और श्लेष्मा धूलकणों व रोगाणुओं को रोकते हैं।</p>`,
           },
           {
-            q: "हृदय के दाएँ निलय से CO₂ युक्त रक्त फेफड़ों तक कौन ले जाती है?",
-            options: ["महाधमनी", "फुफ्फुसीय शिरा", "फुफ्फुसीय धमनी", "ऊर्ध्व महाशिरा"],
-            answer: 2,
-            explain: "फुफ्फुसीय धमनी दाएँ निलय से ऑक्सीजनरहित रक्त फेफड़ों में ले जाती है।",
+            title: "2. ग्रसनी, कंठ एवं श्वासनली",
+            html: `<p>ग्रसनी और कंठ से होकर वायु <strong>श्वासनली (Trachea)</strong> में जाती है, जिसमें <strong>उपास्थि के वलय</strong> होते हैं।</p>`,
           },
           {
-            q: "अंतःश्वसन (Inhalation) के समय डायाफ्राम और फेफड़ों के दाब में क्या होता है?",
-            options: [
-              "डायाफ्राम नीचे चपटा होता है; फेफड़ों का दाब घटता है",
-              "डायाफ्राम ऊपर उठता है; दाब बढ़ता है",
-              "डायाफ्राम नीचे चपटा होता है; दाब बढ़ता है",
-              "डायाफ्राम स्थिर रहता है",
-            ],
-            answer: 0,
-            explain: "डायाफ्राम चपटा होने से वक्ष का आयतन बढ़ता है और दाब घटने से वायु अंदर प्रवेश करती है।",
+            title: "3. श्वसनी → श्वसनिका → कूपिका",
+            html: `<p>फेफड़ों में श्वासनली <strong>श्वसनी (Bronchi)</strong> व <strong>श्वसनिकाओं</strong> में बँटकर <strong>कूपिकाओं (Alveoli)</strong> में समाप्त होती है।</p>`,
           },
           {
-            q: "कूपिका और रक्त केशिका के बीच O₂ व CO₂ का विनिमय किस प्रक्रिया से होता है?",
-            options: ["परासरण (Osmosis)", "सक्रिय परिवहन", "विसरण (Diffusion)", "निस्पंदन"],
-            answer: 2,
-            explain: "गैसें विसरण द्वारा उच्च सांद्रता से निम्न सांद्रता की ओर स्वतः गति करती हैं।",
-          },
-          {
-            q: "RBC में कौन-सा वर्णक ऑक्सीजन से जुड़कर ऑक्सीहीमोग्लोबिन बनाता है?",
-            options: ["क्लोरोफिल", "हीमोग्लोबिन", "मेलानिन", "प्लेटलेट्स"],
-            answer: 1,
-            explain: "लौहयुक्त हीमोग्लोबिन (Hb) ऑक्सीजन के परिवहन का मुख्य माध्यम है।",
+            title: "4. पसलियों व डायफ्राम की भूमिका",
+            html: `<p><strong>पसलियाँ</strong> और गुंबदाकार <strong>डायफ्राम</strong> वक्ष गुहा का आयतन बढ़ाकर वायु अंदर खींचते हैं और घटाकर बाहर निकालते हैं।</p>`,
           },
         ],
+      },
+      breathSec: {
+        eyebrow: "भाग 3 • श्वास क्रियाविधि",
+        heading: "अंतःश्वसन व उच्छ्वसन — पसली पिंजर, डायफ्राम एवं अवशिष्ट आयतन",
+        subtitle:
+          "अंतःश्वसन में पसलियों के ऊपर उठने व डायफ्राम के चपटे होने तथा उच्छ्वसन में पुनः गुंबदाकार होने की यांत्रिकी देखें",
+        phaseTitle: "श्वास चरण नियंत्रण",
+        rateTitle: "श्वास दर (प्रति मिनट श्वास)",
+        modes: {
+          auto: "स्वतः चक्र",
+          inhale: "अंतःश्वसन (अंदर)",
+          exhale: "उच्छ्वसन (बाहर)",
+        },
+        presets: {
+          sleep: "नींद (12)",
+          rest: "विश्राम (15)",
+          exercise: "व्यायाम (32)",
+        },
+        rateStates: {
+          low: "गहरा विश्राम",
+          normal: "सामान्य विश्राम",
+          high: "तेज़ व्यायाम",
+        },
+        canvasLabels: {
+          inhaleBanner: "अंतःश्वसन • वक्ष गुहा फैलती है (O₂ अंदर)",
+          exhaleBanner: "उच्छ्वसन • वक्ष गुहा सिकुड़ती है (CO₂ बाहर)",
+          ribsUp: "पसलियाँ ऊपर व बाहर उठती हैं",
+          ribsDown: "पसलियाँ नीचे व अंदर जाती हैं",
+          diaphFlat: "डायफ्राम चपटा होता है ↓",
+          diaphDome: "डायफ्राम गुंबदाकार होता है ↑",
+          resVol: "अवशिष्ट आयतन (सदैव शेष)",
+          inhaleHud: "अंतःश्वसन: पसलियाँ ऊपर उठती हैं + डायफ्राम चपटा → वक्ष आयतन ↑ → वायु फेफड़ों में आती है",
+          exhaleHud: "उच्छ्वसन: पसलियाँ नीचे जाती हैं + डायफ्राम गुंबदाकार → वक्ष आयतन ↓ → CO₂ बाहर निकलती है",
+        },
+        card1: {
+          tag: "चरण 1 • अंतःश्वसन (वायु अंदर लेना)",
+          title: "पसलियाँ ऊपर उठती हैं व डायफ्राम चपटा होता है",
+          summary:
+            "जब हम श्वास अंदर लेते हैं, हमारी पसलियाँ ऊपर उठती हैं और हमारा डायफ्राम चपटा हो जाता है, जिसके परिणामस्वरूप वक्ष गुहा बड़ी हो जाती है। इस कारण वायु फेफड़ों के अंदर चूस ली जाती है और विस्तृत कूपिकाओं को भर लेती है।",
+          fact: "वक्ष गुहा का आयतन बढ़ने से फेफड़ों के अंदर वायुदाब कम हो जाता है।",
+        },
+        card2: {
+          tag: "चरण 2 • उच्छ्वसन एवं अवशिष्ट आयतन",
+          title: "फेफड़े पूरी तरह खाली क्यों नहीं होते",
+          summary:
+            "श्वास बाहर छोड़ते समय पसलियाँ नीचे आती हैं और डायफ्राम पुनः गुंबदाकार हो जाता है, जिससे वायु बाहर निकल जाती है। फेफड़े सदैव वायु का एक अवशिष्ट आयतन (Residual Volume) बनाए रखते हैं ताकि गैस विनिमय निरंतर चलता रहे।",
+          fact: "स्वस्थ वयस्क की सामान्य श्वास दर ~12–16 प्रति मिनट होती है।",
+        },
+      },
+      alvSec: {
+        eyebrow: "भाग 4 • कूपिका एवं कोशिकीय श्वसन",
+        heading: "कूपिका गैस विनिमय एवं ग्लूकोज़ विखंडन के विभिन्न पथ (NCERT चित्र 5.8)",
+        subtitle:
+          "रक्त केशिकाओं से घिरी कूपिका में O₂ व CO₂ का विसरण देखें और पायरुवेट विखंडन के 3 NCERT पथों की तुलना करें",
+        alvTitle: "A • कूपिका गैस विनिमय (कूपिका ↔ रक्त केशिका)",
+        alvCtrlTitle: "गैस विसरण चुनें",
+        alvModes: {
+          both: { btn: "दोनों गैसें", pill: "O₂ अवशोषण व CO₂ मोचन" },
+          o2: { btn: "O₂ → हीमोग्लोबिन", pill: "O₂ का RBC हीमोग्लोबिन में प्रवेश" },
+          co2: { btn: "CO₂ → कूपिका", pill: "CO₂ का प्लाज़्मा से कूपिका में विसरण" },
+        },
+        alvCanvas: {
+          title: "कूपिका एवं रक्त केशिका में गैस विनिमय",
+          alveolus: "कूपिका वायुकोष (उच्च O₂)",
+          capillary: "रक्त केशिका",
+          o2Label: "O₂ → हीमोग्लोबिन से जुड़ती है",
+          co2Label: "CO₂ → प्लाज़्मा में विलेय रूप से",
+          hud: "O₂ कूपिका से RBC (हीमोग्लोबिन) में जाती है; CO₂ प्लाज़्मा से निकलकर कूपिका में आती है",
+        },
+        alvCard1: {
+          tag: "विसरण प्रवणता • कूपिका",
+          title: "O₂ रक्त में कैसे जाती है व CO₂ कैसे निकलती है",
+          summary:
+            "रुधिर शेष शरीर से कार्बन डाइऑक्साइड कूपिकाओं में छोड़ने के लिए लाता है और कूपिका वायु का ऑक्सीजन कूपिका रुधिर वाहिकाओं द्वारा शरीर की सभी कोशिकाओं तक ले जाया जाता है।",
+          fact: "गैसें उच्च सांद्रता से निम्न सांद्रता की ओर पतली कूपिका भित्ति से विसरित होती हैं।",
+        },
+        alvCard2: {
+          tag: "O₂ बनाम CO₂ का परिवहन",
+          title: "हीमोग्लोबिन (O₂ हेतु) बनाम प्लाज़्मा (CO₂ हेतु)",
+          summary:
+            "• ऑक्सीजन (O₂): जल में कम विलेय होने के कारण मुख्यतः RBC के हीमोग्लोबिन द्वारा ले जाई जाती है।\n• कार्बन डाइऑक्साइड (CO₂): जल में अधिक विलेय होने के कारण हमारे रुधिर प्लाज़्मा में विलेय अवस्था में वहन होती है।",
+          fact: "NCERT महत्वपूर्ण बिंदु: CO₂ का परिवहन मुख्यतः रुधिर में विलेय रूप से होता है।",
+        },
+        glucTitle: "B • भिन्न पथों द्वारा ग्लूकोज़ का विखंडन (NCERT चित्र 5.8)",
+        glucCtrlTitle: "पायरुवेट विखंडन पथ चुनें",
+        glucModes: {
+          aerobic: { btn: "O₂ की उपस्थिति", pill: "O₂ की उपस्थिति (माइटोकॉन्ड्रिया)" },
+          muscle: { btn: "O₂ का अभाव (पेशी)", pill: "O₂ का अभाव (मानव पेशी कोशिका)" },
+          yeast: { btn: "O₂ की अनुपस्थिति (यीस्ट)", pill: "O₂ की अनुपस्थिति (यीस्ट किण्वन)" },
+        },
+        glucCanvas: {
+          title: "भिन्न पथों द्वारा ग्लूकोज़ का विखंडन (NCERT चित्र 5.8)",
+          glucose: "ग्लूकोज़ (6-कार्बन)",
+          cytoplasm: "कोशिकाद्रव्य में",
+          pyruvate: "पायरुवेट (3-कार्बन) + ऊर्जा",
+          p1Title: "O₂ की अनुपस्थिति (यीस्ट)",
+          p1Out: "इथेनॉल (2-C) + CO₂ + ऊर्जा",
+          p2Title: "O₂ का अभाव (पेशी कोशिका)",
+          p2Out: "लैक्टिक अम्ल (3-C) + ऊर्जा",
+          p3Title: "O₂ की उपस्थिति (माइटोकॉन्ड्रिया)",
+          p3Out: "CO₂ + जल + अधिक ऊर्जा (38 ATP)",
+          hud: {
+            aerobic: "वायवीय (माइटोकॉन्ड्रिया): पायरुवेट का पूर्ण विखंडन → CO₂ + जल + अधिक ऊर्जा",
+            muscle: "O₂ का अभाव (पेशी): पायरुवेट → 3-कार्बन लैक्टिक अम्ल + ऊर्जा (पेशियों में क्रैंप)",
+            yeast: "किण्वन (यीस्ट): पायरुवेट → 2-कार्बन इथेनॉल + CO₂ + ऊर्जा",
+          },
+        },
+        glucCard1: {
+          tag: "चरण 1 • सभी जीवों में समान",
+          title: "कोशिकाद्रव्य में ग्लाइकोलाइसिस (ग्लूकोज़ → पायरुवेट)",
+          summary:
+            "सभी जीवों में प्रथम चरण ग्लूकोज़ (6-कार्बन अणु) का 3-कार्बन अणु पायरुवेट में विखंडन है। यह प्रक्रम कोशिकाद्रव्य (Cytoplasm) में होता है।",
+          fact: "इसके पश्चात पायरुवेट का विखंडन ऑक्सीजन की उपस्थिति या अनुपस्थिति पर निर्भर करता है।",
+        },
+        glucCard2: {
+          tag: "पायरुवेट के तीन पथ • NCERT चित्र 5.8",
+          title: "माइटोकॉन्ड्रिया बनाम पेशी कोशिका बनाम यीस्ट",
+          summary:
+            "1. O₂ की उपस्थिति (माइटोकॉन्ड्रिया): पायरुवेट का विखंडन होकर CO₂ के 3 अणु + जल + अत्यधिक ऊर्जा बनती है।\n2. O₂ का अभाव (पेशी कोशिका): पायरुवेट लैक्टिक अम्ल (3-कार्बन) में बदलता है जिससे क्रैंप होता है।\n3. O₂ की अनुपस्थिति (यीस्ट): पायरुवेट इथेनॉल (2-कार्बन) + CO₂ में बदलता है।",
+          fact: "वायवीय श्वसन में अवायवीय श्वसन की अपेक्षा बहुत अधिक ऊर्जा मुक्त होती है।",
+        },
+      },
+      vaultSec: {
+        eyebrow: "भाग 5 • पुनरावृत्ति एवं मूल्यांकन",
+        heading: "तुलनात्मक सारणी, आधिकारिक NCERT प्रश्न-उत्तर एवं अध्याय मूल्यांकन",
+        subtitle: "वायवीय व अवायवीय श्वसन तथा अंतःश्वसन व उच्छ्वसन की तुलना, पाठ्यपुस्तक प्रश्न-उत्तर और 8 प्रश्नों का मूल्यांकन",
+        compHeading1: "1. वायवीय श्वसन बनाम अवायवीय श्वसन",
+        compHeaders1: ["विशेषता", "वायवीय श्वसन (Aerobic)", "अवायवीय श्वसन (Anaerobic)"],
+        compRows1: [
+          ["ऑक्सीजन की उपस्थिति", "O₂ की उपस्थिति में होता है", "O₂ की अनुपस्थिति या अभाव में होता है"],
+          ["कोशिका में स्थान", "कोशिकाद्रव्य में प्रारंभ होकर माइटोकॉन्ड्रिया में पूर्ण", "केवल कोशिकाद्रव्य (Cytoplasm) में होता है"],
+          ["अंतिम उत्पाद", "कार्बन डाइऑक्साइड (CO₂) एवं जल (H₂O)", "इथेनॉल + CO₂ (यीस्ट) या लैक्टिक अम्ल (पेशी)"],
+          ["ग्लूकोज़ का विखंडन", "पूर्ण ऑक्सीकरण", "अपूर्ण विखंडन"],
+          ["मुक्त ऊर्जा", "अत्यधिक ऊर्जा (38 ATP)", "बहुत कम ऊर्जा (2 ATP)"],
+        ],
+        compHeading2: "2. श्वास क्रियाविधि: अंतःश्वसन बनाम उच्छ्वसन",
+        compHeaders2: ["विशेषता", "अंतःश्वसन (Inhalation)", "उच्छ्वसन (Exhalation)"],
+        compRows2: [
+          ["पसलियों की गति", "पसलियाँ ऊपर और बाहर की ओर उठती हैं", "पसलियाँ नीचे और अंदर की ओर जाती हैं"],
+          ["डायफ्राम का आकार", "संकुचित होकर चपटा हो जाता है", "शिथिल होकर पुनः गुंबदाकार हो जाता है"],
+          ["वक्ष गुहा का आयतन", "बढ़ जाता है", "कम हो जाता है"],
+          ["वायु प्रवाह", "बाहर से वायु कूपिकाओं में प्रवेश करती है", "कूपिकाओं से वायु बाहर निकलती है"],
+        ],
+        qaHeading: "आधिकारिक NCERT प्रश्न (उत्तर देखने के लिए टैप करें)",
+        qas: [
+          {
+            q: "1. श्वसन के लिए ऑक्सीजन प्राप्त करने की दिशा में एक जलीय जीव की अपेक्षा स्थलीय जीव किस प्रकार लाभप्रद है? (NCERT)",
+            a: "स्थलीय जीव वायुमंडल से सीधे ऑक्सीजन लेते हैं जिसमें ~21% ऑक्सीजन है, जबकि जल में विलेय ऑक्सीजन बहुत कम होती है—इसलिए जलीय जीवों को बहुत तेज़ी से श्वास लेना पड़ता है।",
+          },
+          {
+            q: "2. ग्लूकोज़ के ऑक्सीकरण से भिन्न जीवों में ऊर्जा प्राप्त करने के विभिन्न पथ क्या हैं? (NCERT)",
+            a: "कोशिकाद्रव्य में ग्लूकोज़ पहले पायरुवेट बनाता है। फिर (1) O₂ की उपस्थिति (माइटोकॉन्ड्रिया) में CO₂ + जल + ऊर्जा, (2) O₂ के अभाव (पेशी) में लैक्टिक अम्ल + ऊर्जा, तथा (3) O₂ की अनुपस्थिति (यीस्ट) में इथेनॉल + CO₂ + ऊर्जा बनती है।",
+          },
+          {
+            q: "3. मनुष्यों में ऑक्सीजन तथा कार्बन डाइऑक्साइड का परिवहन कैसे होता है? (NCERT)",
+            a: "ऑक्सीजन लाल रक्त कणिकाओं के हीमोग्लोबिन से जुड़कर ऊतकों तक जाती है, जबकि कार्बन डाइऑक्साइड जल में अधिक विलेय होने के कारण रुधिर प्लाज़्मा में विलेय रूप से वहन होती है।",
+          },
+          {
+            q: "4. गैसों के विनिमय के लिए मानव फुफ्फुस में अधिकतम क्षेत्रफल को कैसे अभिकल्पित किया है? (NCERT)",
+            a: "फेफड़ों में श्वसनिकाएँ लाखों गुब्बारे जैसी कूपिकाओं में समाप्त होती हैं जिनकी पतली भित्ति लगभग 80 वर्ग मीटर सतह क्षेत्र प्रदान करती है और रक्त केशिकाओं से घिरी रहती है।",
+          },
+          {
+            q: "5. श्वासनली की भित्ति कम वायु होने पर भी पिचकती क्यों नहीं? (NCERT)",
+            a: "श्वासनली में C-आकार के उपास्थि वलय (Rings of Cartilage) होते हैं जो वायुमार्ग को सदैव खुला रखते हैं।",
+          },
+        ],
+        quiz: {
+          title: "NCERT अध्याय मूल्यांकन (8 प्रश्न)",
+          correctMsg: "बिल्कुल सही! अवधारणा स्पष्ट है।",
+          wrongMsg: "सही नहीं — नीचे स्पष्टीकरण पढ़ें।",
+          nextBtn: "अगला प्रश्न",
+          restartBtn: "पुनः प्रारंभ करें",
+          scoreLabel: "स्कोर",
+          questions: [
+            {
+              q: "पायरुवेट के विखंडन से यह कार्बन डाइऑक्साइड, जल तथा ऊर्जा देता है और यह क्रिया होती है:",
+              options: ["कोशिकाद्रव्य में", "माइटोकॉन्ड्रिया में", "हरितलवक में", "केंद्रक में"],
+              answer: 1,
+              explain: "NCERT अभ्यास प्रश्न 2: पायरुवेट का वायवीय विखंडन माइटोकॉन्ड्रिया में होता है।",
+            },
+            {
+              q: "कम वायु होने पर भी श्वासनली (Trachea) को पिचकने से कौन रोकता है?",
+              options: ["कूपिकाएँ", "उपास्थि के वलय", "डायफ्राम", "दीर्घरोम"],
+              answer: 1,
+              explain: "उपास्थि के वलय (Rings of Cartilage) वायुमार्ग को निपातित नहीं होने देते।",
+            },
+            {
+              q: "अचानक अत्यधिक व्यायाम के दौरान पेशी कोशिकाओं में O₂ के अभाव से पायरुवेट किसमें बदलता है?",
+              options: ["इथेनॉल (2-कार्बन)", "लैक्टिक अम्ल (3-कार्बन)", "ग्लूकोज़", "यूरिया"],
+              answer: 1,
+              explain: "पेशियों में लैक्टिक अम्ल बनने के कारण ही क्रैंप (ऐंठन) होता है।",
+            },
+            {
+              q: "मानव रुधिर में कार्बन डाइऑक्साइड (CO₂) का परिवहन मुख्यतः किस रूप में होता है?",
+              options: ["प्लेटलेट्स से जुड़कर", "रुधिर प्लाज़्मा में विलेय अवस्था में", "केवल लसीका में", "ठोस कणों में"],
+              answer: 1,
+              explain: "CO₂ जल में अधिक विलेय होने के कारण प्लाज़्मा में घुलकर प्रवाहित होती है।",
+            },
+            {
+              q: "अंतःश्वसन (Inhalation) के समय डायफ्राम और पसलियों में क्या परिवर्तन होता है?",
+              options: [
+                "डायफ्राम चपटा होता है और पसलियाँ ऊपर-बाहर उठती हैं",
+                "डायफ्राम गुंबदाकार होता है और पसलियाँ नीचे जाती हैं",
+                "कोई परिवर्तन नहीं होता",
+                "फेफड़े सिकुड़ जाते हैं",
+              ],
+              answer: 0,
+              explain: "इससे वक्ष गुहा का आयतन बढ़ता है और वायु फेफड़ों में प्रवेश करती है।",
+            },
+            {
+              q: "फेफड़ों में सदैव वायु का अवशिष्ट आयतन (Residual Volume) क्यों रहता है?",
+              options: [
+                "छाती भारी रखने के लिए",
+                "O₂ के अवशोषण व CO₂ के मोचन हेतु पर्याप्त समय देने के लिए",
+                "रक्त प्रवाह रोकने के लिए",
+                "पाचन के लिए",
+              ],
+              answer: 1,
+              explain: "अवशिष्ट आयतन श्वास चक्र के बीच निरंतर गैस विनिमय सुनिश्चित करता है।",
+            },
+            {
+              q: "यीस्ट में अवायवीय श्वसन (किण्वन) द्वारा पायरुवेट किसमें परिवर्तित होता है?",
+              options: ["लैक्टिक अम्ल + जल", "इथेनॉल + CO₂ + ऊर्जा", "ग्लूकोज़ + O₂", "स्टार्च + जल"],
+              answer: 1,
+              explain: "यीस्ट पायरुवेट को इथेनॉल (2-कार्बन) और CO₂ में बदलता है।",
+            },
+            {
+              q: "ATP की अंत्य फॉस्फेट सहलग्नता टूटने पर कितनी ऊर्जा मुक्त होती है?",
+              options: ["3.05 kJ/mol", "30.5 kJ/mol", "305 kJ/mol", "0.35 kJ/mol"],
+              answer: 1,
+              explain: "NCERT कक्षा 10 अध्याय 5 के अनुसार 30.5 kJ/mol ऊर्जा मुक्त होती है।",
+            },
+          ],
+        },
       },
     },
 
     bn: {
-      chapterBadge: "অধ্যায় ০২ • শ্রেণি ৯–১০ ল্যাব",
-      title: "মানব শ্বসন তন্ত্র — লাইভ ল্যাব",
+      chapterBadge: "অধ্যায় ০৫ • সম্পূর্ণ NCERT",
+      title: "মানব শ্বসনতন্ত্র — সম্পূর্ণ NCERT অধ্যায়",
       subtitle:
-        "শ্বাসক্রিয়ার কৌশল, হৃৎপিণ্ড–ফুসফুস রক্তচক্র এবং সূক্ষ্ম অ্যালভিওলাই-এ O₂ / CO₂ বিনিময় লাইভ দেখুন",
-      views: {
-        lungs: "ফুসফুস ও হৃৎপিণ্ড চক্র",
-        alveoli: "অ্যালভিওলাই O₂ / CO₂ জুম",
+        "নবম–দশম শ্রেণির NCERT শ্বসন (চিত্র 5.9), 60fps প্রশ্বাস ও নিঃশ্বাস যান্ত্রিকতা, অ্যালভিওলার গ্যাস বিনিময়, গ্লুকোজ ভাঙনের বিভিন্ন পথ (চিত্র 5.8), তুলনামূলক সারণি ও মূল্যায়ন",
+      jump: {
+        guide: "১. মূল ধারণা",
+        atlas: "২. শ্বসন অ্যাটলাস",
+        breath: "৩. শ্বাসক্রিয়া",
+        alveoli: "৪. অ্যালভিওলাই ও গ্লুকোজ পথ",
+        vault: "৫. সারণি, প্রশ্নোত্তর ও মূল্যায়ন",
       },
       toggles: {
         pause: "থামান",
         play: "চালান",
-        pins: "হটস্পট পিন",
+        slowOn: "1× স্বাভাবিক",
+        slowOff: "0.5× ধীর",
+        fsEnter: "স্মার্টবোর্ড",
+        fsExit: "বের হন",
       },
-      metrics: {
-        rate: "শ্বসন হার",
-        tidal: "টাইডাল আয়তন",
-        vent: "বায়ু / মিনিট",
-        phase: "শ্বাসের দশা",
-        inhale: "প্রশ্বাস (বায়ু প্রবেশ)",
-        exhale: "নিঃশ্বাস (বায়ু ত্যাগ)",
-        perMin: "/মিনিট",
-        lMin: "লি/মিনিট",
-      },
-      brpmControl: "শ্বসন হার (শ্বাস / মিনিট)",
-      presets: {
-        yoga: "গভীর বিশ্রাম (12)",
-        normal: "স্বাভাবিক (16)",
-        walk: "দ্রুত হাঁটা (24)",
-        run: "দৌড় (36)",
-      },
-      tabs: {
-        inspect: "অঙ্গ পরিদর্শক",
-        lesson: "শ্রেণি ৯–১০ পাঠ",
-        quiz: "দ্রুত যাচাই",
-      },
-      selectPrompt:
-        "গঠন ও বিজ্ঞান জানতে চিত্রের যেকোনো জ্বলন্ত পিনে ট্যাপ করুন (অথবা অ্যালভিওলাই জুম দেখুন)।",
-      canvasLabels: {
-        pulmArt: "হৃৎপিণ্ড থেকে (CO₂ রক্ত)",
-        pulmVein: "হৃৎপিণ্ডের দিকে (O₂ রক্ত)",
-        rightVent: "ডান নিলয়",
-        leftAtr: "বাম অলিন্দ",
-        diaphragm: "মধ্যচ্ছদা",
-        pressureIn: "বক্ষ আয়তন ↑ • চাপ ↓ (বায়ু প্রবেশ)",
-        pressureOut: "বক্ষ আয়তন ↓ • চাপ ↑ (বায়ু ত্যাগ)",
-        alvAir: "অ্যালভিওলাই বায়ুথলি (বেশি O₂)",
-        capIn: "হৃৎপিণ্ড থেকে (CO₂ যুক্ত)",
-        capOut: "হৃৎপিণ্ডে (O₂ যুক্ত HbO₂)",
-        o2Diff: "O₂ রক্তে ব্যাপিত হয়",
-        co2Diff: "CO₂ বায়ুথলিতে বেরোয়",
-      },
-      hotspots: {
-        trachea: {
-          name: "শ্বাসনালী",
-          en: "Trachea",
-          role: "বায়ুপথ • C-আকৃতির তরুণাস্থি বলয়",
-          summary:
-            "প্রায় ১০–১২ সেমি লম্বা নালী যা স্বরযন্ত্রকে ব্রঙ্কাইয়ের সাথে যুক্ত করে। এর C-আকৃতির তরুণাস্থি বলয় বায়ুর চাপ কমে গেলেও নালীটিকে চুপসে যেতে দেয় না।",
-          keyFact: "এর ভেতরের মিউকাস ও সিলিয়া ধুলোবালি ও জীবাণু আটকে বাইরে বের করে দেয়।",
-        },
-        bronchi: {
-          name: "ব্রঙ্কাই ও ব্রঙ্কিওল",
-          en: "Bronchi & Bronchioles",
-          role: "শাখান্বিত বায়ুনালী",
-          summary:
-            "শ্বাসনালী দুটি প্রধান ব্রঙ্কাইয়ে ভাগ হয়ে দুই ফুসফুসে প্রবেশ করে এবং গাছের ডালের মতো সূক্ষ্ম ব্রঙ্কিওলে বিভক্ত হয়ে অ্যালভিওলাইয়ে শেষ হয়।",
-          keyFact: "এই শাখা-প্রশাখা প্রায় ৩০ কোটি অ্যালভিওলাইয়ে তাজা বাতাস পৌঁছে দেয়।",
-        },
-        lungs: {
-          name: "ফুসফুস",
-          en: "Lungs",
-          role: "প্রধান শ্বসন অঙ্গ",
-          summary:
-            "পাঁজরের খাঁচায় সুরক্ষিত একজোড়া স্পঞ্জের মতো স্থিতিস্থাপক অঙ্গ। ডান ফুসফুসে ৩টি এবং হৃৎপিণ্ডের জায়গার জন্য বাম ফুসফুসে ২টি খণ্ড থাকে।",
-          keyFact: "ফুসফুসের নিজস্ব পেশী নেই—মধ্যচ্ছদা ও পাঁজরের পেশীর চাপ পরিবর্তনে এটি প্রসারিত ও সংকুচিত হয়।",
-        },
-        diaphragm: {
-          name: "মধ্যচ্ছদা",
-          en: "Diaphragm",
-          role: "গম্বুজাকৃতি শ্বসন পেশী",
-          summary:
-            "বক্ষগহ্বর ও উদরগহ্বরকে পৃথককারী পেশীবহুল পর্দা। সংকুচিত হয়ে নিচে নামলে বাতাস ভেতরে ঢোকে এবং প্রসারিত হয়ে ওপরে উঠলে বাতাস বেরিয়ে যায়।",
-          keyFact: "স্বাভাবিক শ্বাসক্রিয়ার প্রায় ৭০–৭৫% কাজ মধ্যচ্ছদা সম্পন্ন করে।",
-        },
-        heartLoop: {
-          name: "হৃৎপিণ্ড–ফুসফুস রক্তচক্র",
-          en: "Pulmonary Circulation",
-          role: "CO₂ রক্ত প্রবেশ • O₂ রক্ত প্রস্থান",
-          summary:
-            "হৃৎপিণ্ডের ডান নিলয় ফুসফুসীয় ধমনীর মাধ্যমে অক্সিজেনবিহীন (CO₂-যুক্ত) রক্ত ফুসফুসে পাঠায়। গ্যাসীয় বিনিময়ের পর অক্সিজেনযুক্ত রক্ত ফুসফুসীয় শিরার মাধ্যমে বাম অলিন্দে ফিরে আসে।",
-          keyFact: "নীল কণাগুলো হৃৎপিণ্ড থেকে ফুসফুসে যাচ্ছে এবং লাল কণাগুলো ফুসফুস থেকে হৃৎপিণ্ডে ফিরছে!",
-        },
-        alveolus: {
-          name: "অ্যালভিওলাই (বায়ুথলি)",
-          en: "Alveolus",
-          role: "O₂ / CO₂ গ্যাসীয় বিনিময় কেন্দ্র",
-          summary:
-            "বেলুনের মতো সূক্ষ্ম থলি যার প্রাচীর মাত্র এক কোষ পুরু এবং রক্তজালক দিয়ে ঘেরা। সব অ্যালভিওলাই মিলে ~৭০–৮০ বর্গমিটার পৃষ্ঠতল তৈরি করে।",
-          keyFact: "ভেতরের পাতলা আর্দ্র স্তরে O₂ দ্রবীভূত হয়ে দ্রুত রক্তে ব্যাপিত হয়।",
-        },
-        capillary: {
-          name: "ফুসফুসীয় রক্তজালক ও RBC",
-          en: "Pulmonary Capillary",
-          role: "হিমোগ্লোবিন পরিবহন (Hb + O₂ → HbO₂)",
-          summary:
-            "অ্যালভিওলাইকে ঘিরে থাকা অতি সূক্ষ্ম রক্তনালী। এর ভেতর দিয়ে লোহিত রক্তকণিকা (RBC) সারিবদ্ধভাবে যাওয়ার সময় CO₂ ছেড়ে দেয় এবং হিমোগ্লোবিনের সাথে O₂ যুক্ত করে উজ্জ্বল লাল অক্সিহিমোগ্লোবিন তৈরি করে।",
-          keyFact: "এই গ্যাস বিনিময় সম্পূর্ণ নিষ্ক্রিয় ব্যাপন (Diffusion) প্রক্রিয়ায় ঘটে, কোনো ATP খরচ হয় না।",
-        },
-        membrane: {
-          name: "ব্যাপন পর্দা",
-          en: "Respiratory Membrane",
-          role: "বেশি থেকে কম ঘনত্ব",
-          summary:
-            "অ্যালভিওলাই ও রক্তজালকের প্রাচীর মিলে তৈরি মাত্র ~০.৫ মাইক্রোমিটার পুরু পর্দা। গ্যাসগুলো ০.২৫ সেকেন্ডের কম সময়ে এটি অতিক্রম করে।",
-          keyFact: "আর্দ্র পর্দার মধ্য দিয়ে CO₂, O₂-এর চেয়ে প্রায় ২০ গুণ দ্রুত ব্যাপিত হতে পারে।",
-        },
-      },
-      lesson: {
-        heading: "শ্রেণি ৯–১০ পাঠ পরিকল্পনা: মানব শ্বসন তন্ত্র",
-        sections: [
+      panelTitle: "অংশ বাছুন (গ্লো)",
+      guide: {
+        eyebrow: "অংশ ১ • মূল ধারণা (NCERT দশম শ্রেণি অধ্যায় ৫)",
+        heading: "মানবদেহে শ্বসন — শক্তি, শ্বাসনালী ও গ্যাস পরিবহন",
+        intro:
+          "শ্বসন হলো সেই জৈব-রাসায়নিক প্রক্রিয়া যার মাধ্যমে জীবকোষ গ্লুকোজ ভেঙে ATP রূপে শক্তি উৎপন্ন করে। মানব শ্বসনতন্ত্র ফুসফুসে অক্সিজেনযুক্ত বায়ু প্রবেশ করায় এবং কার্বন ডাই-অক্সাইড দেহ থেকে বের করে দেয়।",
+        cards: [
           {
-            title: "১. সংজ্ঞা: শ্বাসকার্য বনাম কোষীয় শ্বসন",
-            html: `<p><strong>শ্বাসকার্য (Breathing):</strong> পরিবেশ থেকে O₂-যুক্ত বায়ু ফুসফুসে গ্রহণ ও CO₂-যুক্ত বায়ু ত্যাগ করার ভৌত প্রক্রিয়া। এতে কোনো শক্তি উৎপন্ন হয় না।</p>
-            <p style="margin-top:6px"><strong>কোষীয় শ্বসন (Cellular Respiration):</strong> প্রতিটি জীবকোষের (মাইটোকন্ড্রিয়া) ভেতরে O₂-এর সাহায্যে গ্লুকোজ জারিত হয়ে ব্যবহারযোগ্য শক্তি (<strong>ATP</strong>) উৎপন্ন হওয়ার জৈব-রাসায়নিক প্রক্রিয়া।</p>
-            <div class="detail-fact" style="margin-top:8px"><strong>সবাত শ্বসন সমীকরণ:</strong><br/>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (গ্লুকোজ) + 6O<sub>2</sub> → 6CO<sub>2</sub> + 6H<sub>2</sub>O + শক্তি (38 ATP)</div>`,
+            tag: "ধারণা ১ • ATP শক্তির মুদ্রা",
+            title: "30.5 kJ/mol শক্তি সঞ্চয়",
+            body: "কোষীয় শ্বসনে মুক্ত শক্তি দিয়ে ADP ও অজৈব ফসফেট যুক্ত হয়ে ATP গঠিত হয়। জলের উপস্থিতিতে প্রান্তীয় ফসফেট বন্ধনী ভাঙলে 30.5 kJ/mol শক্তি মুক্ত হয়।",
           },
           {
-            title: "২. বায়ু চলাচলের সম্পূর্ণ পথ",
-            html: `<p>নাসারন্ধ্র → নাসাগহ্বর → গলবিল (Pharynx) → স্বরযন্ত্র (Larynx) → <strong>শ্বাসনালী (Trachea)</strong> (C-আকৃতির তরুণাস্থি বলয়) → <strong>ব্রঙ্কাই (Bronchi)</strong> → <strong>ব্রঙ্কিওল (Bronchioles)</strong> → <strong>অ্যালভিওলাই (Alveoli)</strong>।</p>`,
+            tag: "ধারণা ২ • জলজ বনাম স্থলজ প্রাণী",
+            title: "মাছের শ্বাসহার অনেক দ্রুত কেন",
+            body: "জলে দ্রবীভূত অক্সিজেনের পরিমাণ বাতাসের তুলনায় অনেক কম। তাই পর্যাপ্ত অক্সিজেন সংগ্রহের জন্য মাছের মতো জলজ প্রাণীরা স্থলজ প্রাণীদের চেয়ে অনেক দ্রুত শ্বাস নেয়।",
           },
           {
-            title: "৩. শ্বাসকার্যের বিজ্ঞান (চাপ ও আয়তন)",
-            html: `<p>বায়ু সর্বদা <strong>উচ্চ চাপ থেকে নিম্ন চাপের</strong> দিকে প্রবাহিত হয়:</p>
-            <p style="margin-top:6px">• <strong>প্রশ্বাস (Inhalation):</strong> মধ্যচ্ছদা সংকুচিত হয়ে নিচে সমতল ↓ হয় এবং পাঁজর ওপরে ও বাইরে সরে → বক্ষগহ্বরের আয়তন <strong>বাড়ে</strong> → ফুসফুসের ভেতরে চাপ কমে → বাইরের তাজা বাতাস <strong>ভেতরে</strong> ঢোকে।</p>
-            <p style="margin-top:6px">• <strong>নিঃশ্বাস (Exhalation):</strong> মধ্যচ্ছদা শিথিল হয়ে গম্বুজের মতো ওপরে ↑ ওঠে এবং পাঁজর নিচে নামে → আয়তন <strong>কমে</strong> → চাপ বাড়ে → CO₂-যুক্ত বাতাস <strong>বাইরে</strong> বেরিয়ে যায়।</p>`,
+            tag: "ধারণা ৩ • অবশিষ্ট আয়তন (Residual Volume)",
+            title: "ফুসফুসে সর্বদা বায়ু জমা থাকা",
+            body: "শ্বাসচক্র চলাকালীন ফুসফুসে সর্বদা কিছু পরিমাণ অবশিষ্ট বায়ু থেকে যায়, যাতে অক্সিজেন শোষণ ও কার্বন ডাই-অক্সাইড ত্যাগের জন্য পর্যাপ্ত সময় পাওয়া যায়।",
           },
           {
-            title: "৪. হৃৎপিণ্ড ও ফুসফুসের মধ্যে O₂ এবং CO₂ বিনিময়",
-            html: `<p><strong>ধাপ ১ (হৃৎপিণ্ড থেকে আগমন):</strong> দেহকোষে উৎপন্ন CO₂-যুক্ত অক্সিজেনবিহীন রক্ত হৃৎপিণ্ডের <strong>ডান নিলয়</strong> থেকে <strong>ফুসফুসীয় ধমনী</strong> দিয়ে ফুসফুসের রক্তজালকে আসে।</p>
-            <p style="margin-top:6px"><strong>ধাপ ২ (অ্যালভিওলাইয়ে ব্যাপন):</strong> অ্যালভিওলাইয়ে O₂ বেশি ও রক্তে CO₂ বেশি থাকে। <strong>ব্যাপন (Diffusion)</strong> প্রক্রিয়ায় O₂ RBC-র <strong>হিমোগ্লোবিনের (Hb + O₂ → HbO₂)</strong> সাথে যুক্ত হয়ে রক্তকে উজ্জ্বল লাল করে, আর CO₂ বায়ুথলিতে বেরিয়ে আসে।</p>
-            <p style="margin-top:6px"><strong>ধাপ ৩ (হৃৎপিণ্ডে প্রত্যাবর্তন):</strong> বিশুদ্ধ O₂-যুক্ত রক্ত <strong>ফুসফুসীয় শিরা</strong> দিয়ে হৃৎপিণ্ডের <strong>বাম অলিন্দে</strong> → বাম নিলয় → মহাধমনী হয়ে সারা দেহে ছড়িয়ে পড়ে।</p>`,
-          },
-          {
-            title: "৫. মাধ্যমিক / শ্রেণি ৯–১০ পরীক্ষার গুরুত্বপূর্ণ তথ্য",
-            html: `<p>• <strong>অবশিষ্ট আয়তন (Residual Volume):</strong> জোর করে নিঃশ্বাস ছাড়ার পরও ফুসফুসে ~১১০০–১২০০ mL বায়ু থেকে যায় যাতে অ্যালভিওলাই চুপসে না যায়।<br/>
-            • <strong>কার্বন মনোক্সাইড (CO):</strong> হিমোগ্লোবিনের সাথে O₂-এর চেয়ে ~২০০ গুণ বেশি শক্তিশালীভাবে যুক্ত হয়ে অক্সিজেন পরিবহন বন্ধ করে দেয়।</p>`,
+            tag: "ধারণা ৪ • শ্বাসরঞ্জক হিমোগ্লোবিন",
+            title: "শুধু ব্যাপন যথেষ্ট নয় কেন",
+            body: "কেবল ব্যাপন প্রক্রিয়ায় ফুসফুস থেকে পায়ের আঙুলে অক্সিজেনের একটি অণু পৌঁছাতে প্রায় ৩ বছর সময় লাগত। লোহিত রক্তকণিকার হিমোগ্লোবিন দ্রুত অক্সিজেন পরিবহন করে।",
           },
         ],
       },
-      quiz: {
-        title: "শ্রেণি ৯–১০ তাৎক্ষণিক যাচাই",
-        correctMsg: "একদম সঠিক! বিজ্ঞানের ধারণাটি পরিষ্কার।",
-        wrongMsg: "সঠিক নয় — নিচের ব্যাখ্যাটি দেখে নিন।",
-        nextBtn: "পরবর্তী প্রশ্ন",
-        restartBtn: "আবার শুরু করুন",
-        scoreLabel: "স্কোর",
-        questions: [
+      atlasSec: {
+        eyebrow: "অংশ ২ • NCERT চিত্র 5.9",
+        heading: "মানব শ্বসনতন্ত্র — সিলেক্ট ও গ্লো অ্যানাটমিক্যাল অ্যাটলাস",
+        subtitle:
+          "বাঁ-পাশের প্যানেল থেকে যেকোনো শ্বসন অঙ্গ নির্বাচন করুন — সেটি গ্লো করবে, বায়ুপ্রবাহ দেখাবে ও তার NCERT কাজ সামনে আসবে",
+        readerHeading: "NCERT বায়ুপ্রবাহের পথ (নাসারন্ধ্র → অ্যালভিওলাই)",
+        hudDefault: "বাঁ-পাশের প্যানেল থেকে যেকোনো অংশ বাছুন — গ্লো করবে ও O₂ / CO₂ প্রবাহ দেখাবে",
+        parts: {
+          nasal: { name: "নাসাপথ", hud: "নাসাপথ: সূক্ষ্ম লোম ও শ্লেষ্মা ধূলিকণা ছেঁকে নেয় এবং বায়ুকে উষ্ণ ও আর্দ্র করে" },
+          pharynx: { name: "গলবিল ও স্বরযন্ত্র", hud: "গলবিল ও স্বরযন্ত্র (Larynx): বায়ু চলাচলের সাধারণ পথ ও শব্দ উৎপাদনকারী তরুণাস্থি পেটিকা" },
+          trachea: { name: "শ্বাসনালী (বলয়)", hud: "শ্বাসনালী (Trachea): C-আকৃতির তরুণাস্থি বলয় দ্বারা বেষ্টিত যাতে বায়ু কম থাকলেও নালী চুপসে না যায়" },
+          bronchi: { name: "ক্লোমশাখা ও উপশাখা", hud: "ব্রঙ্কাই ও ব্রঙ্কিওল: ফুসফুসের ভেতরে সূক্ষ্ম নালিকায় বিভক্ত হয়ে বেলুনের মতো অ্যালভিওলাইয়ে শেষ হয়" },
+          alveoli: { name: "অ্যালভিওলাই থলি", hud: "অ্যালভিওলাই (~80 m² ক্ষেত্রফল): পাতলা প্রাচীরযুক্ত বায়ুথলি যা ঘন রক্তকৈশিক জালিকায় ঘেরা" },
+          lungs: { name: "ফুসফুস ও বক্ষপিঞ্জর", hud: "ফুসফুস ও বক্ষপিঞ্জর: অস্থিময় পাঁজরের খাঁচার ভেতরে সুরক্ষিত স্পঞ্জি ও স্থিতিস্থাপক ফুসফুস" },
+          diaphragm: { name: "মধ্যচ্ছদা (ডায়াফ্রাম)", hud: "মধ্যচ্ছদা: বক্ষগহ্বরের নিচে পেশীবহুল গম্বুজাকৃতি পর্দা যা প্রশ্বাসের সময় চ্যাপ্টা হয়ে নিচে নামে" },
+        },
+        card1: {
+          tag: "NCERT মূল তথ্য • তরুণাস্থি বলয়",
+          title: "শ্বাসনালী (Trachea) চুপসে যায় না কেন",
+          summary:
+            "গলা ও শ্বাসনালীতে C-আকৃতির অসম্পূর্ণ তরুণাস্থি বলয় (Rings of Cartilage) থাকে। এই বলয়গুলো শ্বাসনালীকে সর্বদা খোলা রাখে এবং ভেতরে বায়ু কম থাকলেও চুপসে যেতে দেয় না।",
+          fact: "NCERT প্রশ্ন: তরুণাস্থি বলয় শ্বাসনালীকে চুপসে যাওয়া থেকে রক্ষা করে।",
+        },
+        card2: {
+          tag: "সর্বাধিক বিনিময় ক্ষেত্রফল",
+          title: "লক্ষ লক্ষ বেলুন-আকৃতির অ্যালভিওলাই",
+          summary:
+            "ফুসফুসের ভেতরে শ্বাসনালী ক্রমশ সূক্ষ্ম নালিকায় (ব্রঙ্কিওল) বিভক্ত হয়ে বেলুনের মতো বায়ুথলি বা অ্যালভিওলাইয়ে শেষ হয়। অ্যালভিওলাইয়ের প্রাচীর ছড়িয়ে দিলে তা প্রায় ৮০ বর্গমিটার জায়গা জুড়ে থাকবে।",
+          fact: "অ্যালভিওলাইয়ের প্রাচীর এক-কোষ পুরু এবং অসংখ্য রক্তকৈশিক দ্বারা বেষ্টিত।",
+        },
+        notes: [
           {
-            q: "বায়ুর চাপ কমে গেলেও শ্বাসনালী (Trachea) চুপসে যায় না কেন?",
-            options: [
-              "এটি শক্ত হাড় দিয়ে তৈরি",
-              "এতে C-আকৃতির তরুণাস্থি (Cartilage) বলয় থাকে",
-              "এটি রক্তে পূর্ণ থাকে",
-              "মধ্যচ্ছদা এটিকে টেনে রাখে",
-            ],
-            answer: 1,
-            explain: "C-আকৃতির তরুণাস্থি বলয় শ্বাসনালীকে সর্বদা খোলা রাখে।",
+            title: "১. নাসারন্ধ্র ও নাসাপথ (পরিশোধন)",
+            html: `<p>নাসারন্ধ্র দিয়ে বায়ু প্রবেশ করে, যেখানে সূক্ষ্ম লোম ও শ্লেষ্মা ধূলিকণা ও জীবাণু আটকে দেয়।</p>`,
           },
           {
-            q: "হৃৎপিণ্ডের ডান নিলয় থেকে CO₂-যুক্ত রক্ত ফুসফুসে নিয়ে যায় কোন রক্তনালী?",
-            options: ["মহাধমনী", "ফুসফুসীয় শিরা", "ফুসফুসীয় ধমনী", "ঊর্ধ্ব মহাশিরা"],
-            answer: 2,
-            explain: "ফুসফুসীয় ধমনী ডান নিলয় থেকে অক্সিজেনবিহীন রক্ত ফুসফুসে বহন করে।",
+            title: "২. গলবিল, স্বরযন্ত্র ও শ্বাসনালী",
+            html: `<p>গলবিল ও স্বরযন্ত্র পেরিয়ে বায়ু <strong>শ্বাসনালীতে (Trachea)</strong> প্রবেশ করে, যা C-আকৃতির <strong>তরুণাস্থি বলয়</strong> দ্বারা সুরক্ষিত।</p>`,
           },
           {
-            q: "প্রশ্বাসের (Inhalation) সময় মধ্যচ্ছদা ও ফুসফুসের চাপে কী পরিবর্তন হয়?",
-            options: [
-              "মধ্যচ্ছদা নিচে সমতল হয়; ফুসফুসের চাপ কমে",
-              "মধ্যচ্ছদা ওপরে ওঠে; চাপ বাড়ে",
-              "মধ্যচ্ছদা নিচে নামে; চাপ বাড়ে",
-              "মধ্যচ্ছদার কোনো নড়াচড়া হয় না",
-            ],
-            answer: 0,
-            explain: "মধ্যচ্ছদা নিচে নামলে বক্ষের আয়তন বাড়ে এবং চাপ কমে গিয়ে বাইরের বাতাস ভেতরে ঢোকে।",
+            title: "৩. ব্রঙ্কাই → ব্রঙ্কিওল → অ্যালভিওলাই",
+            html: `<p>ফুসফুসে শ্বাসনালী <strong>ব্রঙ্কাই</strong> ও সূক্ষ্ম <strong>ব্রঙ্কিওলে</strong> বিভক্ত হয়ে <strong>অ্যালভিওলাই</strong> বায়ুথলিতে শেষ হয়।</p>`,
           },
           {
-            q: "অ্যালভিওলাই ও রক্তজালকের মধ্যে O₂ এবং CO₂ কোন প্রক্রিয়ায় বিনিময় হয়?",
-            options: ["অভিস্রবণ (Osmosis)", "সক্রিয় পরিবহন", "ব্যাপন (Diffusion)", "পরিস্রাবণ"],
-            answer: 2,
-            explain: "গ্যাসগুলো ব্যাপন প্রক্রিয়ায় বেশি ঘনত্ব থেকে কম ঘনত্বের দিকে প্রবাহিত হয়।",
-          },
-          {
-            q: "RBC-তে থাকা কোন রঞ্জক পদার্থ অক্সিজেন যুক্ত করে অক্সিহিমোগ্লোবিন গঠন করে?",
-            options: ["ক্লোরোফিল", "হিমোগ্লোবিন", "মেলানিন", "অণুচক্রিকা"],
-            answer: 1,
-            explain: "লৌহযুক্ত হিমোগ্লোবিন (Hb) অক্সিজেন পরিবহনের প্রধান বাহক।",
+            title: "৪. পাঁজর ও মধ্যচ্ছদার ভূমিকা",
+            html: `<p><strong>পাঁজর</strong> ও গম্বুজাকৃতি <strong>মধ্যচ্ছদা</strong> বক্ষগহ্বরের আয়তন বাড়িয়ে বায়ু ভেতরে টানে এবং কমিয়ে বাইরে বের করে।</p>`,
           },
         ],
+      },
+      breathSec: {
+        eyebrow: "অংশ ৩ • শ্বাসক্রিয়ার কৌশল",
+        heading: "প্রশ্বাস ও নিঃশ্বাস — বক্ষপিঞ্জর, মধ্যচ্ছদা ও অবশিষ্ট আয়তন",
+        subtitle:
+          "প্রশ্বাসের সময় পাঁজরের ওপরে ওঠা ও মধ্যচ্ছদার চ্যাপ্টা হওয়া এবং নিঃশ্বাসের সময় পুনরায় গম্বুজাকৃতি হওয়ার যান্ত্রিকতা দেখুন",
+        phaseTitle: "শ্বাস পর্যায় নিয়ন্ত্রণ",
+        rateTitle: "শ্বাসহার (প্রতি মিনিটে শ্বাস)",
+        modes: {
+          auto: "স্বয়ংক্রিয় চক্র",
+          inhale: "প্রশ্বাস (ভেতরে)",
+          exhale: "নিঃশ্বাস (বাইরে)",
+        },
+        presets: {
+          sleep: "ঘুম (12)",
+          rest: "বিশ্রাম (15)",
+          exercise: "ব্যায়াম (32)",
+        },
+        rateStates: {
+          low: "গভীর বিশ্রাম",
+          normal: "স্বাভাবিক বিশ্রাম",
+          high: "দ্রুত ব্যায়াম",
+        },
+        canvasLabels: {
+          inhaleBanner: "প্রশ্বাস • বক্ষগহ্বর প্রসারিত হয় (O₂ প্রবেশ)",
+          exhaleBanner: "নিঃশ্বাস • বক্ষগহ্বর সংকুচিত হয় (CO₂ নির্গমন)",
+          ribsUp: "পাঁজর ওপরে ও বাইরে ওঠে",
+          ribsDown: "পাঁজর নিচে ও ভেতরে নামে",
+          diaphFlat: "মধ্যচ্ছদা চ্যাপ্টা হয় ↓",
+          diaphDome: "মধ্যচ্ছদা গম্বুজাকৃতি হয় ↑",
+          resVol: "অবশিষ্ট আয়তন (সর্বদা জমা থাকে)",
+          inhaleHud: "প্রশ্বাস: পাঁজর ওপরে ওঠে + মধ্যচ্ছদা চ্যাপ্টা হয় → বক্ষ আয়তন ↑ → বায়ু ফুসফুসে ঢোকে",
+          exhaleHud: "নিঃশ্বাস: পাঁজর নিচে নামে + মধ্যচ্ছদা গম্বুজাকৃতি হয় → বক্ষ আয়তন ↓ → CO₂ বেরিয়ে যায়",
+        },
+        card1: {
+          tag: "ধাপ ১ • প্রশ্বাস (বায়ু গ্রহণ)",
+          title: "পাঁজর ওপরে ওঠে ও মধ্যচ্ছদা চ্যাপ্টা হয়",
+          summary:
+            "আমরা যখন শ্বাস গ্রহণ করি, পাঁজরের পেশী সংকুচিত হয়ে পাঁজরকে ওপরে ও বাইরের দিকে তোলে এবং গম্বুজাকৃতি মধ্যচ্ছদা চ্যাপ্টা হয়ে নিচে নামে। ফলে বক্ষগহ্বরের আয়তন বেড়ে যায় এবং বাইরের বায়ু ফুসফুসে প্রবেশ করে অ্যালভিওলাই পূর্ণ করে।",
+          fact: "বক্ষগহ্বরের আয়তন বাড়ায় ফুসফুসের ভেতরে বায়ুচাপ কমে যায়।",
+        },
+        card2: {
+          tag: "ধাপ ২ • নিঃশ্বাস ও অবশিষ্ট আয়তন",
+          title: "ফুসফুস কখনোই সম্পূর্ণ খালি হয় না কেন",
+          summary:
+            "শ্বাস ত্যাগের সময় পাঁজর নিচে ও ভেতরে নামে এবং মধ্যচ্ছদা পুনরায় গম্বুজের আকার ধারণ করে বক্ষগহ্বরের আয়তন কমিয়ে বায়ু বাইরে বের করে দেয়। তবে ফুসফুসে সর্বদা কিছু অবশিষ্ট বায়ু (Residual Volume) থেকে যায় যাতে গ্যাস বিনিময় নিরবচ্ছিন্ন চলে।",
+          fact: "সুস্থ প্রাপ্তবয়স্ক মানুষের স্বাভাবিক শ্বাসহার প্রতি মিনিটে ~১২–১৬ বার।",
+        },
+      },
+      alvSec: {
+        eyebrow: "অংশ ৪ • অ্যালভিওলাই ও কোষীয় শ্বসন",
+        heading: "অ্যালভিওলার গ্যাস বিনিময় ও গ্লুকোজ ভাঙনের বিভিন্ন পথ (NCERT চিত্র 5.8)",
+        subtitle:
+          "রক্তকৈশিকায় ঘেরা অ্যালভিওলাসে O₂ ও CO₂-এর ব্যাপন দেখুন এবং পাইরুভেট ভাঙনের ৩টি NCERT পথের তুলনা করুন",
+        alvTitle: "A • অ্যালভিওলার গ্যাস বিনিময় (অ্যালভিওলাস ↔ রক্তকৈশিক)",
+        alvCtrlTitle: "গ্যাস ব্যাপন নির্বাচন করুন",
+        alvModes: {
+          both: { btn: "উভয় গ্যাস", pill: "O₂ গ্রহণ ও CO₂ ত্যাগ" },
+          o2: { btn: "O₂ → হিমোগ্লোবিন", pill: "O₂-এর RBC হিমোগ্লোবিনে প্রবেশ" },
+          co2: { btn: "CO₂ → অ্যালভিওলাস", pill: "CO₂-এর রক্তরস থেকে অ্যালভিওলাসে ব্যাপন" },
+        },
+        alvCanvas: {
+          title: "অ্যালভিওলাস ও রক্তকৈশিকে গ্যাস বিনিময়",
+          alveolus: "অ্যালভিওলাস বায়ুথলি (উচ্চ O₂)",
+          capillary: "রক্তকৈশিক",
+          o2Label: "O₂ → হিমোগ্লোবিনে যুক্ত হয়",
+          co2Label: "CO₂ → রক্তরসে দ্রবীভূত রূপে",
+          hud: "O₂ অ্যালভিওলাস থেকে RBC-তে (হিমোগ্লোবিন) যায়; CO₂ রক্তরস থেকে অ্যালভিওলাসে আসে",
+        },
+        alvCard1: {
+          tag: "ব্যাপন নতিমাত্রা • অ্যালভিওলাই",
+          title: "O₂ কীভাবে রক্তে ঢোকে ও CO₂ কীভাবে বেরোয়",
+          summary:
+            "রক্ত সারা দেহ থেকে কার্বন ডাই-অক্সাইড বহন করে অ্যালভিওলাইয়ে ছেড়ে দেওয়ার জন্য নিয়ে আসে, এবং অ্যালভিওলাসের বায়ু থেকে অক্সিজেন রক্তকৈশিকার রক্তে শোষিত হয়ে দেহের সমস্ত কোষে বাহিত হয়।",
+          fact: "এক-কোষ পাতলা অ্যালভিওলার প্রাচীর ভেদ করে গ্যাস উচ্চ ঘনত্ব থেকে নিম্ন ঘনত্বে ব্যাপিত হয়।",
+        },
+        alvCard2: {
+          tag: "O₂ বনাম CO₂ পরিবহন",
+          title: "হিমোগ্লোবিন (O₂-এর জন্য) বনাম রক্তরস (CO₂-এর জন্য)",
+          summary:
+            "• অক্সিজেন (O₂): জলে কম দ্রবণীয় হওয়ায় প্রধানত লোহিত রক্তকণিকার হিমোগ্লোবিনের সাথে যুক্ত হয়ে পরিবাহিত হয়।\n• কার্বন ডাই-অক্সাইড (CO₂): জলে বেশি দ্রবণীয় হওয়ায় প্রধানত রক্তরসে (Plasma) দ্রবীভূত অবস্থায় পরিবাহিত হয়।",
+          fact: "NCERT গুরুত্বপূর্ণ তথ্য: CO₂ প্রধানত রক্তরসে দ্রবীভূত অবস্থায় পরিবাহিত হয়।",
+        },
+        glucTitle: "B • বিভিন্ন পথে গ্লুকোজের ভাঙন (NCERT চিত্র 5.8)",
+        glucCtrlTitle: "পাইরুভেট ভাঙনের পথ বাছুন",
+        glucModes: {
+          aerobic: { btn: "O₂-এর উপস্থিতি", pill: "O₂-এর উপস্থিতি (মাইটোকন্ড্রিয়া)" },
+          muscle: { btn: "O₂-এর স্বল্পতা (পেশী)", pill: "O₂-এর স্বল্পতা (মানব পেশীকোষ)" },
+          yeast: { btn: "O₂-এর অনুপস্থিতি (ইস্ট)", pill: "O₂-এর অনুপস্থিতি (ইস্ট সন্ধান)" },
+        },
+        glucCanvas: {
+          title: "বিভিন্ন পথে গ্লুকোজের ভাঙন (NCERT চিত্র 5.8)",
+          glucose: "গ্লুকোজ (৬-কার্বন)",
+          cytoplasm: "সাইটোপ্লাজমে",
+          pyruvate: "পাইরুভেট (৩-কার্বন) + শক্তি",
+          p1Title: "O₂-এর অনুপস্থিতি (ইস্ট)",
+          p1Out: "ইথানল (২-C) + CO₂ + শক্তি",
+          p2Title: "O₂-এর স্বল্পতা (পেশীকোষ)",
+          p2Out: "ল্যাকটিক অ্যাসিড (৩-C) + শক্তি",
+          p3Title: "O₂-এর উপস্থিতি (মাইটোকন্ড্রিয়া)",
+          p3Out: "CO₂ + জল + অধিক শক্তি (38 ATP)",
+          hud: {
+            aerobic: "সবাত শ্বসন (মাইটোকন্ড্রিয়া): পাইরুভেট সম্পূর্ণ ভেঙে CO₂ + জল + অধিক শক্তি উৎপন্ন হয়",
+            muscle: "O₂-এর স্বল্পতা (পেশী): পাইরুভেট → ৩-কার্বন ল্যাকটিক অ্যাসিড + শক্তি (পেশীতে খিঁচুনি হয়)",
+            yeast: "সন্ধান (ইস্ট): পাইরুভেট → ২-কার্বন ইথানল + CO₂ + শক্তি",
+          },
+        },
+        glucCard1: {
+          tag: "ধাপ ১ • সকল জীবের ক্ষেত্রে অভিন্ন",
+          title: "সাইটোপ্লাজমে গ্লাইকোলাইসিস (গ্লুকোজ → পাইরুভেট)",
+          summary:
+            "সকল জীবের ক্ষেত্রে প্রথম ধাপে ৬-কার্বনযুক্ত গ্লুকোজ অণু ভেঙে ৩-কার্বনযুক্ত পাইরুভেট অণু এবং সামান্য শক্তি উৎপন্ন হয়। এই প্রক্রিয়াটি কোষের সাইটোপ্লাজমে ঘটে।",
+          fact: "এরপর পাইরুভেট কীভাবে ভাঙবে তা অক্সিজেনের উপস্থিতি বা অনুপস্থিতির ওপর নির্ভর করে।",
+        },
+        glucCard2: {
+          tag: "পাইরুভেটের তিনটি পথ • NCERT চিত্র 5.8",
+          title: "মাইটোকন্ড্রিয়া বনাম পেশীকোষ বনাম ইস্ট",
+          summary:
+            "১. O₂-এর উপস্থিতি (মাইটোকন্ড্রিয়া): পাইরুভেট সম্পূর্ণ ভেঙে ৩ অণু CO₂ + জল + প্রচুর শক্তি উৎপন্ন হয়।\n২. O₂-এর স্বল্পতা (মানব পেশীকোষ): পাইরুভেট ল্যাকটিক অ্যাসিডে (৩-কার্বন) পরিণত হয়, যার ফলে পেশীতে খিঁচুনি ধরে।\n৩. O₂-এর অনুপস্থিতি (ইস্ট): পাইরুভেট ইথানল (২-কার্বন) + CO₂-এ পরিণত হয়।",
+          fact: "সবাত শ্বসনে অবাত শ্বসনের তুলনায় অনেক বেশি শক্তি নির্গত হয়।",
+        },
+      },
+      vaultSec: {
+        eyebrow: "অংশ ৫ • পুনর্বিবেচনা ও মূল্যায়ন",
+        heading: "তুলনামূলক সারণি, সরকারি NCERT প্রশ্নোত্তর ও অধ্যায় মূল্যায়ন",
+        subtitle: "সবাত ও অবাত শ্বসন এবং প্রশ্বাস ও নিঃশ্বাসের তুলনা, পাঠ্যবইয়ের প্রশ্নোত্তর এবং ৮টি প্রশ্নের মূল্যায়ন",
+        compHeading1: "১. সবাত শ্বসন বনাম অবাত শ্বসন",
+        compHeaders1: ["বৈশিষ্ট্য", "সবাত শ্বসন (Aerobic)", "অবাত শ্বসন (Anaerobic)"],
+        compRows1: [
+          ["অক্সিজেনের উপস্থিতি", "O₂-এর উপস্থিতিতে ঘটে", "O₂-এর অনুপস্থিতি বা স্বল্পতায় ঘটে"],
+          ["কোষীয় স্থান", "সাইটোপ্লাজমে শুরু হয়ে মাইটোকন্ড্রিয়ায় সম্পূর্ণ হয়", "সম্পূর্ণরূপে সাইটোপ্লাজমে (Cytoplasm) ঘটে"],
+          ["চূড়ান্ত উৎপাদ", "কার্বন ডাই-অক্সাইড (CO₂) ও জল (H₂O)", "ইথানল + CO₂ (ইস্ট) বা ল্যাকটিক অ্যাসিড (পেশী)"],
+          ["গ্লুকোজের ভাঙন", "গ্লুকোজের সম্পূর্ণ জারণ ঘটে", "গ্লুকোজের অসম্পূর্ণ ভাঙন ঘটে"],
+          ["উৎপন্ন শক্তি", "অত্যধিক শক্তি (38 ATP)", "খুব সামান্য শক্তি (2 ATP)"],
+        ],
+        compHeading2: "২. শ্বাসক্রিয়া: প্রশ্বাস বনাম নিঃশ্বাস",
+        compHeaders2: ["বৈশিষ্ট্য", "প্রশ্বাস (Inhalation)", "নিঃশ্বাস (Exhalation)"],
+        compRows2: [
+          ["পাঁজরের চলন", "পাঁজর ওপরে ও বাইরের দিকে ওঠে", "পাঁজর নিচে ও ভেতরের দিকে নামে"],
+          ["মধ্যচ্ছদার আকৃতি", "সংকুচিত হয়ে চ্যাপ্টা হয়ে যায়", "প্রসারিত হয়ে পুনরায় গম্বুজাকৃতি হয়"],
+          ["বক্ষগহ্বরের আয়তন", "বৃদ্ধি পায়", "হ্রাস পায়"],
+          ["বায়ুপ্রবাহের দিক", "বাইরে থেকে বায়ু অ্যালভিওলাইয়ে প্রবেশ করে", "অ্যালভিওলাই থেকে বায়ু বাইরে বেরিয়ে যায়"],
+        ],
+        qaHeading: "সরকারি NCERT প্রশ্নোত্তর (উত্তর দেখতে ট্যাপ করুন)",
+        qas: [
+          {
+            q: "১. শ্বসনের জন্য অক্সিজেন সংগ্রহের ক্ষেত্রে জলজ প্রাণীর তুলনায় স্থলজ প্রাণীর সুবিধা কী? (NCERT)",
+            a: "স্থলজ প্রাণীরা বায়ুমণ্ডল থেকে সরাসরি অক্সিজেন নেয় যেখানে প্রায় ২১% অক্সিজেন থাকে, কিন্তু জলে দ্রবীভূত অক্সিজেনের পরিমাণ খুব কম হওয়ায় জলজ প্রাণীদের অনেক দ্রুত শ্বাস নিতে হয়।",
+          },
+          {
+            q: "২. বিভিন্ন জীবে গ্লুকোজ জারিত হয়ে শক্তি উৎপাদনের বিভিন্ন পথগুলি কী কী? (NCERT)",
+            a: "সাইটোপ্লাজমে গ্লুকোজ প্রথমে পাইরুভেট তৈরি করে। এরপর (১) O₂-এর উপস্থিতিতে (মাইটোকন্ড্রিয়া) CO₂ + জল + শক্তি, (২) O₂-এর স্বল্পতায় (পেশীকোষ) ল্যাকটিক অ্যাসিড + শক্তি, এবং (৩) O₂-এর অনুপস্থিতিতে (ইস্ট) ইথানল + CO₂ + শক্তি উৎপন্ন হয়।",
+          },
+          {
+            q: "৩. মানবদেহে অক্সিজেন ও কার্বন ডাই-অক্সাইড কীভাবে পরিবাহিত হয়? (NCERT)",
+            a: "অক্সিজেন লোহিত রক্তকণিকার হিমোগ্লোবিনের সাথে যুক্ত হয়ে কোষে পৌঁছায়, আর কার্বন ডাই-অক্সাইড জলে বেশি দ্রবণীয় হওয়ায় রক্তরসে দ্রবীভূত অবস্থায় পরিবাহিত হয়।",
+          },
+          {
+            q: "৪. গ্যাসীয় বিনিময়ের ক্ষেত্রফল সর্বাধিক করার জন্য মানব ফুসফুস কীভাবে গঠিত হয়েছে? (NCERT)",
+            a: "ফুসফুসের ভেতরে ব্রঙ্কিওলগুলো লক্ষ লক্ষ বেলুনের মতো অ্যালভিওলাইয়ে শেষ হয়, যাদের পাতলা প্রাচীর প্রায় ৮০ বর্গমিটার ক্ষেত্রফল দেয় এবং রক্তকৈশিক জালিকায় ঘেরা থাকে।",
+          },
+          {
+            q: "৫. শ্বাসনালীতে বায়ু কম থাকলেও তা চুপসে যায় না কেন? (NCERT)",
+            a: "শ্বাসনালীতে C-আকৃতির তরুণাস্থি বলয় (Rings of Cartilage) থাকায় বায়ুপথ সর্বদা খোলা থাকে।",
+          },
+        ],
+        quiz: {
+          title: "NCERT অধ্যায় মূল্যায়ন (৮টি প্রশ্ন)",
+          correctMsg: "একদম সঠিক! ধারণাটি পরিষ্কার।",
+          wrongMsg: "সঠিক নয় — নিচের ব্যাখ্যাটি দেখুন।",
+          nextBtn: "পরবর্তী প্রশ্ন",
+          restartBtn: "আবার শুরু করুন",
+          scoreLabel: "স্কোর",
+          questions: [
+            {
+              q: "পাইরুভেট ভেঙে কার্বন ডাই-অক্সাইড, জল ও শক্তি উৎপন্ন হওয়ার বিক্রিয়াটি ঘটে:",
+              options: ["সাইটোপ্লাজমে", "মাইটোকন্ড্রিয়ায়", "ক্লোরোপ্লাস্টে", "নিউক্লিয়াসে"],
+              answer: 1,
+              explain: "NCERT অনুশীলনী প্রশ্ন ২: পাইরুভেটের সবাত ভাঙন মাইটোকন্ড্রিয়ায় ঘটে।",
+            },
+            {
+              q: "ভেতরে বায়ু কম থাকলেও শ্বাসনালীকে (Trachea) চুপসে যাওয়া থেকে রক্ষা করে কোনটি?",
+              options: ["অ্যালভিওলাই", "তরুণাস্থি বলয়", "মধ্যচ্ছদা", "ভিলাই"],
+              answer: 1,
+              explain: "তরুণাস্থি বলয় (Rings of Cartilage) শ্বাসনালীকে খোলা রাখে।",
+            },
+            {
+              q: "হঠাৎ অতিরিক্ত ব্যায়ামের সময় মানব পেশীকোষে O₂-এর অভাবে পাইরুভেট কীসে পরিণত হয়?",
+              options: ["ইথানল (২-কার্বন)", "ল্যাকটিক অ্যাসিড (৩-কার্বন)", "গ্লুকোজ", "ইউরিয়া"],
+              answer: 1,
+              explain: "পেশীতে ল্যাকটিক অ্যাসিড জমে যাওয়ার ফলেই পেশীতে খিঁচুনি হয়।",
+            },
+            {
+              q: "মানব রক্তে কার্বন ডাই-অক্সাইড (CO₂) প্রধানত কোন রূপে পরিবাহিত হয়?",
+              options: ["অণুচক্রিকার সাথে", "রক্তরসে (Plasma) দ্রবীভূত অবস্থায়", "শুধু লসিকায়", "কঠিন কেলাস রূপে"],
+              answer: 1,
+              explain: "CO₂ জলে বেশি দ্রবণীয় হওয়ায় রক্তরসে দ্রবীভূত অবস্থায় পরিবাহিত হয়।",
+            },
+            {
+              q: "প্রশ্বাসের (Inhalation) সময় মধ্যচ্ছদা ও পাঁজরের কী পরিবর্তন ঘটে?",
+              options: [
+                "মধ্যচ্ছদা চ্যাপ্টা হয় এবং পাঁজর ওপরে-বাইরে ওঠে",
+                "মধ্যচ্ছদা গম্বুজাকৃতি হয় এবং পাঁজর নিচে নামে",
+                "কোনো পরিবর্তন হয় না",
+                "ফুসফুস সংকুচিত হয়",
+              ],
+              answer: 0,
+              explain: "এর ফলে বক্ষগহ্বরের আয়তন বাড়ে এবং বায়ু ফুসফুসে প্রবেশ করে।",
+            },
+            {
+              q: "ফুসফুসে সর্বদা বায়ুর অবশিষ্ট আয়তন (Residual Volume) থেকে যায় কেন?",
+              options: [
+                "বক্ষ ভারী রাখার জন্য",
+                "O₂ শোষণ ও CO₂ ত্যাগের জন্য পর্যাপ্ত সময় দেওয়ার জন্য",
+                "রক্তপ্রবাহ বন্ধ করতে",
+                "খাদ্য পরিপাকের জন্য",
+              ],
+              answer: 1,
+              explain: "অবশিষ্ট আয়তন শ্বাসচক্রের মাঝেও নিরবচ্ছিন্ন গ্যাস বিনিময় বজায় রাখে।",
+            },
+            {
+              q: "ইস্টে অবাত শ্বসন (সন্ধান) প্রক্রিয়ায় পাইরুভেট ভেঙে কী তৈরি হয়?",
+              options: ["ল্যাকটিক অ্যাসিড + জল", "ইথানল + CO₂ + শক্তি", "গ্লুকোজ + O₂", "শ্বেতসার + জল"],
+              answer: 1,
+              explain: "ইস্ট ৩-কার্বন পাইরুভেটকে ২-কার্বন ইথানল ও CO₂-এ রূপান্তরিত করে।",
+            },
+            {
+              q: "ATP-এর প্রান্তীয় ফসফেট বন্ধনী ভাঙলে কত পরিমাণ শক্তি নির্গত হয়?",
+              options: ["3.05 kJ/mol", "30.5 kJ/mol", "305 kJ/mol", "0.35 kJ/mol"],
+              answer: 1,
+              explain: "NCERT দশম শ্রেণি অধ্যায় ৫ অনুযায়ী 30.5 kJ/mol শক্তি মুক্ত হয়।",
+            },
+          ],
+        },
       },
     },
   };
 
-  // Hotspot Pins for both simulation views (percentage coordinates matching 420 x 440 canvas)
-  const LUNG_PINS = [
-    { id: "trachea", x: 50.0, y: 18.0, tone: "venous" },
-    { id: "bronchi", x: 37.0, y: 34.0, tone: "venous" },
-    { id: "lungs", x: 75.5, y: 45.0, tone: "venous" },
-    { id: "heartLoop", x: 52.0, y: 51.0, tone: "arterial" },
-    { id: "diaphragm", x: 50.0, y: 74.0, tone: "electric" },
-  ];
-
-  const ALVEOLI_PINS = [
-    { id: "alveolus", x: 50.0, y: 36.0, tone: "venous" },
-    { id: "membrane", x: 50.0, y: 63.5, tone: "electric" },
-    { id: "capillary", x: 73.0, y: 74.0, tone: "arterial" },
-    { id: "heartLoop", x: 25.0, y: 74.0, tone: "venous" },
-  ];
-
-  // Heart <-> Lung Blood Paths inside 420 x 440 stage
-  // Pulmonary Artery (Deoxygenated Cyan: Heart Right Ventricle -> Left & Right Lungs)
-  const PULM_ART_PATHS = [
-    [[204, 232], [198, 198], [166, 184], [126, 196], [96, 224]],
-    [[204, 232], [216, 196], [254, 184], [294, 196], [322, 224]],
-  ];
-
-  // Pulmonary Veins (Oxygenated Crimson: Left & Right Lungs -> Heart Left Atrium)
-  const PULM_VEIN_PATHS = [
-    [[98, 248], [134, 258], [178, 248], [218, 228]],
-    [[320, 248], [284, 258], [244, 246], [222, 228]],
-  ];
-
-  // Alveolar Capillary Path (Left -> Bottom Curve -> Right)
-  const CAPILLARY_PATH = [
-    [26, 290],
-    [72, 314],
-    [136, 336],
-    [210, 344],
-    [284, 336],
-    [348, 314],
-    [394, 290],
-  ];
-
   const ui = {
-    view: "lungs", // "lungs" | "alveoli"
-    brpm: 16,
-    paused: false,
-    showPins: true,
-    selectedHotspot: "heartLoop",
-    activeTab: "inspect", // "inspect" | "lesson" | "quiz"
-    phase: "inhale", // "inhale" | "exhale"
-    qIndex: 0,
-    selectedOption: null,
-    score: 0,
+    atlasGlow: "alveoli",
+    atlasPaused: false,
+
+    breathMode: "auto", // "auto" | "inhale" | "exhale"
+    breathRate: 15,
+    breathPaused: false,
+    breathSlow: false,
+
+    alvMode: "both", // "both" | "o2" | "co2"
+    alvPaused: false,
+
+    glucPath: "aerobic", // "aerobic" | "muscle" | "yeast"
+    glucPaused: false,
+
+    openQA: 0,
+    quizQ: 0,
+    quizOpt: null,
+    quizScore: 0,
     quizDone: false,
   };
 
-  function getRespDict() {
+  function getRD() {
     const lang = BL.getState().lang;
     return RESP_DICT[lang] || RESP_DICT.en;
   }
 
-  function samplePolyline(points, t) {
+  // =========================================================
+  // DRAWING HELPERS
+  // =========================================================
+  function drawDot(ctx, x, y, r, fill, stroke, strokeW) {
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = strokeW || 1;
+      ctx.stroke();
+    }
+  }
+
+  function drawArrow(ctx, x1, y1, x2, y2, color, headSize) {
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    const hs = headSize || 5.5;
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2.1;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hs * Math.cos(ang - 0.5), y2 - hs * Math.sin(ang - 0.5));
+    ctx.lineTo(x2 - hs * Math.cos(ang + 0.5), y2 - hs * Math.sin(ang + 0.5));
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawPillTag(ctx, x, y, text, color, isLight, fontSize) {
+    ctx.save();
+    ctx.font = `700 ${fontSize || 8.2}px 'Plus Jakarta Sans', sans-serif`;
+    const w = ctx.measureText(text).width + 12;
+    const h = (fontSize || 8.2) + 7;
+    ctx.fillStyle = isLight ? "rgba(255,255,255,0.95)" : "rgba(8,16,30,0.92)";
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(x - w / 2, y - h / 2, w, h, h / 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = color;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y + 0.5);
+    ctx.restore();
+  }
+
+  function samplePolyline(pts, t) {
     const clamped = Math.max(0, Math.min(0.9999, t));
-    const segCount = points.length - 1;
-    const scaled = clamped * segCount;
+    const segs = pts.length - 1;
+    const scaled = clamped * segs;
     const idx = Math.floor(scaled);
     const localT = scaled - idx;
-    const p0 = points[idx];
-    const p1 = points[idx + 1];
-    return [
-      p0[0] + (p1[0] - p0[0]) * localT,
-      p0[1] + (p1[1] - p0[1]) * localT,
+    const p0 = pts[idx];
+    const p1 = pts[idx + 1];
+    return [p0[0] + (p1[0] - p0[0]) * localT, p0[1] + (p1[1] - p0[1]) * localT];
+  }
+
+  // =========================================================
+  // RENDER ALL 5 STRUCTURED NCERT SECTIONS
+  // =========================================================
+  function renderGuide() {
+    const rd = getRD();
+    const el = document.getElementById("guide-cards");
+    if (!el) return;
+    el.innerHTML = "";
+    rd.guide.cards.forEach((c) => {
+      const div = document.createElement("div");
+      div.className = "guide-card glass-panel";
+      div.innerHTML = `
+        <span class="micro-label" style="color:var(--accent)">${c.tag}</span>
+        <h3>${c.title}</h3>
+        <p>${c.body}</p>
+      `;
+      el.appendChild(div);
+    });
+  }
+
+  function renderDetailCard(elId, data, icon) {
+    const el = document.getElementById(elId);
+    if (!el || !data) return;
+    el.innerHTML = `
+      <span class="detail-type">${data.tag}</span>
+      <h3 class="detail-title">${data.title}</h3>
+      <p class="detail-summary" style="white-space:pre-line">${data.summary}</p>
+      <div class="detail-fact">${icon || "📌"} ${data.fact}</div>
+    `;
+  }
+
+  function renderAtlasPanel() {
+    const panel = document.getElementById("atlas-label-panel");
+    if (!panel) return;
+    const rd = getRD();
+    const pts = rd.atlasSec.parts;
+    const items = [
+      { key: "nasal", label: pts.nasal.name, dot: "#38bdf8" },
+      { key: "pharynx", label: pts.pharynx.name, dot: "#a78bfa" },
+      { key: "trachea", label: pts.trachea.name, dot: "#fbbf24" },
+      { key: "bronchi", label: pts.bronchi.name, dot: "#56c99b" },
+      { key: "alveoli", label: pts.alveoli.name, dot: "#fb7185" },
+      { key: "lungs", label: pts.lungs.name, dot: "#38bdf8" },
+      { key: "diaphragm", label: pts.diaphragm.name, dot: "#f59e0b" },
     ];
-  }
 
-  function drawSmoothCurve(ctx, points) {
-    if (points.length < 2) return;
-    ctx.beginPath();
-    ctx.moveTo(points[0][0], points[0][1]);
-    for (let i = 1; i < points.length - 1; i++) {
-      const xc = (points[i][0] + points[i + 1][0]) / 2;
-      const yc = (points[i][1] + points[i + 1][1]) / 2;
-      ctx.quadraticCurveTo(points[i][0], points[i][1], xc, yc);
-    }
-    const last = points[points.length - 1];
-    ctx.lineTo(last[0], last[1]);
-  }
-
-  function lerpColor(r1, g1, b1, r2, g2, b2, t) {
-    const c = Math.max(0, Math.min(1, t));
-    const r = Math.round(r1 + (r2 - r1) * c);
-    const g = Math.round(g1 + (g2 - g1) * c);
-    const b = Math.round(b1 + (b2 - b1) * c);
-    return `rgb(${r},${g},${b})`;
-  }
-
-  function renderPins() {
-    const layer = document.getElementById("resp-pins-layer");
-    if (!layer) return;
-    const rd = getRespDict();
-    const pins = ui.view === "lungs" ? LUNG_PINS : ALVEOLI_PINS;
-
-    layer.classList.toggle("hidden", !ui.showPins);
-    layer.innerHTML = "";
-
-    pins.forEach((pin) => {
-      const data = rd.hotspots[pin.id];
-      if (!data) return;
-      const isSel = ui.selectedHotspot === pin.id;
-
+    panel.innerHTML = `<div class="label-panel-title">${rd.panelTitle}</div>`;
+    items.forEach((it) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = `hotspot-pin${isSel ? " selected" : ""}`;
-      btn.style.left = `${pin.x}%`;
-      btn.style.top = `${pin.y}%`;
-      btn.setAttribute("aria-label", BL.term(data));
-
-      btn.innerHTML = `
-        <span class="pin-dot pin-${pin.tone}"></span>
-        <span class="pin-label">${data.name}</span>
-      `;
-
+      btn.className = `glow-sel-btn${ui.atlasGlow === it.key ? " active" : ""}`;
+      btn.innerHTML = `<span class="sub-dot" style="background:${it.dot};"></span><span>${it.label}</span>`;
       btn.addEventListener("click", () => {
-        ui.selectedHotspot = pin.id;
-        ui.activeTab = "inspect";
-        syncRespUI();
+        ui.atlasGlow = ui.atlasGlow === it.key ? null : it.key;
+        renderAtlasPanel();
       });
-
-      layer.appendChild(btn);
+      panel.appendChild(btn);
     });
   }
 
-  function renderReaderBody() {
-    const bodyEl = document.getElementById("resp-reader-body");
-    if (!bodyEl) return;
-    const rd = getRespDict();
+  function renderAtlasSection() {
+    const rd = getRD();
+    renderAtlasPanel();
+    renderDetailCard("atlas-card-1", rd.atlasSec.card1, "🫁");
+    renderDetailCard("atlas-card-2", rd.atlasSec.card2, "🫧");
 
-    document.querySelectorAll(".tab-btn").forEach((b) => {
-      b.classList.toggle("active", b.getAttribute("data-tab") === ui.activeTab);
+    const reader = document.getElementById("atlas-reader-body");
+    if (reader) {
+      reader.innerHTML = `<h3 class="detail-title" style="margin-top:0">${rd.atlasSec.readerHeading}</h3>`;
+      rd.atlasSec.notes.forEach((n) => {
+        const div = document.createElement("div");
+        div.className = "chapter-sec";
+        div.innerHTML = `<h3>${n.title}</h3><div style="margin-top:6px;font-size:13.5px;line-height:1.68">${n.html}</div>`;
+        reader.appendChild(div);
+      });
+    }
+  }
+
+  function renderBreathSection() {
+    const rd = getRD();
+    renderDetailCard("breath-card-1", rd.breathSec.card1, "⬆️");
+    renderDetailCard("breath-card-2", rd.breathSec.card2, "⬇️");
+
+    ["auto", "inhale", "exhale"].forEach((k) => {
+      const lbl = document.getElementById(`lbl-br-${k}`);
+      if (lbl) lbl.textContent = rd.breathSec.modes[k];
+      const btn = document.getElementById(`btn-br-${k}`);
+      if (btn) btn.classList.toggle("active", ui.breathMode === k);
     });
 
-    bodyEl.innerHTML = "";
+    const pPill = document.getElementById("breath-phase-pill");
+    if (pPill) pPill.textContent = `${rd.breathSec.modes[ui.breathMode]} • ${ui.breathRate}/min`;
 
-    if (ui.activeTab === "inspect") {
-      const hint = document.createElement("p");
-      hint.className = "heart-subtitle";
-      hint.textContent = rd.selectPrompt;
-      bodyEl.appendChild(hint);
+    const r = ui.breathRate;
+    const stTxt =
+      r <= 13
+        ? rd.breathSec.rateStates.low
+        : r <= 20
+        ? rd.breathSec.rateStates.normal
+        : rd.breathSec.rateStates.high;
+    const rPill = document.getElementById("breath-rate-pill");
+    if (rPill) rPill.textContent = `${stTxt} • ${r} / min`;
 
-      const allIds = Object.keys(rd.hotspots);
-      const pillsWrap = document.createElement("div");
-      pillsWrap.className = "part-pills";
-      allIds.forEach((id) => {
-        const item = rd.hotspots[id];
-        const pill = document.createElement("button");
-        pill.type = "button";
-        pill.className = `part-pill${ui.selectedHotspot === id ? " active" : ""}`;
-        pill.textContent = item.name;
-        pill.addEventListener("click", () => {
-          ui.selectedHotspot = id;
-          if (["alveolus", "capillary", "membrane"].includes(id)) {
-            ui.view = "alveoli";
-          } else if (["trachea", "bronchi", "lungs", "diaphragm"].includes(id)) {
-            ui.view = "lungs";
-          }
-          syncRespUI();
-        });
-        pillsWrap.appendChild(pill);
-      });
-      bodyEl.appendChild(pillsWrap);
+    const slider = document.getElementById("breath-rate-slider");
+    if (slider && document.activeElement !== slider) slider.value = String(r);
 
-      const activeItem = rd.hotspots[ui.selectedHotspot] || rd.hotspots.heartLoop;
-      const box = document.createElement("div");
-      box.className = "detail-box";
-      box.innerHTML = `
-        <span class="detail-type">${activeItem.role}</span>
-        <h2 class="detail-title">${BL.term(activeItem)}</h2>
-        <p class="detail-summary">${activeItem.summary}</p>
-        <div class="detail-fact">💡 ${activeItem.keyFact}</div>
+    document.querySelectorAll("[data-brate]").forEach((btn) => {
+      const v = Number(btn.getAttribute("data-brate"));
+      btn.classList.toggle("active", Math.abs(v - r) <= 3);
+    });
+  }
+
+  function renderAlvSection() {
+    const rd = getRD();
+    renderDetailCard("alv-card-1", rd.alvSec.alvCard1, "🫧");
+    renderDetailCard("alv-card-2", rd.alvSec.alvCard2, "🩸");
+    renderDetailCard("gluc-card-1", rd.alvSec.glucCard1, "⚡");
+    renderDetailCard("gluc-card-2", rd.alvSec.glucCard2, "🧬");
+
+    const alvPill = document.getElementById("alv-status-pill");
+    if (alvPill) alvPill.textContent = rd.alvSec.alvModes[ui.alvMode].pill;
+
+    ["both", "o2", "co2"].forEach((k) => {
+      const lbl = document.getElementById(`lbl-alv-${k}`);
+      if (lbl) lbl.textContent = rd.alvSec.alvModes[k].btn;
+      const btn = document.getElementById(`btn-alv-${k}`);
+      if (btn) btn.classList.toggle("active", ui.alvMode === k);
+    });
+
+    const gPill = document.getElementById("gluc-status-pill");
+    if (gPill) gPill.textContent = rd.alvSec.glucModes[ui.glucPath].pill;
+
+    ["aerobic", "muscle", "yeast"].forEach((k) => {
+      const lbl = document.getElementById(`lbl-gp-${k}`);
+      if (lbl) lbl.textContent = rd.alvSec.glucModes[k].btn;
+      const btn = document.getElementById(`btn-gp-${k}`);
+      if (btn) btn.classList.toggle("active", ui.glucPath === k);
+    });
+  }
+
+  function renderVaultSection() {
+    const rd = getRD();
+
+    const t1 = document.getElementById("aerobic-comp-table");
+    if (t1) {
+      const h = rd.vaultSec.compHeaders1;
+      const rows = rd.vaultSec.compRows1
+        .map((r) => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`)
+        .join("");
+      t1.innerHTML = `
+        <table class="ncert-table">
+          <thead><tr><th>${h[0]}</th><th>${h[1]}</th><th>${h[2]}</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
       `;
-      bodyEl.appendChild(box);
-    } else if (ui.activeTab === "lesson") {
-      const heading = document.createElement("h2");
-      heading.className = "detail-title";
-      heading.style.marginTop = "0";
-      heading.textContent = rd.lesson.heading;
-      bodyEl.appendChild(heading);
+    }
 
-      rd.lesson.sections.forEach((sec) => {
+    const t2 = document.getElementById("breathing-comp-table");
+    if (t2) {
+      const h = rd.vaultSec.compHeaders2;
+      const rows = rd.vaultSec.compRows2
+        .map((r) => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`)
+        .join("");
+      t2.innerHTML = `
+        <table class="ncert-table">
+          <thead><tr><th>${h[0]}</th><th>${h[1]}</th><th>${h[2]}</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    const qaList = document.getElementById("ncert-qa-list");
+    if (qaList) {
+      qaList.innerHTML = "";
+      rd.vaultSec.qas.forEach((item, idx) => {
+        const isOpen = ui.openQA === idx;
         const card = document.createElement("div");
-        card.className = "chapter-sec";
-        card.innerHTML = `<h3>${sec.title}</h3><div style="margin-top:6px;font-size:13.5px;line-height:1.68">${sec.html}</div>`;
-        bodyEl.appendChild(card);
-      });
-    } else if (ui.activeTab === "quiz") {
-      const qs = rd.quiz.questions;
-      const topBar = document.createElement("div");
-      topBar.className = "control-head";
-      topBar.innerHTML = `
-        <h2 class="detail-title" style="margin-top:0">${rd.quiz.title}</h2>
-        <span class="accent-pill">${rd.quiz.scoreLabel}: ${ui.score}/${qs.length}</span>
-      `;
-      bodyEl.appendChild(topBar);
-
-      if (ui.quizDone) {
-        const doneBox = document.createElement("div");
-        doneBox.className = "detail-box";
-        doneBox.style.textAlign = "center";
-        doneBox.style.marginTop = "12px";
-        doneBox.innerHTML = `
-          <p class="detail-title">${ui.score} / ${qs.length}</p>
-          <button id="btn-resp-quiz-restart" type="button" class="secondary-cta" style="margin-top:14px">${rd.quiz.restartBtn}</button>
+        card.className = "qa-card";
+        card.innerHTML = `
+          <button type="button" class="qa-q-btn" aria-expanded="${isOpen}">
+            <span>${item.q}</span>
+            <span aria-hidden="true">${isOpen ? "▾" : "▸"}</span>
+          </button>
+          ${isOpen ? `<div class="qa-ans">${item.a}</div>` : ""}
         `;
-        bodyEl.appendChild(doneBox);
-        const rst = document.getElementById("btn-resp-quiz-restart");
-        if (rst) {
-          rst.addEventListener("click", () => {
-            ui.qIndex = 0;
-            ui.selectedOption = null;
-            ui.score = 0;
-            ui.quizDone = false;
-            renderReaderBody();
-          });
-        }
-        return;
-      }
-
-      const cur = qs[ui.qIndex];
-      const qBox = document.createElement("div");
-      qBox.className = "chapter-sec";
-      qBox.innerHTML = `
-        <span class="micro-label">Q${ui.qIndex + 1} / ${qs.length}</span>
-        <p style="font-weight:700;color:var(--text);margin-top:4px">${cur.q}</p>
-      `;
-      bodyEl.appendChild(qBox);
-
-      cur.options.forEach((opt, idx) => {
-        const optBtn = document.createElement("button");
-        optBtn.type = "button";
-        optBtn.className = "quiz-option";
-        if (ui.selectedOption !== null) {
-          if (idx === cur.answer) optBtn.classList.add("correct");
-          else if (idx === ui.selectedOption) optBtn.classList.add("wrong");
-          optBtn.disabled = true;
-        }
-        optBtn.textContent = opt;
-        optBtn.addEventListener("click", () => {
-          if (ui.selectedOption !== null) return;
-          ui.selectedOption = idx;
-          if (idx === cur.answer) ui.score += 1;
-          renderReaderBody();
+        card.querySelector(".qa-q-btn").addEventListener("click", () => {
+          ui.openQA = isOpen ? -1 : idx;
+          renderVaultSection();
         });
-        bodyEl.appendChild(optBtn);
+        qaList.appendChild(card);
       });
+    }
 
-      if (ui.selectedOption !== null) {
-        const fb = document.createElement("div");
-        fb.className = "detail-fact";
-        const ok = ui.selectedOption === cur.answer;
-        fb.innerHTML = `
-          <strong style="color:${ok ? "#56c99b" : "var(--arterial)"}">${ok ? rd.quiz.correctMsg : rd.quiz.wrongMsg}</strong>
-          <p style="margin-top:4px">${cur.explain}</p>
-          <button id="btn-resp-quiz-next" type="button" class="secondary-cta" style="margin-top:10px">${rd.quiz.nextBtn}</button>
-        `;
-        bodyEl.appendChild(fb);
-        const nxt = document.getElementById("btn-resp-quiz-next");
-        if (nxt) {
-          nxt.addEventListener("click", () => {
-            if (ui.qIndex + 1 < qs.length) {
-              ui.qIndex += 1;
-              ui.selectedOption = null;
-            } else {
-              ui.quizDone = true;
-            }
-            renderReaderBody();
-          });
-        }
+    const qBoxEl = document.getElementById("resp-quiz-box");
+    if (!qBoxEl) return;
+    const quizObj = rd.vaultSec.quiz;
+    const qs = quizObj.questions;
+    qBoxEl.innerHTML = "";
+
+    const topBar = document.createElement("div");
+    topBar.className = "control-head";
+    topBar.innerHTML = `
+      <h3 class="detail-title" style="margin-top:0">${quizObj.title}</h3>
+      <span class="accent-pill">${quizObj.scoreLabel}: ${ui.quizScore}/${qs.length}</span>
+    `;
+    qBoxEl.appendChild(topBar);
+
+    if (ui.quizDone) {
+      const doneBox = document.createElement("div");
+      doneBox.className = "detail-box";
+      doneBox.style.textAlign = "center";
+      doneBox.style.marginTop = "14px";
+      doneBox.innerHTML = `
+        <p class="detail-title">${ui.quizScore} / ${qs.length}</p>
+        <button id="btn-resp-quiz-restart" type="button" class="secondary-cta" style="margin-top:14px">${quizObj.restartBtn}</button>
+      `;
+      qBoxEl.appendChild(doneBox);
+      const rst = document.getElementById("btn-resp-quiz-restart");
+      if (rst) {
+        rst.addEventListener("click", () => {
+          ui.quizQ = 0;
+          ui.quizOpt = null;
+          ui.quizScore = 0;
+          ui.quizDone = false;
+          renderVaultSection();
+        });
+      }
+      return;
+    }
+
+    const cur = qs[ui.quizQ];
+    const qBlock = document.createElement("div");
+    qBlock.className = "chapter-sec";
+    qBlock.innerHTML = `
+      <span class="micro-label">Q${ui.quizQ + 1} / ${qs.length}</span>
+      <p style="font-weight:700;color:var(--text);margin-top:4px">${cur.q}</p>
+    `;
+    qBoxEl.appendChild(qBlock);
+
+    cur.options.forEach((opt, idx) => {
+      const optBtn = document.createElement("button");
+      optBtn.type = "button";
+      optBtn.className = "quiz-option";
+      if (ui.quizOpt !== null) {
+        if (idx === cur.answer) optBtn.classList.add("correct");
+        else if (idx === ui.quizOpt) optBtn.classList.add("wrong");
+        optBtn.disabled = true;
+      }
+      optBtn.textContent = opt;
+      optBtn.addEventListener("click", () => {
+        if (ui.quizOpt !== null) return;
+        ui.quizOpt = idx;
+        if (idx === cur.answer) ui.quizScore += 1;
+        renderVaultSection();
+      });
+      qBoxEl.appendChild(optBtn);
+    });
+
+    if (ui.quizOpt !== null) {
+      const fb = document.createElement("div");
+      fb.className = "detail-fact";
+      const ok = ui.quizOpt === cur.answer;
+      fb.innerHTML = `
+        <strong style="color:${ok ? "#56c99b" : "var(--arterial)"}">${ok ? quizObj.correctMsg : quizObj.wrongMsg}</strong>
+        <p style="margin-top:4px">${cur.explain}</p>
+        <button id="btn-resp-quiz-next" type="button" class="secondary-cta" style="margin-top:10px">${quizObj.nextBtn}</button>
+      `;
+      qBoxEl.appendChild(fb);
+      const nxt = document.getElementById("btn-resp-quiz-next");
+      if (nxt) {
+        nxt.addEventListener("click", () => {
+          if (ui.quizQ + 1 < qs.length) {
+            ui.quizQ += 1;
+            ui.quizOpt = null;
+          } else {
+            ui.quizDone = true;
+          }
+          renderVaultSection();
+        });
       }
     }
+  }
+
+  function syncFullscreenLabels() {
+    const rd = getRD();
+    const isFs = Boolean(document.fullscreenElement);
+    document.querySelectorAll("[data-fs-label]").forEach((el) => {
+      el.textContent = isFs ? rd.toggles.fsExit : rd.toggles.fsEnter;
+    });
   }
 
   function syncRespUI() {
-    const rd = getRespDict();
+    const rd = getRD();
     const setText = (id, txt) => {
       const el = document.getElementById(id);
       if (el) el.textContent = txt;
@@ -916,96 +1425,95 @@
     setText("resp-chapter-badge", rd.chapterBadge);
     setText("resp-title", rd.title);
     setText("resp-subtitle", rd.subtitle);
-    setText("lbl-view-lungs", rd.views.lungs);
-    setText("lbl-view-alveoli", rd.views.alveoli);
-    setText("lbl-resp-pins", rd.toggles.pins);
 
-    setText("lbl-m-rate", rd.metrics.rate);
-    setText("lbl-m-tidal", rd.metrics.tidal);
-    setText("lbl-m-vent", rd.metrics.vent);
-    setText("lbl-m-phase", rd.metrics.phase);
-    setText("lbl-unit-brpm", rd.metrics.perMin);
-    setText("lbl-unit-lmin", rd.metrics.lMin);
-    setText("lbl-brpm-control", rd.brpmControl);
+    setText("jmp-guide", rd.jump.guide);
+    setText("jmp-atlas", rd.jump.atlas);
+    setText("jmp-breath", rd.jump.breath);
+    setText("jmp-alveoli", rd.jump.alveoli);
+    setText("jmp-vault", rd.jump.vault);
 
-    setText("preset-yoga", rd.presets.yoga);
-    setText("preset-normal", rd.presets.normal);
-    setText("preset-walk", rd.presets.walk);
-    setText("preset-run", rd.presets.run);
+    setText("guide-eyebrow", rd.guide.eyebrow);
+    setText("guide-heading", rd.guide.heading);
+    setText("guide-intro", rd.guide.intro);
 
-    setText("tab-resp-inspect", rd.tabs.inspect);
-    setText("tab-resp-lesson", rd.tabs.lesson);
-    setText("tab-resp-quiz", rd.tabs.quiz);
+    setText("atlas-eyebrow", rd.atlasSec.eyebrow);
+    setText("atlas-heading", rd.atlasSec.heading);
+    setText("atlas-subtitle", rd.atlasSec.subtitle);
 
-    // Derived Respiratory Metrics
-    const tidal = ui.brpm <= 16 ? 500 : Math.min(720, Math.round(500 + (ui.brpm - 16) * 10));
-    const minuteVent = ((ui.brpm * tidal) / 1000).toFixed(1);
+    setText("breath-eyebrow", rd.breathSec.eyebrow);
+    setText("breath-heading", rd.breathSec.heading);
+    setText("breath-subtitle", rd.breathSec.subtitle);
+    setText("lbl-breath-phase-title", rd.breathSec.phaseTitle);
+    setText("lbl-breath-rate-title", rd.breathSec.rateTitle);
+    setText("preset-sleep", rd.breathSec.presets.sleep);
+    setText("preset-rest", rd.breathSec.presets.rest);
+    setText("preset-exercise", rd.breathSec.presets.exercise);
 
-    setText("metric-brpm", String(ui.brpm));
-    setText("metric-tidal", String(tidal));
-    setText("metric-vent", minuteVent);
-    setText("brpm-pill", `${ui.brpm} ${rd.metrics.perMin}`);
-
-    const slider = document.getElementById("brpm-slider");
-    if (slider && document.activeElement !== slider) slider.value = String(ui.brpm);
-
-    const phEl = document.getElementById("metric-resp-phase");
-    if (phEl) {
-      const isIn = ui.phase === "inhale";
-      phEl.textContent = isIn ? rd.metrics.inhale : rd.metrics.exhale;
-      phEl.className = `metric-phase${isIn ? "" : " systole"}`;
+    const spdBtn = document.getElementById("btn-breath-speed");
+    if (spdBtn) {
+      spdBtn.classList.toggle("active-accent", ui.breathSlow);
+      spdBtn.setAttribute("aria-pressed", String(ui.breathSlow));
     }
+    setText("lbl-breath-speed", ui.breathSlow ? rd.toggles.slowOn : rd.toggles.slowOff);
 
-    document.querySelectorAll(".preset-btn").forEach((b) => {
-      b.classList.toggle("active", Number(b.getAttribute("data-brpm")) === ui.brpm);
-    });
+    setText("alv-eyebrow", rd.alvSec.eyebrow);
+    setText("alv-heading", rd.alvSec.heading);
+    setText("alv-subtitle", rd.alvSec.subtitle);
+    setText("lbl-alv-title", rd.alvSec.alvTitle);
+    setText("lbl-alv-ctrl", rd.alvSec.alvCtrlTitle);
+    setText("lbl-gluc-title", rd.alvSec.glucTitle);
+    setText("lbl-gluc-ctrl", rd.alvSec.glucCtrlTitle);
 
-    const btnLungs = document.getElementById("btn-view-lungs");
-    const btnAlv = document.getElementById("btn-view-alveoli");
-    if (btnLungs) {
-      btnLungs.classList.toggle("active-accent", ui.view === "lungs");
-      btnLungs.setAttribute("aria-pressed", String(ui.view === "lungs"));
-    }
-    if (btnAlv) {
-      btnAlv.classList.toggle("active-accent", ui.view === "alveoli");
-      btnAlv.setAttribute("aria-pressed", String(ui.view === "alveoli"));
-    }
+    setText("vault-eyebrow", rd.vaultSec.eyebrow);
+    setText("vault-heading", rd.vaultSec.heading);
+    setText("vault-subtitle", rd.vaultSec.subtitle);
+    setText("comp-heading-1", rd.vaultSec.compHeading1);
+    setText("comp-heading-2", rd.vaultSec.compHeading2);
+    setText("qa-heading", rd.vaultSec.qaHeading);
 
-    const pauseBtn = document.getElementById("btn-resp-pause");
-    if (pauseBtn) {
-      pauseBtn.innerHTML = ui.paused
-        ? `▶ <span>${rd.toggles.play}</span>`
-        : `⏸ <span>${rd.toggles.pause}</span>`;
-    }
+    const syncPause = (id, paused) => {
+      const b = document.getElementById(id);
+      if (b) {
+        b.innerHTML = paused
+          ? `▶ <span>${rd.toggles.play}</span>`
+          : `⏸ <span>${rd.toggles.pause}</span>`;
+      }
+    };
+    syncPause("btn-atlas-pause", ui.atlasPaused);
+    syncPause("btn-breath-pause", ui.breathPaused);
+    syncPause("btn-alv-pause", ui.alvPaused);
+    syncPause("btn-gluc-pause", ui.glucPaused);
 
-    const pinsBtn = document.getElementById("btn-resp-pins");
-    if (pinsBtn) {
-      pinsBtn.classList.toggle("active-accent", ui.showPins);
-      pinsBtn.setAttribute("aria-pressed", String(ui.showPins));
-    }
-
-    renderPins();
-    renderReaderBody();
+    syncFullscreenLabels();
+    renderGuide();
+    renderAtlasSection();
+    renderBreathSection();
+    renderAlvSection();
+    renderVaultSection();
   }
 
   // =========================================================
-  // 60 FPS DUAL-VIEW SIMULATION ENGINE (Lungs + Alveoli Zoom)
+  // CANVAS 1: HUMAN RESPIRATORY ATLAS (NCERT FIG. 5.9)
+  //   - Nasal cavity, Pharynx/Larynx, Trachea with C-rings,
+  //     Bronchi/Bronchioles, Alveolar sacs, Lungs & Diaphragm
   // =========================================================
-  function startRespCanvas() {
-    const canvas = document.getElementById("resp-canvas");
-    const box = document.getElementById("resp-canvas-box");
+  function startAtlasCanvas() {
+    const canvas = document.getElementById("atlas-canvas");
+    const box = document.getElementById("atlas-canvas-box");
     if (!canvas || !box) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let width = 420;
-    let height = 440;
+    const LOG_W = 400;
+    const LOG_H = 440;
+    let width = LOG_W;
+    let height = LOG_H;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const resize = () => {
       const r = box.getBoundingClientRect();
-      width = Math.max(260, r.width);
-      height = Math.max(272, r.height);
+      width = Math.max(220, r.width || LOG_W);
+      height = Math.max(240, r.height || LOG_H);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
@@ -1014,500 +1522,195 @@
     const ro = new ResizeObserver(resize);
     ro.observe(box);
 
-    // Pre-allocate particles for Heart-Lung Blood Loop
-    const pulmArtCells = [];
-    PULM_ART_PATHS.forEach((p, idx) => {
-      for (let i = 0; i < 8; i++) pulmArtCells.push({ pathIdx: idx, t: i / 8 });
-    });
-    const pulmVeinCells = [];
-    PULM_VEIN_PATHS.forEach((p, idx) => {
-      for (let i = 0; i < 8; i++) pulmVeinCells.push({ pathIdx: idx, t: i / 8 });
-    });
-
-    // Pre-allocate RBCs for Alveoli Capillary Zoom
-    const capRbcs = [];
-    for (let i = 0; i < 14; i++) {
-      capRbcs.push({ t: i / 14 });
-    }
-
-    // Pre-allocate Diffusion Molecules (O2 down, CO2 up)
-    const diffMols = [];
-    for (let i = 0; i < 10; i++) {
-      diffMols.push({
-        kind: i % 2 === 0 ? "o2" : "co2",
-        lane: (i % 5) - 2,
-        t: i / 10,
-      });
-    }
+    const AIR_LEFT = [[154, 62], [198, 66], [200, 114], [200, 174], [154, 212], [126, 256]];
+    const AIR_RIGHT = [[154, 62], [198, 66], [200, 114], [200, 174], [246, 212], [274, 256]];
 
     let lastTime = performance.now();
-    let breathPhase = 0; // 0..1 (0..0.46 inhale, 0.46..1.0 exhale)
     let elapsed = 0;
-    let lastPhaseReported = "inhale";
 
-    function drawLungsView(ctx, breathAmt, isInhale, dt, isLight, rd) {
-      const artColor = isLight ? "#c24b65" : "#e0637d";
-      const venColor = isLight ? "#2c88a8" : "#52bed6";
-      const airColor = isLight ? "#0284c7" : "#7dd3fc";
-      const co2AirColor = isLight ? "#b58428" : "#dfb052";
-      const textColor = isLight ? "#162235" : "#e6effa";
-      const mutedColor = isLight ? "#556982" : "#8ca4c0";
+    function frame(now) {
+      try {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        if (!ui.atlasPaused) elapsed += dt;
 
-      // 1. Trachea with C-shaped cartilage rings
-      ctx.save();
-      ctx.strokeStyle = isLight ? "rgba(44,136,168,0.45)" : "rgba(104,184,230,0.42)";
-      ctx.lineWidth = 22;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(210, 36);
-      ctx.lineTo(210, 140);
-      ctx.stroke();
+        const isLight = BL.getState().theme === "light";
+        const rd = getRD();
+        const g = ui.atlasGlow;
+        const blue = isLight ? "#0284c7" : "#38bdf8";
+        const rose = isLight ? "#c24b65" : "#fb7185";
+        const gold = "#fbbf24";
+        const mint = "#56c99b";
+        const textCol = isLight ? "#162235" : "#e6effa";
+        const glowPulse = 14 + Math.sin(elapsed * 7) * 5;
+        const isG = (k) => g === k;
 
-      // Cartilage rings
-      ctx.strokeStyle = isLight ? "#e2e8f0" : "#bae6fd";
-      ctx.lineWidth = 2.2;
-      for (let y = 48; y <= 130; y += 11) {
-        ctx.beginPath();
-        ctx.moveTo(200, y);
-        ctx.quadraticCurveTo(210, y + 3, 220, y);
-        ctx.stroke();
-      }
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.setTransform((width / LOG_W) * dpr, 0, 0, (height / LOG_H) * dpr, 0, 0);
 
-      // Left & Right Bronchi
-      ctx.strokeStyle = isLight ? "rgba(44,136,168,0.5)" : "rgba(104,184,230,0.45)";
-      ctx.lineWidth = 13;
-      ctx.beginPath();
-      ctx.moveTo(210, 134);
-      ctx.quadraticCurveTo(175, 148, 144, 174);
-      ctx.moveTo(210, 134);
-      ctx.quadraticCurveTo(245, 148, 276, 174);
-      ctx.stroke();
-      ctx.restore();
-
-      // 2. Expanding & Contracting Lungs
-      const expandX = 1 + breathAmt * 0.085;
-      const expandY = 1 + breathAmt * 0.065;
-
-      const drawLung = (side) => {
         ctx.save();
-        const cx = side === -1 ? 124 : 296;
-        const cy = 222;
-        ctx.translate(cx, cy);
-        ctx.scale(expandX, expandY);
-        ctx.translate(-cx, -cy);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
 
-        const grad = ctx.createRadialGradient(cx, cy, 12, cx, cy, 88);
-        grad.addColorStop(
-          0,
-          isLight
-            ? `rgba(43,126,179,${0.16 + breathAmt * 0.14})`
-            : `rgba(104,184,230,${0.18 + breathAmt * 0.18})`
-        );
-        grad.addColorStop(1, isLight ? "rgba(226,232,240,0.5)" : "rgba(15,28,48,0.65)");
-
-        ctx.fillStyle = grad;
-        ctx.strokeStyle =
-          ui.selectedHotspot === "lungs" ? airColor : isLight ? "#64748b" : "rgba(104,184,230,0.55)";
-        ctx.lineWidth = ui.selectedHotspot === "lungs" ? 2.8 : 1.8;
-
+        // 1. Head Profile & Torso Silhouette
+        ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(104,184,230,0.07)";
+        ctx.strokeStyle = isLight ? "rgba(15,23,42,0.28)" : "rgba(104,184,230,0.34)";
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        if (side === -1) {
-          // Anatomical Right Lung (viewer's left)
-          ctx.moveTo(172, 136);
-          ctx.bezierCurveTo(120, 130, 68, 176, 68, 248);
-          ctx.bezierCurveTo(68, 294, 114, 306, 168, 292);
-          ctx.bezierCurveTo(178, 252, 178, 184, 172, 136);
-        } else {
-          // Anatomical Left Lung (viewer's right, cardiac notch)
-          ctx.moveTo(248, 136);
-          ctx.bezierCurveTo(300, 130, 352, 176, 352, 248);
-          ctx.bezierCurveTo(352, 294, 306, 306, 256, 292);
-          ctx.bezierCurveTo(250, 268, 258, 240, 244, 214);
-          ctx.bezierCurveTo(240, 184, 244, 156, 248, 136);
-        }
+        ctx.moveTo(152, 62);
+        ctx.quadraticCurveTo(156, 32, 198, 32);
+        ctx.bezierCurveTo(234, 32, 238, 78, 218, 102);
+        ctx.lineTo(218, 128);
+        ctx.bezierCurveTo(276, 138, 304, 178, 298, 316);
+        ctx.quadraticCurveTo(200, 336, 102, 316);
+        ctx.bezierCurveTo(96, 178, 124, 138, 182, 128);
+        ctx.lineTo(182, 100);
+        ctx.quadraticCurveTo(154, 92, 152, 62);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
 
-        // Inner Bronchiole Tree
-        ctx.strokeStyle = isLight ? "rgba(44,136,168,0.38)" : "rgba(125,211,252,0.32)";
-        ctx.lineWidth = 2;
+        // 2. Nasal Passage
+        ctx.save();
+        if (isG("nasal")) { ctx.shadowColor = blue; ctx.shadowBlur = glowPulse; }
+        ctx.strokeStyle = isG("nasal") ? gold : blue;
+        ctx.lineWidth = isG("nasal") ? 11 : 8;
         ctx.beginPath();
-        if (side === -1) {
-          ctx.moveTo(154, 172);
-          ctx.lineTo(122, 198);
-          ctx.moveTo(122, 198);
-          ctx.lineTo(94, 190);
-          ctx.moveTo(122, 198);
-          ctx.lineTo(100, 232);
-          ctx.moveTo(122, 198);
-          ctx.lineTo(136, 258);
-        } else {
-          ctx.moveTo(266, 172);
-          ctx.lineTo(298, 198);
-          ctx.moveTo(298, 198);
-          ctx.lineTo(326, 190);
-          ctx.moveTo(298, 198);
-          ctx.lineTo(320, 232);
-          ctx.moveTo(298, 198);
-          ctx.lineTo(286, 258);
-        }
+        ctx.moveTo(154, 62);
+        ctx.quadraticCurveTo(178, 56, 198, 68);
         ctx.stroke();
         ctx.restore();
-      };
 
-      drawLung(-1);
-      drawLung(1);
+        // 3. Pharynx & Larynx
+        ctx.save();
+        if (isG("pharynx")) { ctx.shadowColor = "#c084fc"; ctx.shadowBlur = glowPulse; }
+        ctx.fillStyle = isG("pharynx") ? gold : "#a78bfa";
+        ctx.beginPath();
+        ctx.roundRect(190, 74, 20, 32, 7);
+        ctx.fill();
+        ctx.restore();
 
-      // 3. Airflow Particles moving IN on inhale, OUT on exhale
-      ctx.save();
-      const airCount = 12;
-      ctx.fillStyle = isInhale ? airColor : co2AirColor;
-      for (let i = 0; i < airCount; i++) {
-        const raw = ((elapsed * (ui.brpm / 16) * 0.85) + i / airCount) % 1;
-        const t = isInhale ? raw : 1 - raw;
-        let ax = 210;
-        let ay = 36 + t * 102;
-        if (t > 0.62) {
-          const branchT = (t - 0.62) / 0.38;
-          const dir = i % 2 === 0 ? -1 : 1;
-          ax = 210 + dir * branchT * 78;
-          ay = 138 + branchT * 52;
+        // 4. Lungs & Rib Cage
+        ctx.save();
+        if (isG("lungs")) { ctx.shadowColor = blue; ctx.shadowBlur = glowPulse; }
+        const lGrad = ctx.createRadialGradient(200, 218, 18, 200, 224, 106);
+        lGrad.addColorStop(0, isG("lungs") ? "rgba(56,189,248,0.45)" : "rgba(224,99,125,0.28)");
+        lGrad.addColorStop(1, isG("lungs") ? "rgba(56,189,248,0.22)" : "rgba(224,99,125,0.14)");
+        ctx.fillStyle = lGrad;
+        ctx.strokeStyle = isG("lungs") ? gold : rose;
+        ctx.lineWidth = isG("lungs") ? 3 : 2;
+        // Left Lung
+        ctx.beginPath();
+        ctx.moveTo(188, 152);
+        ctx.bezierCurveTo(136, 158, 114, 218, 116, 286);
+        ctx.quadraticCurveTo(154, 294, 188, 278);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        // Right Lung
+        ctx.beginPath();
+        ctx.moveTo(212, 152);
+        ctx.bezierCurveTo(264, 158, 286, 218, 284, 286);
+        ctx.quadraticCurveTo(246, 294, 212, 278);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // 5. Trachea with C-Shaped Cartilage Rings
+        ctx.save();
+        if (isG("trachea")) { ctx.shadowColor = gold; ctx.shadowBlur = glowPulse; }
+        ctx.strokeStyle = isG("trachea") ? gold : "#cbd5e1";
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.moveTo(200, 106);
+        ctx.lineTo(200, 174);
+        ctx.stroke();
+        ctx.strokeStyle = isG("trachea") ? "#713f12" : "#334155";
+        ctx.lineWidth = 2;
+        for (let ry = 112; ry <= 168; ry += 9) {
+          ctx.beginPath();
+          ctx.moveTo(194, ry);
+          ctx.lineTo(206, ry);
+          ctx.stroke();
         }
-        ctx.globalAlpha = 0.88;
-        ctx.beginPath();
-        ctx.arc(ax, ay, 2.8, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.restore();
+        ctx.restore();
 
-      // 4. Heart-Lung Pulmonary Circulation Loop
-      ctx.save();
-      ctx.lineCap = "round";
-      // Pulmonary Artery (CO2-rich Cyan from Heart to Lungs)
-      ctx.strokeStyle = isLight ? "rgba(44,136,168,0.42)" : "rgba(82,190,214,0.42)";
-      ctx.lineWidth = 7;
-      PULM_ART_PATHS.forEach((pts) => {
-        drawSmoothCurve(ctx, pts);
+        // 6. Bronchi & Bronchioles Tree
+        ctx.save();
+        if (isG("bronchi")) { ctx.shadowColor = mint; ctx.shadowBlur = glowPulse; }
+        ctx.strokeStyle = isG("bronchi") ? gold : mint;
+        ctx.lineWidth = isG("bronchi") ? 7 : 5;
+        ctx.beginPath();
+        ctx.moveTo(200, 174);
+        ctx.lineTo(154, 212);
+        ctx.moveTo(200, 174);
+        ctx.lineTo(246, 212);
         ctx.stroke();
-      });
+        ctx.lineWidth = isG("bronchi") ? 4 : 2.6;
+        [
+          [[154, 212], [126, 256]], [[154, 212], [164, 258]], [[154, 212], [142, 186]],
+          [[246, 212], [274, 256]], [[246, 212], [236, 258]], [[246, 212], [258, 186]],
+        ].forEach(([a, b]) => {
+          ctx.beginPath();
+          ctx.moveTo(a[0], a[1]);
+          ctx.lineTo(b[0], b[1]);
+          ctx.stroke();
+        });
+        ctx.restore();
 
-      // Pulmonary Veins (O2-rich Crimson from Lungs to Heart)
-      ctx.strokeStyle = isLight ? "rgba(194,75,101,0.42)" : "rgba(224,99,125,0.42)";
-      ctx.lineWidth = 7;
-      PULM_VEIN_PATHS.forEach((pts) => {
-        drawSmoothCurve(ctx, pts);
+        // 7. Grape-Like Alveolar Sacs
+        ctx.save();
+        if (isG("alveoli")) { ctx.shadowColor = rose; ctx.shadowBlur = glowPulse; }
+        const alvPts = [
+          [126, 256], [164, 258], [142, 186], [274, 256], [236, 258], [258, 186],
+        ];
+        alvPts.forEach(([ax, ay]) => {
+          const r = isG("alveoli") ? 7 : 5;
+          drawDot(ctx, ax - 4, ay, r, isG("alveoli") ? gold : rose, "#ffffff", 0.9);
+          drawDot(ctx, ax + 4, ay, r, isG("alveoli") ? gold : rose, "#ffffff", 0.9);
+          drawDot(ctx, ax, ay + 5, r, isG("alveoli") ? gold : rose, "#ffffff", 0.9);
+        });
+        ctx.restore();
+
+        // 8. Dome-Shaped Muscular Diaphragm
+        ctx.save();
+        if (isG("diaphragm")) { ctx.shadowColor = gold; ctx.shadowBlur = glowPulse; }
+        ctx.strokeStyle = isG("diaphragm") ? gold : "#f59e0b";
+        ctx.lineWidth = isG("diaphragm") ? 8 : 6;
+        ctx.beginPath();
+        ctx.moveTo(114, 298);
+        ctx.quadraticCurveTo(200, 272, 286, 298);
         ctx.stroke();
-      });
+        ctx.restore();
 
-      // Flowing Blood Cells (Heart -> Lungs Cyan, Lungs -> Heart Crimson)
-      const flowSpeed = 0.28 + (ui.brpm / 40) * 0.25;
-      ctx.fillStyle = venColor;
-      pulmArtCells.forEach((c) => {
-        if (!ui.paused) c.t = (c.t + flowSpeed * dt) % 1;
-        const [px, py] = samplePolyline(PULM_ART_PATHS[c.pathIdx], c.t);
+        // Animated O2 Airflow Particles
+        for (let i = 0; i < 4; i++) {
+          const t = (elapsed * 0.45 + i / 4) % 1;
+          const [lx, ly] = samplePolyline(AIR_LEFT, t);
+          const [rx, ry] = samplePolyline(AIR_RIGHT, t);
+          drawDot(ctx, lx, ly, 3.2, blue, "#ffffff", 0.7);
+          drawDot(ctx, rx, ry, 3.2, blue, "#ffffff", 0.7);
+        }
+
+        // Bottom HUD
+        const hudTxt = g && rd.atlasSec.parts[g] ? rd.atlasSec.parts[g].hud : rd.atlasSec.hudDefault;
+        ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.88)";
+        ctx.strokeStyle = g ? gold : isLight ? "rgba(15,23,42,0.12)" : "rgba(104,184,230,0.22)";
+        ctx.lineWidth = g ? 1.4 : 1;
         ctx.beginPath();
-        ctx.arc(px, py, 3.1, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      ctx.fillStyle = artColor;
-      pulmVeinCells.forEach((c) => {
-        if (!ui.paused) c.t = (c.t + flowSpeed * dt) % 1;
-        const [px, py] = samplePolyline(PULM_VEIN_PATHS[c.pathIdx], c.t);
-        ctx.beginPath();
-        ctx.arc(px, py, 3.2, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      // Central Heart Icon showing Right (CO2) & Left (O2) halves
-      const beat = Math.sin(elapsed * 7.5) * 0.035;
-      ctx.save();
-      ctx.translate(212, 232);
-      ctx.scale(1 + beat, 1 + beat);
-      // Right side (Deoxygenated Cyan)
-      ctx.fillStyle = isLight ? "rgba(44,136,168,0.88)" : "rgba(82,190,214,0.86)";
-      ctx.beginPath();
-      ctx.moveTo(0, -18);
-      ctx.bezierCurveTo(-18, -28, -28, -4, -14, 14);
-      ctx.lineTo(0, 26);
-      ctx.closePath();
-      ctx.fill();
-      // Left side (Oxygenated Crimson)
-      ctx.fillStyle = isLight ? "rgba(194,75,101,0.9)" : "rgba(224,99,125,0.9)";
-      ctx.beginPath();
-      ctx.moveTo(0, -18);
-      ctx.bezierCurveTo(18, -28, 28, -4, 14, 14);
-      ctx.lineTo(0, 26);
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = isLight ? "#ffffff" : "#f8fafc";
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(0, -16);
-      ctx.lineTo(0, 24);
-      ctx.stroke();
-      ctx.restore();
-      ctx.restore();
-
-      // 5. Animated Diaphragm (Flattens downward on Inhale, Domes upward on Exhale)
-      const domePeakY = 304 + breathAmt * 26;
-      ctx.save();
-      ctx.strokeStyle =
-        ui.selectedHotspot === "diaphragm"
-          ? "#dfb052"
-          : isLight
-          ? "#b58428"
-          : "rgba(223,176,82,0.85)";
-      ctx.lineWidth = 7;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(64, 326);
-      ctx.quadraticCurveTo(210, domePeakY - 26, 356, 326);
-      ctx.stroke();
-
-      // Diaphragm direction label
-      ctx.font = "700 10.5px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillStyle = mutedColor;
-      ctx.textAlign = "center";
-      ctx.fillText(
-        `${rd.canvasLabels.diaphragm} ${isInhale ? "↓" : "↑"}  •  ${
-          isInhale ? rd.canvasLabels.pressureIn : rd.canvasLabels.pressureOut
-        }`,
-        210,
-        352
-      );
-      ctx.restore();
-
-      // Small Legend Labels for Heart-Lung Flow
-      ctx.save();
-      ctx.font = "700 10px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillStyle = venColor;
-      ctx.textAlign = "left";
-      ctx.fillText(`● ${rd.canvasLabels.pulmArt}`, 18, 28);
-      ctx.fillStyle = artColor;
-      ctx.textAlign = "right";
-      ctx.fillText(`● ${rd.canvasLabels.pulmVein}`, 402, 28);
-      ctx.restore();
-
-      // 6. Live Breathing Spirogram Wave (Bottom HUD)
-      const hudTop = 374;
-      const hudH = 50;
-      ctx.save();
-      ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.72)";
-      ctx.strokeStyle = isLight ? "rgba(15,23,42,0.12)" : "rgba(104,184,230,0.22)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.roundRect(18, hudTop, 384, hudH, 10);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.strokeStyle = isInhale ? airColor : artColor;
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      for (let i = 0; i <= 100; i++) {
-        const r = i / 100;
-        const x = 28 + r * 364;
-        const ph = (r * 2 - breathPhase + 4) % 1;
-        const val = (1 - Math.cos(ph * Math.PI * 2)) / 2;
-        const y = hudTop + 39 - val * 26;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-      void textColor;
-      ctx.restore();
-    }
-
-    function drawAlveoliView(ctx, breathAmt, dt, isLight, rd) {
-      const artColor = isLight ? "#c24b65" : "#e0637d";
-      const venColor = isLight ? "#2c88a8" : "#52bed6";
-      const airColor = isLight ? "#0284c7" : "#7dd3fc";
-      const co2Color = isLight ? "#b58428" : "#dfb052";
-      const textColor = isLight ? "#162235" : "#e6effa";
-
-      // 1. Bronchiole Neck + Expanding Alveolar Air Sac
-      const alvR = 96 + breathAmt * 8;
-      ctx.save();
-      const sacGrad = ctx.createRadialGradient(210, 178, 16, 210, 178, alvR + 12);
-      sacGrad.addColorStop(0, isLight ? "rgba(224,242,254,0.92)" : "rgba(22,52,78,0.88)");
-      sacGrad.addColorStop(1, isLight ? "rgba(186,230,253,0.45)" : "rgba(10,25,44,0.92)");
-
-      // Bronchiole neck
-      ctx.fillStyle = isLight ? "rgba(224,242,254,0.85)" : "rgba(18,40,62,0.88)";
-      ctx.strokeStyle = airColor;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(182, 22);
-      ctx.lineTo(182, 92);
-      ctx.moveTo(238, 22);
-      ctx.lineTo(238, 92);
-      ctx.stroke();
-
-      // Alveolar Air Sac
-      ctx.fillStyle = sacGrad;
-      ctx.strokeStyle =
-        ui.selectedHotspot === "alveolus" ? airColor : isLight ? "#0284c7" : "rgba(125,211,252,0.72)";
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.arc(210, 178, alvR, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      // Thin moist lining inside alveolus
-      ctx.strokeStyle = isLight ? "rgba(2,132,199,0.28)" : "rgba(186,230,253,0.25)";
-      ctx.lineWidth = 2;
-      ctx.setLineDash([5, 5]);
-      ctx.beginPath();
-      ctx.arc(210, 178, alvR - 7, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Label inside Alveolus
-      ctx.font = "800 11px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillStyle = textColor;
-      ctx.textAlign = "center";
-      ctx.fillText(rd.canvasLabels.alvAir, 210, 134);
-      ctx.restore();
-
-      // 2. Wrapping Pulmonary Capillary (Left: Deoxygenated from Heart -> Right: Oxygenated to Heart)
-      ctx.save();
-      const capGrad = ctx.createLinearGradient(26, 310, 394, 310);
-      capGrad.addColorStop(0, isLight ? "rgba(44,136,168,0.34)" : "rgba(82,190,214,0.32)");
-      capGrad.addColorStop(0.5, isLight ? "rgba(130,96,145,0.30)" : "rgba(148,110,165,0.30)");
-      capGrad.addColorStop(1, isLight ? "rgba(194,75,101,0.38)" : "rgba(224,99,125,0.36)");
-
-      ctx.strokeStyle = capGrad;
-      ctx.lineWidth = 34;
-      ctx.lineCap = "round";
-      drawSmoothCurve(ctx, CAPILLARY_PATH);
-      ctx.stroke();
-
-      // Capillary outer wall border
-      ctx.strokeStyle = isLight ? "rgba(30,58,95,0.35)" : "rgba(186,230,253,0.35)";
-      ctx.lineWidth = 2;
-      drawSmoothCurve(ctx, CAPILLARY_PATH);
-      ctx.stroke();
-
-      // 3. Flowing Red Blood Cells that VISIBLY TURN FROM CYAN (CO2) TO CRIMSON (O2 / HbO2)
-      const rbcSpeed = 0.14 + (ui.brpm / 40) * 0.12;
-      capRbcs.forEach((rbc) => {
-        if (!ui.paused) rbc.t = (rbc.t + rbcSpeed * dt) % 1;
-        const [rx, ry] = samplePolyline(CAPILLARY_PATH, rbc.t);
-
-        // Smooth color shift across the alveolar exchange zone (t = 0.25 -> 0.75)
-        const oxyRatio = Math.max(0, Math.min(1, (rbc.t - 0.22) / 0.56));
-        const fillCol = isLight
-          ? lerpColor(44, 136, 168, 194, 75, 101, oxyRatio)
-          : lerpColor(82, 190, 214, 224, 99, 125, oxyRatio);
-
-        ctx.fillStyle = fillCol;
-        ctx.strokeStyle = "rgba(255,255,255,0.75)";
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.ellipse(rx, ry, 10.5, 6.8, 0, 0, Math.PI * 2);
+        ctx.roundRect(8, 384, 384, 46, 10);
         ctx.fill();
         ctx.stroke();
 
-        // Inner biconcave dimple
-        ctx.fillStyle = "rgba(255,255,255,0.22)";
-        ctx.beginPath();
-        ctx.ellipse(rx, ry, 4.5, 2.4, 0, 0, Math.PI * 2);
-        ctx.fill();
-      });
-      ctx.restore();
-
-      // 4. Live O2 (down into blood) & CO2 (up into alveolus) Diffusion Molecules
-      ctx.save();
-      diffMols.forEach((m) => {
-        if (!ui.paused) m.t = (m.t + 0.34 * dt) % 1;
-        const x = 210 + m.lane * 30;
-        const y =
-          m.kind === "o2"
-            ? 226 + m.t * 108 // Alveolus -> Capillary
-            : 334 - m.t * 108; // Capillary -> Alveolus
-
-        ctx.fillStyle = m.kind === "o2" ? airColor : co2Color;
-        ctx.beginPath();
-        ctx.arc(x, y, 4.2, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.font = "800 8px 'Plus Jakarta Sans', sans-serif";
-        ctx.fillStyle = "#040811";
+        ctx.font = "700 8.1px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillStyle = textCol;
         ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(m.kind === "o2" ? "O₂" : "CO₂", x, y + 0.5);
-      });
-      ctx.restore();
+        ctx.fillText(`🫁 ${hudTxt}`, 200, 411);
 
-      // 5. Clear Teacher Diagram Callouts & Bottom Legend HUD
-      ctx.save();
-      ctx.font = "700 10px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillStyle = venColor;
-      ctx.textAlign = "left";
-      ctx.fillText(`← ${rd.canvasLabels.capIn}`, 18, 266);
-
-      ctx.fillStyle = artColor;
-      ctx.textAlign = "right";
-      ctx.fillText(`${rd.canvasLabels.capOut} →`, 402, 266);
-
-      // Bottom HUD Box
-      ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.72)";
-      ctx.strokeStyle = isLight ? "rgba(15,23,42,0.12)" : "rgba(104,184,230,0.22)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.roundRect(18, 378, 384, 46, 10);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.font = "700 10.5px 'Plus Jakarta Sans', sans-serif";
-      ctx.textAlign = "left";
-      ctx.fillStyle = airColor;
-      ctx.fillText(`↓ O₂: ${rd.canvasLabels.o2Diff}`, 30, 398);
-      ctx.fillStyle = co2Color;
-      ctx.fillText(`↑ CO₂: ${rd.canvasLabels.co2Diff}`, 30, 415);
-      ctx.restore();
-    }
-
-    function frame(now) {
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
-
-      if (!ui.paused) {
-        elapsed += dt;
-        breathPhase = (breathPhase + dt * (ui.brpm / 60)) % 1;
-      }
-
-      const isInhale = breathPhase < 0.46;
-      const breathAmt = isInhale
-        ? Math.sin((breathPhase / 0.46) * (Math.PI / 2))
-        : Math.cos(((breathPhase - 0.46) / 0.54) * (Math.PI / 2));
-
-      const phaseStr = isInhale ? "inhale" : "exhale";
-      if (phaseStr !== lastPhaseReported) {
-        lastPhaseReported = phaseStr;
-        ui.phase = phaseStr;
-        const phEl = document.getElementById("metric-resp-phase");
-        if (phEl) {
-          const rd = getRespDict();
-          phEl.textContent = isInhale ? rd.metrics.inhale : rd.metrics.exhale;
-          phEl.className = `metric-phase${isInhale ? "" : " systole"}`;
-        }
-      }
-
-      const isLight = BL.getState().theme === "light";
-      const rd = getRespDict();
-
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.setTransform((width / 420) * dpr, 0, 0, (height / 440) * dpr, 0, 0);
-
-      if (ui.view === "lungs") {
-        drawLungsView(ctx, breathAmt, isInhale, dt, isLight, rd);
-      } else {
-        drawAlveoliView(ctx, breathAmt, dt, isLight, rd);
-      }
-
+        ctx.restore();
+      } catch (err) {}
       requestAnimationFrame(frame);
     }
 
@@ -1515,65 +1718,522 @@
     void ro;
   }
 
+  // =========================================================
+  // CANVAS 2: 60FPS BREATHING MECHANICS (INHALATION & EXHALATION)
+  // =========================================================
+  function startBreathCanvas() {
+    const canvas = document.getElementById("breath-canvas");
+    const box = document.getElementById("breath-canvas-box");
+    if (!canvas || !box) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const LOG_W = 480;
+    const LOG_H = 400;
+    let width = LOG_W;
+    let height = LOG_H;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const resize = () => {
+      const r = box.getBoundingClientRect();
+      width = Math.max(260, r.width || LOG_W);
+      height = Math.max(230, r.height || LOG_H);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(box);
+
+    let lastTime = performance.now();
+    let elapsed = 0;
+
+    function frame(now) {
+      try {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        if (!ui.breathPaused) {
+          elapsed += dt * (ui.breathRate / 15) * (ui.breathSlow ? 0.45 : 1.0);
+        }
+
+        const isLight = BL.getState().theme === "light";
+        const rd = getRD();
+        const cl = rd.breathSec.canvasLabels;
+        const blue = isLight ? "#0284c7" : "#38bdf8";
+        const rose = isLight ? "#c24b65" : "#fb7185";
+        const gold = "#fbbf24";
+        const mint = "#56c99b";
+        const textCol = isLight ? "#162235" : "#e6effa";
+
+        // Expansion factor u in [0, 1] (0 = exhaled, 1 = inhaled)
+        let u = (Math.sin(elapsed * 2.1) + 1) / 2;
+        if (ui.breathMode === "inhale") u = 0.88 + Math.sin(elapsed * 3) * 0.08;
+        if (ui.breathMode === "exhale") u = 0.12 + Math.sin(elapsed * 3) * 0.08;
+
+        const isInhaling =
+          ui.breathMode === "inhale" || (ui.breathMode === "auto" && Math.cos(elapsed * 2.1) >= 0);
+
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.setTransform((width / LOG_W) * dpr, 0, 0, (height / LOG_H) * dpr, 0, 0);
+
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        drawPillTag(
+          ctx,
+          196,
+          22,
+          isInhaling ? cl.inhaleBanner : cl.exhaleBanner,
+          isInhaling ? blue : rose,
+          isLight,
+          7.8
+        );
+
+        // Trachea
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.moveTo(240, 56);
+        ctx.lineTo(240, 128);
+        ctx.stroke();
+
+        // Expanding / Contracting Lungs
+        const expandW = u * 22;
+        const expandH = u * 24;
+
+        // Left Lung
+        ctx.fillStyle = isInhaling ? "rgba(56,189,248,0.28)" : "rgba(224,99,125,0.24)";
+        ctx.strokeStyle = isInhaling ? blue : rose;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(226, 114);
+        ctx.bezierCurveTo(156 - expandW, 124, 124 - expandW, 196, 128 - expandW, 256 + expandH * 0.5);
+        ctx.quadraticCurveTo(176, 266 + expandH * 0.5, 226, 248 + expandH * 0.4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Right Lung
+        ctx.beginPath();
+        ctx.moveTo(254, 114);
+        ctx.bezierCurveTo(324 + expandW, 124, 356 + expandW, 196, 352 + expandW, 256 + expandH * 0.5);
+        ctx.quadraticCurveTo(304, 266 + expandH * 0.5, 254, 248 + expandH * 0.4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Permanent Residual Volume Air Pocket at Base of Both Lungs (Never Empties!)
+        ctx.fillStyle = "rgba(86,201,155,0.38)";
+        ctx.beginPath();
+        ctx.ellipse(176, 242 + expandH * 0.35, 34, 12, 0, 0, Math.PI * 2);
+        ctx.ellipse(304, 242 + expandH * 0.35, 34, 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+        drawPillTag(ctx, 240, 232, cl.resVol, mint, isLight, 7.2);
+
+        // Rib Cage Bars Lifting Up & Out (Inhalation) vs Moving Down & In (Exhalation)
+        const ribLift = u * 12;
+        ctx.strokeStyle = isLight ? "rgba(71,85,105,0.55)" : "rgba(226,232,240,0.45)";
+        ctx.lineWidth = 4;
+        for (let i = 0; i < 4; i++) {
+          const ry = 136 + i * 26 - ribLift;
+          const rw = 82 + i * 6 + expandW;
+          ctx.beginPath();
+          ctx.moveTo(226, ry);
+          ctx.quadraticCurveTo(226 - rw * 0.6, ry - 6 - ribLift * 0.4, 226 - rw, ry + 10);
+          ctx.moveTo(254, ry);
+          ctx.quadraticCurveTo(254 + rw * 0.6, ry - 6 - ribLift * 0.4, 254 + rw, ry + 10);
+          ctx.stroke();
+        }
+
+        // Muscular Diaphragm (Flattens Downward on Inhalation, Relaxes into Dome on Exhalation!)
+        const diaphApexY = 252 + u * 36; // 252 (high dome) -> 288 (flattened)
+        ctx.strokeStyle = gold;
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.moveTo(122 - expandW * 0.6, 286);
+        ctx.quadraticCurveTo(240, diaphApexY, 358 + expandW * 0.6, 286);
+        ctx.stroke();
+
+        // Directional Air Particles in Trachea
+        for (let i = 0; i < 4; i++) {
+          const t = (elapsed * 0.8 + i / 4) % 1;
+          const py = isInhaling ? 52 + t * 76 : 128 - t * 76;
+          drawDot(ctx, 240, py, 3.8, isInhaling ? blue : rose, "#ffffff", 0.8);
+        }
+
+        drawPillTag(ctx, 96, 126, isInhaling ? cl.ribsUp : cl.ribsDown, blue, isLight, 7.3);
+        drawPillTag(ctx, 378, 286, isInhaling ? cl.diaphFlat : cl.diaphDome, gold, isLight, 7.3);
+
+        // Bottom HUD
+        ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.88)";
+        ctx.strokeStyle = isInhaling ? blue : rose;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(12, 334, 456, 50, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.font = "700 8.7px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillStyle = textCol;
+        ctx.textAlign = "center";
+        ctx.fillText(`🫁 ${isInhaling ? cl.inhaleHud : cl.exhaleHud}`, 240, 363);
+
+        ctx.restore();
+      } catch (err) {}
+      requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+    void ro;
+  }
+
+  // =========================================================
+  // CANVAS 3: ALVEOLAR GAS EXCHANGE (ALVEOLUS <-> CAPILLARY)
+  // =========================================================
+  function startAlveoliCanvas() {
+    const canvas = document.getElementById("alv-canvas");
+    const box = document.getElementById("alv-canvas-box");
+    if (!canvas || !box) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const LOG_W = 480;
+    const LOG_H = 370;
+    let width = LOG_W;
+    let height = LOG_H;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const resize = () => {
+      const r = box.getBoundingClientRect();
+      width = Math.max(260, r.width || LOG_W);
+      height = Math.max(220, r.height || LOG_H);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(box);
+
+    let lastTime = performance.now();
+    let elapsed = 0;
+
+    function frame(now) {
+      try {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        if (!ui.alvPaused) elapsed += dt;
+
+        const isLight = BL.getState().theme === "light";
+        const rd = getRD();
+        const ac = rd.alvSec.alvCanvas;
+        const mode = ui.alvMode;
+        const blue = isLight ? "#0284c7" : "#38bdf8";
+        const rose = isLight ? "#c24b65" : "#fb7185";
+        const textCol = isLight ? "#162235" : "#e6effa";
+
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.setTransform((width / LOG_W) * dpr, 0, 0, (height / LOG_H) * dpr, 0, 0);
+
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        drawPillTag(ctx, 186, 22, ac.title, blue, isLight, 7.8);
+
+        // 1. Balloon-Like Alveolus Sac (Top Center)
+        const pulse = Math.sin(elapsed * 2.5) * 3;
+        ctx.fillStyle = isLight ? "rgba(56,189,248,0.16)" : "rgba(56,189,248,0.14)";
+        ctx.strokeStyle = blue;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.arc(240, 134, 68 + pulse, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        drawPillTag(ctx, 240, 88, ac.alveolus, blue, isLight, 7.5);
+
+        // 2. Wrapping Blood Capillary Channel Below Alveolus
+        ctx.fillStyle = isLight ? "rgba(224,99,125,0.14)" : "rgba(224,99,125,0.20)";
+        ctx.strokeStyle = rose;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.roundRect(36, 214, 408, 46, 20);
+        ctx.fill();
+        ctx.stroke();
+
+        // Flowing RBCs turning from Deoxygenated Blue-Purple (Left) -> Oxygenated Bright Red (Right)!
+        for (let i = 0; i < 6; i++) {
+          const t = (elapsed * 0.25 + i / 6) % 1;
+          const rx = 56 + t * 368;
+          const col = t < 0.45 ? "#6366f1" : rose;
+          ctx.fillStyle = col;
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.ellipse(rx, 237, 13, 8, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        // 3. O2 Diffusion Particles (Alveolus -> RBCs)
+        if (mode === "both" || mode === "o2") {
+          for (let i = 0; i < 4; i++) {
+            const t = (elapsed * 0.65 + i / 4) % 1;
+            drawDot(ctx, 276 + (i % 2) * 18, 166 + t * 66, 4.2, blue, "#ffffff", 0.8);
+          }
+          drawArrow(ctx, 286, 172, 286, 212, blue, 5.2);
+          drawPillTag(ctx, 368, 186, ac.o2Label, blue, isLight, 7.3);
+        }
+
+        // 4. CO2 Diffusion Particles (Plasma -> Alveolus)
+        if (mode === "both" || mode === "co2") {
+          for (let i = 0; i < 4; i++) {
+            const t = (elapsed * 0.65 + i / 4) % 1;
+            drawDot(ctx, 186 + (i % 2) * 18, 224 - t * 66, 4.2, rose, "#ffffff", 0.8);
+          }
+          drawArrow(ctx, 194, 212, 194, 172, rose, 5.2);
+          drawPillTag(ctx, 112, 186, ac.co2Label, rose, isLight, 7.3);
+        }
+
+        // Bottom HUD
+        ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.88)";
+        ctx.strokeStyle = blue;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(12, 300, 456, 52, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.font = "700 8.6px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillStyle = textCol;
+        ctx.textAlign = "center";
+        ctx.fillText(`🫧 ${ac.hud}`, 240, 330);
+
+        ctx.restore();
+      } catch (err) {}
+      requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+    void ro;
+  }
+
+  // =========================================================
+  // CANVAS 4: BREAKDOWN OF GLUCOSE BY VARIOUS PATHWAYS (NCERT FIG. 5.8)
+  // =========================================================
+  function startGlucoseCanvas() {
+    const canvas = document.getElementById("gluc-canvas");
+    const box = document.getElementById("gluc-canvas-box");
+    if (!canvas || !box) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const LOG_W = 480;
+    const LOG_H = 390;
+    let width = LOG_W;
+    let height = LOG_H;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const resize = () => {
+      const r = box.getBoundingClientRect();
+      width = Math.max(260, r.width || LOG_W);
+      height = Math.max(220, r.height || LOG_H);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(box);
+
+    let lastTime = performance.now();
+    let elapsed = 0;
+
+    function frame(now) {
+      try {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        if (!ui.glucPaused) elapsed += dt;
+
+        const isLight = BL.getState().theme === "light";
+        const rd = getRD();
+        const gc = rd.alvSec.glucCanvas;
+        const p = ui.glucPath;
+        const mint = "#56c99b";
+        const rose = "#fb7185";
+        const gold = "#fbbf24";
+        const blue = isLight ? "#0284c7" : "#38bdf8";
+        const textCol = isLight ? "#162235" : "#e6effa";
+
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.setTransform((width / LOG_W) * dpr, 0, 0, (height / LOG_H) * dpr, 0, 0);
+
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        drawPillTag(ctx, 186, 22, gc.title, mint, isLight, 7.6);
+
+        // Step 1: Glucose (6-C) -> Cytoplasm -> Pyruvate (3-C)
+        drawPillTag(ctx, 76, 174, gc.glucose, blue, isLight, 7.5);
+        drawArrow(ctx, 134, 174, 196, 174, blue, 5);
+        ctx.font = "700 7.5px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillStyle = blue;
+        ctx.textAlign = "center";
+        ctx.fillText(gc.cytoplasm, 165, 160);
+        drawPillTag(ctx, 250, 174, gc.pyruvate, "#e2e8f0", isLight, 7.3);
+
+        // 3 Branching Pathways (NCERT Fig. 5.8)
+        const branches = [
+          { key: "yeast", y: 78, col: gold, title: gc.p1Title, out: gc.p1Out },
+          { key: "muscle", y: 174, col: rose, title: gc.p2Title, out: gc.p2Out },
+          { key: "aerobic", y: 270, col: mint, title: gc.p3Title, out: gc.p3Out },
+        ];
+
+        branches.forEach((b) => {
+          const active = p === b.key;
+          ctx.save();
+          ctx.globalAlpha = active ? 1 : 0.34;
+          drawArrow(ctx, 294, 174, 344, b.y, b.col, 5);
+
+          ctx.fillStyle = isLight ? "rgba(255,255,255,0.92)" : "rgba(8,16,30,0.88)";
+          ctx.strokeStyle = b.col;
+          ctx.lineWidth = active ? 2.2 : 1.2;
+          ctx.beginPath();
+          ctx.roundRect(346, b.y - 26, 122, 52, 10);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.font = "800 7.4px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = b.col;
+          ctx.textAlign = "center";
+          ctx.fillText(b.title, 407, b.y - 7);
+
+          ctx.font = "700 7.1px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = textCol;
+          ctx.fillText(b.out, 407, b.y + 11);
+
+          if (active) {
+            const t = (elapsed * 0.7) % 1;
+            drawDot(ctx, 294 + t * 50, 174 + (b.y - 174) * t, 4, b.col, "#ffffff", 0.8);
+          }
+          ctx.restore();
+        });
+
+        // Bottom HUD
+        ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.88)";
+        ctx.strokeStyle = p === "aerobic" ? mint : p === "muscle" ? rose : gold;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(12, 322, 456, 52, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.font = "700 8.6px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillStyle = textCol;
+        ctx.textAlign = "center";
+        ctx.fillText(`⚡ ${gc.hud[p]}`, 240, 352);
+
+        ctx.restore();
+      } catch (err) {}
+      requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+    void ro;
+  }
+
+  // =========================================================
+  // BOOTSTRAP & EVENT WIRING
+  // =========================================================
   document.addEventListener("DOMContentLoaded", () => {
-    const slider = document.getElementById("brpm-slider");
-    if (slider) {
-      slider.value = String(ui.brpm);
-      slider.addEventListener("input", (e) => {
-        ui.brpm = Math.max(10, Math.min(40, Number(e.target.value) || 16));
+    const bindPause = (id, key) => {
+      const b = document.getElementById(id);
+      if (b) {
+        b.addEventListener("click", () => {
+          ui[key] = !ui[key];
+          syncRespUI();
+        });
+      }
+    };
+    bindPause("btn-atlas-pause", "atlasPaused");
+    bindPause("btn-breath-pause", "breathPaused");
+    bindPause("btn-alv-pause", "alvPaused");
+    bindPause("btn-gluc-pause", "glucPaused");
+
+    const spdBtn = document.getElementById("btn-breath-speed");
+    if (spdBtn) {
+      spdBtn.addEventListener("click", () => {
+        ui.breathSlow = !ui.breathSlow;
         syncRespUI();
       });
     }
 
-    document.querySelectorAll(".preset-btn").forEach((b) => {
+    document.querySelectorAll("[data-bmode]").forEach((b) => {
       b.addEventListener("click", () => {
-        ui.brpm = Number(b.getAttribute("data-brpm")) || 16;
-        syncRespUI();
+        ui.breathMode = b.getAttribute("data-bmode") || "auto";
+        renderBreathSection();
       });
     });
 
-    const btnLungs = document.getElementById("btn-view-lungs");
-    const btnAlv = document.getElementById("btn-view-alveoli");
-    if (btnLungs) {
-      btnLungs.addEventListener("click", () => {
-        ui.view = "lungs";
-        ui.selectedHotspot = "heartLoop";
-        syncRespUI();
-      });
-    }
-    if (btnAlv) {
-      btnAlv.addEventListener("click", () => {
-        ui.view = "alveoli";
-        ui.selectedHotspot = "alveolus";
-        syncRespUI();
+    const rSlider = document.getElementById("breath-rate-slider");
+    if (rSlider) {
+      rSlider.addEventListener("input", (e) => {
+        ui.breathRate = Math.max(10, Math.min(36, Number(e.target.value) || 15));
+        renderBreathSection();
       });
     }
 
-    const pauseBtn = document.getElementById("btn-resp-pause");
-    if (pauseBtn) {
-      pauseBtn.addEventListener("click", () => {
-        ui.paused = !ui.paused;
-        syncRespUI();
-      });
-    }
-
-    const pinsBtn = document.getElementById("btn-resp-pins");
-    if (pinsBtn) {
-      pinsBtn.addEventListener("click", () => {
-        ui.showPins = !ui.showPins;
-        syncRespUI();
-      });
-    }
-
-    document.querySelectorAll(".tab-btn").forEach((b) => {
+    document.querySelectorAll("[data-brate]").forEach((b) => {
       b.addEventListener("click", () => {
-        ui.activeTab = b.getAttribute("data-tab");
-        renderReaderBody();
+        ui.breathRate = Number(b.getAttribute("data-brate")) || 15;
+        renderBreathSection();
       });
     });
+
+    document.querySelectorAll("[data-alv]").forEach((b) => {
+      b.addEventListener("click", () => {
+        ui.alvMode = b.getAttribute("data-alv") || "both";
+        renderAlvSection();
+      });
+    });
+
+    document.querySelectorAll("[data-gpath]").forEach((b) => {
+      b.addEventListener("click", () => {
+        ui.glucPath = b.getAttribute("data-gpath") || "aerobic";
+        renderAlvSection();
+      });
+    });
+
+    const bindFullscreen = (btnId, boxId) => {
+      const btn = document.getElementById(btnId);
+      const box = document.getElementById(boxId);
+      if (!btn || !box) return;
+      btn.addEventListener("click", () => {
+        if (document.fullscreenElement === box) {
+          document.exitFullscreen?.();
+        } else {
+          box.requestFullscreen?.();
+        }
+      });
+    };
+    bindFullscreen("btn-atlas-fs", "atlas-canvas-box");
+    bindFullscreen("btn-breath-fs", "breath-canvas-box");
+    bindFullscreen("btn-alv-fs", "alv-canvas-box");
+    bindFullscreen("btn-gluc-fs", "gluc-canvas-box");
+    document.addEventListener("fullscreenchange", syncFullscreenLabels);
 
     syncRespUI();
     BL.subscribe(syncRespUI);
-    startRespCanvas();
+
+    startAtlasCanvas();
+    startBreathCanvas();
+    startAlveoliCanvas();
+    startGlucoseCanvas();
   });
 })();

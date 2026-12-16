@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Human Circulatory System — Guided NCERT Chapter | BioLume</title>
-  <meta name="description" content="Complete Class 9-10 NCERT Human Circulatory System in English, Hindi, and Bengali: Anatomical Human Heart with Interactive Select-and-Glow Panel, 4 Valves, SA/AV Node & Purkinje Fibers, Double Circulation, Blood Vessels, Blood Components Select-and-Glow, 4-Step Clotting Mechanism, NCERT Q&A, and Assessment." />
+  <meta name="description" content="Complete Class 9-10 NCERT Human Circulatory System in English, Hindi, and Bengali: Anatomical Human Heart with Interactive Select-and-Glow Panel, 4 Valves, SA/AV Node & Purkinje Fibers, Double Circulation, Blood Vessels, Blood Components & WBC Classification Table, 4-Step Clotting Mechanism, NCERT Q&A, and Assessment." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -262,9 +262,21 @@
       border-color: var(--accent);
       transform: translateY(-1px);
     }
+    /* Guaranteed Visible Canvas Sizing on Mobile & Desktop */
     .flip-stage,
     .heart-stage {
       position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+    .flip-stage canvas,
+    .heart-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
     }
     .heart-stage:fullscreen,
     .flip-stage:fullscreen {
@@ -281,6 +293,8 @@
     }
     .heart-stage:fullscreen canvas,
     .flip-stage:fullscreen canvas {
+      position: relative;
+      inset: auto;
       width: 100%;
       height: 100%;
       object-fit: contain;
@@ -366,7 +380,7 @@
     <div class="heart-header" style="margin-bottom:14px;">
       <div>
         <h1 id="cir-title" class="heart-title">Human Circulatory System — Guided NCERT Chapter</h1>
-        <p id="cir-subtitle" class="heart-subtitle">Anatomical Human Heart with Select-and-Glow Panel, Valves &amp; Conduction Filters (NCERT Fig. 5.10), Double Circulation (Fig. 5.11), Blood Vessels, Blood Components &amp; 4-Step Clotting Mechanism</p>
+        <p id="cir-subtitle" class="heart-subtitle">Anatomical Human Heart with Select-and-Glow Panel, Valves &amp; Conduction Filters (NCERT Fig. 5.10), Double Circulation (Fig. 5.11), Blood Vessels, Blood Components, WBC Classification &amp; 4-Step Clotting Mechanism</p>
       </div>
     </div>
 
@@ -469,7 +483,7 @@
           </div>
         </div>
 
-        <!-- RIGHT: Complete Sequential NCERT Heart Notes -->
+        <!-- RIGHT: Complete Sequential NCERT Heart Notes + Vessel Connections Overview -->
         <div class="glass-panel reader-panel">
           <div id="heart-reader-body" class="reader-body atlas-scroll"></div>
         </div>
@@ -591,19 +605,19 @@
     </section>
 
     <!-- ================================================================== -->
-    <!-- SECTION 5: BLOOD COMPONENTS (SELECT & GLOW) & 4-STEP CLOTTING      -->
+    <!-- SECTION 5: BLOOD COMPONENTS, WBC TYPES & 4-STEP CLOTTING           -->
     <!-- ================================================================== -->
-    <section id="sec-blood" class="ncert-section" aria-label="Blood Components and Blood Clotting Mechanism">
+    <section id="sec-blood" class="ncert-section" aria-label="Blood Components, WBC Types and Blood Clotting Mechanism">
       <div class="heart-header">
         <div>
           <span id="blood-eyebrow" class="arterial-pill">PART 5 • BLOOD &amp; CLOTTING MECHANISM</span>
-          <h2 id="blood-heading" class="heart-title" style="margin-top:8px;">Composition of Blood &amp; Step-by-Step Blood Clotting</h2>
-          <p id="blood-subtitle" class="heart-subtitle">Select Plasma, RBC, WBC, or Platelets on the left panel to glow them inside the bloodstream, followed by the 4-step Blood Clotting cascade</p>
+          <h2 id="blood-heading" class="heart-title" style="margin-top:8px;">Composition of Blood, WBC Types &amp; Step-by-Step Blood Clotting</h2>
+          <p id="blood-subtitle" class="heart-subtitle">Select Plasma, RBC, WBC, or Platelets on the left panel to glow them inside the bloodstream, explore the 5 types of WBCs, and trace the 4-step Blood Clotting cascade</p>
         </div>
       </div>
 
       <div class="single-lab-stack">
-        <!-- BLOCK A: BLOOD COMPOSITION WITH LEFT SELECT-AND-GLOW PANEL -->
+        <!-- BLOCK A: BLOOD COMPOSITION, CORPUSCLES TABLE & WBC CLASSIFICATION TABLE -->
         <div class="glass-panel single-section-block">
           <div class="control-head" style="margin-bottom:12px;">
             <span id="lbl-blood-comp-title" class="accent-pill">A • COMPOSITION OF HUMAN BLOOD (SELECT TO GLOW)</span>
@@ -630,6 +644,9 @@
 
           <h3 id="blood-table-heading" class="detail-title" style="margin-top:20px;">Detailed Comparison of Blood Corpuscles (RBC, WBC &amp; Platelets)</h3>
           <div id="blood-comp-table" class="ncert-table-wrap"></div>
+
+          <h3 id="wbc-table-heading" class="detail-title" style="margin-top:22px;">Classification of White Blood Cells (WBCs) — Granulocytes &amp; Agranulocytes</h3>
+          <div id="wbc-comp-table" class="ncert-table-wrap"></div>
         </div>
 
         <!-- BLOCK B: 4-STEP BLOOD CLOTTING MECHANISM -->
@@ -707,6 +724,6 @@
   </main>
 
   <script src="lang.js"></script>
-  <script src="heart.js?v=4"></script>
+  <script src="heart.js?v=5"></script>
 </body>
 </html>

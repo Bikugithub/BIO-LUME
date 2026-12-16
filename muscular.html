@@ -3,12 +3,245 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muscular System, 3 Muscle Types &amp; Sliding Filament — BioLume</title>
-  <meta name="description" content="Class 9-10 interactive human muscular system: live Biceps-Triceps antagonistic arm lab, 3 muscle types microscope, 3D flippable Sarcomere and Muscle Fatigue lab, and trilingual lesson plan." />
+  <title>Human Muscular System — Guided NCERT Chapter | BioLume</title>
+  <meta name="description" content="Complete Class 9-10 NCERT Human Muscular System in English, Hindi, and Bengali: Core Concepts, Striated, Smooth and Cardiac Muscle Tissues (NCERT Fig. 6.11), Biceps and Triceps Coordination, Contractile Proteins, Lactic Acid and Muscle Fatigue, Comparative Table, NCERT Q&A, and Assessment." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .chapter-jump-bar {
+      position: sticky;
+      top: 64px;
+      z-index: 25;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      margin-bottom: 24px;
+      border-radius: 14px;
+      align-items: center;
+      justify-content: center;
+    }
+    .jump-link {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(104, 184, 230, 0.08);
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .jump-link:hover {
+      border-color: var(--accent);
+      background: rgba(104, 184, 230, 0.18);
+      transform: translateY(-1px);
+    }
+    .ncert-section {
+      margin-top: 42px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 128px;
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .guide-card {
+      padding: 17px 18px;
+      border-radius: 16px;
+    }
+    .guide-card h3 {
+      margin: 6px 0 8px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .guide-card p {
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--muted);
+    }
+    .single-section-block {
+      padding: 20px;
+      border-radius: 20px;
+    }
+    .two-card-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .two-card-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .tissue-btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .mode-btn-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .sub-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(104, 184, 230, 0.06);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+    .sub-btn:hover {
+      border-color: var(--accent);
+    }
+    .sub-btn.active {
+      background: rgba(104, 184, 230, 0.22);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent) inset;
+    }
+    .sub-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .ncert-table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .ncert-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.62;
+    }
+    .ncert-table th,
+    .ncert-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .ncert-table th {
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(104, 184, 230, 0.09);
+    }
+    .qa-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: rgba(104, 184, 230, 0.04);
+    }
+    .qa-q-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: inherit;
+    }
+    .qa-ans {
+      padding: 10px 16px 14px;
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+    }
+    .stage-fs-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 15;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(8, 16, 30, 0.78);
+      color: #e6effa;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      backdrop-filter: blur(8px);
+      transition: all 0.18s ease;
+    }
+    [data-theme="light"] .stage-fs-btn {
+      background: rgba(255, 255, 255, 0.92);
+      color: #162235;
+    }
+    .stage-fs-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .flip-stage,
+    .heart-stage {
+      position: relative;
+    }
+    .heart-stage:fullscreen,
+    .flip-stage:fullscreen {
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      max-height: none;
+      border-radius: 0;
+      background: var(--bg, #071120);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .heart-stage:fullscreen canvas,
+    .flip-stage:fullscreen canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    @media (max-width: 760px) {
+      .two-card-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .tissue-btn-row,
+      .mode-btn-row {
+        grid-template-columns: 1fr;
+      }
+      .single-section-block {
+        padding: 14px;
+      }
+    }
+  </style>
 </head>
 <body class="lab-grid-bg">
   <!-- TOP NAVIGATION BAR -->
@@ -30,7 +263,7 @@
           <span class="brand-text">
             <span class="brand-row">
               <strong data-i18n="brand">BioLume</strong>
-              <span id="musc-chapter-badge" class="chapter-badge">Chapter 04 • Class 9–10 Lab</span>
+              <span id="mus-chapter-badge" class="chapter-badge">Chapter 06 • NCERT Complete</span>
             </span>
             <span class="brand-tagline" data-i18n="tagline">Living Human Biology Atlas</span>
           </span>
@@ -57,187 +290,241 @@
     </div>
   </header>
 
-  <!-- SECTION 1: ANTAGONISTIC MUSCLES & 3 MUSCLE TYPES LAB -->
   <main class="heart-view">
-    <div class="heart-header">
+    <!-- PAGE TITLE -->
+    <div class="heart-header" style="margin-bottom:14px;">
       <div>
-        <h1 id="musc-title" class="heart-title">Human Muscular System — Live Lab</h1>
-        <p id="musc-subtitle" class="heart-subtitle">Flex the arm to see Biceps &amp; Triceps work in pairs, or switch to the 3 Muscle Types microscope</p>
-      </div>
-
-      <div class="heart-toggles">
-        <button id="btn-view-arm" class="pill-btn active-accent" type="button" aria-pressed="true">
-          <span aria-hidden="true">💪</span>
-          <span id="lbl-view-arm">Biceps &amp; Triceps Arm</span>
-        </button>
-        <button id="btn-view-types" class="pill-btn" type="button" aria-pressed="false">
-          <span aria-hidden="true">🔬</span>
-          <span id="lbl-view-types">3 Muscle Types</span>
-        </button>
-        <button id="btn-musc-auto" class="pill-btn active-electric" type="button" aria-pressed="true">
-          <span aria-hidden="true">🔁</span>
-          <span id="lbl-musc-auto">Auto Flex</span>
-        </button>
-        <button id="btn-musc-pins" class="pill-btn active-accent" type="button" aria-pressed="true">
-          <span aria-hidden="true">📍</span>
-          <span id="lbl-musc-pins">Hotspot Pins</span>
-        </button>
+        <h1 id="mus-title" class="heart-title">Human Muscular System — Guided NCERT Chapter</h1>
+        <p id="mus-subtitle" class="heart-subtitle">Class 9–10 NCERT Muscular Tissue (Fig. 6.11), Coordinated Muscle Pairs, Contractile Proteins, Lactic Acid Fatigue, and Exam Preparation</p>
       </div>
     </div>
 
-    <div class="heart-grid">
-      <!-- LEFT: 60 FPS Arm / 3 Muscle Types Stage + Telemetry + Flexion Slider -->
-      <div class="heart-left">
-        <div id="musc-canvas-box" class="heart-stage glass-panel">
-          <canvas id="musc-canvas" class="heart-canvas" aria-label="Interactive Muscular System Simulation"></canvas>
-          <div id="musc-pins-layer" class="pins-layer"></div>
-        </div>
-
-        <!-- Live Muscle Telemetry -->
-        <div class="metrics-grid">
-          <div class="glass-panel metric-card">
-            <span id="lbl-m-angle" class="metric-label">Elbow Angle</span>
-            <div class="metric-val accent"><span id="metric-angle">120</span><small>°</small></div>
-          </div>
-          <div class="glass-panel metric-card">
-            <span id="lbl-m-biceps" class="metric-label">Biceps</span>
-            <div id="metric-biceps" class="metric-phase systole">Contracting</div>
-          </div>
-          <div class="glass-panel metric-card">
-            <span id="lbl-m-triceps" class="metric-label">Triceps</span>
-            <div id="metric-triceps" class="metric-phase">Relaxing</div>
-          </div>
-          <div class="glass-panel metric-card">
-            <span id="lbl-m-atp" class="metric-label">ATP Demand</span>
-            <div id="metric-atp" class="metric-phase">Moderate</div>
-          </div>
-        </div>
-
-        <!-- Arm Flexion / Contraction Control -->
-        <div class="glass-panel control-card">
-          <div class="control-head">
-            <span id="lbl-flex-control" class="control-title">Arm Flexion (Contraction %)</span>
-            <span id="flex-pill" class="arterial-pill">50% Flexed</span>
-          </div>
-          <input id="flex-slider" class="lab-slider lab-slider-arterial" type="range" min="0" max="100" value="50" aria-label="Arm Flexion Percentage" />
-          <div class="preset-grid">
-            <button class="preset-btn" type="button" data-flex="0" id="preset-ext">Extended (0%)</button>
-            <button class="preset-btn active" type="button" data-flex="45" id="preset-mid">Half Curl (45%)</button>
-            <button class="preset-btn" type="button" data-flex="80" id="preset-curl">Strong Curl (80%)</button>
-            <button class="preset-btn" type="button" data-flex="100" id="preset-max">Full Flex (100%)</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- RIGHT: Anatomy Inspector / Class 9–10 Lesson Plan / Quick Check -->
-      <div id="musc-reader-panel" class="glass-panel reader-panel">
-        <div class="reader-tabs" role="tablist">
-          <button id="tab-musc-inspect" class="tab-btn active" type="button" data-musc-tab="inspect">Muscle Inspector</button>
-          <button id="tab-musc-lesson" class="tab-btn" type="button" data-musc-tab="lesson">Class 9–10 Lesson</button>
-          <button id="tab-musc-quiz" class="tab-btn" type="button" data-musc-tab="quiz">Quick Check</button>
-        </div>
-        <div id="musc-reader-body" class="reader-body atlas-scroll"></div>
-      </div>
-    </div>
+    <!-- STICKY CHAPTER JUMP BAR -->
+    <nav class="chapter-jump-bar glass-panel" aria-label="Chapter Sections">
+      <a href="#sec-guide" id="jmp-guide" class="jump-link">1. Core Concepts</a>
+      <a href="#sec-tissues" id="jmp-tissues" class="jump-link">2. Muscle Tissues</a>
+      <a href="#sec-pair" id="jmp-pair" class="jump-link">3. Biceps &amp; Triceps</a>
+      <a href="#sec-mechanism" id="jmp-mechanism" class="jump-link">4. Contraction &amp; Fatigue</a>
+      <a href="#sec-vault" id="jmp-vault" class="jump-link">5. Table, Q&amp;A &amp; Assessment</a>
+    </nav>
 
     <!-- ================================================================== -->
-    <!-- SECTION 2: 3D FLIPPABLE SARCOMERE <-> MUSCLE FATIGUE & ATP LAB     -->
+    <!-- SECTION 1: CHAPTER INTRODUCTION & CORE CONCEPTS                    -->
     <!-- ================================================================== -->
-    <section id="sarcomere-fatigue-section" style="margin-top:42px;padding-top:32px;border-top:1px solid var(--border);" aria-label="Flippable Sarcomere and Muscle Fatigue Interactive Lab">
+    <section id="sec-guide" style="scroll-margin-top:128px;" aria-label="Core Concepts">
+      <div class="glass-panel" style="padding:20px 22px;border-radius:18px;">
+        <span id="guide-eyebrow" class="accent-pill">PART 1 • CORE CONCEPTS</span>
+        <h2 id="guide-heading" class="detail-title" style="margin-top:10px;">Understanding Muscular Tissue &amp; Movement</h2>
+        <p id="guide-intro" class="detail-summary" style="margin-top:6px;"></p>
+        <div id="guide-cards" class="guide-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 2: CLASSIFICATION OF MUSCULAR TISSUE (NCERT FIG. 6.11)     -->
+    <!-- ================================================================== -->
+    <section id="sec-tissues" class="ncert-section" aria-label="Classification of Muscular Tissue">
       <div class="heart-header">
         <div>
-          <h2 id="sarc-sec-title" class="heart-title">Sarcomere &amp; Muscle Energy — 3D Flippable Lab</h2>
-          <p id="sarc-sec-subtitle" class="heart-subtitle">Front side: Actin &amp; Myosin sliding filament contraction • Flip the card to see ATP, Oxygen Debt &amp; Lactic Acid Cramps</p>
+          <span id="tissue-eyebrow" class="accent-pill">PART 2 • NCERT FIG. 6.11</span>
+          <h2 id="tissue-heading" class="heart-title" style="margin-top:8px;">Three Types of Muscular Tissue — Microscopic Structure &amp; Action</h2>
+          <p id="tissue-subtitle" class="heart-subtitle">Select Striated, Smooth, or Cardiac muscle to observe its textbook cellular structure, nucleus arrangement, and rhythmic movement</p>
         </div>
 
         <div class="heart-toggles">
-          <button id="btn-musc-flip-main" class="pill-btn active-electric" type="button" aria-pressed="false">
-            <span aria-hidden="true">🔄</span>
-            <span id="lbl-musc-flip-main">Flip Card: Sarcomere ↔ Cramps &amp; ATP</span>
+          <button id="btn-tissue-speed" class="pill-btn" type="button" aria-pressed="false">
+            <span aria-hidden="true">🐢</span>
+            <span id="lbl-tissue-speed">0.5× Slow</span>
           </button>
-          <button id="btn-sarc-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
+          <button id="btn-tissue-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
         </div>
       </div>
 
-      <!-- 3D FLIPPABLE CARD SCENE -->
-      <div class="flip-scene">
-        <div id="musc-flip-card" class="flip-card">
-          <!-- FRONT FACE: SARCOMERE SLIDING FILAMENT MECHANISM -->
-          <div class="flip-face flip-front glass-panel">
-            <div class="flip-face-bar">
-              <span id="lbl-sarc-front-badge" class="accent-pill">FRONT • SARCOMERE (SLIDING FILAMENT)</span>
-              <button id="btn-flip-to-fatigue" class="pill-btn active-electric" type="button">
-                <span id="lbl-flip-to-fatigue">Flip to Cramps &amp; Lactic Acid</span>
-                <span aria-hidden="true">↻</span>
+      <div class="heart-grid">
+        <!-- LEFT: High-Detail Microscopic Tissue Canvas + Selector + 2 Differentiated Key Cards -->
+        <div class="heart-left">
+          <div id="tissue-canvas-box" class="heart-stage glass-panel" style="min-height:380px;">
+            <button id="btn-tissue-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
+              <span aria-hidden="true">⛶</span>
+              <span data-fs-label>Smartboard</span>
+            </button>
+            <canvas id="tissue-canvas" class="heart-canvas" aria-label="Microscopic Animation of Striated, Smooth, and Cardiac Muscular Tissues"></canvas>
+          </div>
+
+          <div class="glass-panel control-card" style="margin-top:12px;">
+            <div class="control-head">
+              <span id="lbl-tissue-sel-title" class="control-title">Select Muscular Tissue Type</span>
+              <span id="tissue-active-pill" class="accent-pill">Striated • Voluntary</span>
+            </div>
+            <div class="tissue-btn-row">
+              <button class="sub-btn active" type="button" data-tissue="striated" id="btn-tis-striated">
+                <span class="sub-dot" style="background:#e0637d;"></span>
+                <span id="lbl-tis-striated">Striated (Skeletal)</span>
+              </button>
+              <button class="sub-btn" type="button" data-tissue="smooth" id="btn-tis-smooth">
+                <span class="sub-dot" style="background:#f59e0b;"></span>
+                <span id="lbl-tis-smooth">Smooth (Unstriated)</span>
+              </button>
+              <button class="sub-btn" type="button" data-tissue="cardiac" id="btn-tis-cardiac">
+                <span class="sub-dot" style="background:#38bdf8;"></span>
+                <span id="lbl-tis-cardiac">Cardiac (Heart)</span>
               </button>
             </div>
+          </div>
 
-            <div class="flip-inner-grid">
-              <!-- Left: Live 60 FPS Sarcomere Zoom Canvas + Contract Trigger -->
-              <div class="flip-canvas-col">
-                <div id="sarc-canvas-box" class="flip-stage glass-panel">
-                  <canvas id="sarc-canvas" class="heart-canvas" aria-label="Live 60 FPS Actin and Myosin Sliding Filament Animation"></canvas>
-                </div>
-                <button id="btn-contract-sarc" class="primary-cta" type="button" style="margin-top:12px;">
-                  <span aria-hidden="true">💪</span>
-                  <span id="lbl-contract-sarc">Contract Sarcomere (Spend ATP!)</span>
-                </button>
+          <div class="two-card-row">
+            <div id="tissue-card-1" class="glass-panel detail-box"></div>
+            <div id="tissue-card-2" class="glass-panel detail-box"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Complete Sequential NCERT Tissue Notes -->
+        <div class="glass-panel reader-panel">
+          <div id="tissue-reader-body" class="reader-body atlas-scroll"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 3: COORDINATED MUSCLE PAIR (BICEPS & TRICEPS)              -->
+    <!-- ================================================================== -->
+    <section id="sec-pair" class="ncert-section" aria-label="Coordinated Action of Biceps and Triceps">
+      <div class="heart-header">
+        <div>
+          <span id="pair-eyebrow" class="accent-pill">PART 3 • COORDINATED MOVEMENT</span>
+          <h2 id="pair-heading" class="heart-title" style="margin-top:8px;">Antagonistic Muscle Pair — Biceps &amp; Triceps in Action</h2>
+          <p id="pair-subtitle" class="heart-subtitle">Observe how muscles work in opposite pairs attached to bones by tendons: one contracts and pulls while the other relaxes</p>
+        </div>
+
+        <div class="heart-toggles">
+          <button id="btn-pair-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
+        </div>
+      </div>
+
+      <div class="glass-panel single-section-block">
+        <div class="heart-grid">
+          <div class="heart-left">
+            <div id="pair-canvas-box" class="flip-stage glass-panel" style="min-height:370px;">
+              <button id="btn-pair-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
+                <span aria-hidden="true">⛶</span>
+                <span data-fs-label>Smartboard</span>
+              </button>
+              <canvas id="pair-canvas" class="heart-canvas" aria-label="Anatomical Simulation of Biceps and Triceps Bending and Straightening the Arm"></canvas>
+            </div>
+
+            <div class="glass-panel control-card" style="margin-top:12px;">
+              <div class="control-head">
+                <span id="lbl-arm-control" class="control-title">Forearm Movement Control</span>
+                <span id="arm-angle-pill" class="accent-pill">Flexion • 55°</span>
               </div>
-
-              <!-- Right: Interactive Sarcomere Parts Selector -->
-              <div class="flip-info-col">
-                <p id="lbl-sarc-prompt" class="heart-subtitle">Tap any microscopic part below to highlight it and see how muscles physically shorten:</p>
-                <div id="sarc-parts-chips" class="part-pills"></div>
-                <div id="sarc-part-detail" class="detail-box"></div>
+              <input id="arm-slider" class="lab-slider" type="range" min="35" max="165" value="85" aria-label="Elbow Joint Angle" />
+              <div class="preset-grid">
+                <button class="preset-btn" type="button" data-arm="45" id="preset-flex">Bend Arm (Flex)</button>
+                <button class="preset-btn" type="button" data-arm="95" id="preset-mid">Half Bent</button>
+                <button class="preset-btn" type="button" data-arm="160" id="preset-ext">Straighten (Extend)</button>
+                <button class="preset-btn active" type="button" id="btn-arm-auto">Auto Motion</button>
               </div>
             </div>
           </div>
 
-          <!-- BACK FACE: AEROBIC ENERGY vs ANAEROBIC LACTIC ACID CRAMPS -->
-          <div class="flip-face flip-back glass-panel">
-            <div class="flip-face-bar">
-              <span id="lbl-sarc-back-badge" class="arterial-pill">BACK • ENERGY, OXYGEN DEBT &amp; MUSCLE CRAMPS</span>
-              <button id="btn-flip-to-sarc" class="pill-btn active-accent" type="button">
-                <span aria-hidden="true">↺</span>
-                <span id="lbl-flip-to-sarc">Flip Back to Sarcomere</span>
-              </button>
-            </div>
-
-            <div class="flip-inner-grid">
-              <!-- Left: Live 60 FPS Aerobic vs Anaerobic Fatigue Canvas + Mode Trigger -->
-              <div class="flip-canvas-col">
-                <div id="fatigue-canvas-box" class="flip-stage glass-panel">
-                  <canvas id="fatigue-canvas" class="heart-canvas" aria-label="Live 60 FPS Aerobic Energy vs Lactic Acid Cramp Animation"></canvas>
-                </div>
-                <button id="btn-toggle-sprint" class="primary-cta" type="button" style="margin-top:12px;">
-                  <span aria-hidden="true">🏃</span>
-                  <span id="lbl-toggle-sprint">Switch: Normal Jog (O₂) ↔ Heavy Sprint (Lactic Acid!)</span>
-                </button>
-              </div>
-
-              <!-- Right: Step-by-Step Muscle Fatigue & Recovery Breakdown -->
-              <div class="flip-info-col">
-                <p id="lbl-fatigue-prompt" class="heart-subtitle">Explore how muscles generate ATP and why sudden sprinting causes painful cramps:</p>
-                <div id="fatigue-steps-chips" class="part-pills"></div>
-                <div id="fatigue-step-detail" class="detail-box"></div>
-              </div>
-            </div>
+          <!-- 2 Differentiated Key Concept Cards -->
+          <div class="two-card-stack">
+            <div id="pair-card-1" class="glass-panel detail-box"></div>
+            <div id="pair-card-2" class="glass-panel detail-box"></div>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- SARCOMERE & FATIGUE CLASS 9–10 MASTER NOTES + QUIZ -->
-      <div id="sf-reader-panel" class="glass-panel reader-panel" style="margin-top:22px;">
-        <div class="reader-tabs" role="tablist" style="grid-template-columns: repeat(2, 1fr);">
-          <button id="tab-sf-lesson" class="tab-btn active" type="button" data-sf-tab="lesson">Contraction &amp; Fatigue Notes (Class 9–10)</button>
-          <button id="tab-sf-quiz" class="tab-btn" type="button" data-sf-tab="quiz">Sarcomere &amp; Cramps Quiz</button>
+    <!-- ================================================================== -->
+    <!-- SECTION 4: CONTRACTILE PROTEINS & MUSCLE FATIGUE (LACTIC ACID)     -->
+    <!-- ================================================================== -->
+    <section id="sec-mechanism" class="ncert-section" aria-label="Contractile Proteins and Muscle Fatigue">
+      <div class="heart-header">
+        <div>
+          <span id="mech-eyebrow" class="arterial-pill">PART 4 • CONTRACTION &amp; RESPIRATION IN MUSCLES</span>
+          <h2 id="mech-heading" class="heart-title" style="margin-top:8px;">Contractile Proteins &amp; Lactic Acid Muscle Fatigue</h2>
+          <p id="mech-subtitle" class="heart-subtitle">See how Actin and Myosin filaments slide to shorten a muscle fiber — and why lack of oxygen during vigorous exercise causes muscle cramps</p>
         </div>
-        <div id="sf-reader-body" class="reader-body atlas-scroll"></div>
+
+        <div class="heart-toggles">
+          <button id="btn-mech-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
+        </div>
+      </div>
+
+      <div class="glass-panel single-section-block">
+        <div class="heart-grid">
+          <div class="heart-left">
+            <div id="mech-canvas-box" class="flip-stage glass-panel" style="min-height:360px;">
+              <button id="btn-mech-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
+                <span aria-hidden="true">⛶</span>
+                <span data-fs-label>Smartboard</span>
+              </button>
+              <canvas id="mech-canvas" class="heart-canvas" aria-label="Animation of Contractile Protein Sliding and Lactic Acid Accumulation in Muscle Fibers"></canvas>
+            </div>
+
+            <div class="glass-panel control-card" style="margin-top:12px;">
+              <div class="control-head">
+                <span id="lbl-mech-mode-title" class="control-title">Oxygen Availability in Muscle Cells</span>
+                <span id="mech-status-pill" class="accent-pill">Adequate O₂ • Smooth Contraction</span>
+              </div>
+              <div class="mode-btn-row">
+                <button class="sub-btn active" type="button" data-fatigue="normal" id="btn-fat-normal">
+                  <span class="sub-dot" style="background:#56c99b;"></span>
+                  <span id="lbl-fat-normal">Normal Activity (Adequate O₂)</span>
+                </button>
+                <button class="sub-btn" type="button" data-fatigue="cramp" id="btn-fat-cramp">
+                  <span class="sub-dot" style="background:#f97316;"></span>
+                  <span id="lbl-fat-cramp">Vigorous Exercise (Lactic Acid Cramp)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2 Differentiated Key Concept Cards -->
+          <div class="two-card-stack">
+            <div id="mech-card-1" class="glass-panel detail-box"></div>
+            <div id="mech-card-2" class="glass-panel detail-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 5: COMPARATIVE TABLE, NCERT Q&A & CHAPTER ASSESSMENT       -->
+    <!-- ================================================================== -->
+    <section id="sec-vault" class="ncert-section" aria-label="Comparative Table, NCERT Questions and Assessment">
+      <div class="heart-header">
+        <div>
+          <span id="vault-eyebrow" class="accent-pill">PART 5 • REVISION &amp; ASSESSMENT</span>
+          <h2 id="vault-heading" class="heart-title" style="margin-top:8px;">Comparative Overview, Official NCERT Q&amp;A &amp; Chapter Assessment</h2>
+          <p id="vault-subtitle" class="heart-subtitle">Clear tabular comparison of all three muscle tissues, textbook questions, and an 8-question chapter evaluation</p>
+        </div>
+      </div>
+
+      <!-- 5A: Three-Tissue Comparative Table -->
+      <div class="glass-panel" style="padding:20px 22px;border-radius:18px;margin-bottom:22px;">
+        <h3 id="comp-heading" class="detail-title" style="margin-top:0;">Comparative Overview of Striated, Smooth, and Cardiac Muscles</h3>
+        <div id="muscle-comp-table" class="ncert-table-wrap"></div>
+      </div>
+
+      <!-- 5B: Official NCERT Q&A + 8-Question Assessment -->
+      <div class="heart-grid">
+        <div class="glass-panel reader-panel">
+          <div class="reader-body atlas-scroll">
+            <h3 id="qa-heading" class="detail-title" style="margin-top:0;">Official NCERT Questions (Tap to Reveal Answer)</h3>
+            <div id="ncert-qa-list" style="margin-top:12px;"></div>
+          </div>
+        </div>
+
+        <div class="glass-panel reader-panel">
+          <div id="mus-quiz-box" class="reader-body atlas-scroll"></div>
+        </div>
       </div>
     </section>
   </main>
 
   <script src="lang.js"></script>
-  <script src="muscular.js"></script>
+  <script src="muscular.js?v=2"></script>
 </body>
 </html>

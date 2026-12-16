@@ -3,12 +3,370 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Skeletal System, 206 Bones, Joints &amp; Bone Marrow — BioLume</title>
-  <meta name="description" content="Class 9-10 interactive human skeletal system: 206 bones Axial vs Appendicular map, 4 movable joints live animation, 3D flippable Bone Marrow and Fracture Healing lab, and trilingual lesson plan." />
+  <title>Human Skeletal System — Guided NCERT Chapter | BioLume</title>
+  <meta name="description" content="Complete Class 9-10 NCERT Human Skeletal System in English, Hindi, and Bengali: 206-Bone Interactive Axial & Appendicular Skeleton, 4 Mechanical Synovial Joints with Manual Angle Control, Living Bone Anatomy, 4-Stage Fracture Repair, Connective Tissue Lab (Bone vs Cartilage & Ligament vs Tendon), Comparative Tables, NCERT Q&A, and Assessment." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .chapter-jump-bar {
+      position: sticky;
+      top: 64px;
+      z-index: 25;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      margin-bottom: 24px;
+      border-radius: 14px;
+      align-items: center;
+      justify-content: center;
+    }
+    .jump-link {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(104, 184, 230, 0.08);
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .jump-link:hover {
+      border-color: var(--accent);
+      background: rgba(104, 184, 230, 0.18);
+      transform: translateY(-1px);
+    }
+    .ncert-section {
+      margin-top: 42px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 128px;
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .guide-card {
+      padding: 17px 18px;
+      border-radius: 16px;
+    }
+    .guide-card h3 {
+      margin: 6px 0 8px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .guide-card p {
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--muted);
+    }
+    .single-section-block {
+      padding: 20px;
+      border-radius: 20px;
+    }
+    .single-lab-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .two-card-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .two-card-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .two-btn-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .three-btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .four-btn-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .five-btn-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin-top: 10px;
+    }
+    /* Interactive Left-Side Select & Glow Panel + Canvas Split */
+    .stage-with-panel {
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+    .label-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px;
+      border-radius: 16px;
+      overflow-y: auto;
+      max-height: 450px;
+    }
+    .label-panel-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2px;
+    }
+    .glow-sel-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(104, 184, 230, 0.05);
+      color: var(--text);
+      font-size: 11.8px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+    .glow-sel-btn:hover {
+      border-color: var(--accent);
+      background: rgba(104, 184, 230, 0.14);
+    }
+    .glow-sel-btn.active {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: #fbbf24;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.25);
+      color: var(--text);
+    }
+    .sub-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(104, 184, 230, 0.06);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+    .sub-btn:hover {
+      border-color: var(--accent);
+    }
+    .sub-btn.active {
+      background: rgba(104, 184, 230, 0.22);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent) inset;
+    }
+    .sub-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .bone-counter-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .bone-stat {
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: rgba(104, 184, 230, 0.06);
+    }
+    .bone-stat strong {
+      display: block;
+      font-size: 18px;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .bone-stat span {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .ncert-table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .ncert-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.62;
+    }
+    .ncert-table th,
+    .ncert-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .ncert-table th {
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(104, 184, 230, 0.09);
+    }
+    .qa-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: rgba(104, 184, 230, 0.04);
+    }
+    .qa-q-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: inherit;
+    }
+    .qa-ans {
+      padding: 10px 16px 14px;
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+    }
+    .stage-fs-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 15;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(8, 16, 30, 0.78);
+      color: #e6effa;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      backdrop-filter: blur(8px);
+      transition: all 0.18s ease;
+    }
+    [data-theme="light"] .stage-fs-btn {
+      background: rgba(255, 255, 255, 0.92);
+      color: #162235;
+    }
+    .stage-fs-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    /* Guaranteed Visible Canvas Sizing on Mobile & Desktop */
+    .flip-stage,
+    .heart-stage {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+    .flip-stage canvas,
+    .heart-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .heart-stage:fullscreen,
+    .flip-stage:fullscreen {
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      max-height: none;
+      border-radius: 0;
+      background: var(--bg, #071120);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .heart-stage:fullscreen canvas,
+    .flip-stage:fullscreen canvas {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    @media (max-width: 760px) {
+      .two-card-row {
+        grid-template-columns: 1fr;
+      }
+      .four-btn-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .five-btn-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .stage-with-panel {
+        grid-template-columns: 132px minmax(0, 1fr);
+        gap: 8px;
+      }
+      .label-panel {
+        padding: 8px;
+      }
+      .glow-sel-btn {
+        font-size: 11px;
+        padding: 6px 7px;
+      }
+      .three-btn-row,
+      .two-btn-row {
+        grid-template-columns: 1fr;
+      }
+      .single-section-block {
+        padding: 14px;
+      }
+    }
+  </style>
 </head>
 <body class="lab-grid-bg">
   <!-- TOP NAVIGATION BAR -->
@@ -30,7 +388,7 @@
           <span class="brand-text">
             <span class="brand-row">
               <strong data-i18n="brand">BioLume</strong>
-              <span id="skel-chapter-badge" class="chapter-badge">Chapter 05 • Class 9–10 Lab</span>
+              <span id="sk-chapter-badge" class="chapter-badge">Chapter 06 • NCERT Complete</span>
             </span>
             <span class="brand-tagline" data-i18n="tagline">Living Human Biology Atlas</span>
           </span>
@@ -57,183 +415,352 @@
     </div>
   </header>
 
-  <!-- SECTION 1: 206 BONES & MOVABLE JOINTS LIVE LAB -->
   <main class="heart-view">
-    <div class="heart-header">
+    <!-- PAGE TITLE -->
+    <div class="heart-header" style="margin-bottom:14px;">
       <div>
-        <h1 id="skel-title" class="heart-title">Human Skeletal System — Live Lab</h1>
-        <p id="skel-subtitle" class="heart-subtitle">Filter Axial (80) vs. Appendicular (126) bones, or switch to the 4 Movable Joints live simulator</p>
-      </div>
-
-      <div class="heart-toggles">
-        <button id="btn-view-bones" class="pill-btn active-accent" type="button" aria-pressed="true">
-          <span aria-hidden="true">🦴</span>
-          <span id="lbl-view-bones">206 Bones Map</span>
-        </button>
-        <button id="btn-view-joints" class="pill-btn" type="button" aria-pressed="false">
-          <span aria-hidden="true">⚙️</span>
-          <span id="lbl-view-joints">4 Movable Joints</span>
-        </button>
-        <button id="btn-skel-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
-        <button id="btn-skel-pins" class="pill-btn active-accent" type="button" aria-pressed="true">
-          <span aria-hidden="true">📍</span>
-          <span id="lbl-skel-pins">Hotspot Pins</span>
-        </button>
+        <h1 id="sk-title" class="heart-title">Human Skeletal System — Guided NCERT Chapter</h1>
+        <p id="sk-subtitle" class="heart-subtitle">206-Bone Axial &amp; Appendicular Framework, 4 Mechanical Synovial Joints with Manual Angle Control, Living Bone Anatomy, 4-Stage Fracture Repair &amp; NCERT Connective Tissue Lab</p>
       </div>
     </div>
 
-    <div class="heart-grid">
-      <!-- LEFT: 60 FPS Skeleton / Joints Stage + Bone Count Telemetry + Division Filter -->
-      <div class="heart-left">
-        <div id="skel-canvas-box" class="heart-stage glass-panel">
-          <canvas id="skel-canvas" class="heart-canvas" aria-label="Interactive Human Skeleton and Movable Joints Simulation"></canvas>
-          <div id="skel-pins-layer" class="pins-layer"></div>
-        </div>
-
-        <!-- Live Skeletal Telemetry -->
-        <div class="metrics-grid">
-          <div class="glass-panel metric-card">
-            <span id="lbl-m-total" class="metric-label">Adult Bones</span>
-            <div class="metric-val accent"><span id="metric-total">206</span></div>
-          </div>
-          <div class="glass-panel metric-card">
-            <span id="lbl-m-axial" class="metric-label">Axial</span>
-            <div class="metric-val"><span id="metric-axial">80</span></div>
-          </div>
-          <div class="glass-panel metric-card">
-            <span id="lbl-m-append" class="metric-label">Appendicular</span>
-            <div class="metric-val arterial"><span id="metric-append">126</span></div>
-          </div>
-          <div class="glass-panel metric-card">
-            <span id="lbl-m-focus" class="metric-label">Active Filter</span>
-            <div id="metric-skel-focus" class="metric-phase">All 206</div>
-          </div>
-        </div>
-
-        <!-- Skeleton Division Highlight Controls -->
-        <div class="glass-panel control-card">
-          <div class="control-head">
-            <span id="lbl-div-control" class="control-title">Skeleton Division Highlight</span>
-            <span id="div-pill" class="accent-pill">All 206 Bones</span>
-          </div>
-          <div class="preset-grid">
-            <button class="preset-btn active" type="button" data-div="all" id="preset-div-all">All (206)</button>
-            <button class="preset-btn" type="button" data-div="axial" id="preset-div-axial">Axial (80)</button>
-            <button class="preset-btn" type="button" data-div="appendicular" id="preset-div-append">Appendicular (126)</button>
-            <button class="preset-btn" type="button" data-div="joints" id="preset-div-joints">4 Joints Lab</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- RIGHT: Bone & Joint Inspector / Class 9–10 Lesson Plan / Quick Check -->
-      <div id="skel-reader-panel" class="glass-panel reader-panel">
-        <div class="reader-tabs" role="tablist">
-          <button id="tab-skel-inspect" class="tab-btn active" type="button" data-skel-tab="inspect">Bone &amp; Joint Inspector</button>
-          <button id="tab-skel-lesson" class="tab-btn" type="button" data-skel-tab="lesson">Class 9–10 Lesson</button>
-          <button id="tab-skel-quiz" class="tab-btn" type="button" data-skel-tab="quiz">Quick Check</button>
-        </div>
-        <div id="skel-reader-body" class="reader-body atlas-scroll"></div>
-      </div>
-    </div>
+    <!-- STICKY CHAPTER JUMP BAR -->
+    <nav class="chapter-jump-bar glass-panel" aria-label="Chapter Sections">
+      <a href="#sec-guide" id="jmp-guide" class="jump-link">1. Core Concepts</a>
+      <a href="#sec-skeleton" id="jmp-skeleton" class="jump-link">2. 206-Bone Atlas</a>
+      <a href="#sec-joints" id="jmp-joints" class="jump-link">3. 4 Synovial Joints</a>
+      <a href="#sec-bone" id="jmp-bone" class="jump-link">4. Bone &amp; Repair</a>
+      <a href="#sec-tissue" id="jmp-tissue" class="jump-link">5. Tissue Lab</a>
+      <a href="#sec-vault" id="jmp-vault" class="jump-link">6. Tables, Q&amp;A &amp; Assessment</a>
+    </nav>
 
     <!-- ================================================================== -->
-    <!-- SECTION 2: 3D FLIPPABLE LIVING BONE <-> FRACTURE HEALING LAB       -->
+    <!-- SECTION 1: CORE CONCEPTS — NCERT SKELETAL & CONNECTIVE TISSUES     -->
     <!-- ================================================================== -->
-    <section id="bone-marrow-section" style="margin-top:42px;padding-top:32px;border-top:1px solid var(--border);" aria-label="Flippable Living Bone Anatomy and Fracture Healing Lab">
+    <section id="sec-guide" style="scroll-margin-top:128px;" aria-label="Core Concepts">
+      <div class="glass-panel" style="padding:20px 22px;border-radius:18px;">
+        <span id="guide-eyebrow" class="accent-pill">PART 1 • CORE CONCEPTS (NCERT CLASS 9–10)</span>
+        <h2 id="guide-heading" class="detail-title" style="margin-top:10px;">Framework, Support &amp; Skeletal Connective Tissues</h2>
+        <p id="guide-intro" class="detail-summary" style="margin-top:6px;"></p>
+        <div id="guide-cards" class="guide-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 2: 206-BONE INTERACTIVE AXIAL & APPENDICULAR ATLAS         -->
+    <!-- ================================================================== -->
+    <section id="sec-skeleton" class="ncert-section" aria-label="206-Bone Human Skeleton Atlas">
       <div class="heart-header">
         <div>
-          <h2 id="bone-sec-title" class="heart-title">Inside a Living Bone &amp; Fracture Healing — 3D Flippable Lab</h2>
-          <p id="bone-sec-subtitle" class="heart-subtitle">Front side: Compact Bone, Spongy Bone &amp; Red Marrow blood factory • Flip the card to see how a broken bone heals</p>
+          <span id="skel-eyebrow" class="accent-pill">PART 2 • 206-BONE SKELETAL FRAMEWORK</span>
+          <h2 id="skel-heading" class="heart-title" style="margin-top:8px;">Axial (80) &amp; Appendicular (126) Skeleton — Select &amp; Glow Atlas</h2>
+          <p id="skel-subtitle" class="heart-subtitle">Select any bone region on the left panel or filter by Axial vs. Appendicular skeleton to highlight its exact structure and protective role</p>
+        </div>
+      </div>
+
+      <div class="heart-grid">
+        <div class="heart-left">
+          <div class="stage-with-panel">
+            <aside id="skel-label-panel" class="label-panel glass-panel atlas-scroll" aria-label="Skeleton Regions Selector"></aside>
+            <div id="skel-canvas-box" class="heart-stage glass-panel" style="min-height:440px;">
+              <button id="btn-skel-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
+                <span aria-hidden="true">⛶</span>
+                <span data-fs-label>Smartboard</span>
+              </button>
+              <canvas id="skel-canvas" class="heart-canvas" aria-label="Interactive 206-Bone Human Skeleton"></canvas>
+            </div>
+          </div>
+
+          <!-- Axial vs Appendicular Filter -->
+          <div class="glass-panel control-card" style="margin-top:12px;">
+            <div class="control-head">
+              <span id="lbl-skel-filter-title" class="control-title">Skeleton Division Filter</span>
+              <span id="skel-filter-pill" class="accent-pill">Complete Skeleton • 206 Bones</span>
+            </div>
+            <div class="three-btn-row">
+              <button class="sub-btn active" type="button" data-sdiv="all" id="btn-sdiv-all">
+                <span class="sub-dot" style="background:#e2e8f0;"></span>
+                <span id="lbl-sdiv-all">All (206)</span>
+              </button>
+              <button class="sub-btn" type="button" data-sdiv="axial" id="btn-sdiv-axial">
+                <span class="sub-dot" style="background:#38bdf8;"></span>
+                <span id="lbl-sdiv-axial">Axial (80)</span>
+              </button>
+              <button class="sub-btn" type="button" data-sdiv="appendicular" id="btn-sdiv-appendicular">
+                <span class="sub-dot" style="background:#fbbf24;"></span>
+                <span id="lbl-sdiv-appendicular">Appendicular (126)</span>
+              </button>
+            </div>
+
+            <div class="bone-counter-strip">
+              <div class="bone-stat">
+                <strong>206</strong>
+                <span id="lbl-stat-total">Total Bones</span>
+              </div>
+              <div class="bone-stat">
+                <strong>80</strong>
+                <span id="lbl-stat-axial">Axial Axis</span>
+              </div>
+              <div class="bone-stat">
+                <strong>126</strong>
+                <span id="lbl-stat-app">Limbs &amp; Girdles</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Region Details & NCERT Notes -->
+        <div class="glass-panel reader-panel">
+          <div id="skel-reader-body" class="reader-body atlas-scroll"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 3: 4 MECHANICAL SYNOVIAL JOINTS (UPGRADED SIMULATIONS)     -->
+    <!-- ================================================================== -->
+    <section id="sec-joints" class="ncert-section" aria-label="Four Synovial Joint Mechanical Simulations">
+      <div class="heart-header">
+        <div>
+          <span id="joint-eyebrow" class="accent-pill">PART 3 • MECHANICAL SYNOVIAL JOINTS</span>
+          <h2 id="joint-heading" class="heart-title" style="margin-top:8px;">Four Synovial Joints — Live Range-of-Motion &amp; Cartilage Mechanics</h2>
+          <p id="joint-subtitle" class="heart-subtitle">Inspect sculpted bones, articular cartilage, synovial fluid, and elastic ligaments — auto-animate or drag the Manual Angle Slider yourself</p>
         </div>
 
         <div class="heart-toggles">
-          <button id="btn-skel-flip-main" class="pill-btn active-electric" type="button" aria-pressed="false">
-            <span aria-hidden="true">🔄</span>
-            <span id="lbl-skel-flip-main">Flip Card: Bone Marrow ↔ Fracture Repair</span>
+          <button id="btn-joint-speed" class="pill-btn" type="button" aria-pressed="false">
+            <span aria-hidden="true">🐢</span>
+            <span id="lbl-joint-speed">0.5× Slow</span>
           </button>
-          <button id="btn-bone-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
+          <button id="btn-joint-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
         </div>
       </div>
 
-      <!-- 3D FLIPPABLE CARD SCENE -->
-      <div class="flip-scene">
-        <div id="skel-flip-card" class="flip-card">
-          <!-- FRONT FACE: INSIDE A LIVING LONG BONE (BONE MARROW FACTORY) -->
-          <div class="flip-face flip-front glass-panel">
-            <div class="flip-face-bar">
-              <span id="lbl-bone-front-badge" class="accent-pill">FRONT • LIVING BONE &amp; MARROW FACTORY</span>
-              <button id="btn-flip-to-heal" class="pill-btn active-electric" type="button">
-                <span id="lbl-flip-to-heal">Flip to Fracture Healing</span>
-                <span aria-hidden="true">↻</span>
+      <div class="glass-panel single-section-block">
+        <div class="heart-grid">
+          <div class="heart-left">
+            <div id="joint-canvas-box" class="flip-stage glass-panel" style="min-height:400px;">
+              <button id="btn-joint-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
+                <span aria-hidden="true">⛶</span>
+                <span data-fs-label>Smartboard</span>
               </button>
+              <canvas id="joint-canvas" class="heart-canvas" aria-label="Mechanical 60fps Simulation of Ball-and-Socket, Hinge, Pivot, and Gliding Joints"></canvas>
             </div>
 
-            <div class="flip-inner-grid">
-              <!-- Left: Live 60 FPS Living Bone Cross-Section + Produce Blood Cells Button -->
-              <div class="flip-canvas-col">
-                <div id="marrow-canvas-box" class="flip-stage glass-panel">
-                  <canvas id="marrow-canvas" class="heart-canvas" aria-label="Live 60 FPS Living Bone Marrow Blood Cell Production Animation"></canvas>
-                </div>
-                <button id="btn-produce-cells" class="primary-cta" type="button" style="margin-top:12px;">
-                  <span aria-hidden="true">🩸</span>
-                  <span id="lbl-produce-cells">Produce Fresh Blood Cells (Red Marrow!)</span>
+            <!-- 4 Joint Selector Buttons -->
+            <div class="glass-panel control-card" style="margin-top:12px;">
+              <div class="control-head">
+                <span id="lbl-joint-sel-title" class="control-title">Select Synovial Joint</span>
+                <span id="joint-active-pill" class="accent-pill">Ball &amp; Socket • 360° Multi-Axial</span>
+              </div>
+              <div class="four-btn-row">
+                <button class="sub-btn active" type="button" data-joint="ball" id="btn-jt-ball">
+                  <span class="sub-dot" style="background:#38bdf8;"></span>
+                  <span id="lbl-jt-ball">Ball &amp; Socket</span>
+                </button>
+                <button class="sub-btn" type="button" data-joint="hinge" id="btn-jt-hinge">
+                  <span class="sub-dot" style="background:#56c99b;"></span>
+                  <span id="lbl-jt-hinge">Hinge Joint</span>
+                </button>
+                <button class="sub-btn" type="button" data-joint="pivot" id="btn-jt-pivot">
+                  <span class="sub-dot" style="background:#fbbf24;"></span>
+                  <span id="lbl-jt-pivot">Pivot Joint</span>
+                </button>
+                <button class="sub-btn" type="button" data-joint="gliding" id="btn-jt-gliding">
+                  <span class="sub-dot" style="background:#c084fc;"></span>
+                  <span id="lbl-jt-gliding">Gliding Joint</span>
                 </button>
               </div>
 
-              <!-- Right: Interactive Bone Layers Selector -->
-              <div class="flip-info-col">
-                <p id="lbl-marrow-prompt" class="heart-subtitle">Tap any layer of a living bone below to highlight it and see why bones are strong yet lightweight:</p>
-                <div id="marrow-parts-chips" class="part-pills"></div>
-                <div id="marrow-part-detail" class="detail-box"></div>
+              <!-- Interactive Manual Angle Slider + Auto Toggle -->
+              <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);">
+                <div class="control-head">
+                  <span id="lbl-joint-angle-title" class="control-title">Interactive Motion Control</span>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span id="joint-angle-pill" class="accent-pill">Auto Motion</span>
+                    <button class="sub-btn active" type="button" id="btn-joint-auto" style="padding:5px 10px;font-size:11px;">Auto</button>
+                  </div>
+                </div>
+                <input id="joint-angle-slider" class="lab-slider" type="range" min="0" max="100" value="50" aria-label="Manual Joint Angle Control" />
               </div>
             </div>
           </div>
 
-          <!-- BACK FACE: 4 STAGES OF FRACTURE HEALING -->
-          <div class="flip-face flip-back glass-panel">
-            <div class="flip-face-bar">
-              <span id="lbl-bone-back-badge" class="arterial-pill">BACK • 4 STAGES OF BONE FRACTURE HEALING</span>
-              <button id="btn-flip-to-marrow" class="pill-btn active-accent" type="button">
-                <span aria-hidden="true">↺</span>
-                <span id="lbl-flip-to-marrow">Flip Back to Bone Anatomy</span>
-              </button>
-            </div>
+          <div class="two-card-stack">
+            <div id="joint-card-1" class="glass-panel detail-box"></div>
+            <div id="joint-card-2" class="glass-panel detail-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <div class="flip-inner-grid">
-              <!-- Left: Live 60 FPS Fracture Repair Canvas + Next Stage Trigger -->
-              <div class="flip-canvas-col">
-                <div id="heal-canvas-box" class="flip-stage glass-panel">
-                  <canvas id="heal-canvas" class="heart-canvas" aria-label="Live 60 FPS Bone Fracture Healing Stages Animation"></canvas>
+    <!-- ================================================================== -->
+    <!-- SECTION 4: LIVING BONE ANATOMY & 4-STAGE FRACTURE REPAIR           -->
+    <!-- (Dedicated Full-Width Blocks — No 3D Flip Card!)                   -->
+    <!-- ================================================================== -->
+    <section id="sec-bone" class="ncert-section" aria-label="Living Bone Anatomy and 4-Stage Fracture Repair">
+      <div class="heart-header">
+        <div>
+          <span id="bone-eyebrow" class="arterial-pill">PART 4 • LIVING BONE &amp; FRACTURE HEALING</span>
+          <h2 id="bone-heading" class="heart-title" style="margin-top:8px;">Internal Structure of a Living Bone &amp; 4-Stage Fracture Repair</h2>
+          <p id="bone-subtitle" class="heart-subtitle">Explore all 5 living layers of a long bone with Select-and-Glow, then watch how bone heals itself through 4 distinct biological stages</p>
+        </div>
+      </div>
+
+      <div class="single-lab-stack">
+        <!-- BLOCK A: LIVING BONE ANATOMY (SELECT & GLOW) -->
+        <div class="glass-panel single-section-block">
+          <div class="control-head" style="margin-bottom:12px;">
+            <span id="lbl-bone-anat-title" class="accent-pill">A • LIVING BONE CROSS-SECTION (5 LAYERS)</span>
+            <button id="btn-bone-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
+          </div>
+          <div class="heart-grid">
+            <div class="heart-left">
+              <div class="stage-with-panel">
+                <aside id="bone-label-panel" class="label-panel glass-panel" aria-label="Bone Layers Selector"></aside>
+                <div id="bone-canvas-box" class="flip-stage glass-panel" style="min-height:360px;">
+                  <button id="btn-bone-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
+                    <span aria-hidden="true">⛶</span>
+                    <span data-fs-label>Smartboard</span>
+                  </button>
+                  <canvas id="bone-canvas" class="heart-canvas" aria-label="Living Long Bone Cross-Section Animation"></canvas>
                 </div>
-                <button id="btn-next-heal-stage" class="primary-cta" type="button" style="margin-top:12px;">
-                  <span aria-hidden="true">🩹</span>
-                  <span id="lbl-next-heal-stage">Advance Healing Stage (Step 1 → 4)</span>
+              </div>
+            </div>
+            <div class="two-card-stack">
+              <div id="bone-card-1" class="glass-panel detail-box"></div>
+              <div id="bone-card-2" class="glass-panel detail-box"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOCK B: 4-STAGE FRACTURE REPAIR -->
+        <div class="glass-panel single-section-block">
+          <div class="control-head" style="margin-bottom:12px;">
+            <span id="lbl-heal-title" class="arterial-pill">B • 4-STAGE BONE FRACTURE REPAIR MECHANISM</span>
+            <button id="btn-heal-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
+          </div>
+          <div class="heart-grid">
+            <div class="heart-left">
+              <div id="heal-canvas-box" class="flip-stage glass-panel" style="min-height:360px;">
+                <button id="btn-heal-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
+                  <span aria-hidden="true">⛶</span>
+                  <span data-fs-label>Smartboard</span>
                 </button>
+                <canvas id="heal-canvas" class="heart-canvas" aria-label="4-Stage Bone Fracture Healing Animation"></canvas>
               </div>
 
-              <!-- Right: 4-Stage Fracture Repair Selector -->
-              <div class="flip-info-col">
-                <p id="lbl-heal-prompt" class="heart-subtitle">Follow the 4 biological stages of how living bone cells (Osteoblasts) rebuild a fracture:</p>
-                <div id="heal-steps-chips" class="part-pills"></div>
-                <div id="heal-step-detail" class="detail-box"></div>
+              <div class="glass-panel control-card" style="margin-top:12px;">
+                <div class="control-head">
+                  <span id="lbl-heal-ctrl" class="control-title">Healing Stage Control</span>
+                  <span id="heal-stage-pill" class="accent-pill">Stage 1 • Hematoma (Blood Clot)</span>
+                </div>
+                <div class="five-btn-row">
+                  <button class="sub-btn" type="button" data-hstage="0" id="btn-hs-0">Stage 1</button>
+                  <button class="sub-btn" type="button" data-hstage="1" id="btn-hs-1">Stage 2</button>
+                  <button class="sub-btn" type="button" data-hstage="2" id="btn-hs-2">Stage 3</button>
+                  <button class="sub-btn" type="button" data-hstage="3" id="btn-hs-3">Stage 4</button>
+                  <button class="sub-btn active" type="button" id="btn-heal-auto">Auto</button>
+                </div>
               </div>
+            </div>
+            <div class="two-card-stack">
+              <div id="heal-card-1" class="glass-panel detail-box"></div>
+              <div id="heal-card-2" class="glass-panel detail-box"></div>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- BONE MARROW & HEALING CLASS 9–10 MASTER NOTES + QUIZ -->
-      <div id="bm-reader-panel" class="glass-panel reader-panel" style="margin-top:22px;">
-        <div class="reader-tabs" role="tablist" style="grid-template-columns: repeat(2, 1fr);">
-          <button id="tab-bm-lesson" class="tab-btn active" type="button" data-bm-tab="lesson">Bone Structure &amp; Health Notes (Class 9–10)</button>
-          <button id="tab-bm-quiz" class="tab-btn" type="button" data-bm-tab="quiz">Bone Marrow &amp; Healing Quiz</button>
+    <!-- ================================================================== -->
+    <!-- SECTION 5: NCERT CONNECTIVE TISSUE LAB (NEW EXTRA ANIMATION)       -->
+    <!-- ================================================================== -->
+    <section id="sec-tissue" class="ncert-section" aria-label="NCERT Connective Tissue Lab">
+      <div class="heart-header">
+        <div>
+          <span id="tissue-eyebrow" class="accent-pill">PART 5 • NCERT CLASS 9 CH. 6 TISSUES</span>
+          <h2 id="tissue-heading" class="heart-title" style="margin-top:8px;">Connective Tissue Lab — Bone vs. Cartilage &amp; Ligament vs. Tendon</h2>
+          <p id="tissue-subtitle" class="heart-subtitle">Switch between microscopic Bone vs. Cartilage matrix and live mechanical Ligament (Bone-to-Bone) vs. Tendon (Muscle-to-Bone) tension</p>
         </div>
-        <div id="bm-reader-body" class="reader-body atlas-scroll"></div>
+
+        <div class="heart-toggles">
+          <button id="btn-tissue-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
+        </div>
+      </div>
+
+      <div class="glass-panel single-section-block">
+        <div class="heart-grid">
+          <div class="heart-left">
+            <div id="tissue-canvas-box" class="flip-stage glass-panel" style="min-height:360px;">
+              <button id="btn-tissue-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
+                <span aria-hidden="true">⛶</span>
+                <span data-fs-label>Smartboard</span>
+              </button>
+              <canvas id="tissue-canvas" class="heart-canvas" aria-label="Animation Comparing Bone vs Cartilage and Ligament vs Tendon"></canvas>
+            </div>
+
+            <div class="glass-panel control-card" style="margin-top:12px;">
+              <div class="control-head">
+                <span id="lbl-tissue-ctrl" class="control-title">Select Connective Tissue Comparison</span>
+                <span id="tissue-active-pill" class="accent-pill">Bone vs. Cartilage (Microscopic)</span>
+              </div>
+              <div class="two-btn-row">
+                <button class="sub-btn active" type="button" data-tmode="bc" id="btn-tm-bc">
+                  <span class="sub-dot" style="background:#38bdf8;"></span>
+                  <span id="lbl-tm-bc">Bone vs. Cartilage</span>
+                </button>
+                <button class="sub-btn" type="button" data-tmode="lt" id="btn-tm-lt">
+                  <span class="sub-dot" style="background:#fbbf24;"></span>
+                  <span id="lbl-tm-lt">Ligament vs. Tendon</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="two-card-stack">
+            <div id="tissue-card-1" class="glass-panel detail-box"></div>
+            <div id="tissue-card-2" class="glass-panel detail-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 6: MASTER TABLES, OFFICIAL NCERT Q&A & ASSESSMENT          -->
+    <!-- ================================================================== -->
+    <section id="sec-vault" class="ncert-section" aria-label="Comparative Tables, NCERT Questions and Assessment">
+      <div class="heart-header">
+        <div>
+          <span id="vault-eyebrow" class="accent-pill">PART 6 • REVISION &amp; ASSESSMENT</span>
+          <h2 id="vault-heading" class="heart-title" style="margin-top:8px;">Comparative Tables, Official NCERT Q&amp;A &amp; Chapter Assessment</h2>
+          <p id="vault-subtitle" class="heart-subtitle">Master NCERT comparisons of Bone, Cartilage, Ligament, and Tendon, official textbook questions, and an 8-question evaluation</p>
+        </div>
+      </div>
+
+      <!-- 6A: Connective Tissue Comparison Table -->
+      <div class="glass-panel" style="padding:20px 22px;border-radius:18px;margin-bottom:22px;">
+        <h3 id="comp-heading" class="detail-title" style="margin-top:0;">NCERT Comparison: Bone vs. Cartilage &amp; Ligament vs. Tendon</h3>
+        <div id="skeletal-comp-table" class="ncert-table-wrap"></div>
+      </div>
+
+      <!-- 6B: Official NCERT Q&A + 8-Question Assessment -->
+      <div class="heart-grid">
+        <div class="glass-panel reader-panel">
+          <div class="reader-body atlas-scroll">
+            <h3 id="qa-heading" class="detail-title" style="margin-top:0;">Official NCERT Questions (Tap to Reveal Answer)</h3>
+            <div id="ncert-qa-list" style="margin-top:12px;"></div>
+          </div>
+        </div>
+
+        <div class="glass-panel reader-panel">
+          <div id="sk-quiz-box" class="reader-body atlas-scroll"></div>
+        </div>
       </div>
     </section>
   </main>
 
   <script src="lang.js"></script>
-  <script src="skeletal.js"></script>
+  <script src="skeletal.js?v=3"></script>
 </body>
 </html>

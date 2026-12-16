@@ -3,12 +3,321 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Respiratory System &amp; Gas Exchange — BioLume</title>
-  <meta name="description" content="Class 9-10 interactive human respiratory system: live breathing mechanics, heart-lung blood loop, alveoli O2/CO2 diffusion, and trilingual lesson plan." />
+  <title>Human Respiratory System — Guided NCERT Chapter | BioLume</title>
+  <meta name="description" content="Complete Class 9-10 NCERT Human Respiratory System in English, Hindi, and Bengali: Human Respiratory Atlas with Select-and-Glow (NCERT Fig. 5.9), 60fps Inhalation & Exhalation Mechanics, Alveolar Gas Exchange, Breakdown of Glucose Pathways (NCERT Fig. 5.8), Comparative Tables, NCERT Q&A, and Assessment." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .chapter-jump-bar {
+      position: sticky;
+      top: 64px;
+      z-index: 25;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      margin-bottom: 24px;
+      border-radius: 14px;
+      align-items: center;
+      justify-content: center;
+    }
+    .jump-link {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(104, 184, 230, 0.08);
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .jump-link:hover {
+      border-color: var(--accent);
+      background: rgba(104, 184, 230, 0.18);
+      transform: translateY(-1px);
+    }
+    .ncert-section {
+      margin-top: 42px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 128px;
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .guide-card {
+      padding: 17px 18px;
+      border-radius: 16px;
+    }
+    .guide-card h3 {
+      margin: 6px 0 8px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .guide-card p {
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--muted);
+    }
+    .single-section-block {
+      padding: 20px;
+      border-radius: 20px;
+    }
+    .single-lab-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .two-card-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .two-card-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .three-btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    /* Interactive Left-Side Select & Glow Panel + Canvas Split */
+    .stage-with-panel {
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+    .label-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px;
+      border-radius: 16px;
+      overflow-y: auto;
+      max-height: 450px;
+    }
+    .label-panel-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2px;
+    }
+    .glow-sel-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(104, 184, 230, 0.05);
+      color: var(--text);
+      font-size: 11.8px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+    .glow-sel-btn:hover {
+      border-color: var(--accent);
+      background: rgba(104, 184, 230, 0.14);
+    }
+    .glow-sel-btn.active {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: #fbbf24;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.25);
+      color: var(--text);
+    }
+    .sub-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(104, 184, 230, 0.06);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+    .sub-btn:hover {
+      border-color: var(--accent);
+    }
+    .sub-btn.active {
+      background: rgba(104, 184, 230, 0.22);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent) inset;
+    }
+    .sub-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .ncert-table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .ncert-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.62;
+    }
+    .ncert-table th,
+    .ncert-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .ncert-table th {
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(104, 184, 230, 0.09);
+    }
+    .qa-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: rgba(104, 184, 230, 0.04);
+    }
+    .qa-q-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: inherit;
+    }
+    .qa-ans {
+      padding: 10px 16px 14px;
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+    }
+    .stage-fs-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 15;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(8, 16, 30, 0.78);
+      color: #e6effa;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      backdrop-filter: blur(8px);
+      transition: all 0.18s ease;
+    }
+    [data-theme="light"] .stage-fs-btn {
+      background: rgba(255, 255, 255, 0.92);
+      color: #162235;
+    }
+    .stage-fs-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    /* Guaranteed Visible Canvas Sizing on Mobile & Desktop */
+    .flip-stage,
+    .heart-stage {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+    .flip-stage canvas,
+    .heart-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .heart-stage:fullscreen,
+    .flip-stage:fullscreen {
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      max-height: none;
+      border-radius: 0;
+      background: var(--bg, #071120);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .heart-stage:fullscreen canvas,
+    .flip-stage:fullscreen canvas {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    @media (max-width: 760px) {
+      .two-card-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .stage-with-panel {
+        grid-template-columns: 132px minmax(0, 1fr);
+        gap: 8px;
+      }
+      .label-panel {
+        padding: 8px;
+      }
+      .glow-sel-btn {
+        font-size: 11px;
+        padding: 6px 7px;
+      }
+      .three-btn-row {
+        grid-template-columns: 1fr;
+      }
+      .single-section-block {
+        padding: 14px;
+      }
+    }
+  </style>
 </head>
 <body class="lab-grid-bg">
   <!-- TOP NAVIGATION BAR -->
@@ -30,7 +339,7 @@
           <span class="brand-text">
             <span class="brand-row">
               <strong data-i18n="brand">BioLume</strong>
-              <span id="resp-chapter-badge" class="chapter-badge">Chapter 02 • Class 9–10 Lab</span>
+              <span id="resp-chapter-badge" class="chapter-badge">Chapter 05 • NCERT Complete</span>
             </span>
             <span class="brand-tagline" data-i18n="tagline">Living Human Biology Atlas</span>
           </span>
@@ -57,88 +366,295 @@
     </div>
   </header>
 
-  <!-- RESPIRATORY DEEP-DIVE WORKSPACE -->
   <main class="heart-view">
-    <div class="heart-header">
+    <!-- PAGE TITLE -->
+    <div class="heart-header" style="margin-bottom:14px;">
       <div>
-        <h1 id="resp-title" class="heart-title">Human Respiratory System — Live Lab</h1>
-        <p id="resp-subtitle" class="heart-subtitle">Switch between Lungs + Heart Loop and Microscopic Alveoli O₂/CO₂ Gas Exchange</p>
-      </div>
-
-      <div class="heart-toggles">
-        <button id="btn-view-lungs" class="pill-btn active-accent" type="button" aria-pressed="true">
-          <span aria-hidden="true">🫁</span>
-          <span id="lbl-view-lungs">Lungs &amp; Heart Loop</span>
-        </button>
-        <button id="btn-view-alveoli" class="pill-btn" type="button" aria-pressed="false">
-          <span aria-hidden="true">🔬</span>
-          <span id="lbl-view-alveoli">Alveoli O₂ / CO₂ Zoom</span>
-        </button>
-        <button id="btn-resp-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
-        <button id="btn-resp-pins" class="pill-btn active-accent" type="button" aria-pressed="true">
-          <span aria-hidden="true">📍</span>
-          <span id="lbl-resp-pins">Hotspot Pins</span>
-        </button>
+        <h1 id="resp-title" class="heart-title">Human Respiratory System — Guided NCERT Chapter</h1>
+        <p id="resp-subtitle" class="heart-subtitle">Class 9–10 NCERT Respiration (Fig. 5.9), 60fps Inhalation &amp; Exhalation Mechanics, Alveolar Gas Exchange, Breakdown of Glucose Pathways (Fig. 5.8), Comparative Tables &amp; Exam Assessment</p>
       </div>
     </div>
 
-    <div class="heart-grid">
-      <!-- LEFT: 60 FPS Dual-View Simulation + Live Respiratory Telemetry + Rate Control -->
-      <div class="heart-left">
-        <div id="resp-canvas-box" class="heart-stage glass-panel">
-          <canvas id="resp-canvas" class="heart-canvas" aria-label="Live Respiratory System and Gas Exchange Simulation"></canvas>
-          <div id="resp-pins-layer" class="pins-layer"></div>
+    <!-- STICKY CHAPTER JUMP BAR -->
+    <nav class="chapter-jump-bar glass-panel" aria-label="Chapter Sections">
+      <a href="#sec-guide" id="jmp-guide" class="jump-link">1. Core Concepts</a>
+      <a href="#sec-atlas" id="jmp-atlas" class="jump-link">2. Respiratory Atlas</a>
+      <a href="#sec-breath" id="jmp-breath" class="jump-link">3. Breathing Mechanics</a>
+      <a href="#sec-alveoli" id="jmp-alveoli" class="jump-link">4. Alveoli &amp; Glucose Pathways</a>
+      <a href="#sec-vault" id="jmp-vault" class="jump-link">5. Tables, Q&amp;A &amp; Assessment</a>
+    </nav>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 1: CORE CONCEPTS — ATP, RESIDUAL VOLUME & HEMOGLOBIN       -->
+    <!-- ================================================================== -->
+    <section id="sec-guide" style="scroll-margin-top:128px;" aria-label="Core Concepts">
+      <div class="glass-panel" style="padding:20px 22px;border-radius:18px;">
+        <span id="guide-eyebrow" class="accent-pill">PART 1 • CORE CONCEPTS (NCERT CLASS 10 CH. 5)</span>
+        <h2 id="guide-heading" class="detail-title" style="margin-top:10px;">Respiration in Human Beings — Energy, Airway &amp; Gas Transport</h2>
+        <p id="guide-intro" class="detail-summary" style="margin-top:6px;"></p>
+        <div id="guide-cards" class="guide-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 2: HUMAN RESPIRATORY SYSTEM ATLAS (NCERT FIG. 5.9)         -->
+    <!-- ================================================================== -->
+    <section id="sec-atlas" class="ncert-section" aria-label="Human Respiratory System Atlas">
+      <div class="heart-header">
+        <div>
+          <span id="atlas-eyebrow" class="accent-pill">PART 2 • NCERT FIG. 5.9</span>
+          <h2 id="atlas-heading" class="heart-title" style="margin-top:8px;">Human Respiratory System — Select &amp; Glow Anatomical Atlas</h2>
+          <p id="atlas-subtitle" class="heart-subtitle">Select any respiratory structure on the left panel to glow it in place, trace directional airflow, and read its exact NCERT function</p>
         </div>
 
-        <!-- Live Physiology Metrics -->
-        <div class="metrics-grid">
-          <div class="glass-panel metric-card">
-            <span id="lbl-m-rate" class="metric-label">Breathing Rate</span>
-            <div class="metric-val accent"><span id="metric-brpm">16</span> <small id="lbl-unit-brpm">/min</small></div>
-          </div>
-          <div class="glass-panel metric-card">
-            <span id="lbl-m-tidal" class="metric-label">Tidal Volume</span>
-            <div class="metric-val"><span id="metric-tidal">500</span> <small>mL</small></div>
-          </div>
-          <div class="glass-panel metric-card">
-            <span id="lbl-m-vent" class="metric-label">Air / Minute</span>
-            <div class="metric-val arterial"><span id="metric-vent">8.0</span> <small id="lbl-unit-lmin">L/min</small></div>
-          </div>
-          <div class="glass-panel metric-card">
-            <span id="lbl-m-phase" class="metric-label">Breathing Phase</span>
-            <div id="metric-resp-phase" class="metric-phase">Inhalation (In)</div>
-          </div>
-        </div>
-
-        <!-- Breathing Rate Control Card -->
-        <div class="glass-panel control-card">
-          <div class="control-head">
-            <span id="lbl-brpm-control" class="control-title">Breathing Rate (Breaths / Min)</span>
-            <span id="brpm-pill" class="accent-pill">16 / min</span>
-          </div>
-          <input id="brpm-slider" class="lab-slider" type="range" min="10" max="40" value="16" aria-label="Breathing Rate Slider" />
-          <div class="preset-grid">
-            <button class="preset-btn" type="button" data-brpm="12" id="preset-yoga">Deep Rest (12)</button>
-            <button class="preset-btn active" type="button" data-brpm="16" id="preset-normal">Normal (16)</button>
-            <button class="preset-btn" type="button" data-brpm="24" id="preset-walk">Brisk Walk (24)</button>
-            <button class="preset-btn" type="button" data-brpm="36" id="preset-run">Sprint (36)</button>
-          </div>
+        <div class="heart-toggles">
+          <button id="btn-atlas-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
         </div>
       </div>
 
-      <!-- RIGHT: Anatomy Inspector / Class 9–10 Lesson Plan / Quick Check Quiz -->
-      <div class="glass-panel reader-panel">
-        <div class="reader-tabs" role="tablist">
-          <button id="tab-resp-inspect" class="tab-btn active" type="button" data-tab="inspect">Anatomy Inspector</button>
-          <button id="tab-resp-lesson" class="tab-btn" type="button" data-tab="lesson">Class 9–10 Lesson</button>
-          <button id="tab-resp-quiz" class="tab-btn" type="button" data-tab="quiz">Quick Check</button>
+      <div class="heart-grid">
+        <div class="heart-left">
+          <div class="stage-with-panel">
+            <aside id="atlas-label-panel" class="label-panel glass-panel atlas-scroll" aria-label="Respiratory Structures Selector"></aside>
+            <div id="atlas-canvas-box" class="heart-stage glass-panel" style="min-height:440px;">
+              <button id="btn-atlas-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
+                <span aria-hidden="true">⛶</span>
+                <span data-fs-label>Smartboard</span>
+              </button>
+              <canvas id="atlas-canvas" class="heart-canvas" aria-label="Interactive Anatomical Diagram of the Human Respiratory System"></canvas>
+            </div>
+          </div>
+
+          <div class="two-card-row">
+            <div id="atlas-card-1" class="glass-panel detail-box"></div>
+            <div id="atlas-card-2" class="glass-panel detail-box"></div>
+          </div>
         </div>
-        <div id="resp-reader-body" class="reader-body atlas-scroll"></div>
+
+        <div class="glass-panel reader-panel">
+          <div id="atlas-reader-body" class="reader-body atlas-scroll"></div>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 3: MECHANISM OF BREATHING — INHALATION & EXHALATION        -->
+    <!-- ================================================================== -->
+    <section id="sec-breath" class="ncert-section" aria-label="Mechanism of Breathing">
+      <div class="heart-header">
+        <div>
+          <span id="breath-eyebrow" class="accent-pill">PART 3 • MECHANISM OF BREATHING</span>
+          <h2 id="breath-heading" class="heart-title" style="margin-top:8px;">Inhalation &amp; Exhalation — Rib Cage, Diaphragm &amp; Residual Volume</h2>
+          <p id="breath-subtitle" class="heart-subtitle">Watch synchronized rib elevation, diaphragm flattening, and lung expansion during Inhalation vs. dome relaxation during Exhalation</p>
+        </div>
+
+        <div class="heart-toggles">
+          <button id="btn-breath-speed" class="pill-btn" type="button" aria-pressed="false">
+            <span aria-hidden="true">🐢</span>
+            <span id="lbl-breath-speed">0.5× Slow</span>
+          </button>
+          <button id="btn-breath-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
+        </div>
+      </div>
+
+      <div class="glass-panel single-section-block">
+        <div class="heart-grid">
+          <div class="heart-left">
+            <div id="breath-canvas-box" class="flip-stage glass-panel" style="min-height:400px;">
+              <button id="btn-breath-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
+                <span aria-hidden="true">⛶</span>
+                <span data-fs-label>Smartboard</span>
+              </button>
+              <canvas id="breath-canvas" class="heart-canvas" aria-label="60fps Animation of Rib Cage, Diaphragm, and Lung Volume During Inhalation and Exhalation"></canvas>
+            </div>
+
+            <!-- Breathing Phase & Rate Control -->
+            <div class="glass-panel control-card" style="margin-top:12px;">
+              <div class="control-head">
+                <span id="lbl-breath-phase-title" class="control-title">Breathing Phase Control</span>
+                <span id="breath-phase-pill" class="accent-pill">Auto Cycle • 15 Breaths/min</span>
+              </div>
+              <div class="three-btn-row">
+                <button class="sub-btn active" type="button" data-bmode="auto" id="btn-br-auto">
+                  <span class="sub-dot" style="background:#56c99b;"></span>
+                  <span id="lbl-br-auto">Auto Cycle</span>
+                </button>
+                <button class="sub-btn" type="button" data-bmode="inhale" id="btn-br-inhale">
+                  <span class="sub-dot" style="background:#38bdf8;"></span>
+                  <span id="lbl-br-inhale">Inhalation (In)</span>
+                </button>
+                <button class="sub-btn" type="button" data-bmode="exhale" id="btn-br-exhale">
+                  <span class="sub-dot" style="background:#e0637d;"></span>
+                  <span id="lbl-br-exhale">Exhalation (Out)</span>
+                </button>
+              </div>
+
+              <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);">
+                <div class="control-head">
+                  <span id="lbl-breath-rate-title" class="control-title">Breathing Rate (Breaths / Min)</span>
+                  <span id="breath-rate-pill" class="accent-pill">Normal Rest • 15 / min</span>
+                </div>
+                <input id="breath-rate-slider" class="lab-slider" type="range" min="10" max="36" value="15" aria-label="Breathing Rate Per Minute" />
+                <div class="preset-grid">
+                  <button class="preset-btn" type="button" data-brate="12" id="preset-sleep">Sleep (12)</button>
+                  <button class="preset-btn active" type="button" data-brate="15" id="preset-rest">Rest (15)</button>
+                  <button class="preset-btn" type="button" data-brate="32" id="preset-exercise">Exercise (32)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="two-card-stack">
+            <div id="breath-card-1" class="glass-panel detail-box"></div>
+            <div id="breath-card-2" class="glass-panel detail-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 4: ALVEOLAR GAS EXCHANGE & GLUCOSE BREAKDOWN (FIG. 5.8)    -->
+    <!-- ================================================================== -->
+    <section id="sec-alveoli" class="ncert-section" aria-label="Alveolar Gas Exchange and Glucose Breakdown Pathways">
+      <div class="heart-header">
+        <div>
+          <span id="alv-eyebrow" class="arterial-pill">PART 4 • ALVEOLI &amp; CELLULAR RESPIRATION</span>
+          <h2 id="alv-heading" class="heart-title" style="margin-top:8px;">Alveolar Gas Exchange &amp; Breakdown of Glucose Pathways (NCERT Fig. 5.8)</h2>
+          <p id="alv-subtitle" class="heart-subtitle">Zoom into a balloon-like Alveolus wrapped in blood capillaries, then compare the 3 NCERT pathways of Pyruvate breakdown</p>
+        </div>
+      </div>
+
+      <div class="single-lab-stack">
+        <!-- BLOCK A: ALVEOLAR GAS EXCHANGE -->
+        <div class="glass-panel single-section-block">
+          <div class="control-head" style="margin-bottom:12px;">
+            <span id="lbl-alv-title" class="accent-pill">A • ALVEOLAR GAS EXCHANGE (ALVEOLUS ↔ BLOOD CAPILLARY)</span>
+            <button id="btn-alv-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
+          </div>
+          <div class="heart-grid">
+            <div class="heart-left">
+              <div id="alv-canvas-box" class="flip-stage glass-panel" style="min-height:370px;">
+                <button id="btn-alv-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
+                  <span aria-hidden="true">⛶</span>
+                  <span data-fs-label>Smartboard</span>
+                </button>
+                <canvas id="alv-canvas" class="heart-canvas" aria-label="Zoomed Alveolus and Blood Capillary Gas Diffusion Animation"></canvas>
+              </div>
+
+              <div class="glass-panel control-card" style="margin-top:12px;">
+                <div class="control-head">
+                  <span id="lbl-alv-ctrl" class="control-title">Focus Gas Diffusion</span>
+                  <span id="alv-status-pill" class="accent-pill">O₂ Uptake &amp; CO₂ Release</span>
+                </div>
+                <div class="three-btn-row">
+                  <button class="sub-btn active" type="button" data-alv="both" id="btn-alv-both">
+                    <span class="sub-dot" style="background:linear-gradient(135deg,#38bdf8,#e0637d);"></span>
+                    <span id="lbl-alv-both">Both Gases</span>
+                  </button>
+                  <button class="sub-btn" type="button" data-alv="o2" id="btn-alv-o2">
+                    <span class="sub-dot" style="background:#38bdf8;"></span>
+                    <span id="lbl-alv-o2">O₂ → Hemoglobin</span>
+                  </button>
+                  <button class="sub-btn" type="button" data-alv="co2" id="btn-alv-co2">
+                    <span class="sub-dot" style="background:#e0637d;"></span>
+                    <span id="lbl-alv-co2">CO₂ → Alveolus</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="two-card-stack">
+              <div id="alv-card-1" class="glass-panel detail-box"></div>
+              <div id="alv-card-2" class="glass-panel detail-box"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOCK B: BREAKDOWN OF GLUCOSE BY VARIOUS PATHWAYS (NCERT FIG. 5.8) -->
+        <div class="glass-panel single-section-block">
+          <div class="control-head" style="margin-bottom:12px;">
+            <span id="lbl-gluc-title" class="arterial-pill">B • BREAKDOWN OF GLUCOSE BY VARIOUS PATHWAYS (NCERT FIG. 5.8)</span>
+            <button id="btn-gluc-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
+          </div>
+          <div class="heart-grid">
+            <div class="heart-left">
+              <div id="gluc-canvas-box" class="flip-stage glass-panel" style="min-height:390px;">
+                <button id="btn-gluc-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
+                  <span aria-hidden="true">⛶</span>
+                  <span data-fs-label>Smartboard</span>
+                </button>
+                <canvas id="gluc-canvas" class="heart-canvas" aria-label="Interactive Diagram of Glucose Breakdown in Mitochondria, Muscle Cells, and Yeast"></canvas>
+              </div>
+
+              <div class="glass-panel control-card" style="margin-top:12px;">
+                <div class="control-head">
+                  <span id="lbl-gluc-ctrl" class="control-title">Select Pyruvate Pathway</span>
+                  <span id="gluc-status-pill" class="accent-pill">Presence of O₂ (Mitochondria)</span>
+                </div>
+                <div class="three-btn-row">
+                  <button class="sub-btn active" type="button" data-gpath="aerobic" id="btn-gp-aerobic">
+                    <span class="sub-dot" style="background:#56c99b;"></span>
+                    <span id="lbl-gp-aerobic">Presence of O₂</span>
+                  </button>
+                  <button class="sub-btn" type="button" data-gpath="muscle" id="btn-gp-muscle">
+                    <span class="sub-dot" style="background:#fb7185;"></span>
+                    <span id="lbl-gp-muscle">Lack of O₂ (Muscle)</span>
+                  </button>
+                  <button class="sub-btn" type="button" data-gpath="yeast" id="btn-gp-yeast">
+                    <span class="sub-dot" style="background:#fbbf24;"></span>
+                    <span id="lbl-gp-yeast">Absence of O₂ (Yeast)</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="two-card-stack">
+              <div id="gluc-card-1" class="glass-panel detail-box"></div>
+              <div id="gluc-card-2" class="glass-panel detail-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 5: COMPARATIVE TABLES, OFFICIAL NCERT Q&A & ASSESSMENT     -->
+    <!-- ================================================================== -->
+    <section id="sec-vault" class="ncert-section" aria-label="Comparative Tables, NCERT Questions and Assessment">
+      <div class="heart-header">
+        <div>
+          <span id="vault-eyebrow" class="accent-pill">PART 5 • REVISION &amp; ASSESSMENT</span>
+          <h2 id="vault-heading" class="heart-title" style="margin-top:8px;">Comparative Tables, Official NCERT Q&amp;A &amp; Chapter Assessment</h2>
+          <p id="vault-subtitle" class="heart-subtitle">Master NCERT comparisons of Aerobic vs. Anaerobic Respiration and Inhalation vs. Exhalation, official textbook Q&amp;A, and an 8-question evaluation</p>
+        </div>
+      </div>
+
+      <!-- 5A: Dual Comparative Tables -->
+      <div class="glass-panel" style="padding:20px 22px;border-radius:18px;margin-bottom:22px;">
+        <h3 id="comp-heading-1" class="detail-title" style="margin-top:0;">1. Aerobic Respiration vs. Anaerobic Respiration</h3>
+        <div id="aerobic-comp-table" class="ncert-table-wrap"></div>
+
+        <h3 id="comp-heading-2" class="detail-title" style="margin-top:22px;">2. Mechanism of Breathing: Inhalation vs. Exhalation</h3>
+        <div id="breathing-comp-table" class="ncert-table-wrap"></div>
+      </div>
+
+      <!-- 5B: Official NCERT Q&A + 8-Question Assessment -->
+      <div class="heart-grid">
+        <div class="glass-panel reader-panel">
+          <div class="reader-body atlas-scroll">
+            <h3 id="qa-heading" class="detail-title" style="margin-top:0;">Official NCERT Questions (Tap to Reveal Answer)</h3>
+            <div id="ncert-qa-list" style="margin-top:12px;"></div>
+          </div>
+        </div>
+
+        <div class="glass-panel reader-panel">
+          <div id="resp-quiz-box" class="reader-body atlas-scroll"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script src="lang.js"></script>
-  <script src="respiratory.js"></script>
+  <script src="respiratory.js?v=1"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Human Circulatory System — Guided NCERT Chapter | BioLume</title>
-  <meta name="description" content="Complete Class 9-10 NCERT Human Circulatory System in English, Hindi, and Bengali: Core Concepts, Human Heart Structure (NCERT Fig. 5.10), Double Circulation (NCERT Fig. 5.11), Arteries, Veins, Capillaries, Blood Pressure, Platelets, Lymph, Comparative Table, NCERT Q&A, and Assessment." />
+  <meta name="description" content="Complete Class 9-10 NCERT Human Circulatory System in English, Hindi, and Bengali: Human Heart with Valves and SA/AV Node Conduction Filters (NCERT Fig. 5.10), Double Circulation (Fig. 5.11), Blood Vessels, Blood Components Table, 4-Step Blood Clotting Mechanism, NCERT Q&A, and Assessment." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -69,6 +69,11 @@
       padding: 20px;
       border-radius: 20px;
     }
+    .single-lab-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
     .two-card-stack {
       display: flex;
       flex-direction: column;
@@ -86,6 +91,12 @@
       gap: 8px;
       margin-top: 10px;
     }
+    .five-btn-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin-top: 10px;
+    }
     .sub-btn {
       display: inline-flex;
       align-items: center;
@@ -96,7 +107,7 @@
       border: 1px solid var(--border);
       background: rgba(104, 184, 230, 0.06);
       color: var(--text);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
@@ -225,6 +236,9 @@
       .two-card-row {
         grid-template-columns: 1fr;
       }
+      .five-btn-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
     @media (max-width: 640px) {
       .three-btn-row {
@@ -288,7 +302,7 @@
     <div class="heart-header" style="margin-bottom:14px;">
       <div>
         <h1 id="cir-title" class="heart-title">Human Circulatory System — Guided NCERT Chapter</h1>
-        <p id="cir-subtitle" class="heart-subtitle">Class 9–10 NCERT Human Heart (Fig. 5.10), Double Circulation (Fig. 5.11), Blood Vessels, Blood Pressure, Platelets, Lymph &amp; Exam Preparation</p>
+        <p id="cir-subtitle" class="heart-subtitle">Anatomical Human Heart with Valves &amp; SA/AV Node Conduction Filters (NCERT Fig. 5.10), Double Circulation (Fig. 5.11), Blood Vessels, Blood Components &amp; 4-Step Clotting Mechanism</p>
       </div>
     </div>
 
@@ -298,7 +312,8 @@
       <a href="#sec-heart" id="jmp-heart" class="jump-link">2. Human Heart</a>
       <a href="#sec-double" id="jmp-double" class="jump-link">3. Double Circulation</a>
       <a href="#sec-vessels" id="jmp-vessels" class="jump-link">4. Vessels &amp; Pressure</a>
-      <a href="#sec-vault" id="jmp-vault" class="jump-link">5. Table, Q&amp;A &amp; Assessment</a>
+      <a href="#sec-blood" id="jmp-blood" class="jump-link">5. Blood &amp; Clotting</a>
+      <a href="#sec-vault" id="jmp-vault" class="jump-link">6. Table, Q&amp;A &amp; Assessment</a>
     </nav>
 
     <!-- ================================================================== -->
@@ -314,14 +329,14 @@
     </section>
 
     <!-- ================================================================== -->
-    <!-- SECTION 2: HUMAN HEART — STRUCTURE & CARDIAC CYCLE (FIG. 5.10)     -->
+    <!-- SECTION 2: ANATOMICAL HUMAN HEART + 3 INTERACTIVE FILTERS          -->
     <!-- ================================================================== -->
-    <section id="sec-heart" class="ncert-section" aria-label="Human Heart Structure and Function">
+    <section id="sec-heart" class="ncert-section" aria-label="Human Heart Structure, Valves and Conduction System">
       <div class="heart-header">
         <div>
           <span id="heart-eyebrow" class="accent-pill">PART 2 • NCERT FIG. 5.10</span>
-          <h2 id="heart-heading" class="heart-title" style="margin-top:8px;">The Human Heart — Four Chambers, Septum &amp; Valves</h2>
-          <p id="heart-subtitle" class="heart-subtitle">Observe how oxygen-poor (blue) and oxygen-rich (red) blood flow separately through the four chambers with every heartbeat</p>
+          <h2 id="heart-heading" class="heart-title" style="margin-top:8px;">The Human Heart — Flow, Four Valves &amp; Electrical Conduction</h2>
+          <p id="heart-subtitle" class="heart-subtitle">Switch filters to inspect Systole/Diastole blood flow, all 4 heart valves opening and closing, or the SA Node → AV Node → Bundle of His → Purkinje Fibers pathway</p>
         </div>
 
         <div class="heart-toggles">
@@ -334,16 +349,39 @@
       </div>
 
       <div class="heart-grid">
-        <!-- LEFT: High-Detail Heart Canvas + BPM Control + 2 Key Concept Cards -->
+        <!-- LEFT: Textbook Anatomical Heart Canvas + 3 Filters + BPM + 2 Cards -->
         <div class="heart-left">
-          <div id="heart-canvas-box" class="heart-stage glass-panel" style="min-height:420px;">
+          <div id="heart-canvas-box" class="heart-stage glass-panel" style="min-height:440px;">
             <button id="btn-heart-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
               <span aria-hidden="true">⛶</span>
               <span data-fs-label>Smartboard</span>
             </button>
-            <canvas id="heart-canvas" class="heart-canvas" aria-label="Anatomical Animation of the Four-Chambered Human Heart"></canvas>
+            <canvas id="heart-canvas" class="heart-canvas" aria-label="Anatomical Animation of the Four-Chambered Human Heart with Valves and Conduction System"></canvas>
           </div>
 
+          <!-- 3 Heart View Filters -->
+          <div class="glass-panel control-card" style="margin-top:12px;">
+            <div class="control-head">
+              <span id="lbl-heart-filter-title" class="control-title">Heart Anatomical Filter</span>
+              <span id="heart-filter-pill" class="accent-pill">Normal Flow (Systole &amp; Diastole)</span>
+            </div>
+            <div class="three-btn-row">
+              <button class="sub-btn active" type="button" data-hfilter="flow" id="btn-hf-flow">
+                <span class="sub-dot" style="background:#e0637d;"></span>
+                <span id="lbl-hf-flow">Systole &amp; Diastole</span>
+              </button>
+              <button class="sub-btn" type="button" data-hfilter="valves" id="btn-hf-valves">
+                <span class="sub-dot" style="background:#38bdf8;"></span>
+                <span id="lbl-hf-valves">4 Heart Valves</span>
+              </button>
+              <button class="sub-btn" type="button" data-hfilter="conduction" id="btn-hf-conduction">
+                <span class="sub-dot" style="background:#fbbf24;"></span>
+                <span id="lbl-hf-conduction">SA/AV Node &amp; Purkinje</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- BPM Control -->
           <div class="glass-panel control-card" style="margin-top:12px;">
             <div class="control-head">
               <span id="lbl-bpm-control" class="control-title">Heart Rate (Beats Per Minute)</span>
@@ -430,13 +468,13 @@
     </section>
 
     <!-- ================================================================== -->
-    <!-- SECTION 4: BLOOD VESSELS, BLOOD PRESSURE & PLATELETS               -->
+    <!-- SECTION 4: BLOOD VESSELS, BLOOD PRESSURE & LYMPH                   -->
     <!-- ================================================================== -->
-    <section id="sec-vessels" class="ncert-section" aria-label="Blood Vessels, Blood Pressure and Platelets">
+    <section id="sec-vessels" class="ncert-section" aria-label="Blood Vessels, Blood Pressure and Lymph">
       <div class="heart-header">
         <div>
-          <span id="vessels-eyebrow" class="arterial-pill">PART 4 • BLOOD VESSELS, PRESSURE &amp; CLOTTING</span>
-          <h2 id="vessels-heading" class="heart-title" style="margin-top:8px;">Arteries, Veins &amp; Capillaries — Structure, Blood Pressure &amp; Platelets</h2>
+          <span id="vessels-eyebrow" class="arterial-pill">PART 4 • BLOOD VESSELS &amp; PRESSURE</span>
+          <h2 id="vessels-heading" class="heart-title" style="margin-top:8px;">Arteries, Veins &amp; Capillaries — Structure, Blood Pressure &amp; Lymph</h2>
           <p id="vessels-subtitle" class="heart-subtitle">Compare thick elastic arteries, valve-guarded veins, and 1-cell-thin exchange capillaries alongside NCERT Blood Pressure &amp; Lymph</p>
         </div>
 
@@ -478,7 +516,6 @@
             </div>
           </div>
 
-          <!-- 2 Differentiated Key Concept Cards (Blood Pressure + Platelets/Lymph) -->
           <div class="two-card-stack">
             <div id="vessel-card-1" class="glass-panel detail-box"></div>
             <div id="vessel-card-2" class="glass-panel detail-box"></div>
@@ -488,24 +525,103 @@
     </section>
 
     <!-- ================================================================== -->
-    <!-- SECTION 5: COMPARATIVE TABLE, NCERT Q&A & CHAPTER ASSESSMENT       -->
+    <!-- SECTION 5: BLOOD COMPONENTS, TABLE & 4-STEP BLOOD CLOTTING         -->
+    <!-- ================================================================== -->
+    <section id="sec-blood" class="ncert-section" aria-label="Blood Components and Blood Clotting Mechanism">
+      <div class="heart-header">
+        <div>
+          <span id="blood-eyebrow" class="arterial-pill">PART 5 • BLOOD &amp; CLOTTING MECHANISM</span>
+          <h2 id="blood-heading" class="heart-title" style="margin-top:8px;">Composition of Blood &amp; Step-by-Step Blood Clotting</h2>
+          <p id="blood-subtitle" class="heart-subtitle">Explore Plasma, RBCs, WBCs, and Platelets with a complete comparative table, followed by the 4-step Blood Clotting cascade</p>
+        </div>
+      </div>
+
+      <div class="single-lab-stack">
+        <!-- BLOCK A: BLOOD COMPOSITION & COMPARATIVE TABLE -->
+        <div class="glass-panel single-section-block">
+          <div class="control-head" style="margin-bottom:12px;">
+            <span id="lbl-blood-comp-title" class="accent-pill">A • COMPOSITION OF HUMAN BLOOD (PLASMA + CELLS)</span>
+            <button id="btn-blood-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
+          </div>
+          <div class="heart-grid">
+            <div class="heart-left">
+              <div id="blood-canvas-box" class="flip-stage glass-panel" style="min-height:340px;">
+                <button id="btn-blood-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
+                  <span aria-hidden="true">⛶</span>
+                  <span data-fs-label>Smartboard</span>
+                </button>
+                <canvas id="blood-canvas" class="heart-canvas" aria-label="Microscopic Animation of Blood Plasma, RBCs, WBCs, and Platelets"></canvas>
+              </div>
+            </div>
+            <div class="two-card-stack">
+              <div id="blood-card-1" class="glass-panel detail-box"></div>
+              <div id="blood-card-2" class="glass-panel detail-box"></div>
+            </div>
+          </div>
+
+          <h3 id="blood-table-heading" class="detail-title" style="margin-top:20px;">Detailed Comparison of Blood Corpuscles (RBC, WBC &amp; Platelets)</h3>
+          <div id="blood-comp-table" class="ncert-table-wrap"></div>
+        </div>
+
+        <!-- BLOCK B: 4-STEP BLOOD CLOTTING MECHANISM -->
+        <div class="glass-panel single-section-block">
+          <div class="control-head" style="margin-bottom:12px;">
+            <span id="lbl-clot-title" class="arterial-pill">B • STEP-BY-STEP BLOOD CLOTTING MECHANISM</span>
+            <button id="btn-clot-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
+          </div>
+          <div class="heart-grid">
+            <div class="heart-left">
+              <div id="clot-canvas-box" class="flip-stage glass-panel" style="min-height:370px;">
+                <button id="btn-clot-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
+                  <span aria-hidden="true">⛶</span>
+                  <span data-fs-label>Smartboard</span>
+                </button>
+                <canvas id="clot-canvas" class="heart-canvas" aria-label="4-Step Animation of Blood Clotting from Injury to Fibrin Mesh and Clot"></canvas>
+              </div>
+
+              <div class="glass-panel control-card" style="margin-top:12px;">
+                <div class="control-head">
+                  <span id="lbl-clot-step-title" class="control-title">Clotting Stage Control</span>
+                  <span id="clot-step-pill" class="accent-pill">Step 1 • Injury &amp; Thromboplastin</span>
+                </div>
+                <div class="five-btn-row">
+                  <button class="sub-btn" type="button" data-cstep="0" id="btn-cs-0">Step 1</button>
+                  <button class="sub-btn" type="button" data-cstep="1" id="btn-cs-1">Step 2</button>
+                  <button class="sub-btn" type="button" data-cstep="2" id="btn-cs-2">Step 3</button>
+                  <button class="sub-btn" type="button" data-cstep="3" id="btn-cs-3">Step 4</button>
+                  <button class="sub-btn active" type="button" id="btn-clot-auto">Auto</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="two-card-stack">
+              <div id="clot-card-1" class="glass-panel detail-box"></div>
+              <div id="clot-card-2" class="glass-panel detail-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 6: COMPARATIVE TABLE, NCERT Q&A & CHAPTER ASSESSMENT       -->
     <!-- ================================================================== -->
     <section id="sec-vault" class="ncert-section" aria-label="Comparative Table, NCERT Questions and Assessment">
       <div class="heart-header">
         <div>
-          <span id="vault-eyebrow" class="accent-pill">PART 5 • REVISION &amp; ASSESSMENT</span>
+          <span id="vault-eyebrow" class="accent-pill">PART 6 • REVISION &amp; ASSESSMENT</span>
           <h2 id="vault-heading" class="heart-title" style="margin-top:8px;">Comparative Overview, Official NCERT Q&amp;A &amp; Chapter Assessment</h2>
           <p id="vault-subtitle" class="heart-subtitle">Clear tabular comparison of Arteries, Veins, and Capillaries, official textbook questions, and an 8-question chapter evaluation</p>
         </div>
       </div>
 
-      <!-- 5A: Artery, Vein & Capillary Comparative Table -->
+      <!-- 6A: Artery, Vein & Capillary Comparative Table -->
       <div class="glass-panel" style="padding:20px 22px;border-radius:18px;margin-bottom:22px;">
         <h3 id="comp-heading" class="detail-title" style="margin-top:0;">Comparative Overview of Arteries, Veins, and Capillaries</h3>
         <div id="vessel-comp-table" class="ncert-table-wrap"></div>
       </div>
 
-      <!-- 5B: Official NCERT Q&A + 8-Question Assessment -->
+      <!-- 6B: Official NCERT Q&A + 8-Question Assessment -->
       <div class="heart-grid">
         <div class="glass-panel reader-panel">
           <div class="reader-body atlas-scroll">
@@ -522,6 +638,6 @@
   </main>
 
   <script src="lang.js"></script>
-  <script src="heart.js?v=2"></script>
+  <script src="heart.js?v=3"></script>
 </body>
 </html>

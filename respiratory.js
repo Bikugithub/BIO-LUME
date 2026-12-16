@@ -11,12 +11,12 @@
       chapterBadge: "Chapter 05 • NCERT Complete",
       title: "Human Respiratory System — Guided NCERT Chapter",
       subtitle:
-        "Class 9–10 NCERT Respiration (Fig. 5.9), 60fps Inhalation & Exhalation Mechanics, Alveolar Gas Exchange, Mitochondria & Carbon Breakdown Pathways (Fig. 5.8), Dedicated Aerobic vs. Anaerobic Segment & Assessment",
+        "Class 9–10 NCERT Respiration (Fig. 5.9), 60fps Inhalation & Exhalation Mechanics, Alveolar Gas Exchange, Interactive Clickable Krebs Cycle (Citric Acid Cycle), Dedicated Aerobic vs. Anaerobic Segment & Assessment",
       jump: {
         guide: "1. Core Concepts",
         atlas: "2. Respiratory Atlas",
         breath: "3. Breathing Mechanics",
-        alveoli: "4. Alveoli & Mitochondria",
+        alveoli: "4. Alveoli & Krebs Cycle",
         aerobic: "5. Aerobic vs. Anaerobic",
         vault: "6. Q&A & Assessment",
       },
@@ -29,6 +29,7 @@
         fsExit: "Exit Full",
       },
       panelTitle: "Tap Part to Glow",
+      krebsPanelTitle: "Tap Step (1–8)",
       guide: {
         eyebrow: "PART 1 • CORE CONCEPTS (NCERT CLASS 10 CH. 5)",
         heading: "Respiration in Human Beings — Energy, Airway & Gas Transport",
@@ -176,10 +177,10 @@
         },
       },
       alvSec: {
-        eyebrow: "PART 4 • ALVEOLI & CELLULAR RESPIRATION",
-        heading: "Alveolar Gas Exchange & Mitochondria Carbon Breakdown (NCERT Fig. 5.8)",
+        eyebrow: "PART 4 • ALVEOLI & KREBS CYCLE",
+        heading: "Alveolar Gas Exchange & Krebs Cycle (Citric Acid Cycle)",
         subtitle:
-          "Zoom into a balloon-like Alveolus wrapped in blood capillaries, then watch 6-Carbon Glucose split into 3-Carbon Pyruvate and enter the Mitochondria Carbon Cycle",
+          "Zoom into a balloon-like Alveolus wrapped in blood capillaries, then click through all 8 glowing reaction steps of the Krebs Cycle inside the Mitochondrial Matrix",
         alvTitle: "A • ALVEOLAR GAS EXCHANGE (ALVEOLUS ↔ BLOOD CAPILLARY)",
         alvCtrlTitle: "Focus Gas Diffusion",
         alvModes: {
@@ -209,48 +210,105 @@
             "• Oxygen (O₂): Has low solubility in water, so it is carried mainly by Hemoglobin inside Red Blood Cells.\n• Carbon Dioxide (CO₂): Is more soluble in water than O₂ and is therefore transported mostly in dissolved form in our blood plasma.",
           fact: "NCERT Important Point: CO₂ is transported mostly in dissolved form in blood.",
         },
-        glucTitle: "B • GLUCOSE BREAKDOWN, MITOCHONDRIA & CARBON CYCLE (NCERT FIG. 5.8)",
-        glucCtrlTitle: "Select Pyruvate Pathway",
-        glucModes: {
-          aerobic: { btn: "Presence of O₂ (Mitochondria)", pill: "Presence of O₂ • Mitochondria Carbon Cycle" },
-          muscle: { btn: "Lack of O₂ (Muscle)", pill: "Lack of O₂ • Human Muscle Cells" },
-          yeast: { btn: "Absence of O₂ (Yeast)", pill: "Absence of O₂ • Yeast Fermentation" },
-        },
-        glucCanvas: {
-          title: "6-CARBON GLUCOSE SPLIT & CELLULAR PATHWAYS (NCERT FIG. 5.8)",
-          glucose: "Glucose (6-C)",
-          cytoplasm: "Cytoplasm",
-          pyruvate: "2 × Pyruvate (3-C)",
-          mitoTitle: "MITOCHONDRIA (Presence of O₂)",
-          outerMem: "Outer Membrane",
-          cristae: "Inner Cristae",
-          matrix: "Matrix • Carbon Cycle",
-          mitoOut: "3 CO₂ + H₂O + 38 ATP",
-          muscleTitle: "MUSCLE CELL (Lack of O₂)",
-          muscleOut: "Lactic Acid (3-C) + 2 ATP",
-          muscleNote: "Lactic Acid builds up → Cramps",
-          yeastTitle: "YEAST CELL (Absence of O₂)",
-          yeastOut: "Ethanol (2-C) + CO₂ + 2 ATP",
-          yeastNote: "Fermentation (CO₂ bubbles)",
-          hud: {
-            aerobic: "Mitochondria Matrix: 3-C Pyruvate enters the Carbon Cycle with O₂ → 3 CO₂ + H₂O + High Energy (38 ATP)",
-            muscle: "Lack of O₂ (Muscle): 3-C Pyruvate converts to 3-C Lactic Acid + 2 ATP in Cytoplasm (causes cramps)",
-            yeast: "Absence of O₂ (Yeast): 3-C Pyruvate converts to 2-C Ethanol + CO₂ + 2 ATP in Cytoplasm (Fermentation)",
+        krebs: {
+          title: "B • KREBS CYCLE (CITRIC ACID CYCLE) — CLICKABLE REACTION STEPS",
+          ctrlTitle: "Step-by-Step Navigation (Click Diagram or Use Buttons)",
+          prevBtn: "Prev Step",
+          allBtn: "Show All Steps",
+          nextBtn: "Next Step",
+          allPill: "All 8 Steps Visible • Tap Any Step to Glow",
+          centerTop: "Krebs Cycle",
+          centerSub: "(Citric Acid Cycle)",
+          centerLoc: "Mitochondrial Matrix",
+          allHud: "Tap any reaction arrow or step button (1–8) to glow its exact pathway and energy output",
+          overviewCard: {
+            tag: "AEROBIC CELLULAR RESPIRATION • MITOCHONDRIAL MATRIX",
+            title: "Krebs Cycle Overview (Citric Acid Cycle)",
+            summary:
+              "After Glycolysis splits 6-carbon Glucose into two 3-carbon Pyruvates in the cytoplasm, each Pyruvate converts to 2-carbon Acetyl-CoA and enters the Mitochondrial Matrix. There, the 8-step Krebs Cycle completely oxidizes the 2 carbons into 2 CO₂ while harvesting high-energy electron carriers (NADH, FADH₂) and GTP (= ATP).",
+            fact: "Click any of the 8 reaction steps on the diagram or left panel to inspect it individually.",
           },
-        },
-        glucCard1: {
-          tag: "STEP 1 • CYTOPLASM (6-C → 3-C)",
-          title: "Glycolysis & Carbon Breakdown in Mitochondria",
-          summary:
-            "In all organisms, 6-carbon Glucose first splits in the Cytoplasm into two 3-carbon Pyruvate molecules (no O₂ needed). When O₂ is present, Pyruvate enters the Mitochondria—its folded inner membrane (cristae) and matrix run the Carbon Cycle to oxidize all 3 carbons completely into CO₂, Water, and high energy (38 ATP).",
-          fact: "Every carbon atom of Glucose is tracked: 6-C → 3-C Pyruvate → 3 molecules of CO₂ (aerobic), 3-C Lactic Acid (muscle), or 2-C Ethanol + CO₂ (yeast).",
-        },
-        glucCard2: {
-          tag: "CELLULAR CARBON CYCLE CONNECTION (CLASS 9–10)",
-          title: "How Respiration Connects to Nature's Carbon Cycle",
-          summary:
-            "Cellular respiration is half of Earth's Carbon Cycle: plants fix atmospheric CO₂ into 6-carbon Glucose during Photosynthesis, and both plants and animals oxidize Glucose inside Mitochondria to release CO₂ back into the atmosphere while harvesting ATP.",
-          fact: "Photosynthesis stores solar energy in C–C bonds; Mitochondrial respiration releases it as ATP.",
+          yieldCard: {
+            tag: "NET ENERGY YIELD • 1 TURN VS. 1 GLUCOSE",
+            title: "Per Acetyl-CoA (1 Turn) & Per Glucose (2 Turns)",
+            summary:
+              "• Per 1 Acetyl-CoA (1 Turn): 3 NADH + H⁺ • 1 FADH₂ • 1 GTP (= 1 ATP) • 2 CO₂ released.\n• Per 1 Glucose (2 Turns): 6 NADH + H⁺ • 2 FADH₂ • 2 GTP (= 2 ATP) • 4 CO₂ released.",
+            fact: "NADH and FADH₂ pass their electrons to the inner mitochondrial membrane to generate the bulk of ~38 ATP.",
+          },
+          steps: [
+            {
+              short: "1. Citrate Formation",
+              pill: "Step 1 • Acetyl-CoA (2C) + OAA (4C) → Citrate (6C)",
+              hud: "Step 1 (Condensation): Acetyl-CoA (2C) joins Oxaloacetate (4C) to form Citrate (6C)",
+              title: "Step 1: Condensation — Citrate (6C) Formed",
+              summary:
+                "2-carbon Acetyl-CoA enters from Pyruvate oxidation and condenses with 4-carbon Oxaloacetate (OAA) to produce the first stable 6-carbon compound, Citrate (Citric Acid), releasing CoA-SH.",
+              fact: "Carbon count: 2C + 4C → 6C. This is why it is also called the Citric Acid Cycle.",
+            },
+            {
+              short: "2. Isocitrate Shift",
+              pill: "Step 2 • Citrate (6C) → Isocitrate (6C)",
+              hud: "Step 2 (Isomerization): Citrate (6C) rearranges into its isomer Isocitrate (6C)",
+              title: "Step 2: Isomerization — Citrate → Isocitrate (6C)",
+              summary:
+                "Citrate (6C) is rearranged into its structural isomer Isocitrate (6C). This prepares the molecule for the first oxidative decarboxylation step that follows.",
+              fact: "Carbon count stays 6C → 6C; no CO₂ or NADH is produced in this preparation step.",
+            },
+            {
+              short: "3. 1st CO₂ & NADH",
+              pill: "Step 3 • Isocitrate (6C) → α-Ketoglutarate (5C)",
+              hud: "Step 3 (1st Oxidation): Isocitrate (6C) → α-Ketoglutarate (5C) + CO₂ + NADH + H⁺",
+              title: "Step 3: 1st Oxidative Decarboxylation (6C → 5C)",
+              summary:
+                "Isocitrate (6C) is oxidized, losing 1 carbon atom as CO₂ to form 5-carbon α-Ketoglutarate. Simultaneously, NAD⁺ accepts electrons and hydrogen to form the 1st NADH + H⁺.",
+              fact: "Outputs: 1 CO₂ released + 1st NADH + H⁺ generated (6C → 5C).",
+            },
+            {
+              short: "4. 2nd CO₂ & NADH",
+              pill: "Step 4 • α-Ketoglutarate (5C) → Succinyl-CoA (4C)",
+              hud: "Step 4 (2nd Oxidation): α-Ketoglutarate (5C) → Succinyl-CoA (4C) + CO₂ + NADH + H⁺",
+              title: "Step 4: 2nd Oxidative Decarboxylation (5C → 4C)",
+              summary:
+                "5-carbon α-Ketoglutarate loses another carbon as CO₂ and attaches to Coenzyme A to form 4-carbon Succinyl-CoA. NAD⁺ is reduced to the 2nd NADH + H⁺.",
+              fact: "Outputs: 2nd CO₂ released + 2nd NADH + H⁺ generated (5C → 4C).",
+            },
+            {
+              short: "5. Direct GTP (=ATP)",
+              pill: "Step 5 • Succinyl-CoA (4C) → Succinate (4C) + GTP",
+              hud: "Step 5 (Direct Energy): Succinyl-CoA (4C) → Succinate (4C) + GTP (= ATP) + CoA-SH",
+              title: "Step 5: Substrate-Level Phosphorylation — GTP (= ATP)",
+              summary:
+                "CoA-SH is released from Succinyl-CoA (4C) to form Succinate (4C). The energy released directly phosphorylates GDP + Pi into GTP, which is energetically equivalent to 1 ATP.",
+              fact: "This is the only step in the Krebs Cycle that directly produces ATP/GTP!",
+            },
+            {
+              short: "6. FADH₂ Generated",
+              pill: "Step 6 • Succinate (4C) → Fumarate (4C) + FADH₂",
+              hud: "Step 6 (Oxidation): Succinate (4C) → Fumarate (4C), reducing FAD → FADH₂",
+              title: "Step 6: Oxidation of Succinate — FADH₂ Produced",
+              summary:
+                "Succinate (4C) is oxidized to Fumarate (4C) by transferring two hydrogen atoms to FAD, generating 1 molecule of FADH₂.",
+              fact: "Outputs: 1 FADH₂ electron carrier (4C → 4C).",
+            },
+            {
+              short: "7. Hydration (+H₂O)",
+              pill: "Step 7 • Fumarate (4C) + H₂O → Malate (4C)",
+              hud: "Step 7 (Hydration): Water (H₂O) is added to Fumarate (4C) to form Malate (4C)",
+              title: "Step 7: Hydration — Fumarate + H₂O → Malate (4C)",
+              summary:
+                "A water molecule (H₂O) is added across the double bond of Fumarate (4C), converting it into 4-carbon Malate.",
+              fact: "Carbon count remains 4C → 4C; prepares Malate for final oxidation.",
+            },
+            {
+              short: "8. 3rd NADH & OAA",
+              pill: "Step 8 • Malate (4C) → Oxaloacetate (4C) + NADH",
+              hud: "Step 8 (Regeneration): Malate (4C) → Oxaloacetate (4C) + 3rd NADH + H⁺ (Cycle Ready!)",
+              title: "Step 8: Final Oxidation — Regenerating Oxaloacetate (4C)",
+              summary:
+                "Malate (4C) is oxidized back into 4-carbon Oxaloacetate (OAA), reducing NAD⁺ to the 3rd NADH + H⁺. Regenerated OAA is immediately ready to accept the next Acetyl-CoA (2C)!",
+              fact: "Outputs: 3rd NADH + H⁺ generated and 4C Oxaloacetate regenerated to keep the cycle running.",
+            },
+          ],
         },
       },
       aerSec: {
@@ -264,7 +322,7 @@
           eq: "Glucose (6-C) → [Cytoplasm] Pyruvate (3-C) → [Mitochondria, + O₂] 6 CO₂ + 6 H₂O + High Energy (~38 ATP)",
           points: [
             "Occurs strictly in the presence of sufficient Oxygen (O₂).",
-            "Begins in the Cytoplasm and completes inside the Mitochondria (Cristae & Matrix).",
+            "Begins in the Cytoplasm and completes inside the Mitochondria (via the Krebs Cycle).",
             "Achieves complete breakdown of glucose with no toxic organic by-products.",
             "Releases a very large amount of energy (~38 ATP per glucose molecule).",
             "Standard pathway in humans, mammals, birds, and most plants.",
@@ -314,7 +372,7 @@
           },
           {
             q: "2. What are the different ways in which glucose is oxidised to provide energy in various organisms? (NCERT In-Text)",
-            a: "First, 6-carbon Glucose breaks down into 3-carbon Pyruvate in the cytoplasm. Then: (1) In presence of O₂ (Mitochondria) → CO₂ + Water + High Energy. (2) In lack of O₂ (Human Muscles) → Lactic Acid + Energy. (3) In absence of O₂ (Yeast) → Ethanol + CO₂ + Energy.",
+            a: "First, 6-carbon Glucose breaks down into 3-carbon Pyruvate in the cytoplasm. Then: (1) In presence of O₂ (Mitochondria / Krebs Cycle) → CO₂ + Water + High Energy. (2) In lack of O₂ (Human Muscles) → Lactic Acid + Energy. (3) In absence of O₂ (Yeast) → Ethanol + CO₂ + Energy.",
           },
           {
             q: "3. How is oxygen and carbon dioxide transported in human beings? (NCERT In-Text)",
@@ -341,7 +399,7 @@
               q: "The breakdown of Pyruvate to give carbon dioxide, water, and energy takes place in:",
               options: ["Cytoplasm", "Mitochondria", "Chloroplast", "Nucleus"],
               answer: 1,
-              explain: "NCERT Exercise Q.2: Aerobic breakdown of Pyruvate occurs inside Mitochondria.",
+              explain: "NCERT Exercise Q.2: Aerobic breakdown of Pyruvate (via Krebs Cycle) occurs inside Mitochondria.",
             },
             {
               q: "Which structure prevents the trachea (windpipe) from collapsing when there is little air inside?",
@@ -373,15 +431,10 @@
               explain: "During inhalation, ribs lift up/out and the diaphragm flattens, expanding the chest cavity.",
             },
             {
-              q: "Why do lungs retain a Residual Volume of air during the breathing cycle?",
-              options: [
-                "To make the chest heavier",
-                "To provide sufficient time for O₂ absorption and CO₂ release",
-                "To stop blood circulation",
-                "To digest food",
-              ],
+              q: "In the Krebs Cycle, Acetyl-CoA (2C) combines with Oxaloacetate (4C) to form which 6-carbon compound?",
+              options: ["Succinate", "Citrate (Citric Acid)", "Fumarate", "Malate"],
               answer: 1,
-              explain: "Residual volume ensures continuous gas exchange between breaths.",
+              explain: "2C Acetyl-CoA + 4C Oxaloacetate condense to form 6C Citrate in Step 1 of the Krebs Cycle.",
             },
             {
               q: "In Yeast fermentation (absence of O₂), Pyruvate breaks down into:",
@@ -404,12 +457,12 @@
       chapterBadge: "अध्याय 05 • संपूर्ण NCERT",
       title: "मानव श्वसन तंत्र — संपूर्ण NCERT अध्याय",
       subtitle:
-        "कक्षा 9–10 NCERT श्वसन (चित्र 5.9), 60fps अंतःश्वसन व उच्छ्वसन यांत्रिकी, कूपिका गैस विनिमय, माइटोकॉन्ड्रिया व कार्बन चक्र (चित्र 5.8), वायवीय बनाम अवायवीय श्वसन एवं मूल्यांकन",
+        "कक्षा 9–10 NCERT श्वसन (चित्र 5.9), 60fps अंतःश्वसन व उच्छ्वसन यांत्रिकी, कूपिका गैस विनिमय, क्लिकेबल क्रेब्स चक्र (सिट्रिक अम्ल चक्र), वायवीय बनाम अवायवीय श्वसन एवं मूल्यांकन",
       jump: {
         guide: "1. मूल अवधारणाएँ",
         atlas: "2. श्वसन एटलस",
         breath: "3. श्वास क्रियाविधि",
-        alveoli: "4. कूपिका व माइटोकॉन्ड्रिया",
+        alveoli: "4. कूपिका व क्रेब्स चक्र",
         aerobic: "5. वायवीय बनाम अवायवीय",
         vault: "6. प्रश्न व मूल्यांकन",
       },
@@ -422,6 +475,7 @@
         fsExit: "बाहर निकलें",
       },
       panelTitle: "भाग चुनें (ग्लो)",
+      krebsPanelTitle: "चरण चुनें (1–8)",
       guide: {
         eyebrow: "भाग 1 • मूल अवधारणाएँ (NCERT कक्षा 10 अध्याय 5)",
         heading: "मानव में श्वसन — ऊर्जा, वायुमार्ग एवं गैस परिवहन",
@@ -548,10 +602,10 @@
         },
       },
       alvSec: {
-        eyebrow: "भाग 4 • कूपिका एवं कोशिकीय श्वसन",
-        heading: "कूपिका गैस विनिमय एवं माइटोकॉन्ड्रिया कार्बन विखंडन (NCERT चित्र 5.8)",
+        eyebrow: "भाग 4 • कूपिका एवं क्रेब्स चक्र",
+        heading: "कूपिका गैस विनिमय एवं क्रेब्स चक्र (सिट्रिक अम्ल चक्र)",
         subtitle:
-          "कूपिका में गैस विसरण देखें, फिर 6-कार्बन ग्लूकोज़ का 3-कार्बन पायरुवेट में टूटना व माइटोकॉन्ड्रिया का कार्बन चक्र समझें",
+          "कूपिका में गैस विसरण देखें, फिर माइटोकॉन्ड्रिया आधात्री में क्रेब्स चक्र के सभी 8 चरणों पर क्लिक करके प्रत्येक अभिक्रिया को चमकते देखें",
         alvTitle: "A • कूपिका गैस विनिमय (कूपिका ↔ रक्त केशिका)",
         alvCtrlTitle: "गैस विसरण चुनें",
         alvModes: {
@@ -581,48 +635,105 @@
             "• ऑक्सीजन (O₂): मुख्यतः RBC के हीमोग्लोबिन द्वारा वहन होती है।\n• कार्बन डाइऑक्साइड (CO₂): जल में अधिक विलेय होने के कारण मुख्यतः रुधिर प्लाज़्मा में विलेय अवस्था में वहन होती है।",
           fact: "NCERT मुख्य बिंदु: CO₂ मुख्यतः रुधिर में विलेय रूप से वहन होती है।",
         },
-        glucTitle: "B • ग्लूकोज़ विखंडन, माइटोकॉन्ड्रिया एवं कार्बन चक्र (NCERT चित्र 5.8)",
-        glucCtrlTitle: "पायरुवेट विखंडन पथ चुनें",
-        glucModes: {
-          aerobic: { btn: "O₂ की उपस्थिति (माइटोकॉन्ड्रिया)", pill: "O₂ की उपस्थिति • माइटोकॉन्ड्रिया कार्बन चक्र" },
-          muscle: { btn: "O₂ का अभाव (पेशी)", pill: "O₂ का अभाव • मानव पेशी कोशिका" },
-          yeast: { btn: "O₂ की अनुपस्थिति (यीस्ट)", pill: "O₂ की अनुपस्थिति • यीस्ट किण्वन" },
-        },
-        glucCanvas: {
-          title: "6-कार्बन ग्लूकोज़ विखंडन एवं कोशिकीय पथ (NCERT चित्र 5.8)",
-          glucose: "ग्लूकोज़ (6-C)",
-          cytoplasm: "कोशिकाद्रव्य",
-          pyruvate: "2 × पायरुवेट (3-C)",
-          mitoTitle: "माइटोकॉन्ड्रिया (O₂ की उपस्थिति)",
-          outerMem: "बाहरी झिल्ली",
-          cristae: "आंतरिक क्रिस्टी",
-          matrix: "आधात्री • कार्बन चक्र",
-          mitoOut: "3 CO₂ + H₂O + 38 ATP",
-          muscleTitle: "पेशी कोशिका (O₂ का अभाव)",
-          muscleOut: "लैक्टिक अम्ल (3-C) + 2 ATP",
-          muscleNote: "लैक्टिक अम्ल जमाव → क्रैंप",
-          yeastTitle: "यीस्ट कोशिका (O₂ की अनुपस्थिति)",
-          yeastOut: "इथेनॉल (2-C) + CO₂ + 2 ATP",
-          yeastNote: "किण्वन (CO₂ बुलबुले)",
-          hud: {
-            aerobic: "माइटोकॉन्ड्रिया आधात्री: 3-C पायरुवेट O₂ के साथ कार्बन चक्र में → 3 CO₂ + H₂O + अधिक ऊर्जा (38 ATP)",
-            muscle: "O₂ का अभाव (पेशी): 3-C पायरुवेट → 3-C लैक्टिक अम्ल + 2 ATP (पेशियों में क्रैंप)",
-            yeast: "O₂ की अनुपस्थिति (यीस्ट): 3-C पायरुवेट → 2-C इथेनॉल + CO₂ + 2 ATP (किण्वन)",
+        krebs: {
+          title: "B • क्रेब्स चक्र (सिट्रिक अम्ल चक्र) — क्लिकेबल अभिक्रिया चरण",
+          ctrlTitle: "चरण-दर-चरण नियंत्रण (चित्र पर क्लिक करें या बटन दबाएँ)",
+          prevBtn: "पिछला चरण",
+          allBtn: "सभी चरण देखें",
+          nextBtn: "अगला चरण",
+          allPill: "सभी 8 चरण दिख रहे हैं • ग्लो के लिए किसी चरण पर टैप करें",
+          centerTop: "क्रेब्स चक्र",
+          centerSub: "(सिट्रिक अम्ल चक्र)",
+          centerLoc: "माइटोकॉन्ड्रिया आधात्री",
+          allHud: "किसी भी अभिक्रिया तीर या बाएँ चरण (1–8) पर टैप करें — उसका पथ और ऊर्जा उत्पादन चमक उठेगा",
+          overviewCard: {
+            tag: "वायवीय कोशिकीय श्वसन • माइटोकॉन्ड्रिया आधात्री",
+            title: "क्रेब्स चक्र का परिचय (सिट्रिक अम्ल चक्र)",
+            summary:
+              "कोशिकाद्रव्य में ग्लाइकोलाइसिस से बने पायरुवेट (3C) से एसिटाइल-CoA (2C) बनता है और माइटोकॉन्ड्रिया आधात्री में प्रवेश करता है। यहाँ 8-चरणीय क्रेब्स चक्र दोनों कार्बनों को 2 CO₂ में पूर्णतः ऑक्सीकृत करता है तथा NADH, FADH₂ और GTP (= ATP) उत्पन्न करता है।",
+            fact: "प्रत्येक चरण को अलग से देखने के लिए चित्र या बाएँ पैनल पर किसी भी चरण को क्लिक करें।",
           },
-        },
-        glucCard1: {
-          tag: "चरण 1 • कोशिकाद्रव्य (6-C → 3-C)",
-          title: "ग्लाइकोलाइसिस और माइटोकॉन्ड्रिया में कार्बन विखंडन",
-          summary:
-            "प्रथम चरण में 6-कार्बन ग्लूकोज़ कोशिकाद्रव्य में दो 3-कार्बन पायरुवेट अणुओं में टूटता है। O₂ की उपस्थिति में पायरुवेट माइटोकॉन्ड्रिया के भीतर (क्रिस्टी व आधात्री) कार्बन चक्र द्वारा पूर्णतः CO₂, जल और 38 ATP में टूट जाता है।",
-          fact: "कार्बन का संतुलन: 6-C → 3-C पायरुवेट → 3 CO₂ (वायवीय), 3-C लैक्टिक अम्ल (पेशी), या 2-C इथेनॉल + CO₂ (यीस्ट)।",
-        },
-        glucCard2: {
-          tag: "कोशिकीय कार्बन चक्र संबंध (कक्षा 9–10)",
-          title: "श्वसन और प्रकृति का कार्बन चक्र",
-          summary:
-            "पौधे प्रकाश संश्लेषण में वायुमंडलीय CO₂ से 6-कार्बन ग्लूकोज़ बनाते हैं, और श्वसन में माइटोकॉन्ड्रिया उसी ग्लूकोज़ को ऑक्सीकृत करके ATP उत्पन्न करते हुए CO₂ को पुनः वायुमंडल में लौटा देते हैं।",
-          fact: "प्रकाश संश्लेषण सौर ऊर्जा संचित करता है; माइटोकॉन्ड्रिया इसे ATP के रूप में मुक्त करता है।",
+          yieldCard: {
+            tag: "शुद्ध ऊर्जा उत्पादन • 1 चक्र बनाम 1 ग्लूकोज़",
+            title: "प्रति एसिटाइल-CoA (1 चक्र) एवं प्रति ग्लूकोज़ (2 चक्र)",
+            summary:
+              "• 1 एसिटाइल-CoA (1 चक्र): 3 NADH + H⁺ • 1 FADH₂ • 1 GTP (= 1 ATP) • 2 CO₂ मुक्त।\n• 1 ग्लूकोज़ (2 चक्र): 6 NADH + H⁺ • 2 FADH₂ • 2 GTP (= 2 ATP) • 4 CO₂ मुक्त।",
+            fact: "NADH व FADH₂ माइटोकॉन्ड्रिया की आंतरिक झिल्ली में मिलकर कुल ~38 ATP बनाने में सहायता करते हैं।",
+          },
+          steps: [
+            {
+              short: "1. सिट्रेट निर्माण",
+              pill: "चरण 1 • Acetyl-CoA (2C) + OAA (4C) → सिट्रेट (6C)",
+              hud: "चरण 1 (संघनन): Acetyl-CoA (2C) + ऑक्सैलोएसिटेट (4C) मिलकर सिट्रेट (6C) बनाते हैं",
+              title: "चरण 1: संघनन — सिट्रेट (6C) का निर्माण",
+              summary:
+                "2-कार्बन एसिटाइल-CoA, 4-कार्बन ऑक्सैलोएसिटेट (OAA) के साथ मिलकर पहला 6-कार्बन यौगिक सिट्रेट (सिट्रिक अम्ल) बनाता है और CoA-SH मुक्त होता है।",
+              fact: "कार्बन संख्या: 2C + 4C → 6C। इसी कारण इसे सिट्रिक अम्ल चक्र भी कहते हैं।",
+            },
+            {
+              short: "2. आइसोसिट्रेट",
+              pill: "चरण 2 • सिट्रेट (6C) → आइसोसिट्रेट (6C)",
+              hud: "चरण 2 (समावयवन): सिट्रेट (6C) अपने समावयवी आइसोसिट्रेट (6C) में परिवर्तित होता है",
+              title: "चरण 2: समावयवन — सिट्रेट → आइसोसिट्रेट (6C)",
+              summary:
+                "सिट्रेट (6C) पुनर्व्यवस्थित होकर आइसोसिट्रेट (6C) बनाता है ताकि अगला ऑक्सीकरण चरण सरलता से हो सके।",
+              fact: "कार्बन संख्या 6C → 6C ही रहती है।",
+            },
+            {
+              short: "3. प्रथम CO₂ व NADH",
+              pill: "चरण 3 • आइसोसिट्रेट (6C) → α-कीटोग्लुटारेट (5C)",
+              hud: "चरण 3 (प्रथम ऑक्सीकरण): आइसोसिट्रेट (6C) → α-कीटोग्लुटारेट (5C) + CO₂ + NADH + H⁺",
+              title: "चरण 3: प्रथम ऑक्सीकारी विकार्बोक्सिलीकरण (6C → 5C)",
+              summary:
+                "आइसोसिट्रेट (6C) से 1 कार्बन CO₂ के रूप में निकलता है और 5-कार्बन α-कीटोग्लुटारेट बनता है। साथ ही NAD⁺ से प्रथम NADH + H⁺ बनता है।",
+              fact: "उत्पाद: 1 CO₂ मुक्त + प्रथम NADH + H⁺ निर्माण (6C → 5C)।",
+            },
+            {
+              short: "4. द्वितीय CO₂ व NADH",
+              pill: "चरण 4 • α-कीटोग्लुटारेट (5C) → सक्सिनाइल-CoA (4C)",
+              hud: "चरण 4 (द्वितीय ऑक्सीकरण): α-कीटोग्लुटारेट (5C) → सक्सिनाइल-CoA (4C) + CO₂ + NADH + H⁺",
+              title: "चरण 4: द्वितीय ऑक्सीकारी विकार्बोक्सिलीकरण (5C → 4C)",
+              summary:
+                "5-कार्बन α-कीटोग्लुटारेट से दूसरा CO₂ अणु निकलता है और 4-कार्बन सक्सिनाइल-CoA बनता है। साथ ही दूसरा NADH + H⁺ उत्पन्न होता है।",
+              fact: "उत्पाद: द्वितीय CO₂ मुक्त + द्वितीय NADH + H⁺ (5C → 4C)।",
+            },
+            {
+              short: "5. सीधा GTP (=ATP)",
+              pill: "चरण 5 • सक्सिनाइल-CoA (4C) → सक्सिनेट (4C) + GTP",
+              hud: "चरण 5 (सीधी ऊर्जा): सक्सिनाइल-CoA (4C) → सक्सिनेट (4C) + GTP (= ATP) + CoA-SH",
+              title: "चरण 5: सबस्ट्रेट-स्तरीय फॉस्फोरिलीकरण — GTP (= ATP)",
+              summary:
+                "सक्सिनाइल-CoA से CoA-SH अलग होकर सक्सिनेट (4C) बनता है। मुक्त ऊर्जा सीधे GDP + Pi को GTP (= 1 ATP) में बदलती है।",
+              fact: "क्रेब्स चक्र का यही एकमात्र चरण सीधे ATP/GTP बनाता है!",
+            },
+            {
+              short: "6. FADH₂ निर्माण",
+              pill: "चरण 6 • सक्सिनेट (4C) → फ्यूमरेट (4C) + FADH₂",
+              hud: "चरण 6 (ऑक्सीकरण): सक्सिनेट (4C) → फ्यूमरेट (4C), जिससे FAD → FADH₂ बनता है",
+              title: "चरण 6: सक्सिनेट का ऑक्सीकरण — FADH₂ उत्पादन",
+              summary:
+                "सक्सिनेट (4C) ऑक्सीकृत होकर फ्यूमरेट (4C) बनाता है और FAD को अपचयित करके 1 FADH₂ बनाता है।",
+              fact: "उत्पाद: 1 FADH₂ इलेक्ट्रॉन वाहक (4C → 4C)।",
+            },
+            {
+              short: "7. जलयोजन (+H₂O)",
+              pill: "चरण 7 • फ्यूमरेट (4C) + H₂O → मैलेट (4C)",
+              hud: "चरण 7 (जलयोजन): फ्यूमरेट (4C) में जल (H₂O) जुड़कर मैलेट (4C) बनता है",
+              title: "चरण 7: जलयोजन — फ्यूमरेट + H₂O → मैलेट (4C)",
+              summary:
+                "फ्यूमरेट (4C) में एक जल (H₂O) अणु जुड़ने से 4-कार्बन मैलेट का निर्माण होता है।",
+              fact: "कार्बन संख्या 4C → 4C ही रहती है।",
+            },
+            {
+              short: "8. तृतीय NADH व OAA",
+              pill: "चरण 8 • मैलेट (4C) → ऑक्सैलोएसिटेट (4C) + NADH",
+              hud: "चरण 8 (पुनर्निर्माण): मैलेट (4C) → ऑक्सैलोएसिटेट (4C) + तृतीय NADH + H⁺ (चक्र तैयार!)",
+              title: "चरण 8: अंतिम ऑक्सीकरण — ऑक्सैलोएसिटेट (4C) का पुनर्निर्माण",
+              summary:
+                "मैलेट (4C) पुनः 4-कार्बन ऑक्सैलोएसिटेट (OAA) में ऑक्सीकृत होता है और तृतीय NADH + H⁺ बनता है। OAA अगले एसिटाइल-CoA से जुड़ने के लिए तैयार हो जाता है।",
+              fact: "उत्पाद: तृतीय NADH + H⁺ और चक्र जारी रखने हेतु 4C OAA की पुनः प्राप्ति।",
+            },
+          ],
         },
       },
       aerSec: {
@@ -636,7 +747,7 @@
           eq: "ग्लूकोज़ (6-C) → [कोशिकाद्रव्य] पायरुवेट (3-C) → [माइटोकॉन्ड्रिया, + O₂] 6 CO₂ + 6 H₂O + अधिक ऊर्जा (~38 ATP)",
           points: [
             "पर्याप्त ऑक्सीजन (O₂) की उपस्थिति में होता है।",
-            "कोशिकाद्रव्य में प्रारंभ होकर माइटोकॉन्ड्रिया (क्रिस्टी व आधात्री) में पूर्ण होता है।",
+            "कोशिकाद्रव्य में प्रारंभ होकर माइटोकॉन्ड्रिया (क्रेब्स चक्र द्वारा) में पूर्ण होता है।",
             "ग्लूकोज़ का पूर्ण ऑक्सीकरण होता है और कोई विषैला उप-उत्पाद नहीं बनता।",
             "अत्यधिक ऊर्जा (~38 ATP प्रति ग्लूकोज़ अणु) मुक्त होती है।",
             "मनुष्य, अधिकांश जंतुओं और पौधों में सामान्य श्वसन पथ है।",
@@ -685,7 +796,7 @@
           },
           {
             q: "2. ग्लूकोज़ के ऑक्सीकरण से भिन्न जीवों में ऊर्जा प्राप्त करने के विभिन्न पथ क्या हैं? (NCERT)",
-            a: "कोशिकाद्रव्य में ग्लूकोज़ पहले पायरुवेट बनाता है। फिर (1) O₂ की उपस्थिति (माइटोकॉन्ड्रिया) में CO₂ + जल + ऊर्जा, (2) O₂ के अभाव (पेशी) में लैक्टिक अम्ल + ऊर्जा, तथा (3) O₂ की अनुपस्थिति (यीस्ट) में इथेनॉल + CO₂ + ऊर्जा बनती है।",
+            a: "कोशिकाद्रव्य में ग्लूकोज़ पहले पायरुवेट बनाता है। फिर (1) O₂ की उपस्थिति (माइटोकॉन्ड्रिया / क्रेब्स चक्र) में CO₂ + जल + ऊर्जा, (2) O₂ के अभाव (पेशी) में लैक्टिक अम्ल + ऊर्जा, तथा (3) O₂ की अनुपस्थिति (यीस्ट) में इथेनॉल + CO₂ + ऊर्जा बनती है।",
           },
           {
             q: "3. मनुष्यों में ऑक्सीजन तथा कार्बन डाइऑक्साइड का परिवहन कैसे होता है? (NCERT)",
@@ -712,7 +823,7 @@
               q: "पायरुवेट के विखंडन से यह कार्बन डाइऑक्साइड, जल तथा ऊर्जा देता है और यह क्रिया होती है:",
               options: ["कोशिकाद्रव्य में", "माइटोकॉन्ड्रिया में", "हरितलवक में", "केंद्रक में"],
               answer: 1,
-              explain: "NCERT अभ्यास प्रश्न 2: पायरुवेट का वायवीय विखंडन माइटोकॉन्ड्रिया में होता है।",
+              explain: "NCERT अभ्यास प्रश्न 2: पायरुवेट का वायवीय विखंडन (क्रेब्स चक्र द्वारा) माइटोकॉन्ड्रिया में होता है।",
             },
             {
               q: "कम वायु होने पर भी श्वासनली (Trachea) को पिचकने से कौन रोकता है?",
@@ -744,15 +855,10 @@
               explain: "इससे वक्ष गुहा का आयतन बढ़ता है और वायु फेफड़ों में प्रवेश करती है।",
             },
             {
-              q: "फेफड़ों में सदैव वायु का अवशिष्ट आयतन (Residual Volume) क्यों रहता है?",
-              options: [
-                "छाती भारी रखने के लिए",
-                "O₂ के अवशोषण व CO₂ के मोचन हेतु पर्याप्त समय देने के लिए",
-                "रक्त प्रवाह रोकने के लिए",
-                "पाचन के लिए",
-              ],
+              q: "क्रेब्स चक्र में एसिटाइल-CoA (2C) व ऑक्सैलोएसिटेट (4C) मिलकर कौन-सा 6-कार्बन यौगिक बनाते हैं?",
+              options: ["सक्सिनेट", "सिट्रेट (सिट्रिक अम्ल)", "फ्यूमरेट", "मैलेट"],
               answer: 1,
-              explain: "अवशिष्ट आयतन श्वास चक्र के बीच निरंतर गैस विनिमय सुनिश्चित करता है।",
+              explain: "चरण 1 में 2C एसिटाइल-CoA + 4C ऑक्सैलोएसिटेट मिलकर 6C सिट्रेट बनाते हैं।",
             },
             {
               q: "यीस्ट में अवायवीय श्वसन (किण्वन) द्वारा पायरुवेट किसमें परिवर्तित होता है?",
@@ -775,12 +881,12 @@
       chapterBadge: "অধ্যায় ০৫ • সম্পূর্ণ NCERT",
       title: "মানব শ্বসনতন্ত্র — সম্পূর্ণ NCERT অধ্যায়",
       subtitle:
-        "নবম–দশম শ্রেণির NCERT শ্বসন (চিত্র 5.9), 60fps প্রশ্বাস ও নিঃশ্বাস যান্ত্রিকতা, অ্যালভিওলার গ্যাস বিনিময়, মাইটোকন্ড্রিয়া ও কার্বন চক্র (চিত্র 5.8), সবাত বনাম অবাত শ্বসন ও মূল্যায়ন",
+        "নবম–দশম শ্রেণির NCERT শ্বসন (চিত্র 5.9), 60fps প্রশ্বাস ও নিঃশ্বাস যান্ত্রিকতা, অ্যালভিওলার গ্যাস বিনিময়, ক্লিকেবল ক্রেবস চক্র (সাইট্রিক অ্যাসিড চক্র), সবাত বনাম অবাত শ্বসন ও মূল্যায়ন",
       jump: {
         guide: "১. মূল ধারণা",
         atlas: "২. শ্বসন অ্যাটলাস",
         breath: "৩. শ্বাসক্রিয়া",
-        alveoli: "৪. অ্যালভিওলাই ও মাইটোকন্ড্রিয়া",
+        alveoli: "৪. অ্যালভিওলাই ও ক্রেবস চক্র",
         aerobic: "৫. সবাত বনাম অবাত শ্বসন",
         vault: "৬. প্রশ্নোত্তর ও মূল্যায়ন",
       },
@@ -793,6 +899,7 @@
         fsExit: "বের হন",
       },
       panelTitle: "অংশ বাছুন (গ্লো)",
+      krebsPanelTitle: "ধাপ বাছুন (১–৮)",
       guide: {
         eyebrow: "অংশ ১ • মূল ধারণা (NCERT দশম শ্রেণি অধ্যায় ৫)",
         heading: "মানবদেহে শ্বসন — শক্তি, শ্বাসনালী ও গ্যাস পরিবহন",
@@ -919,10 +1026,10 @@
         },
       },
       alvSec: {
-        eyebrow: "অংশ ৪ • অ্যালভিওলাই ও কোষীয় শ্বসন",
-        heading: "অ্যালভিওলার গ্যাস বিনিময় ও মাইটোকন্ড্রিয়া কার্বন চক্র (NCERT চিত্র 5.8)",
+        eyebrow: "অংশ ৪ • অ্যালভিওলাই ও ক্রেবস চক্র",
+        heading: "অ্যালভিওলার গ্যাস বিনিময় ও ক্রেবস চক্র (সাইট্রিক অ্যাসিড চক্র)",
         subtitle:
-          "অ্যালভিওলাসে গ্যাস ব্যাপন দেখুন, তারপর ৬-কার্বন গ্লুকোজ ভেঙে ৩-কার্বন পাইরুভেট এবং মাইটোকন্ড্রিয়ার কার্বন চক্র পর্যবেক্ষণ করুন",
+          "অ্যালভিওলাসে গ্যাস ব্যাপন দেখুন, তারপর মাইটোকন্ড্রিয়া ম্যাট্রিক্সে ক্রেবস চক্রের ৮টি বিক্রিয়া ধাপে ক্লিক করে প্রতিটি পথ আলাদাভাবে গ্লো হতে দেখুন",
         alvTitle: "A • অ্যালভিওলার গ্যাস বিনিময় (অ্যালভিওলাস ↔ রক্তকৈশিক)",
         alvCtrlTitle: "গ্যাস ব্যাপন নির্বাচন করুন",
         alvModes: {
@@ -952,48 +1059,105 @@
             "• অক্সিজেন (O₂): প্রধানত লোহিত রক্তকণিকার হিমোগ্লোবিনের সাথে যুক্ত হয়ে পরিবাহিত হয়।\n• কার্বন ডাই-অক্সাইড (CO₂): জলে বেশি দ্রবণীয় হওয়ায় প্রধানত রক্তরসে (Plasma) দ্রবীভূত অবস্থায় পরিবাহিত হয়।",
           fact: "NCERT গুরুত্বপূর্ণ তথ্য: CO₂ প্রধানত রক্তরসে দ্রবীভূত অবস্থায় পরিবাহিত হয়।",
         },
-        glucTitle: "B • গ্লুকোজ ভাঙন, মাইটোকন্ড্রিয়া ও কার্বন চক্র (NCERT চিত্র 5.8)",
-        glucCtrlTitle: "পাইরুভেট ভাঙনের পথ বাছুন",
-        glucModes: {
-          aerobic: { btn: "O₂-এর উপস্থিতি (মাইটোকন্ড্রিয়া)", pill: "O₂-এর উপস্থিতি • মাইটোকন্ড্রিয়া কার্বন চক্র" },
-          muscle: { btn: "O₂-এর স্বল্পতা (পেশী)", pill: "O₂-এর স্বল্পতা • মানব পেশীকোষ" },
-          yeast: { btn: "O₂-এর অনুপস্থিতি (ইস্ট)", pill: "O₂-এর অনুপস্থিতি • ইস্ট সন্ধান" },
-        },
-        glucCanvas: {
-          title: "৬-কার্বন গ্লুকোজ বিভাজন ও কোষীয় পথ (NCERT চিত্র 5.8)",
-          glucose: "গ্লুকোজ (6-C)",
-          cytoplasm: "সাইটোপ্লাজম",
-          pyruvate: "2 × পাইরুভেট (3-C)",
-          mitoTitle: "মাইটোকন্ড্রিয়া (O₂-এর উপস্থিতি)",
-          outerMem: "বহিঃপর্দা",
-          cristae: "অন্তঃপর্দা (ক্রিস্টি)",
-          matrix: "ম্যাট্রিক্স • কার্বন চক্র",
-          mitoOut: "3 CO₂ + H₂O + 38 ATP",
-          muscleTitle: "পেশীকোষ (O₂-এর স্বল্পতা)",
-          muscleOut: "ল্যাকটিক অ্যাসিড (3-C) + 2 ATP",
-          muscleNote: "ল্যাকটিক অ্যাসিড সঞ্চয় → খিঁচুনি",
-          yeastTitle: "ইস্ট কোষ (O₂-এর অনুপস্থিতি)",
-          yeastOut: "ইথানল (2-C) + CO₂ + 2 ATP",
-          yeastNote: "সন্ধান (CO₂ বুদবুদ)",
-          hud: {
-            aerobic: "মাইটোকন্ড্রিয়া ম্যাট্রিক্স: 3-C পাইরুভেট O₂-সহ কার্বন চক্রে → 3 CO₂ + H₂O + অধিক শক্তি (38 ATP)",
-            muscle: "O₂-এর স্বল্পতা (পেশী): 3-C পাইরুভেট → 3-C ল্যাকটিক অ্যাসিড + 2 ATP (পেশীতে খিঁচুনি)",
-            yeast: "O₂-এর অনুপস্থিতি (ইস্ট): 3-C পাইরুভেট → 2-C ইথানল + CO₂ + 2 ATP (সন্ধান)",
+        krebs: {
+          title: "B • ক্রেবস চক্র (সাইট্রিক অ্যাসিড চক্র) — ক্লিকেবল বিক্রিয়া ধাপ",
+          ctrlTitle: "ধাপে ধাপে নিয়ন্ত্রণ (চিত্রে ক্লিক করুন বা বাটন চাপুন)",
+          prevBtn: "পূর্বের ধাপ",
+          allBtn: "সব ধাপ দেখুন",
+          nextBtn: "পরবর্তী ধাপ",
+          allPill: "সব ৮টি ধাপ দৃশ্যমান • গ্লো করতে যেকোনো ধাপে ট্যাপ করুন",
+          centerTop: "ক্রেবস চক্র",
+          centerSub: "(সাইট্রিক অ্যাসিড চক্র)",
+          centerLoc: "মাইটোকন্ড্রিয়া ম্যাট্রিক্স",
+          allHud: "যেকোনো বিক্রিয়ার তীর বা বাঁ-পাশের ধাপে (১–৮) ট্যাপ করুন — পথটি রঙিন গ্লো করবে",
+          overviewCard: {
+            tag: "সবাত কোষীয় শ্বসন • মাইটোকন্ড্রিয়া ম্যাট্রিক্স",
+            title: "ক্রেবস চক্রের পরিচিতি (সাইট্রিক অ্যাসিড চক্র)",
+            summary:
+              "সাইটোপ্লাজমে গ্লাইকোলাইসিসে উৎপন্ন পাইরুভেট (3C) থেকে অ্যাসিটাইল-CoA (2C) তৈরি হয়ে মাইটোকন্ড্রিয়ার ম্যাট্রিক্সে প্রবেশ করে। এখানে ৮টি ধাপে ২টি কার্বন সম্পূর্ণ জারিত হয়ে 2 CO₂ উৎপন্ন হয় এবং NADH, FADH₂ ও GTP (= ATP) তৈরি হয়।",
+            fact: "প্রতিটি বিক্রিয়া আলাদাভাবে দেখতে চিত্রের ওপর বা বাঁ-পাশের প্যানেল থেকে যেকোনো ধাপে ক্লিক করুন।",
           },
-        },
-        glucCard1: {
-          tag: "ধাপ ১ • সাইটোপ্লাজম (6-C → 3-C)",
-          title: "গ্লাইকোলাইসিস ও মাইটোকন্ড্রিয়ায় কার্বন ভাঙন",
-          summary:
-            "সকল জীবে প্রথমে ৬-কার্বন গ্লুকোজ সাইটোপ্লাজমে দুটি ৩-কার্বন পাইরুভেট অণুতে ভাঙে। O₂ থাকলে পাইরুভেট মাইটোকন্ড্রিয়ার ভেতরে (ক্রিস্টি ও ম্যাট্রিক্স) কার্বন চক্রের মাধ্যমে সম্পূর্ণ জারিত হয়ে CO₂, জল ও বিপুল শক্তি (38 ATP) উৎপন্ন করে।",
-          fact: "কার্বনের হিসাব: 6-C → 3-C পাইরুভেট → 3 CO₂ (সবাত), 3-C ল্যাকটিক অ্যাসিড (পেশী), বা 2-C ইথানল + CO₂ (ইস্ট)।",
-        },
-        glucCard2: {
-          tag: "কোষীয় কার্বন চক্রের সম্পর্ক (নবম–দশম শ্রেণি)",
-          title: "শ্বসন ও প্রকৃতির কার্বন চক্র",
-          summary:
-            "সালোকসংশ্লেষে উদ্ভিদ বায়ুমণ্ডলের CO₂ থেকে ৬-কার্বন গ্লুকোজ তৈরি করে, আর শ্বসনে উদ্ভিদ ও প্রাণী উভয়েই মাইটোকন্ড্রিয়ায় সেই গ্লুকোজ জারিত করে ATP উৎপাদন করে এবং CO₂-কে পুনরায় বায়ুমণ্ডলে ফিরিয়ে দেয়।",
-          fact: "সালোকসংশ্লেষ সৌরশক্তি সঞ্চয় করে; মাইটোকন্ড্রিয়া তা ATP রূপে মুক্ত করে।",
+          yieldCard: {
+            tag: "মোট শক্তি উৎপাদন • ১ আবর্তন বনাম ১ গ্লুকোজ",
+            title: "প্রতি অ্যাসিটাইল-CoA (১ চক্র) ও প্রতি গ্লুকোজ (২ চক্র)",
+            summary:
+              "• ১ অ্যাসিটাইল-CoA (১ চক্র): 3 NADH + H⁺ • 1 FADH₂ • 1 GTP (= 1 ATP) • 2 CO₂ নির্গত।\n• ১ গ্লুকোজ (২ চক্র): 6 NADH + H⁺ • 2 FADH₂ • 2 GTP (= 2 ATP) • 4 CO₂ নির্গত।",
+            fact: "NADH ও FADH₂ মাইটোকন্ড্রিয়ার অন্তঃপর্দায় গিয়ে মোট ~38 ATP তৈরিতে মূল ভূমিকা নেয়।",
+          },
+          steps: [
+            {
+              short: "১. সাইট্রেট গঠন",
+              pill: "ধাপ ১ • Acetyl-CoA (2C) + OAA (4C) → সাইট্রেট (6C)",
+              hud: "ধাপ ১ (ঘনীভবন): Acetyl-CoA (2C) ও অক্সালোঅ্যাসিটেট (4C) যুক্ত হয়ে সাইট্রেট (6C) গঠন করে",
+              title: "ধাপ ১: ঘনীভবন — সাইট্রেট (6C) গঠন",
+              summary:
+                "২-কার্বন অ্যাসিটাইল-CoA, ৪-কার্বন অক্সালোঅ্যাসিটেটের (OAA) সাথে যুক্ত হয়ে প্রথম ৬-কার্বন যৌগ সাইট্রেট (সাইট্রিক অ্যাসিড) গঠন করে এবং CoA-SH মুক্ত হয়।",
+              fact: "কার্বন সংখ্যা: 2C + 4C → 6C। এজন্যই একে সাইট্রিক অ্যাসিড চক্র বলে।",
+            },
+            {
+              short: "২. আইসোসাইট্রেট",
+              pill: "ধাপ ২ • সাইট্রেট (6C) → আইসোসাইট্রেট (6C)",
+              hud: "ধাপ ২ (সমাবয়বীকরণ): সাইট্রেট (6C) পুনর্বিন্যস্ত হয়ে আইসোসাইট্রেট (6C)-এ পরিণত হয়",
+              title: "ধাপ ২: সমাবয়বীকরণ — সাইট্রেট → আইসোসাইট্রেট (6C)",
+              summary:
+                "সাইট্রেট (6C) তার সমাবয়বী যৌগ আইসোসাইট্রেটে (6C) রূপান্তরিত হয়, যা পরবর্তী জারণ ধাপের জন্য যৌগটিকে প্রস্তুত করে।",
+              fact: "কার্বন সংখ্যা 6C → 6C অপরিবর্তিত থাকে।",
+            },
+            {
+              short: "৩. ১ম CO₂ ও NADH",
+              pill: "ধাপ ৩ • আইসোসাইট্রেট (6C) → α-কিটোগ্লুটারেট (5C)",
+              hud: "ধাপ ৩ (১ম জারণ): আইসোসাইট্রেট (6C) → α-কিটোগ্লুটারেট (5C) + CO₂ + NADH + H⁺",
+              title: "ধাপ ৩: প্রথম জারণ ও ডিকার্বক্সিলেশন (6C → 5C)",
+              summary:
+                "আইসোসাইট্রেট (6C) জারিত হয়ে ১ অণু CO₂ ত্যাগ করে ৫-কার্বন α-কিটোগ্লুটারেট গঠন করে এবং NAD⁺ বিজারিত হয়ে ১ম NADH + H⁺ তৈরি করে।",
+              fact: "উৎপাদ: ১ম CO₂ নির্গত + ১ম NADH + H⁺ গঠন (6C → 5C)।",
+            },
+            {
+              short: "৪. ২য় CO₂ ও NADH",
+              pill: "ধাপ ৪ • α-কিটোগ্লুটারেট (5C) → সাক্সিনাইল-CoA (4C)",
+              hud: "ধাপ ৪ (২য় জারণ): α-কিটোগ্লুটারেট (5C) → সাক্সিনাইল-CoA (4C) + CO₂ + NADH + H⁺",
+              title: "ধাপ ৪: দ্বিতীয় জারণ ও ডিকার্বক্সিলেশন (5C → 4C)",
+              summary:
+                "৫-কার্বন α-কিটোগ্লুটারেট থেকে দ্বিতীয় CO₂ অণু বেরিয়ে গিয়ে ৪-কার্বন সাক্সিনাইল-CoA গঠিত হয় এবং ২য় NADH + H⁺ উৎপন্ন হয়।",
+              fact: "উৎপাদ: ২য় CO₂ নির্গত + ২য় NADH + H⁺ (5C → 4C)।",
+            },
+            {
+              short: "৫. সরাসরি GTP (=ATP)",
+              pill: "ধাপ ৫ • সাক্সিনাইল-CoA (4C) → সাক্সিনেট (4C) + GTP",
+              hud: "ধাপ ৫ (সরাসরি শক্তি): সাক্সিনাইল-CoA (4C) → সাক্সিনেট (4C) + GTP (= ATP) + CoA-SH",
+              title: "ধাপ ৫: সাবস্ট্রেট-স্তরের ফসফোরাইলেশন — GTP (= ATP)",
+              summary:
+                "সাক্সিনাইল-CoA থেকে CoA-SH মুক্ত হয়ে সাক্সিনেট (4C) তৈরি হয়। নির্গত শক্তি সরাসরি GDP + Pi-কে GTP (= 1 ATP)-তে পরিণত করে।",
+              fact: "ক্রেবস চক্রের একমাত্র এই ধাপেই সরাসরি ATP/GTP তৈরি হয়!",
+            },
+            {
+              short: "৬. FADH₂ গঠন",
+              pill: "ধাপ ৬ • সাক্সিনেট (4C) → ফিউমারেট (4C) + FADH₂",
+              hud: "ধাপ ৬ (জারণ): সাক্সিনেট (4C) → ফিউমারেট (4C), ফলে FAD → FADH₂ উৎপন্ন হয়",
+              title: "ধাপ ৬: সাক্সিনেটের জারণ — FADH₂ উৎপাদন",
+              summary:
+                "সাক্সিনেট (4C) জারিত হয়ে ফিউমারেট (4C) গঠন করে এবং FAD বিজারিত হয়ে ১ অণু FADH₂ তৈরি করে।",
+              fact: "উৎপাদ: 1 FADH₂ ইলেকট্রন বাহক (4C → 4C)।",
+            },
+            {
+              short: "৭. জলযোজন (+H₂O)",
+              pill: "ধাপ ৭ • ফিউমারেট (4C) + H₂O → ম্যালেট (4C)",
+              hud: "ধাপ ৭ (জলযোজন): ফিউমারেটের (4C) সাথে জল (H₂O) যুক্ত হয়ে ম্যালেট (4C) তৈরি হয়",
+              title: "ধাপ ৭: জলযোজন — ফিউমারেট + H₂O → ম্যালেট (4C)",
+              summary:
+                "ফিউমারেটের (4C) সাথে ১ অণু জল (H₂O) যুক্ত হয়ে ৪-কার্বন ম্যালেট গঠিত হয়।",
+              fact: "কার্বন সংখ্যা 4C → 4C অপরিবর্তিত থাকে।",
+            },
+            {
+              short: "৮. ৩য় NADH ও OAA",
+              pill: "ধাপ ৮ • ম্যালেট (4C) → অক্সালোঅ্যাসিটেট (4C) + NADH",
+              hud: "ধাপ ৮ (পুনর্গঠন): ম্যালেট (4C) → অক্সালোঅ্যাসিটেট (4C) + ৩য় NADH + H⁺ (চক্র প্রস্তুত!)",
+              title: "ধাপ ৮: চূড়ান্ত জারণ — অক্সালোঅ্যাসিটেট (4C) পুনর্গঠন",
+              summary:
+                "ম্যালেট (4C) জারিত হয়ে পুনরায় ৪-কার্বন অক্সালোঅ্যাসিটেট (OAA) তৈরি করে এবং ৩য় NADH + H⁺ উৎপন্ন হয়। OAA পরবর্তী অ্যাসিটাইল-CoA গ্রহণের জন্য প্রস্তুত হয়।",
+              fact: "উৎপাদ: ৩য় NADH + H⁺ এবং চক্র সচল রাখতে 4C OAA পুনর্গঠন।",
+            },
+          ],
         },
       },
       aerSec: {
@@ -1007,7 +1171,7 @@
           eq: "গ্লুকোজ (6-C) → [সাইটোপ্লাজম] পাইরুভেট (3-C) → [মাইটোকন্ড্রিয়া, + O₂] 6 CO₂ + 6 H₂O + বিপুল শক্তি (~38 ATP)",
           points: [
             "পর্যাপ্ত অক্সিজেনের (O₂) উপস্থিতিতে ঘটে।",
-            "সাইটোপ্লাজমে শুরু হয়ে মাইটোকন্ড্রিয়ায় (ক্রিস্টি ও ম্যাট্রিক্স) সম্পূর্ণ হয়।",
+            "সাইটোপ্লাজমে শুরু হয়ে মাইটোকন্ড্রিয়ায় (ক্রেবস চক্রের মাধ্যমে) সম্পূর্ণ হয়।",
             "গ্লুকোজের সম্পূর্ণ জারণ ঘটে এবং কোনো ক্ষতিকর জৈব উপজাত তৈরি হয় না।",
             "অত্যধিক শক্তি (~38 ATP প্রতি গ্লুকোজ অণু) নির্গত হয়।",
             "মানুষসহ অধিকাংশ প্রাণী ও উদ্ভিদের স্বাভাবিক শ্বসন প্রক্রিয়া।",
@@ -1056,7 +1220,7 @@
           },
           {
             q: "২. বিভিন্ন জীবে গ্লুকোজ জারিত হয়ে শক্তি উৎপাদনের বিভিন্ন পথগুলি কী কী? (NCERT)",
-            a: "সাইটোপ্লাজমে গ্লুকোজ প্রথমে পাইরুভেট তৈরি করে। এরপর (১) O₂-এর উপস্থিতিতে (মাইটোকন্ড্রিয়া) CO₂ + জল + শক্তি, (২) O₂-এর স্বল্পতায় (পেশীকোষ) ল্যাকটিক অ্যাসিড + শক্তি, এবং (৩) O₂-এর অনুপস্থিতিতে (ইস্ট) ইথানল + CO₂ + শক্তি উৎপন্ন হয়।",
+            a: "সাইটোপ্লাজমে গ্লুকোজ প্রথমে পাইরুভেট তৈরি করে। এরপর (১) O₂-এর উপস্থিতিতে (মাইটোকন্ড্রিয়া / ক্রেবস চক্র) CO₂ + জল + শক্তি, (২) O₂-এর স্বল্পতায় (পেশীকোষ) ল্যাকটিক অ্যাসিড + শক্তি, এবং (৩) O₂-এর অনুপস্থিতিতে (ইস্ট) ইথানল + CO₂ + শক্তি উৎপন্ন হয়।",
           },
           {
             q: "৩. মানবদেহে অক্সিজেন ও কার্বন ডাই-অক্সাইড কীভাবে পরিবাহিত হয়? (NCERT)",
@@ -1083,7 +1247,7 @@
               q: "পাইরুভেট ভেঙে কার্বন ডাই-অক্সাইড, জল ও শক্তি উৎপন্ন হওয়ার বিক্রিয়াটি ঘটে:",
               options: ["সাইটোপ্লাজমে", "মাইটোকন্ড্রিয়ায়", "ক্লোরোপ্লাস্টে", "নিউক্লিয়াসে"],
               answer: 1,
-              explain: "NCERT অনুশীলনী প্রশ্ন ২: পাইরুভেটের সবাত ভাঙন মাইটোকন্ড্রিয়ায় ঘটে।",
+              explain: "NCERT অনুশীলনী প্রশ্ন ২: পাইরুভেটের সবাত ভাঙন (ক্রেবস চক্র) মাইটোকন্ড্রিয়ায় ঘটে।",
             },
             {
               q: "ভেতরে বায়ু কম থাকলেও শ্বাসনালীকে (Trachea) চুপসে যাওয়া থেকে রক্ষা করে কোনটি?",
@@ -1115,15 +1279,10 @@
               explain: "এর ফলে বক্ষগহ্বরের আয়তন বাড়ে এবং বায়ু ফুসফুসে প্রবেশ করে।",
             },
             {
-              q: "ফুসফুসে সর্বদা বায়ুর অবশিষ্ট আয়তন (Residual Volume) থেকে যায় কেন?",
-              options: [
-                "বক্ষ ভারী রাখার জন্য",
-                "O₂ শোষণ ও CO₂ ত্যাগের জন্য পর্যাপ্ত সময় দেওয়ার জন্য",
-                "রক্তপ্রবাহ বন্ধ করতে",
-                "খাদ্য পরিপাকের জন্য",
-              ],
+              q: "ক্রেবস চক্রে অ্যাসিটাইল-CoA (2C) ও অক্সালোঅ্যাসিটেট (4C) যুক্ত হয়ে কোন ৬-কার্বন যৌগ গঠন করে?",
+              options: ["সাক্সিনেট", "সাইট্রেট (সাইট্রিক অ্যাসিড)", "ফিউমারেট", "ম্যালেট"],
               answer: 1,
-              explain: "অবশিষ্ট আয়তন শ্বাসচক্রের মাঝেও নিরবচ্ছিন্ন গ্যাস বিনিময় বজায় রাখে।",
+              explain: "ধাপ ১-এ 2C অ্যাসিটাইল-CoA + 4C অক্সালোঅ্যাসিটেট মিলে 6C সাইট্রেট গঠন করে।",
             },
             {
               q: "ইস্টে অবাত শ্বসন (সন্ধান) প্রক্রিয়ায় পাইরুভেট ভেঙে কী তৈরি হয়?",
@@ -1143,6 +1302,18 @@
     },
   };
 
+  // Distinct glow color for each of the 8 Krebs Cycle reaction steps
+  const KREBS_COLORS = [
+    "#38bdf8", // Step 1: Acetyl-CoA + OAA -> Citrate
+    "#a78bfa", // Step 2: Citrate -> Isocitrate
+    "#56c99b", // Step 3: Isocitrate -> alpha-KG (CO2 + NADH)
+    "#2dd4bf", // Step 4: alpha-KG -> Succinyl-CoA (CO2 + NADH)
+    "#fbbf24", // Step 5: Succinyl-CoA -> Succinate (GTP = ATP)
+    "#fb923c", // Step 6: Succinate -> Fumarate (FADH2)
+    "#60a5fa", // Step 7: Fumarate + H2O -> Malate
+    "#f472b6", // Step 8: Malate -> OAA (NADH)
+  ];
+
   const ui = {
     atlasGlow: "nasal",
     atlasPaused: false,
@@ -1155,8 +1326,7 @@
     alvMode: "both",
     alvPaused: false,
 
-    glucPath: "aerobic",
-    glucPaused: false,
+    krebsStep: null, // null = Show All, 0..7 = Selected Glowing Reaction Step
 
     openQA: 0,
     quizQ: 0,
@@ -1164,6 +1334,8 @@
     quizScore: 0,
     quizDone: false,
   };
+
+  let redrawKrebs = () => {};
 
   function getRD() {
     const lang = BL.getState().lang;
@@ -1185,13 +1357,13 @@
     }
   }
 
-  function drawArrow(ctx, x1, y1, x2, y2, color, headSize) {
+  function drawArrow(ctx, x1, y1, x2, y2, color, headSize, lineW) {
     const ang = Math.atan2(y2 - y1, x2 - x1);
     const hs = headSize || 5.5;
     ctx.save();
     ctx.strokeStyle = color;
     ctx.fillStyle = color;
-    ctx.lineWidth = 2.1;
+    ctx.lineWidth = lineW || 2.1;
     ctx.beginPath();
     ctx.moveTo(x1, y1);
     ctx.lineTo(x2, y2);
@@ -1200,6 +1372,26 @@
     ctx.moveTo(x2, y2);
     ctx.lineTo(x2 - hs * Math.cos(ang - 0.5), y2 - hs * Math.sin(ang - 0.5));
     ctx.lineTo(x2 - hs * Math.cos(ang + 0.5), y2 - hs * Math.sin(ang + 0.5));
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawCurvedArrow(ctx, x1, y1, cx, cy, x2, y2, color, lineW, headSize) {
+    const ang = Math.atan2(y2 - cy, x2 - cx);
+    const hs = headSize || 6.5;
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = lineW || 2.4;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.quadraticCurveTo(cx, cy, x2, y2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hs * Math.cos(ang - 0.48), y2 - hs * Math.sin(ang - 0.48));
+    ctx.lineTo(x2 - hs * Math.cos(ang + 0.48), y2 - hs * Math.sin(ang + 0.48));
     ctx.closePath();
     ctx.fill();
     ctx.restore();
@@ -1233,30 +1425,6 @@
     const p0 = pts[idx];
     const p1 = pts[idx + 1];
     return [p0[0] + (p1[0] - p0[0]) * localT, p0[1] + (p1[1] - p0[1]) * localT];
-  }
-
-  function drawCarbonChain(ctx, cx, cy, count, col, radius) {
-    const r = radius || 5.2;
-    const gap = r * 2.25;
-    const startX = cx - ((count - 1) * gap) / 2;
-    ctx.save();
-    ctx.strokeStyle = "rgba(255,255,255,0.65)";
-    ctx.lineWidth = 2;
-    if (count > 1) {
-      ctx.beginPath();
-      ctx.moveTo(startX, cy);
-      ctx.lineTo(startX + (count - 1) * gap, cy);
-      ctx.stroke();
-    }
-    for (let i = 0; i < count; i++) {
-      drawDot(ctx, startX + i * gap, cy, r, col, "#ffffff", 1);
-      ctx.font = `800 ${Math.max(6, r * 1.15)}px 'Plus Jakarta Sans', sans-serif`;
-      ctx.fillStyle = "#08101e";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("C", startX + i * gap, cy + 0.5);
-    }
-    ctx.restore();
   }
 
   // =========================================================
@@ -1371,12 +1539,54 @@
     });
   }
 
+  function renderKrebsSection() {
+    const rd = getRD();
+    const kb = rd.alvSec.krebs;
+    const st = ui.krebsStep;
+
+    const panel = document.getElementById("krebs-step-panel");
+    if (panel) {
+      panel.innerHTML = `<div class="label-panel-title">${rd.krebsPanelTitle}</div>`;
+      kb.steps.forEach((stepObj, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `glow-sel-btn${st === idx ? " active" : ""}`;
+        btn.innerHTML = `<span class="sub-dot" style="background:${KREBS_COLORS[idx]};"></span><span>${stepObj.short}</span>`;
+        btn.addEventListener("click", () => {
+          ui.krebsStep = ui.krebsStep === idx ? null : idx;
+          renderKrebsSection();
+        });
+        panel.appendChild(btn);
+      });
+    }
+
+    const kPill = document.getElementById("krebs-status-pill");
+    if (kPill) {
+      kPill.textContent = st === null ? kb.allPill : kb.steps[st].pill;
+    }
+
+    const allBtn = document.getElementById("btn-krebs-all");
+    if (allBtn) allBtn.classList.toggle("active", st === null);
+
+    if (st === null) {
+      renderDetailCard("krebs-card-1", kb.overviewCard, "♻️");
+    } else {
+      const cur = kb.steps[st];
+      renderDetailCard(
+        "krebs-card-1",
+        { tag: cur.pill, title: cur.title, summary: cur.summary, fact: cur.fact },
+        "✨"
+      );
+    }
+    renderDetailCard("krebs-card-2", kb.yieldCard, "⚡");
+
+    redrawKrebs();
+  }
+
   function renderAlvSection() {
     const rd = getRD();
     renderDetailCard("alv-card-1", rd.alvSec.alvCard1, "🫧");
     renderDetailCard("alv-card-2", rd.alvSec.alvCard2, "🩸");
-    renderDetailCard("gluc-card-1", rd.alvSec.glucCard1, "⚡");
-    renderDetailCard("gluc-card-2", rd.alvSec.glucCard2, "♻️");
 
     const alvPill = document.getElementById("alv-status-pill");
     if (alvPill) alvPill.textContent = rd.alvSec.alvModes[ui.alvMode].pill;
@@ -1388,15 +1598,7 @@
       if (btn) btn.classList.toggle("active", ui.alvMode === k);
     });
 
-    const gPill = document.getElementById("gluc-status-pill");
-    if (gPill) gPill.textContent = rd.alvSec.glucModes[ui.glucPath].pill;
-
-    ["aerobic", "muscle", "yeast"].forEach((k) => {
-      const lbl = document.getElementById(`lbl-gp-${k}`);
-      if (lbl) lbl.textContent = rd.alvSec.glucModes[k].btn;
-      const btn = document.getElementById(`btn-gp-${k}`);
-      if (btn) btn.classList.toggle("active", ui.glucPath === k);
-    });
+    renderKrebsSection();
   }
 
   function renderAerobicSection() {
@@ -1623,8 +1825,12 @@
     setText("alv-subtitle", rd.alvSec.subtitle);
     setText("lbl-alv-title", rd.alvSec.alvTitle);
     setText("lbl-alv-ctrl", rd.alvSec.alvCtrlTitle);
-    setText("lbl-gluc-title", rd.alvSec.glucTitle);
-    setText("lbl-gluc-ctrl", rd.alvSec.glucCtrlTitle);
+
+    setText("lbl-krebs-title", rd.alvSec.krebs.title);
+    setText("lbl-krebs-ctrl", rd.alvSec.krebs.ctrlTitle);
+    setText("lbl-krebs-prev", rd.alvSec.krebs.prevBtn);
+    setText("lbl-krebs-all", rd.alvSec.krebs.allBtn);
+    setText("lbl-krebs-next", rd.alvSec.krebs.nextBtn);
 
     setText("aer-eyebrow", rd.aerSec.eyebrow);
     setText("aer-heading", rd.aerSec.heading);
@@ -1648,7 +1854,6 @@
     syncPause("btn-atlas-pause", ui.atlasPaused);
     syncPause("btn-breath-pause", ui.breathPaused);
     syncPause("btn-alv-pause", ui.alvPaused);
-    syncPause("btn-gluc-pause", ui.glucPaused);
 
     syncFullscreenLabels();
     renderGuide();
@@ -1661,9 +1866,6 @@
 
   // =========================================================
   // CANVAS 1: CONNECTED HUMAN RESPIRATORY ATLAS (NCERT FIG. 5.9)
-  //   - Continuous Nostril -> Nasal Cavity -> Pharynx -> Larynx -> Trachea
-  //   - 3-Lobed Right Lung & 2-Lobed Left Lung (Cardiac Notch) + Rib Arcs
-  //   - Primary, Secondary & Tertiary Bronchioles -> Alveolar Sacs
   // =========================================================
   function startAtlasCanvas() {
     const canvas = document.getElementById("atlas-canvas");
@@ -1690,7 +1892,6 @@
     const ro = new ResizeObserver(resize);
     ro.observe(box);
 
-    // Continuous connected airflow paths from Nostril all the way to Alveoli
     const AIR_PATHS = [
       [[146, 62], [174, 54], [200, 62], [200, 94], [200, 174], [158, 206], [134, 240], [122, 272]],
       [[146, 62], [174, 54], [200, 62], [200, 94], [200, 174], [158, 206], [146, 184], [132, 176]],
@@ -1726,15 +1927,15 @@
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
 
-        // 1. Clean Anatomical Head Profile (Nose, Lips, Chin) & Thoracic Outline
+        // 1. Head Profile & Thoracic Outline
         ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(104,184,230,0.06)";
         ctx.strokeStyle = isLight ? "rgba(15,23,42,0.28)" : "rgba(104,184,230,0.34)";
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(148, 56); // Nose bridge
-        ctx.lineTo(140, 64); // Nose tip
-        ctx.lineTo(148, 68); // Nostril base
-        ctx.lineTo(148, 84); // Mouth/chin
+        ctx.moveTo(148, 56);
+        ctx.lineTo(140, 64);
+        ctx.lineTo(148, 68);
+        ctx.lineTo(148, 84);
         ctx.quadraticCurveTo(154, 98, 178, 102);
         ctx.lineTo(178, 128);
         ctx.bezierCurveTo(116, 138, 92, 182, 98, 326);
@@ -1747,8 +1948,7 @@
         ctx.fill();
         ctx.stroke();
 
-        // 2. CONTINUOUS UPPER AIRWAY: NOSTRIL -> NASAL CAVITY -> PHARYNX -> LARYNX
-        // Nasal Cavity (Arched chamber seamlessly joining Pharynx at x=200, y=62!)
+        // 2. Nasal Cavity -> Pharynx -> Larynx (Continuously Connected)
         ctx.save();
         if (isG("nasal")) { ctx.shadowColor = blue; ctx.shadowBlur = glowPulse; }
         ctx.fillStyle = isG("nasal") ? "rgba(251,191,36,0.45)" : "rgba(56,189,248,0.28)";
@@ -1764,7 +1964,6 @@
         ctx.stroke();
         ctx.restore();
 
-        // Pharynx & Larynx (Seamlessly overlaps Nasal Cavity exit at y=60 -> Trachea top at y=110!)
         ctx.save();
         if (isG("pharynx")) { ctx.shadowColor = "#c084fc"; ctx.shadowBlur = glowPulse; }
         ctx.fillStyle = isG("pharynx") ? "rgba(251,191,36,0.52)" : "rgba(167,139,250,0.42)";
@@ -1774,14 +1973,12 @@
         ctx.moveTo(192, 58);
         ctx.lineTo(208, 58);
         ctx.lineTo(210, 92);
-        // Larynx shield bulge
         ctx.lineTo(212, 108);
         ctx.lineTo(188, 108);
         ctx.lineTo(190, 92);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
-        // Epiglottis / vocal fold notch line
         ctx.strokeStyle = "rgba(255,255,255,0.55)";
         ctx.lineWidth = 1.4;
         ctx.beginPath();
@@ -1790,7 +1987,7 @@
         ctx.stroke();
         ctx.restore();
 
-        // 3. LUNGS (Right Lung: 3 Lobes | Left Lung: 2 Lobes + Cardiac Notch) & Subtle Rib Cage
+        // 3. Lungs (3-Lobe Right, 2-Lobe Left + Cardiac Notch) & Rib Cage Arcs
         ctx.save();
         if (isG("lungs")) { ctx.shadowColor = blue; ctx.shadowBlur = glowPulse; }
         const lGrad = ctx.createRadialGradient(200, 224, 18, 200, 230, 114);
@@ -1800,7 +1997,6 @@
         ctx.strokeStyle = isG("lungs") ? gold : rose;
         ctx.lineWidth = isG("lungs") ? 2.8 : 2;
 
-        // Viewer-Left (Anatomical Right Lung — 3 Lobes)
         ctx.beginPath();
         ctx.moveTo(188, 152);
         ctx.bezierCurveTo(132, 156, 108, 222, 112, 294);
@@ -1808,7 +2004,6 @@
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
-        // Horizontal & Oblique lobe fissures
         ctx.strokeStyle = "rgba(255,255,255,0.22)";
         ctx.lineWidth = 1.2;
         ctx.beginPath();
@@ -1818,14 +2013,13 @@
         ctx.lineTo(184, 238);
         ctx.stroke();
 
-        // Viewer-Right (Anatomical Left Lung — 2 Lobes + Cardiac Notch)
         ctx.strokeStyle = isG("lungs") ? gold : rose;
         ctx.lineWidth = isG("lungs") ? 2.8 : 2;
         ctx.beginPath();
         ctx.moveTo(212, 152);
         ctx.bezierCurveTo(268, 156, 292, 222, 288, 294);
         ctx.quadraticCurveTo(254, 304, 226, 288);
-        ctx.quadraticCurveTo(212, 266, 224, 246); // Cardiac notch!
+        ctx.quadraticCurveTo(212, 266, 224, 246);
         ctx.lineTo(212, 222);
         ctx.closePath();
         ctx.fill();
@@ -1837,7 +2031,6 @@
         ctx.lineTo(220, 250);
         ctx.stroke();
 
-        // Subtle Rib Cage Arcs around Lungs
         ctx.strokeStyle = isG("lungs") ? "rgba(251,191,36,0.48)" : "rgba(148,163,184,0.24)";
         ctx.lineWidth = 2.2;
         for (let r = 0; r < 4; r++) {
@@ -1851,7 +2044,7 @@
         }
         ctx.restore();
 
-        // 4. TRACHEA WITH C-SHAPED CARTILAGE RINGS (Connected cleanly at y=106 -> 174)
+        // 4. Trachea with C-Shaped Cartilage Rings
         ctx.save();
         if (isG("trachea")) { ctx.shadowColor = gold; ctx.shadowBlur = glowPulse; }
         ctx.fillStyle = isG("trachea") ? "rgba(251,191,36,0.52)" : "rgba(203,213,225,0.34)";
@@ -1871,12 +2064,10 @@
         }
         ctx.restore();
 
-        // 5. DEEPER BRONCHIAL TREE (Primary -> Secondary -> Tertiary Bronchioles)
+        // 5. Primary, Secondary & Tertiary Bronchioles
         ctx.save();
         if (isG("bronchi")) { ctx.shadowColor = mint; ctx.shadowBlur = glowPulse; }
-        const brCol = isG("bronchi") ? gold : mint;
-        ctx.strokeStyle = brCol;
-        // Primary Bronchi
+        ctx.strokeStyle = isG("bronchi") ? gold : mint;
         ctx.lineWidth = isG("bronchi") ? 7 : 5.5;
         ctx.beginPath();
         ctx.moveTo(200, 174);
@@ -1884,29 +2075,25 @@
         ctx.moveTo(200, 174);
         ctx.lineTo(242, 206);
         ctx.stroke();
-        // Secondary Bronchi
         ctx.lineWidth = isG("bronchi") ? 4.2 : 3.2;
-        const secBranches = [
+        [
           [[158, 206], [146, 184]], [[158, 206], [134, 240]], [[158, 206], [166, 250]],
           [[242, 206], [254, 184]], [[242, 206], [266, 240]], [[242, 206], [240, 252]],
-        ];
-        secBranches.forEach(([a, b]) => {
+        ].forEach(([a, b]) => {
           ctx.beginPath();
           ctx.moveTo(a[0], a[1]);
           ctx.lineTo(b[0], b[1]);
           ctx.stroke();
         });
-        // Tertiary Fine Bronchioles
         ctx.lineWidth = isG("bronchi") ? 2.4 : 1.7;
-        const tertBranches = [
+        [
           [[146, 184], [132, 176]], [[146, 184], [156, 170]],
           [[134, 240], [122, 272]], [[134, 240], [122, 232]],
           [[166, 250], [156, 278]], [[166, 250], [176, 272]],
           [[254, 184], [268, 176]], [[254, 184], [244, 170]],
           [[266, 240], [278, 272]], [[266, 240], [278, 232]],
           [[240, 252], [250, 278]], [[240, 252], [230, 272]],
-        ];
-        tertBranches.forEach(([a, b]) => {
+        ].forEach(([a, b]) => {
           ctx.beginPath();
           ctx.moveTo(a[0], a[1]);
           ctx.lineTo(b[0], b[1]);
@@ -1914,14 +2101,13 @@
         });
         ctx.restore();
 
-        // 6. GRAPE-LIKE ALVEOLAR SACS AT EVERY TERMINAL BRONCHIOLE
+        // 6. Alveolar Sacs
         ctx.save();
         if (isG("alveoli")) { ctx.shadowColor = rose; ctx.shadowBlur = glowPulse; }
-        const alvPts = [
+        [
           [132, 176], [156, 170], [122, 232], [122, 272], [156, 278], [176, 272],
           [268, 176], [244, 170], [278, 232], [278, 272], [250, 278], [230, 272],
-        ];
-        alvPts.forEach(([ax, ay]) => {
+        ].forEach(([ax, ay]) => {
           const r = isG("alveoli") ? 5.2 : 3.6;
           const fill = isG("alveoli") ? gold : rose;
           drawDot(ctx, ax - 3, ay, r, fill, "#ffffff", 0.7);
@@ -1930,7 +2116,7 @@
         });
         ctx.restore();
 
-        // 7. DOME-SHAPED MUSCULAR DIAPHRAGM
+        // 7. Diaphragm
         ctx.save();
         if (isG("diaphragm")) { ctx.shadowColor = gold; ctx.shadowBlur = glowPulse; }
         ctx.strokeStyle = isG("diaphragm") ? gold : "#f59e0b";
@@ -1941,7 +2127,7 @@
         ctx.stroke();
         ctx.restore();
 
-        // 8. CONTINUOUS ANIMATED O2 AIRFLOW PARTICLES
+        // 8. Animated O2 Airflow Particles
         AIR_PATHS.forEach((pts, idx) => {
           for (let i = 0; i < 2; i++) {
             const t = (elapsed * 0.36 + i * 0.5 + idx * 0.14) % 1;
@@ -1950,7 +2136,6 @@
           }
         });
 
-        // Bottom HUD
         const hudTxt = g && rd.atlasSec.parts[g] ? rd.atlasSec.parts[g].hud : rd.atlasSec.hudDefault;
         ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.88)";
         ctx.strokeStyle = g ? gold : isLight ? "rgba(15,23,42,0.12)" : "rgba(104,184,230,0.22)";
@@ -2263,247 +2448,322 @@
   }
 
   // =========================================================
-  // CANVAS 4: GLUCOSE 6-C SPLIT + MITOCHONDRIA CARBON CYCLE
-  //   - Left: 6-Carbon Glucose Chain -> Cytoplasm -> 3-Carbon Pyruvate
-  //   - Right: Detailed Mitochondria Cross-Section (Cristae + Matrix
-  //     with Animated Carbon Cycle -> CO2 + H2O + 38 ATP), OR
-  //     Muscle Fiber (3-C Lactic Acid), OR Budding Yeast (2-C Ethanol + CO2)
+  // CANVAS 4: STATIC, CLICKABLE, COLOR-CODED GLOWING KREBS CYCLE
+  //   - Zero animation loop (crisp static redraw on click / state change)
+  //   - All 8 intermediates symmetrically arranged around Mitochondrial Matrix
+  //   - Click any reaction arrow or step node directly on canvas to glow it
   // =========================================================
-  function startGlucoseCanvas() {
-    const canvas = document.getElementById("gluc-canvas");
-    const box = document.getElementById("gluc-canvas-box");
+  function startKrebsCanvas() {
+    const canvas = document.getElementById("krebs-canvas");
+    const box = document.getElementById("krebs-canvas-box");
     if (!canvas || !box) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const LOG_W = 480;
-    const LOG_H = 430;
+    const LOG_W = 560;
+    const LOG_H = 460;
     let width = LOG_W;
     let height = LOG_H;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
+    // 8 Symmetrical Intermediates on ellipse (cx=280, cy=224, rx=136, ry=106)
+    // Index 0 = Citrate (top-right), clockwise to Index 7 = Oxaloacetate (top-left)
+    const NODES = [
+      { name: "Citrate", c: "(6C)", x: 332, y: 126, w: 74, h: 32 },           // 0
+      { name: "Isocitrate", c: "(6C)", x: 406, y: 184, w: 82, h: 32 },        // 1
+      { name: "α-Ketoglutarate", c: "(5C)", x: 406, y: 266, w: 98, h: 32 },   // 2
+      { name: "Succinyl-CoA", c: "(4C)", x: 336, y: 326, w: 88, h: 32 },      // 3
+      { name: "Succinate", c: "(4C)", x: 224, y: 326, w: 82, h: 32 },         // 4
+      { name: "Fumarate", c: "(4C)", x: 154, y: 266, w: 80, h: 32 },          // 5
+      { name: "Malate", c: "(4C)", x: 154, y: 184, w: 72, h: 32 },            // 6
+      { name: "Oxaloacetate", c: "(4C)", x: 224, y: 126, w: 88, h: 32 },      // 7
+    ];
+
+    // 8 Reaction Steps: Step i converts fromNode -> toNode
+    // Step 0: OAA(7) + Acetyl-CoA -> Citrate(0)
+    // Step 1: Citrate(0) -> Isocitrate(1)
+    // ...
+    // Step 7: Malate(6) -> OAA(7)
+    const STEPS = [
+      { from: 7, to: 0, sx: 268, sy: 122, cx: 280, cy: 112, ex: 294, ey: 122, hitX: 280, hitY: 96 },  // Step 1
+      { from: 0, to: 1, sx: 368, sy: 136, cx: 386, cy: 148, ex: 396, ey: 166, hitX: 384, hitY: 150 }, // Step 2
+      { from: 1, to: 2, sx: 416, sy: 202, cx: 424, cy: 225, ex: 416, ey: 248, hitX: 432, hitY: 225 }, // Step 3
+      { from: 2, to: 3, sx: 394, sy: 284, cx: 382, cy: 304, ex: 366, ey: 314, hitX: 392, hitY: 302 }, // Step 4
+      { from: 3, to: 4, sx: 291, sy: 330, cx: 280, cy: 342, ex: 266, ey: 330, hitX: 280, hitY: 356 }, // Step 5
+      { from: 4, to: 5, sx: 192, sy: 314, cx: 174, cy: 304, ex: 164, ey: 284, hitX: 166, hitY: 302 }, // Step 6
+      { from: 5, to: 6, sx: 144, sy: 248, cx: 136, cy: 225, ex: 144, ey: 202, hitX: 126, hitY: 225 }, // Step 7
+      { from: 6, to: 7, sx: 164, sy: 166, cx: 176, cy: 146, ex: 194, ey: 136, hitX: 168, hitY: 148 }, // Step 8
+    ];
+
+    function drawCompoundBox(x, y, w, h, line1, line2, active, col, isLight, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      if (active) {
+        ctx.shadowColor = col;
+        ctx.shadowBlur = 16;
+      }
+      ctx.fillStyle = isLight ? "#ffffff" : "rgba(10,22,40,0.95)";
+      ctx.strokeStyle = active ? col : isLight ? "rgba(15,23,42,0.34)" : "rgba(148,163,184,0.45)";
+      ctx.lineWidth = active ? 2.4 : 1.3;
+      ctx.beginPath();
+      ctx.roundRect(x - w / 2, y - h / 2, w, h, 9);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.shadowBlur = 0;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = "800 8.6px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = active ? col : isLight ? "#0f172a" : "#f1f5f9";
+      ctx.fillText(line1, x, y - 5.2);
+
+      ctx.font = "700 7.6px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = isLight ? "#475569" : "#94a3b8";
+      ctx.fillText(line2, x, y + 6.8);
+      ctx.restore();
+    }
+
+    function drawSidePill(x, y, text, col, active, isLight, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      if (active) {
+        ctx.shadowColor = col;
+        ctx.shadowBlur = 12;
+      }
+      drawPillTag(ctx, x, y, text, active ? col : isLight ? "#475569" : "#cbd5e1", isLight, 7.2);
+      ctx.restore();
+    }
+
+    function draw() {
+      const isLight = BL.getState().theme === "light";
+      const rd = getRD();
+      const kb = rd.alvSec.krebs;
+      const sel = ui.krebsStep; // null or 0..7
+      const textCol = isLight ? "#162235" : "#e6effa";
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.setTransform((width / LOG_W) * dpr, 0, 0, (height / LOG_H) * dpr, 0, 0);
+
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      // 1. Center Circle Badge: Krebs Cycle (Citric Acid Cycle)
+      ctx.save();
+      ctx.fillStyle = isLight ? "rgba(15,23,42,0.04)" : "rgba(104,184,230,0.07)";
+      ctx.strokeStyle =
+        sel !== null ? KREBS_COLORS[sel] : isLight ? "rgba(15,23,42,0.22)" : "rgba(104,184,230,0.34)";
+      ctx.lineWidth = sel !== null ? 2 : 1.5;
+      if (sel !== null) {
+        ctx.shadowColor = KREBS_COLORS[sel];
+        ctx.shadowBlur = 14;
+      }
+      ctx.beginPath();
+      ctx.arc(280, 224, 56, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = "800 11px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = sel !== null ? KREBS_COLORS[sel] : textCol;
+      ctx.fillText(kb.centerTop, 280, 210);
+      ctx.font = "700 8px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = isLight ? "#475569" : "#94a3b8";
+      ctx.fillText(kb.centerSub, 280, 225);
+      ctx.font = "700 7.2px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = isLight ? "#0284c7" : "#38bdf8";
+      ctx.fillText(kb.centerLoc, 280, 240);
+      ctx.restore();
+
+      // 2. Top Entry: Acetyl-CoA (2C) -> Step 1 Condensation Junction
+      const s0Active = sel === 0;
+      const s0Alpha = sel === null ? 1 : s0Active ? 1 : 0.28;
+      drawCompoundBox(280, 44, 92, 32, "Acetyl-CoA", "(2C)", s0Active, KREBS_COLORS[0], isLight, s0Alpha);
+      ctx.save();
+      ctx.globalAlpha = s0Alpha;
+      if (s0Active) {
+        ctx.shadowColor = KREBS_COLORS[0];
+        ctx.shadowBlur = 12;
+      }
+      drawArrow(ctx, 280, 62, 280, 111, s0Active ? KREBS_COLORS[0] : "#94a3b8", 6, s0Active ? 2.8 : 2);
+      ctx.restore();
+
+      // 3. Draw All 8 Curved Reaction Arcs + Side Cofactor Arrows
+      STEPS.forEach((s, idx) => {
+        const active = sel === idx;
+        const alpha = sel === null ? 1 : active ? 1 : 0.24;
+        const col = KREBS_COLORS[idx];
+        const strokeCol = active ? col : sel === null ? col : "#64748b";
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        if (active) {
+          ctx.shadowColor = col;
+          ctx.shadowBlur = 14;
+        }
+        drawCurvedArrow(ctx, s.sx, s.sy, s.cx, s.cy, s.ex, s.ey, strokeCol, active ? 3.4 : 2.2, active ? 7.5 : 6);
+
+        // Small Step Number Badge along arc
+        drawDot(ctx, s.cx, s.cy, 7.5, active ? col : isLight ? "#e2e8f0" : "#1e293b", strokeCol, 1.2);
+        ctx.shadowBlur = 0;
+        ctx.font = "800 7.5px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillStyle = active ? "#071120" : textCol;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(String(idx + 1), s.cx, s.cy + 0.5);
+        ctx.restore();
+
+        // Exact Side-Reaction Cofactor Arrows & Pills for Each Step
+        if (idx === 2) {
+          // Step 3 (Isocitrate -> a-KG): NAD+ IN -> NADH+H+ & CO2 OUT
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          drawCurvedArrow(ctx, 474, 200, 444, 212, 424, 224, active ? col : "#94a3b8", 1.5, 4.5);
+          drawCurvedArrow(ctx, 424, 226, 448, 228, 470, 226, active ? col : "#94a3b8", 1.5, 4.5);
+          drawCurvedArrow(ctx, 424, 228, 446, 242, 474, 248, active ? col : "#94a3b8", 1.5, 4.5);
+          ctx.restore();
+          drawSidePill(498, 198, "NAD⁺", col, active, isLight, alpha);
+          drawSidePill(506, 225, "NADH + H⁺", col, active, isLight, alpha);
+          drawSidePill(496, 250, "CO₂", col, active, isLight, alpha);
+        } else if (idx === 3) {
+          // Step 4 (a-KG -> Succinyl-CoA): NAD+ IN -> NADH+H+ & CO2 OUT
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          drawCurvedArrow(ctx, 456, 294, 424, 300, 386, 304, active ? col : "#94a3b8", 1.5, 4.5);
+          drawCurvedArrow(ctx, 386, 304, 422, 314, 452, 318, active ? col : "#94a3b8", 1.5, 4.5);
+          drawCurvedArrow(ctx, 386, 306, 418, 330, 456, 342, active ? col : "#94a3b8", 1.5, 4.5);
+          ctx.restore();
+          drawSidePill(480, 292, "NAD⁺", col, active, isLight, alpha);
+          drawSidePill(490, 318, "NADH + H⁺", col, active, isLight, alpha);
+          drawSidePill(480, 342, "CO₂", col, active, isLight, alpha);
+        } else if (idx === 4) {
+          // Step 5 (Succinyl-CoA -> Succinate): GDP+Pi IN -> GTP (=ATP) & CoA-SH OUT
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          drawCurvedArrow(ctx, 228, 368, 258, 356, 280, 344, active ? col : "#94a3b8", 1.6, 4.5);
+          drawArrow(ctx, 280, 344, 280, 370, active ? col : "#94a3b8", 5.5, 2);
+          drawCurvedArrow(ctx, 304, 342, 326, 360, 348, 368, active ? col : "#94a3b8", 1.5, 4.5);
+          ctx.restore();
+          drawSidePill(200, 372, "GDP + Pi", col, active, isLight, alpha);
+          drawSidePill(280, 382, "⚡ GTP (= ATP)", col, active, isLight, alpha);
+          drawSidePill(378, 372, "CoA-SH", col, active, isLight, alpha);
+        } else if (idx === 5) {
+          // Step 6 (Succinate -> Fumarate): FAD IN -> FADH2 OUT
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          drawCurvedArrow(ctx, 108, 332, 144, 322, 174, 306, active ? col : "#94a3b8", 1.5, 4.5);
+          drawCurvedArrow(ctx, 174, 304, 140, 300, 108, 298, active ? col : "#94a3b8", 1.5, 4.5);
+          ctx.restore();
+          drawSidePill(84, 334, "FAD", col, active, isLight, alpha);
+          drawSidePill(80, 298, "FADH₂", col, active, isLight, alpha);
+        } else if (idx === 6) {
+          // Step 7 (Fumarate -> Malate): H2O IN
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          drawCurvedArrow(ctx, 84, 226, 112, 226, 134, 225, active ? col : "#94a3b8", 1.7, 5);
+          ctx.restore();
+          drawSidePill(62, 226, "H₂O", col, active, isLight, alpha);
+        } else if (idx === 7) {
+          // Step 8 (Malate -> Oxaloacetate): NAD+ IN -> NADH+H+ OUT (Direction Corrected!)
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          drawCurvedArrow(ctx, 108, 158, 144, 154, 174, 146, active ? col : "#94a3b8", 1.5, 4.5);
+          drawCurvedArrow(ctx, 174, 144, 140, 132, 108, 126, active ? col : "#94a3b8", 1.5, 4.5);
+          ctx.restore();
+          drawSidePill(84, 158, "NAD⁺", col, active, isLight, alpha);
+          drawSidePill(72, 124, "NADH + H⁺", col, active, isLight, alpha);
+        }
+      });
+
+      // 4. Draw All 8 Compound Boxes (Highlighting Substrate & Product of Active Step)
+      NODES.forEach((n, idx) => {
+        let active = false;
+        let col = "#38bdf8";
+        let alpha = 1;
+        if (sel !== null) {
+          const step = STEPS[sel];
+          if (idx === step.from || idx === step.to) {
+            active = true;
+            col = KREBS_COLORS[sel];
+            alpha = 1;
+          } else {
+            alpha = 0.28;
+          }
+        }
+        drawCompoundBox(n.x, n.y, n.w, n.h, n.name, n.c, active, col, isLight, alpha);
+      });
+
+      // 5. Bottom Step Info HUD
+      const hudTxt = sel === null ? kb.allHud : kb.steps[sel].hud;
+      const hudCol = sel === null ? "#38bdf8" : KREBS_COLORS[sel];
+      ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.90)";
+      ctx.strokeStyle = hudCol;
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.roundRect(12, 404, 536, 46, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.font = "700 8.8px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = textCol;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(`♻️ ${hudTxt}`, 280, 427);
+
+      ctx.restore();
+    }
+
     const resize = () => {
       const r = box.getBoundingClientRect();
       width = Math.max(260, r.width || LOG_W);
-      height = Math.max(240, r.height || LOG_H);
+      height = Math.max(260, r.height || LOG_H);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
+      draw();
     };
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(box);
 
-    let lastTime = performance.now();
-    let elapsed = 0;
+    // Direct Click Hit-Testing on Canvas: tap any reaction step arrow or target node!
+    canvas.addEventListener("click", (ev) => {
+      const rect = canvas.getBoundingClientRect();
+      const lx = ((ev.clientX - rect.left) / rect.width) * LOG_W;
+      const ly = ((ev.clientY - rect.top) / rect.height) * LOG_H;
 
-    function frame(now) {
-      try {
-        const dt = Math.min((now - lastTime) / 1000, 0.05);
-        lastTime = now;
-        if (!ui.glucPaused) elapsed += dt;
-
-        const isLight = BL.getState().theme === "light";
-        const rd = getRD();
-        const gc = rd.alvSec.glucCanvas;
-        const p = ui.glucPath;
-        const mint = "#56c99b";
-        const rose = "#fb7185";
-        const gold = "#fbbf24";
-        const blue = isLight ? "#0284c7" : "#38bdf8";
-        const orange = "#f97316";
-        const textCol = isLight ? "#162235" : "#e6effa";
-
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.setTransform((width / LOG_W) * dpr, 0, 0, (height / LOG_H) * dpr, 0, 0);
-
-        ctx.save();
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
-
-        drawPillTag(ctx, 192, 22, gc.title, p === "aerobic" ? mint : p === "muscle" ? rose : gold, isLight, 7.5);
-
-        // 1. LEFT SIDE: CYTOPLASM BOX (6-Carbon Glucose -> 2 x 3-Carbon Pyruvate)
-        ctx.fillStyle = isLight ? "rgba(56,189,248,0.08)" : "rgba(56,189,248,0.08)";
-        ctx.strokeStyle = "rgba(56,189,248,0.45)";
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.roundRect(14, 58, 134, 274, 14);
-        ctx.fill();
-        ctx.stroke();
-
-        drawPillTag(ctx, 81, 58, gc.cytoplasm, blue, isLight, 7.6);
-
-        // 6-Carbon Glucose Chain at top of Cytoplasm
-        drawCarbonChain(ctx, 81, 114, 6, blue, 5.4);
-        drawPillTag(ctx, 81, 138, gc.glucose, blue, isLight, 7.4);
-
-        // Animated Split Arrow down to Pyruvate
-        drawArrow(ctx, 81, 152, 81, 212, blue, 5.2);
-        const splitT = (elapsed * 0.65) % 1;
-        drawDot(ctx, 81, 154 + splitT * 56, 3.8, gold, "#ffffff", 0.8);
-
-        // 2 x 3-Carbon Pyruvate Chains
-        drawCarbonChain(ctx, 81, 232, 3, mint, 5.2);
-        drawCarbonChain(ctx, 81, 252, 3, mint, 5.2);
-        drawPillTag(ctx, 81, 280, gc.pyruvate, mint, isLight, 7.2);
-
-        // Arrow carrying Pyruvate into the Selected Organelle / Cell on the Right
-        const pCol = p === "aerobic" ? mint : p === "muscle" ? rose : gold;
-        drawArrow(ctx, 150, 240, 194, 200, pCol, 5.5);
-        const enterT = (elapsed * 0.7) % 1;
-        drawDot(ctx, 152 + enterT * 40, 240 - enterT * 38, 4.2, pCol, "#ffffff", 0.8);
-
-        // 2. RIGHT SIDE: VISUAL ORGANELLE / CELL PANEL
-        ctx.fillStyle = isLight ? "rgba(15,23,42,0.03)" : "rgba(8,18,34,0.85)";
-        ctx.strokeStyle = pCol;
-        ctx.lineWidth = 1.8;
-        ctx.beginPath();
-        ctx.roundRect(198, 58, 268, 274, 16);
-        ctx.fill();
-        ctx.stroke();
-
-        if (p === "aerobic") {
-          drawPillTag(ctx, 332, 58, gc.mitoTitle, mint, isLight, 7.6);
-
-          // Bean-Shaped Mitochondria Outer Membrane
-          const mx = 332;
-          const my = 186;
-          const mGrad = ctx.createRadialGradient(mx, my, 18, mx, my, 114);
-          mGrad.addColorStop(0, "rgba(249,115,22,0.34)");
-          mGrad.addColorStop(1, "rgba(194,65,12,0.72)");
-          ctx.fillStyle = mGrad;
-          ctx.strokeStyle = "#fdba74";
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.ellipse(mx, my, 112, 68, -0.1, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-
-          // Folded Inner Membrane (Cristae) inside Mitochondria
-          ctx.fillStyle = isLight ? "rgba(254,215,170,0.42)" : "rgba(251,146,60,0.28)";
-          ctx.strokeStyle = "#fed7aa";
-          ctx.lineWidth = 2.2;
-          ctx.beginPath();
-          ctx.moveTo(mx - 88, my - 10);
-          ctx.quadraticCurveTo(mx - 62, my - 56, mx - 38, my - 22);
-          ctx.quadraticCurveTo(mx - 18, my - 58, mx + 6, my - 26);
-          ctx.quadraticCurveTo(mx + 34, my - 58, mx + 56, my - 20);
-          ctx.quadraticCurveTo(mx + 88, my - 36, mx + 92, my + 8);
-          ctx.quadraticCurveTo(mx + 62, my + 56, mx + 34, my + 24);
-          ctx.quadraticCurveTo(mx + 8, my + 58, mx - 16, my + 24);
-          ctx.quadraticCurveTo(mx - 48, my + 56, mx - 74, my + 20);
-          ctx.quadraticCurveTo(mx - 96, my + 18, mx - 88, my - 10);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-
-          // ANIMATED CARBON CYCLE RING INSIDE MITOCHONDRIA MATRIX!
-          const cr = 27;
-          ctx.strokeStyle = mint;
-          ctx.lineWidth = 2.6;
-          ctx.setLineDash([6, 4]);
-          ctx.beginPath();
-          ctx.arc(mx, my, cr, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.setLineDash([]);
-
-          // 3 Rotating Carbon Nodes around the Carbon Cycle
-          for (let i = 0; i < 3; i++) {
-            const ang = elapsed * 2.0 + (i * Math.PI * 2) / 3;
-            const nx = mx + Math.cos(ang) * cr;
-            const ny = my + Math.sin(ang) * cr;
-            drawDot(ctx, nx, ny, 5.2, gold, "#ffffff", 1);
-          }
-
-          // Pulsing ATP & CO2 Output Bursts Leaving Mitochondria!
-          const atpPulse = 1 + Math.sin(elapsed * 5) * 0.08;
-          ctx.save();
-          ctx.translate(414, 286);
-          ctx.scale(atpPulse, atpPulse);
-          drawPillTag(ctx, 0, 0, "⚡ 38 ATP", gold, isLight, 8);
-          ctx.restore();
-
-          drawPillTag(ctx, 256, 98, gc.outerMem, "#fdba74", isLight, 6.8);
-          drawPillTag(ctx, 408, 98, gc.cristae, "#fed7aa", isLight, 6.8);
-          drawPillTag(ctx, mx, my, gc.matrix, mint, isLight, 6.9);
-          drawPillTag(ctx, 294, 286, gc.mitoOut, mint, isLight, 7.6);
-        } else if (p === "muscle") {
-          drawPillTag(ctx, 332, 58, gc.muscleTitle, rose, isLight, 7.6);
-
-          // Striated Muscle Fiber Visual
-          const cramp = Math.sin(elapsed * 10) * 2.5;
-          ctx.fillStyle = "rgba(225,29,72,0.28)";
-          ctx.strokeStyle = rose;
-          ctx.lineWidth = 2.4;
-          ctx.beginPath();
-          ctx.ellipse(332, 178 + cramp * 0.4, 108, 46, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-
-          // Muscle Striations
-          ctx.strokeStyle = "rgba(255,255,255,0.22)";
-          ctx.lineWidth = 2;
-          for (let sx = 246; sx <= 418; sx += 16) {
-            ctx.beginPath();
-            ctx.moveTo(sx, 146);
-            ctx.lineTo(sx, 210);
-            ctx.stroke();
-          }
-
-          // 3-Carbon Lactic Acid Chain accumulating inside Muscle Cell
-          drawCarbonChain(ctx, 332, 178, 3, rose, 6.5);
-          drawPillTag(ctx, 332, 256, gc.muscleOut, rose, isLight, 7.8);
-          drawPillTag(ctx, 332, 294, `⚠️ ${gc.muscleNote}`, gold, isLight, 7.4);
-        } else {
-          drawPillTag(ctx, 332, 58, gc.yeastTitle, gold, isLight, 7.6);
-
-          // Budding Yeast Cell Visual
-          ctx.fillStyle = "rgba(251,191,36,0.22)";
-          ctx.strokeStyle = gold;
-          ctx.lineWidth = 2.4;
-          ctx.beginPath();
-          ctx.ellipse(322, 186, 62, 52, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-          // Yeast Bud
-          ctx.beginPath();
-          ctx.ellipse(394, 152, 24, 20, -0.3, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-
-          // 2-Carbon Ethanol Chain inside Yeast + Rising CO2 Bubbles!
-          drawCarbonChain(ctx, 316, 186, 2, gold, 6.5);
-          for (let i = 0; i < 5; i++) {
-            const bt = (elapsed * 0.55 + i / 5) % 1;
-            drawDot(ctx, 392 + Math.sin(elapsed * 3 + i) * 14, 154 - bt * 72, 4.2, blue, "#ffffff", 0.8);
-          }
-
-          drawPillTag(ctx, 332, 260, gc.yeastOut, gold, isLight, 7.8);
-          drawPillTag(ctx, 332, 294, `🫧 ${gc.yeastNote}`, blue, isLight, 7.4);
+      let bestIdx = -1;
+      let bestDist = 48;
+      STEPS.forEach((s, idx) => {
+        const dArc = Math.hypot(lx - s.hitX, ly - s.hitY);
+        const prod = NODES[s.to];
+        const dNode = Math.hypot(lx - prod.x, ly - prod.y);
+        const d = Math.min(dArc, dNode);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = idx;
         }
+      });
 
-        // Bottom HUD
-        ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.88)";
-        ctx.strokeStyle = pCol;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.roundRect(12, 356, 456, 56, 10);
-        ctx.fill();
-        ctx.stroke();
+      // Clicking Acetyl-CoA at top selects Step 1 (index 0)
+      if (Math.hypot(lx - 280, ly - 44) < 42) {
+        bestIdx = 0;
+      }
 
-        ctx.font = "700 8.4px 'Plus Jakarta Sans', sans-serif";
-        ctx.fillStyle = textCol;
-        ctx.textAlign = "center";
-        ctx.fillText(`⚡ ${gc.hud[p]}`, 240, 388);
+      if (bestIdx !== -1) {
+        ui.krebsStep = ui.krebsStep === bestIdx ? null : bestIdx;
+        renderKrebsSection();
+      } else if (Math.hypot(lx - 280, ly - 224) < 56) {
+        ui.krebsStep = null;
+        renderKrebsSection();
+      }
+    });
 
-        ctx.restore();
-      } catch (err) {}
-      requestAnimationFrame(frame);
-    }
-
-    requestAnimationFrame(frame);
+    redrawKrebs = draw;
+    draw();
     void ro;
   }
 
@@ -2523,7 +2783,6 @@
     bindPause("btn-atlas-pause", "atlasPaused");
     bindPause("btn-breath-pause", "breathPaused");
     bindPause("btn-alv-pause", "alvPaused");
-    bindPause("btn-gluc-pause", "glucPaused");
 
     const spdBtn = document.getElementById("btn-breath-speed");
     if (spdBtn) {
@@ -2562,12 +2821,29 @@
       });
     });
 
-    document.querySelectorAll("[data-gpath]").forEach((b) => {
-      b.addEventListener("click", () => {
-        ui.glucPath = b.getAttribute("data-gpath") || "aerobic";
-        renderAlvSection();
+    const kPrev = document.getElementById("btn-krebs-prev");
+    if (kPrev) {
+      kPrev.addEventListener("click", () => {
+        ui.krebsStep = ui.krebsStep === null ? 7 : (ui.krebsStep + 7) % 8;
+        renderKrebsSection();
       });
-    });
+    }
+
+    const kAll = document.getElementById("btn-krebs-all");
+    if (kAll) {
+      kAll.addEventListener("click", () => {
+        ui.krebsStep = null;
+        renderKrebsSection();
+      });
+    }
+
+    const kNext = document.getElementById("btn-krebs-next");
+    if (kNext) {
+      kNext.addEventListener("click", () => {
+        ui.krebsStep = ui.krebsStep === null ? 0 : (ui.krebsStep + 1) % 8;
+        renderKrebsSection();
+      });
+    }
 
     const bindFullscreen = (btnId, boxId) => {
       const btn = document.getElementById(btnId);
@@ -2584,15 +2860,15 @@
     bindFullscreen("btn-atlas-fs", "atlas-canvas-box");
     bindFullscreen("btn-breath-fs", "breath-canvas-box");
     bindFullscreen("btn-alv-fs", "alv-canvas-box");
-    bindFullscreen("btn-gluc-fs", "gluc-canvas-box");
+    bindFullscreen("btn-krebs-fs", "krebs-canvas-box");
     document.addEventListener("fullscreenchange", syncFullscreenLabels);
 
+    startKrebsCanvas();
     syncRespUI();
     BL.subscribe(syncRespUI);
 
     startAtlasCanvas();
     startBreathCanvas();
     startAlveoliCanvas();
-    startGlucoseCanvas();
   });
 })();

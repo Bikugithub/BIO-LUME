@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Human Respiratory System — Guided NCERT Chapter | BioLume</title>
-  <meta name="description" content="Complete Class 9-10 NCERT Human Respiratory System in English, Hindi, and Bengali: Human Respiratory Atlas with Select-and-Glow (NCERT Fig. 5.9), 60fps Inhalation & Exhalation Mechanics, Alveolar Gas Exchange, Breakdown of Glucose Pathways (NCERT Fig. 5.8), Comparative Tables, NCERT Q&A, and Assessment." />
+  <meta name="description" content="Complete Class 9-10 NCERT Human Respiratory System in English, Hindi, and Bengali: Connected Respiratory Atlas (NCERT Fig. 5.9), 60fps Inhalation & Exhalation Mechanics, Alveolar Gas Exchange, Mitochondria & Carbon Breakdown Pathways (NCERT Fig. 5.8), Dedicated Aerobic vs. Anaerobic Respiration Segment, NCERT Q&A, and Assessment." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -90,6 +90,31 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-top: 10px;
+    }
+    .eq-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(86, 201, 155, 0.08);
+      border: 1px dashed rgba(86, 201, 155, 0.45);
+      font-size: 12.8px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .eq-box.anaerobic {
+      background: rgba(251, 113, 133, 0.08);
+      border-color: rgba(251, 113, 133, 0.45);
+    }
+    .prop-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--muted);
+    }
+    .prop-list li {
+      margin-bottom: 6px;
     }
     /* Interactive Left-Side Select & Glow Panel + Canvas Split */
     .stage-with-panel {
@@ -371,7 +396,7 @@
     <div class="heart-header" style="margin-bottom:14px;">
       <div>
         <h1 id="resp-title" class="heart-title">Human Respiratory System — Guided NCERT Chapter</h1>
-        <p id="resp-subtitle" class="heart-subtitle">Class 9–10 NCERT Respiration (Fig. 5.9), 60fps Inhalation &amp; Exhalation Mechanics, Alveolar Gas Exchange, Breakdown of Glucose Pathways (Fig. 5.8), Comparative Tables &amp; Exam Assessment</p>
+        <p id="resp-subtitle" class="heart-subtitle">Class 9–10 NCERT Respiration (Fig. 5.9), 60fps Inhalation &amp; Exhalation Mechanics, Alveolar Gas Exchange, Mitochondria &amp; Carbon Breakdown Pathways (Fig. 5.8), Dedicated Aerobic vs. Anaerobic Segment &amp; Assessment</p>
       </div>
     </div>
 
@@ -380,8 +405,9 @@
       <a href="#sec-guide" id="jmp-guide" class="jump-link">1. Core Concepts</a>
       <a href="#sec-atlas" id="jmp-atlas" class="jump-link">2. Respiratory Atlas</a>
       <a href="#sec-breath" id="jmp-breath" class="jump-link">3. Breathing Mechanics</a>
-      <a href="#sec-alveoli" id="jmp-alveoli" class="jump-link">4. Alveoli &amp; Glucose Pathways</a>
-      <a href="#sec-vault" id="jmp-vault" class="jump-link">5. Tables, Q&amp;A &amp; Assessment</a>
+      <a href="#sec-alveoli" id="jmp-alveoli" class="jump-link">4. Alveoli &amp; Mitochondria</a>
+      <a href="#sec-aerobic" id="jmp-aerobic" class="jump-link">5. Aerobic vs. Anaerobic</a>
+      <a href="#sec-vault" id="jmp-vault" class="jump-link">6. Q&amp;A &amp; Assessment</a>
     </nav>
 
     <!-- ================================================================== -->
@@ -403,8 +429,8 @@
       <div class="heart-header">
         <div>
           <span id="atlas-eyebrow" class="accent-pill">PART 2 • NCERT FIG. 5.9</span>
-          <h2 id="atlas-heading" class="heart-title" style="margin-top:8px;">Human Respiratory System — Select &amp; Glow Anatomical Atlas</h2>
-          <p id="atlas-subtitle" class="heart-subtitle">Select any respiratory structure on the left panel to glow it in place, trace directional airflow, and read its exact NCERT function</p>
+          <h2 id="atlas-heading" class="heart-title" style="margin-top:8px;">Human Respiratory System — Connected Anatomical Atlas</h2>
+          <p id="atlas-subtitle" class="heart-subtitle">Select any structure on the left panel to glow it in place and trace continuous airflow from Nostril → Nasal Cavity → Pharynx → Larynx → Trachea → Bronchioles → Alveoli</p>
         </div>
 
         <div class="heart-toggles">
@@ -416,12 +442,12 @@
         <div class="heart-left">
           <div class="stage-with-panel">
             <aside id="atlas-label-panel" class="label-panel glass-panel atlas-scroll" aria-label="Respiratory Structures Selector"></aside>
-            <div id="atlas-canvas-box" class="heart-stage glass-panel" style="min-height:440px;">
+            <div id="atlas-canvas-box" class="heart-stage glass-panel" style="min-height:450px;">
               <button id="btn-atlas-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
                 <span aria-hidden="true">⛶</span>
                 <span data-fs-label>Smartboard</span>
               </button>
-              <canvas id="atlas-canvas" class="heart-canvas" aria-label="Interactive Anatomical Diagram of the Human Respiratory System"></canvas>
+              <canvas id="atlas-canvas" class="heart-canvas" aria-label="Interactive Connected Anatomical Diagram of the Human Respiratory System"></canvas>
             </div>
           </div>
 
@@ -513,14 +539,14 @@
     </section>
 
     <!-- ================================================================== -->
-    <!-- SECTION 4: ALVEOLAR GAS EXCHANGE & GLUCOSE BREAKDOWN (FIG. 5.8)    -->
+    <!-- SECTION 4: ALVEOLAR GAS EXCHANGE & MITOCHONDRIA CARBON CYCLE       -->
     <!-- ================================================================== -->
-    <section id="sec-alveoli" class="ncert-section" aria-label="Alveolar Gas Exchange and Glucose Breakdown Pathways">
+    <section id="sec-alveoli" class="ncert-section" aria-label="Alveolar Gas Exchange and Mitochondria Glucose Breakdown">
       <div class="heart-header">
         <div>
           <span id="alv-eyebrow" class="arterial-pill">PART 4 • ALVEOLI &amp; CELLULAR RESPIRATION</span>
-          <h2 id="alv-heading" class="heart-title" style="margin-top:8px;">Alveolar Gas Exchange &amp; Breakdown of Glucose Pathways (NCERT Fig. 5.8)</h2>
-          <p id="alv-subtitle" class="heart-subtitle">Zoom into a balloon-like Alveolus wrapped in blood capillaries, then compare the 3 NCERT pathways of Pyruvate breakdown</p>
+          <h2 id="alv-heading" class="heart-title" style="margin-top:8px;">Alveolar Gas Exchange &amp; Mitochondria Carbon Breakdown (NCERT Fig. 5.8)</h2>
+          <p id="alv-subtitle" class="heart-subtitle">Zoom into a balloon-like Alveolus wrapped in blood capillaries, then watch 6-Carbon Glucose split into 3-Carbon Pyruvate and enter the Mitochondria Carbon Cycle</p>
         </div>
       </div>
 
@@ -570,31 +596,31 @@
           </div>
         </div>
 
-        <!-- BLOCK B: BREAKDOWN OF GLUCOSE BY VARIOUS PATHWAYS (NCERT FIG. 5.8) -->
+        <!-- BLOCK B: MITOCHONDRIA CARBON CYCLE & GLUCOSE BREAKDOWN (NCERT FIG. 5.8) -->
         <div class="glass-panel single-section-block">
           <div class="control-head" style="margin-bottom:12px;">
-            <span id="lbl-gluc-title" class="arterial-pill">B • BREAKDOWN OF GLUCOSE BY VARIOUS PATHWAYS (NCERT FIG. 5.8)</span>
+            <span id="lbl-gluc-title" class="arterial-pill">B • GLUCOSE BREAKDOWN, MITOCHONDRIA &amp; CARBON CYCLE (NCERT FIG. 5.8)</span>
             <button id="btn-gluc-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
           </div>
           <div class="heart-grid">
             <div class="heart-left">
-              <div id="gluc-canvas-box" class="flip-stage glass-panel" style="min-height:390px;">
+              <div id="gluc-canvas-box" class="flip-stage glass-panel" style="min-height:430px;">
                 <button id="btn-gluc-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
                   <span aria-hidden="true">⛶</span>
                   <span data-fs-label>Smartboard</span>
                 </button>
-                <canvas id="gluc-canvas" class="heart-canvas" aria-label="Interactive Diagram of Glucose Breakdown in Mitochondria, Muscle Cells, and Yeast"></canvas>
+                <canvas id="gluc-canvas" class="heart-canvas" aria-label="Interactive Diagram of Glucose 6-Carbon Split, Mitochondria Cross-Section with Animated Carbon Cycle, Muscle Lactic Acid, and Yeast Fermentation"></canvas>
               </div>
 
               <div class="glass-panel control-card" style="margin-top:12px;">
                 <div class="control-head">
                   <span id="lbl-gluc-ctrl" class="control-title">Select Pyruvate Pathway</span>
-                  <span id="gluc-status-pill" class="accent-pill">Presence of O₂ (Mitochondria)</span>
+                  <span id="gluc-status-pill" class="accent-pill">Presence of O₂ (Mitochondria Carbon Cycle)</span>
                 </div>
                 <div class="three-btn-row">
                   <button class="sub-btn active" type="button" data-gpath="aerobic" id="btn-gp-aerobic">
                     <span class="sub-dot" style="background:#56c99b;"></span>
-                    <span id="lbl-gp-aerobic">Presence of O₂</span>
+                    <span id="lbl-gp-aerobic">Presence of O₂ (Mitochondria)</span>
                   </button>
                   <button class="sub-btn" type="button" data-gpath="muscle" id="btn-gp-muscle">
                     <span class="sub-dot" style="background:#fb7185;"></span>
@@ -618,27 +644,47 @@
     </section>
 
     <!-- ================================================================== -->
-    <!-- SECTION 5: COMPARATIVE TABLES, OFFICIAL NCERT Q&A & ASSESSMENT     -->
+    <!-- SECTION 5: DEDICATED SEGMENT — AEROBIC VS. ANAEROBIC RESPIRATION   -->
     <!-- ================================================================== -->
-    <section id="sec-vault" class="ncert-section" aria-label="Comparative Tables, NCERT Questions and Assessment">
+    <section id="sec-aerobic" class="ncert-section" aria-label="Aerobic vs Anaerobic Respiration Properties and Differentiation">
       <div class="heart-header">
         <div>
-          <span id="vault-eyebrow" class="accent-pill">PART 5 • REVISION &amp; ASSESSMENT</span>
-          <h2 id="vault-heading" class="heart-title" style="margin-top:8px;">Comparative Tables, Official NCERT Q&amp;A &amp; Chapter Assessment</h2>
-          <p id="vault-subtitle" class="heart-subtitle">Master NCERT comparisons of Aerobic vs. Anaerobic Respiration and Inhalation vs. Exhalation, official textbook Q&amp;A, and an 8-question evaluation</p>
+          <span id="aer-eyebrow" class="accent-pill">PART 5 • AEROBIC VS. ANAEROBIC RESPIRATION</span>
+          <h2 id="aer-heading" class="heart-title" style="margin-top:8px;">Aerobic &amp; Anaerobic Respiration — Properties, Equations &amp; Differentiation</h2>
+          <p id="aer-subtitle" class="heart-subtitle">Dedicated Class 9–10 NCERT breakdown of key properties, chemical equations, ATP yield, muscle cramps, yeast fermentation, and side-by-side comparison</p>
         </div>
       </div>
 
-      <!-- 5A: Dual Comparative Tables -->
-      <div class="glass-panel" style="padding:20px 22px;border-radius:18px;margin-bottom:22px;">
-        <h3 id="comp-heading-1" class="detail-title" style="margin-top:0;">1. Aerobic Respiration vs. Anaerobic Respiration</h3>
-        <div id="aerobic-comp-table" class="ncert-table-wrap"></div>
+      <!-- Detailed Property Cards -->
+      <div class="two-card-row" style="margin-top:0;margin-bottom:22px;">
+        <div id="aer-prop-card-1" class="glass-panel detail-box"></div>
+        <div id="aer-prop-card-2" class="glass-panel detail-box"></div>
+      </div>
 
-        <h3 id="comp-heading-2" class="detail-title" style="margin-top:22px;">2. Mechanism of Breathing: Inhalation vs. Exhalation</h3>
+      <!-- Complete Differentiation Table -->
+      <div class="glass-panel" style="padding:20px 22px;border-radius:18px;">
+        <h3 id="comp-heading-1" class="detail-title" style="margin-top:0;">NCERT Differentiation: Aerobic Respiration vs. Anaerobic Respiration</h3>
+        <div id="aerobic-comp-table" class="ncert-table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 6: BREATHING COMPARISON, OFFICIAL NCERT Q&A & ASSESSMENT   -->
+    <!-- ================================================================== -->
+    <section id="sec-vault" class="ncert-section" aria-label="Breathing Comparison, NCERT Questions and Assessment">
+      <div class="heart-header">
+        <div>
+          <span id="vault-eyebrow" class="accent-pill">PART 6 • REVISION &amp; ASSESSMENT</span>
+          <h2 id="vault-heading" class="heart-title" style="margin-top:8px;">Breathing Comparison, Official NCERT Q&amp;A &amp; Chapter Assessment</h2>
+          <p id="vault-subtitle" class="heart-subtitle">Inhalation vs. Exhalation summary table, official NCERT textbook Q&amp;A, and an 8-question chapter evaluation</p>
+        </div>
+      </div>
+
+      <div class="glass-panel" style="padding:20px 22px;border-radius:18px;margin-bottom:22px;">
+        <h3 id="comp-heading-2" class="detail-title" style="margin-top:0;">Mechanism of Breathing: Inhalation vs. Exhalation</h3>
         <div id="breathing-comp-table" class="ncert-table-wrap"></div>
       </div>
 
-      <!-- 5B: Official NCERT Q&A + 8-Question Assessment -->
       <div class="heart-grid">
         <div class="glass-panel reader-panel">
           <div class="reader-body atlas-scroll">
@@ -655,6 +701,6 @@
   </main>
 
   <script src="lang.js"></script>
-  <script src="respiratory.js?v=1"></script>
+  <script src="respiratory.js?v=2"></script>
 </body>
 </html>

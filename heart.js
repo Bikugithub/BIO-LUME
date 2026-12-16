@@ -11,7 +11,7 @@
       chapterBadge: "Chapter 05 • NCERT Complete",
       title: "Human Circulatory System — Guided NCERT Chapter",
       subtitle:
-        "Anatomical Human Heart with Valves & SA/AV Node Conduction Filters (NCERT Fig. 5.10), Double Circulation (Fig. 5.11), Blood Vessels, Blood Components & 4-Step Clotting Mechanism",
+        "Anatomical Human Heart with Select-and-Glow Panel, Valves & Conduction Filters (NCERT Fig. 5.10), Double Circulation (Fig. 5.11), Blood Vessels, Blood Components & 4-Step Clotting Mechanism",
       jump: {
         guide: "1. Core Concepts",
         heart: "2. Human Heart",
@@ -28,10 +28,17 @@
         fsEnter: "Smartboard",
         fsExit: "Exit Full",
       },
+      panelTitles: {
+        heartFlow: "Tap Part to Glow",
+        heartValves: "Tap Valve to Glow",
+        heartCond: "Tap Node to Glow",
+        blood: "Tap to Glow",
+        clearGlow: "Show All",
+      },
       canvas: {
         heartFlowTitle: "HUMAN HEART • SYSTOLE & DIASTOLE (NCERT FIG. 5.10)",
         heartValvesTitle: "FOUR HEART VALVES • ONE-WAY BLOOD FLOW",
-        heartCondTitle: "CARDIAC CONDUCTION SYSTEM • SA NODE → PURKINJE",
+        heartCondTitle: "CARDIAC CONDUCTION • SA NODE → PURKINJE",
         heartLabels: {
           supVena: "Superior Vena Cava",
           infVena: "Inferior Vena Cava",
@@ -60,9 +67,9 @@
           condHis: "3. Impulse Down Bundle of His",
           condPurk: "4. Purkinje Fibers Trigger Ventricles",
         },
-        heartFlowHud: "Blue = Oxygen-Poor Blood (Right Side) • Red = Oxygen-Rich Blood (Left Side)",
-        heartValvesHud: "4 one-way valves snap open & shut in rhythm so blood never flows backward",
-        heartCondHud: "SA Node (Pacemaker) → AV Node → Bundle of His → Purkinje Fibers",
+        heartFlowHud: "Tap any label on the left panel to glow that exact chamber or vessel",
+        heartValvesHud: "4 realistic one-way valves snap open & shut in rhythm so blood never flows backward",
+        heartCondHud: "SA Node (Pacemaker) → AV Node → Bundle of His → Branched Purkinje Fibers",
 
         doubleTitle: "DOUBLE CIRCULATION • NCERT FIG. 5.11",
         doubleLabels: {
@@ -95,19 +102,18 @@
         },
         capHud: "Smallest blood vessels where material exchange happens between blood and cells",
 
-        bloodTitle: "COMPOSITION OF HUMAN BLOOD (MICROSCOPIC VIEW)",
+        bloodTitle: "COMPOSITION OF HUMAN BLOOD",
         bloodLabels: {
-          plasma: "Plasma (~55% Fluid)",
+          plasma: "Plasma (~55%)",
           rbc: "Red Blood Cells (RBC)",
-          wbc: "White Blood Cell (WBC)",
+          wbc: "White Blood Cells (WBC)",
           platelet: "Platelets",
         },
-        bloodHud: "Plasma (55%) carries nutrients & wastes • RBCs carry O₂ • WBCs fight germs • Platelets clot blood",
+        bloodHud: "Select Plasma, RBC, WBC, or Platelets on the left to glow them in the bloodstream",
 
         clotTitle: "BLOOD CLOTTING MECHANISM (4 STAGES)",
         clotLabels: {
           vesselWall: "Injured Vessel Wall",
-          cut: "Cut / Wound",
           bleed: "Blood Loss",
           platelets: "Platelets",
           fibrin: "Fibrin Mesh",
@@ -152,7 +158,7 @@
         eyebrow: "PART 2 • NCERT FIG. 5.10",
         heading: "The Human Heart — Flow, Four Valves & Electrical Conduction",
         subtitle:
-          "Switch filters to inspect Systole/Diastole blood flow, all 4 heart valves opening and closing, or the SA Node → AV Node → Bundle of His → Purkinje Fibers pathway",
+          "Select any part on the left panel to highlight and glow it on the anatomical heart, or switch between Flow, 4 Valves, and SA/AV Node Conduction",
         filterTitle: "Heart Anatomical Filter",
         filters: {
           flow: { btn: "Systole & Diastole", pill: "Normal Flow (Systole & Diastole)" },
@@ -184,7 +190,7 @@
           tag: "KEY FEATURE 2 • CONDUCTION SYSTEM",
           title: "SA Node, AV Node, Bundle of His & Purkinje Fibers",
           summary:
-            "The SA Node (Natural Pacemaker) in the Right Atrium generates rhythmic electrical impulses. The impulse travels to the AV Node (brief pause so atria empty), then down the Bundle of His in the septum, and spreads via Purkinje Fibers to contract both ventricles together.",
+            "The SA Node (Natural Pacemaker) in the Right Atrium generates rhythmic electrical impulses. The impulse travels to the AV Node (brief pause so atria empty), then down the Bundle of His in the septum, and spreads via branched Purkinje Fibers to contract both ventricles together.",
           fact: "Because the SA Node generates its own rhythm, the human heart is myogenic.",
         },
         notes: [
@@ -263,8 +269,8 @@
         eyebrow: "PART 5 • BLOOD & CLOTTING MECHANISM",
         heading: "Composition of Blood & Step-by-Step Blood Clotting",
         subtitle:
-          "Explore Plasma, RBCs, WBCs, and Platelets with a complete comparative table, followed by the 4-step Blood Clotting cascade",
-        compTitle: "A • COMPOSITION OF HUMAN BLOOD (PLASMA + CELLS)",
+          "Select Plasma, RBC, WBC, or Platelets on the left panel to glow them inside the bloodstream, followed by the 4-step Blood Clotting cascade",
+        compTitle: "A • COMPOSITION OF HUMAN BLOOD (SELECT TO GLOW)",
         clotTitle: "B • STEP-BY-STEP BLOOD CLOTTING MECHANISM",
         tableHeading: "Detailed Comparison of Blood Corpuscles (RBC, WBC & Platelets)",
         tableHeaders: ["Feature", "Red Blood Cells (RBC)", "White Blood Cells (WBC)", "Platelets (Thrombocytes)"],
@@ -414,7 +420,7 @@
       chapterBadge: "अध्याय 05 • संपूर्ण NCERT",
       title: "मानव परिसंचरण तंत्र — संपूर्ण NCERT अध्याय",
       subtitle:
-        "मानव हृदय (वाल्व व SA/AV नोड फ़िल्टर सहित, NCERT चित्र 5.10), दोहरा परिसंचरण (चित्र 5.11), रक्त वाहिकाएँ, रक्त के घटक व 4-चरणीय रक्त स्कंदन प्रक्रिया",
+        "मानव हृदय (सेलेक्ट-एंड-ग्लो पैनल, वाल्व व SA/AV नोड फ़िल्टर सहित, NCERT चित्र 5.10), दोहरा परिसंचरण (चित्र 5.11), रक्त वाहिकाएँ, रक्त के घटक व 4-चरणीय रक्त स्कंदन",
       jump: {
         guide: "1. मूल अवधारणाएँ",
         heart: "2. मानव हृदय",
@@ -431,9 +437,16 @@
         fsEnter: "स्मार्टबोर्ड",
         fsExit: "बाहर निकलें",
       },
+      panelTitles: {
+        heartFlow: "भाग चुनें (ग्लो)",
+        heartValves: "कपाट चुनें (ग्लो)",
+        heartCond: "नोड चुनें (ग्लो)",
+        blood: "घटक चुनें (ग्लो)",
+        clearGlow: "सभी दिखाएँ",
+      },
       canvas: {
         heartFlowTitle: "मानव हृदय • प्रकुंचन व अनुशिथिलन (NCERT चित्र 5.10)",
-        heartValvesTitle: "हृदय के चारों वाल्व • एकदिशीय रक्त प्रवाह",
+        heartValvesTitle: "हृदय के चारों कपाट • एकदिशीय रक्त प्रवाह",
         heartCondTitle: "हृदय चालन तंत्र • SA नोड → पर्किंजे तंतु",
         heartLabels: {
           supVena: "ऊर्ध्व महाशिरा",
@@ -463,9 +476,9 @@
           condHis: "3. हिस के बंडल से नीचे प्रवाह",
           condPurk: "4. पर्किंजे तंतु द्वारा निलय संकुचन",
         },
-        heartFlowHud: "नीला = विऑक्सीजनित रक्त (दायाँ भाग) • लाल = ऑक्सीजनित रक्त (बायाँ भाग)",
+        heartFlowHud: "बाएँ पैनल से किसी भी भाग को चुनें — वह हृदय पर चमकने (Glow) लगेगा",
         heartValvesHud: "चारों एकदिशीय कपाट लयबद्ध खुलते-बंद होते हैं ताकि रक्त कभी उल्टा न बहे",
-        heartCondHud: "SA नोड (पेसमेकर) → AV नोड → हिस के बंडल → पर्किंजे तंतु",
+        heartCondHud: "SA नोड (पेसमेकर) → AV नोड → हिस के बंडल → शाखित पर्किंजे तंतु",
 
         doubleTitle: "दोहरा परिसंचरण • NCERT चित्र 5.11",
         doubleLabels: {
@@ -498,19 +511,18 @@
         },
         capHud: "सबसे पतली रक्त वाहिकाएँ जहाँ रक्त व कोशिकाओं के बीच पदार्थों का विनिमय होता है",
 
-        bloodTitle: "मानव रक्त की संरचना (सूक्ष्मदर्शी दृश्य)",
+        bloodTitle: "मानव रक्त की संरचना",
         bloodLabels: {
-          plasma: "प्लाज़्मा (~55% तरल)",
+          plasma: "प्लाज़्मा (~55%)",
           rbc: "लाल रक्त कणिका (RBC)",
           wbc: "श्वेत रक्त कणिका (WBC)",
           platelet: "प्लेटलेट्स",
         },
-        bloodHud: "प्लाज़्मा (55%) पोषक तत्व ले जाता है • RBC ऑक्सीजन • WBC सुरक्षा • प्लेटलेट्स थक्का जमाती हैं",
+        bloodHud: "बाएँ पैनल से प्लाज़्मा, RBC, WBC या प्लेटलेट्स चुनें — वे रक्तधारा में चमक उठेंगे",
 
         clotTitle: "रक्त स्कंदन (थक्का जमने) की 4-चरणीय प्रक्रिया",
         clotLabels: {
           vesselWall: "क्षतिग्रस्त वाहिका भित्ति",
-          cut: "घाव / कट",
           bleed: "रक्तस्राव",
           platelets: "प्लेटलेट्स",
           fibrin: "फाइब्रिन जाल",
@@ -555,7 +567,7 @@
         eyebrow: "भाग 2 • NCERT चित्र 5.10",
         heading: "मानव हृदय — रक्त प्रवाह, चारों कपाट व विद्युत चालन तंत्र",
         subtitle:
-          "फ़िल्टर बदलकर प्रकुंचन/अनुशिथिलन प्रवाह, चारों कपाटों का खुलना-बंद होना, या SA नोड → AV नोड → हिस के बंडल → पर्किंजे तंतु मार्ग देखें",
+          "बाएँ पैनल से किसी भी अंग को चुनकर उसे चमकते (Glow) देखें, या प्रवाह, 4 कपाट व SA/AV नोड चालन फ़िल्टर बदलें",
         filterTitle: "हृदय संरचना फ़िल्टर चुनें",
         filters: {
           flow: { btn: "प्रकुंचन व अनुशिथिलन", pill: "सामान्य प्रवाह (प्रकुंचन व अनुशिथिलन)" },
@@ -666,8 +678,8 @@
         eyebrow: "भाग 5 • रक्त एवं रक्त स्कंदन प्रक्रिया",
         heading: "रक्त की संरचना एवं 4-चरणीय रक्त स्कंदन (थक्का जमना)",
         subtitle:
-          "प्लाज़्मा, RBC, WBC और प्लेटलेट्स की तुलनात्मक सारणी तथा चोट लगने पर रक्त का थक्का जमने की क्रमबद्ध प्रक्रिया देखें",
-        compTitle: "A • मानव रक्त की संरचना (प्लाज़्मा + कणिकाएँ)",
+          "बाएँ पैनल से प्लाज़्मा, RBC, WBC या प्लेटलेट्स चुनकर उन्हें रक्तधारा में चमकते देखें, फिर 4-चरणीय रक्त स्कंदन समझें",
+        compTitle: "A • मानव रक्त की संरचना (चुनकर ग्लो देखें)",
         clotTitle: "B • 4-चरणीय रक्त स्कंदन (Blood Clotting) प्रक्रिया",
         tableHeading: "रक्त कणिकाओं की विस्तृत तुलना (RBC, WBC व प्लेटलेट्स)",
         tableHeaders: ["विशेषता", "लाल रक्त कणिका (RBC)", "श्वेत रक्त कणिका (WBC)", "प्लेटलेट्स (बिंबाणु)"],
@@ -816,7 +828,7 @@
       chapterBadge: "অধ্যায় ০৫ • সম্পূর্ণ NCERT",
       title: "মানব সংবহনতন্ত্র — সম্পূর্ণ NCERT অধ্যায়",
       subtitle:
-        "অ্যানাটমিক্যাল মানব হৃৎপিণ্ড (কপাটিকা ও SA/AV নোড ফিল্টারসহ, NCERT চিত্র 5.10), দ্বিসংবহন (চিত্র 5.11), রক্তনালী, রক্তের উপাদান ও ৪-ধাপের রক্ত তঞ্চন প্রক্রিয়া",
+        "অ্যানাটমিক্যাল মানব হৃৎপিণ্ড (সিলেক্ট-অ্যান্ড-গ্লো প্যানেল, কপাটিকা ও SA/AV নোড ফিল্টারসহ), দ্বিসংবহন (চিত্র 5.11), রক্তনালী, রক্তের উপাদান ও ৪-ধাপের রক্ত তঞ্চন",
       jump: {
         guide: "১. মূল ধারণা",
         heart: "২. মানব হৃৎপিণ্ড",
@@ -833,6 +845,13 @@
         fsEnter: "স্মার্টবোর্ড",
         fsExit: "বের হন",
       },
+      panelTitles: {
+        heartFlow: "অংশ বাছুন (গ্লো)",
+        heartValves: "কপাটিকা বাছুন",
+        heartCond: "পরিবহন অংশ বাছুন",
+        blood: "উপাদান বাছুন",
+        clearGlow: "সব দেখুন",
+      },
       canvas: {
         heartFlowTitle: "মানব হৃৎপিণ্ড • সিস্টোল ও ডায়াস্টোল (NCERT চিত্র 5.10)",
         heartValvesTitle: "হৃৎপিণ্ডের চারটি কপাটিকা • একমুখী রক্তপ্রবাহ",
@@ -847,11 +866,11 @@
           rv: "ডান নিলয়",
           la: "বাম অলিন্দ",
           lv: "বাম নিলয়",
-          septum: "বিভেদক প্রাচীর (Septum)",
+          septum: "বিভেদক প্রাচীর",
           tricuspid: "ত্রিপত্রক কপাটিকা",
           bicuspid: "দ্বিপত্রক (মাইট্রাল)",
-          pulmValve: "ফুসফুসীয় অর্ধচন্দ্রাকৃতি",
-          aorticValve: "মহাধমনী অর্ধচন্দ্রাকৃতি",
+          pulmValve: "ফুসফুসীয় কপাটিকা",
+          aorticValve: "মহাধমনী কপাটিকা",
           saNode: "SA নোড (পেসমেকার)",
           avNode: "AV নোড",
           his: "হিজ-এর তন্তু",
@@ -865,9 +884,9 @@
           condHis: "৩. হিজ-এর তন্তু দিয়ে নিচে প্রবাহ",
           condPurk: "৪. পার্কিঞ্জি তন্তু দিয়ে নিলয়ে সংকোচন",
         },
-        heartFlowHud: "নীল = অক্সিজেনবিহীন রক্ত (ডান দিক) • লাল = অক্সিজেনযুক্ত রক্ত (বাম দিক)",
+        heartFlowHud: "বাঁ-পাশের প্যানেল থেকে যেকোনো অংশে ক্লিক করুন — হৃৎপিণ্ডে সেই অংশটি গ্লো করবে",
         heartValvesHud: "চারটি একমুখী কপাটিকা ছন্দময়ভাবে খুলে ও বন্ধ হয়ে রক্তের বিপরীত প্রবাহ আটকায়",
-        heartCondHud: "SA নোড (পেসমেকার) → AV নোড → হিজ-এর তন্তু → পার্কিঞ্জি তন্তু",
+        heartCondHud: "SA নোড (পেসমেকার) → AV নোড → হিজ-এর তন্তু → শাখান্বিত পার্কিঞ্জি তন্তু",
 
         doubleTitle: "দ্বিসংবহন (Double Circulation) • NCERT চিত্র 5.11",
         doubleLabels: {
@@ -900,19 +919,18 @@
         },
         capHud: "ক্ষুদ্রতম রক্তনালী যেখানে রক্ত ও কোষের মধ্যে পদার্থের বিনিময় ঘটে",
 
-        bloodTitle: "মানব রক্তের উপাদান (অণুবীক্ষণিক দৃশ্য)",
+        bloodTitle: "মানব রক্তের উপাদান",
         bloodLabels: {
-          plasma: "রক্তরস (~55% তরল)",
+          plasma: "রক্তরস (~55%)",
           rbc: "লোহিত রক্তকণিকা (RBC)",
           wbc: "শ্বেত রক্তকণিকা (WBC)",
           platelet: "অণুচক্রিকা (Platelets)",
         },
-        bloodHud: "রক্তরস (55%) পুষ্টি বহন করে • RBC অক্সিজেন • WBC রোগ প্রতিরোধ • অণুচক্রিকা রক্ত জমাট বাঁধায়",
+        bloodHud: "বাঁ-পাশের প্যানেল থেকে রক্তরস, RBC, WBC বা অণুচক্রিকা বাছুন — রক্তস্রোতে সেটি গ্লো করবে",
 
         clotTitle: "রক্ত তঞ্চন প্রক্রিয়া (৪টি ধাপ)",
         clotLabels: {
           vesselWall: "ক্ষতযুক্ত রক্তনালীর প্রাচীর",
-          cut: "ক্ষতস্থান",
           bleed: "রক্তক্ষরণ",
           platelets: "অণুচক্রিকা",
           fibrin: "ফাইব্রিন জালক",
@@ -957,7 +975,7 @@
         eyebrow: "অংশ ২ • NCERT চিত্র 5.10",
         heading: "মানব হৃৎপিণ্ড — রক্তপ্রবাহ, চারটি কপাটিকা ও পরিবহন তন্ত্র",
         subtitle:
-          "ফিল্টার বদলে সিস্টোল/ডায়াস্টোল রক্তপ্রবাহ, চারটি কপাটিকার কাজ, অথবা SA নোড → AV নোড → হিজ-এর তন্তু → পার্কিঞ্জি তন্তু পথ দেখুন",
+          "বাঁ-পাশের প্যানেল থেকে যেকোনো অংশে ক্লিক করে সেটি গ্লো হতে দেখুন, অথবা প্রবাহ, ৪টি কপাটিকা ও SA/AV নোড ফিল্টার বদলান",
         filterTitle: "হৃৎপিণ্ডের অ্যানাটমিক্যাল ফিল্টার",
         filters: {
           flow: { btn: "সিস্টোল ও ডায়াস্টোল", pill: "স্বাভাবিক প্রবাহ (সিস্টোল ও ডায়াস্টোল)" },
@@ -989,7 +1007,7 @@
           tag: "মূল বৈশিষ্ট্য ২ • পরিবহন তন্ত্র",
           title: "SA নোড, AV নোড, হিজ-এর তন্তু ও পার্কিঞ্জি তন্তু",
           summary:
-            "ডান অলিন্দের প্রাচীরে থাকা SA নোড (প্রাকৃতিক পেসমেকার) ছন্দময় বৈদ্যুতিক সংকেত তৈরি করে। সংকেত AV নোডে সামান্য থেমে বিভেদক প্রাচীরের 'হিজ-এর তন্তু' হয়ে 'পার্কিঞ্জি তন্তু' দিয়ে দুই নিলয়ে ছড়িয়ে সংকোচন ঘটায়।",
+            "ডান অলিন্দের প্রাচীরে থাকা SA নোড (প্রাকৃতিক পেসমেকার) ছন্দময় বৈদ্যুতিক সংকেত তৈরি করে। সংকেত AV নোডে সামান্য থেমে বিভেদক প্রাচীরের 'হিজ-এর তন্তু' হয়ে শাখান্বিত 'পার্কিঞ্জি তন্তু' দিয়ে দুই নিলয়ে ছড়িয়ে সংকোচন ঘটায়।",
           fact: "নিজে থেকেই স্পন্দন সৃষ্টি করতে পারে বলে মানব হৃৎপিণ্ডকে মায়োজেনিক (Myogenic) বলে।",
         },
         notes: [
@@ -1068,8 +1086,8 @@
         eyebrow: "অংশ ৫ • রক্ত ও রক্ত তঞ্চন প্রক্রিয়া",
         heading: "রক্তের উপাদান ও ধাপে ধাপে রক্ত তঞ্চন প্রক্রিয়া",
         subtitle:
-          "রক্তরস, RBC, WBC ও অণুচক্রিকার তুলনামূলক সারণি এবং ক্ষতস্থানে ৪টি ধাপে রক্ত জমাট বাঁধার সম্পূর্ণ প্রক্রিয়া দেখুন",
-        compTitle: "A • মানব রক্তের উপাদান (রক্তরস + রক্তকণিকা)",
+          "বাঁ-পাশের প্যানেল থেকে রক্তরস, RBC, WBC বা অণুচক্রিকা বাছাই করে রক্তস্রোতে গ্লো হতে দেখুন, তারপর ৪-ধাপের রক্ত তঞ্চন বুঝুন",
+        compTitle: "A • মানব রক্তের উপাদান (সিলেক্ট করে গ্লো দেখুন)",
         clotTitle: "B • ধাপে ধাপে রক্ত তঞ্চন প্রক্রিয়া (Blood Clotting)",
         tableHeading: "রক্তকণিকার বিস্তারিত তুলনামূলক সারণি (RBC, WBC ও অণুচক্রিকা)",
         tableHeaders: ["বৈশিষ্ট্য", "লোহিত রক্তকণিকা (RBC)", "শ্বেত রক্তকণিকা (WBC)", "অণুচক্রিকা (Platelets)"],
@@ -1217,20 +1235,23 @@
 
   const ui = {
     heartFilter: "flow", // "flow" | "valves" | "conduction"
+    heartGlow: null,     // selected part key to glow on heart canvas
     bpm: 72,
     heartPaused: false,
     heartSlow: false,
 
     doublePaused: false,
-    circuit: "both", // "both" | "pulmonary" | "systemic"
+    circuit: "both",
 
     vesselPaused: false,
-    vessel: "artery", // "artery" | "vein" | "capillary"
+    vessel: "artery",
 
     bloodPaused: false,
+    bloodGlow: null, // "plasma" | "rbc" | "wbc" | "platelet" | null
+
     clotPaused: false,
     clotAuto: true,
-    clotStep: 0, // 0..3
+    clotStep: 0,
 
     openQA: 0,
     quizQ: 0,
@@ -1245,7 +1266,7 @@
   }
 
   // =========================================================
-  // DRAWING HELPERS (LEADER LINES, PILLS, ARROWS, DOTS)
+  // DRAWING HELPERS
   // =========================================================
   function drawDot(ctx, x, y, r, fill, stroke, strokeW) {
     ctx.beginPath();
@@ -1323,6 +1344,91 @@
   }
 
   // =========================================================
+  // RENDER INTERACTIVE LEFT-SIDE SELECT & GLOW PANELS
+  // =========================================================
+  function renderHeartLabelPanel() {
+    const panel = document.getElementById("heart-label-panel");
+    if (!panel) return;
+    const cd = getCD();
+    const hl = cd.canvas.heartLabels;
+    const pt = cd.panelTitles;
+
+    let items = [];
+    let title = pt.heartFlow;
+    if (ui.heartFilter === "flow") {
+      items = [
+        { key: "supVena", label: hl.supVena, dot: "#38bdf8" },
+        { key: "infVena", label: hl.infVena, dot: "#38bdf8" },
+        { key: "ra", label: hl.ra, dot: "#38bdf8" },
+        { key: "rv", label: hl.rv, dot: "#38bdf8" },
+        { key: "pulmArt", label: hl.pulmArt, dot: "#38bdf8" },
+        { key: "pulmVein", label: hl.pulmVein, dot: "#e0637d" },
+        { key: "la", label: hl.la, dot: "#e0637d" },
+        { key: "lv", label: hl.lv, dot: "#e0637d" },
+        { key: "aorta", label: hl.aorta, dot: "#e0637d" },
+        { key: "septum", label: hl.septum, dot: "#fbbf24" },
+      ];
+    } else if (ui.heartFilter === "valves") {
+      title = pt.heartValves;
+      items = [
+        { key: "tricuspid", label: hl.tricuspid, dot: "#38bdf8" },
+        { key: "bicuspid", label: hl.bicuspid, dot: "#e0637d" },
+        { key: "pulmValve", label: hl.pulmValve, dot: "#56c99b" },
+        { key: "aorticValve", label: hl.aorticValve, dot: "#fbbf24" },
+      ];
+    } else {
+      title = pt.heartCond;
+      items = [
+        { key: "saNode", label: hl.saNode, dot: "#fbbf24" },
+        { key: "avNode", label: hl.avNode, dot: "#fbbf24" },
+        { key: "his", label: hl.his, dot: "#f59e0b" },
+        { key: "purkinje", label: hl.purkinje, dot: "#fde047" },
+      ];
+    }
+
+    panel.innerHTML = `<div class="label-panel-title">${title}</div>`;
+    items.forEach((it) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `glow-sel-btn${ui.heartGlow === it.key ? " active" : ""}`;
+      btn.innerHTML = `<span class="sub-dot" style="background:${it.dot};"></span><span>${it.label}</span>`;
+      btn.addEventListener("click", () => {
+        ui.heartGlow = ui.heartGlow === it.key ? null : it.key;
+        renderHeartLabelPanel();
+      });
+      panel.appendChild(btn);
+    });
+  }
+
+  function renderBloodLabelPanel() {
+    const panel = document.getElementById("blood-label-panel");
+    if (!panel) return;
+    const cd = getCD();
+    const bl = cd.canvas.bloodLabels;
+    const pt = cd.panelTitles;
+
+    const items = [
+      { key: "plasma", label: bl.plasma, dot: "#fbbf24" },
+      { key: "rbc", label: bl.rbc, dot: "#e0637d" },
+      { key: "wbc", label: bl.wbc, dot: "#38bdf8" },
+      { key: "platelet", label: bl.platelet, dot: "#fde047" },
+    ];
+
+    panel.innerHTML = `<div class="label-panel-title">${pt.blood}</div>`;
+    items.forEach((it) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `glow-sel-btn${ui.bloodGlow === it.key ? " active" : ""}`;
+      btn.innerHTML = `<span class="sub-dot" style="background:${it.dot};"></span><span>${it.label}</span>`;
+      btn.addEventListener("click", () => {
+        ui.bloodGlow = ui.bloodGlow === it.key ? null : it.key;
+        renderBloodLabelPanel();
+      });
+      panel.appendChild(btn);
+    });
+  }
+
+  // =========================================================
   // RENDER ALL 6 STRUCTURED NCERT SECTIONS
   // =========================================================
   function renderGuide() {
@@ -1357,6 +1463,7 @@
     const cd = getCD();
     renderDetailCard("heart-card-1", cd.heartSec.card1, "❤️");
     renderDetailCard("heart-card-2", cd.heartSec.card2, "⚡");
+    renderHeartLabelPanel();
 
     const fObj = cd.heartSec.filters[ui.heartFilter] || cd.heartSec.filters.flow;
     const fPill = document.getElementById("heart-filter-pill");
@@ -1439,6 +1546,7 @@
     renderDetailCard("blood-card-2", cd.bloodSec.card2, "🧬");
     renderDetailCard("clot-card-1", cd.bloodSec.clotCard1, "🩹");
     renderDetailCard("clot-card-2", cd.bloodSec.clotCard2, "🧪");
+    renderBloodLabelPanel();
 
     const tblWrap = document.getElementById("blood-comp-table");
     if (tblWrap) {
@@ -1702,10 +1810,10 @@
   }
 
   // =========================================================
-  // CANVAS 1: TEXTBOOK ANATOMICAL HEART + 3 FILTERS
-  //   Filter 1 ("flow"): Systole & Diastole Blood Flow (Zero-overlap labels!)
-  //   Filter 2 ("valves"): 4 Large Illuminated One-Way Heart Valves
-  //   Filter 3 ("conduction"): SA Node -> AV Node -> Bundle of His -> Purkinje Fibers
+  // CANVAS 1: PROPER ANATOMICAL HEART + SELECT & GLOW
+  //   - Sculpted textbook heart silhouette (NOT oval!), tightly connected vessels
+  //   - Zero cluttered text labels on canvas -> controlled by Left Select & Glow Panel
+  //   - Realistic hinged 4 Valves & Richly Branched Purkinje Fibers
   // =========================================================
   function startHeartCanvas() {
     const canvas = document.getElementById("heart-canvas");
@@ -1714,15 +1822,15 @@
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const LOG_W = 540;
-    const LOG_H = 440;
+    const LOG_W = 400;
+    const LOG_H = 430;
     let width = LOG_W;
     let height = LOG_H;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const resize = () => {
       const r = box.getBoundingClientRect();
-      width = Math.max(260, r.width);
+      width = Math.max(220, r.width);
       height = Math.max(240, r.height);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
@@ -1732,18 +1840,19 @@
     const ro = new ResizeObserver(resize);
     ro.observe(box);
 
+    // Tightly bounded internal blood paths
     const BLUE_PATH = [
-      [204, 72], [208, 134], [216, 178], [222, 260], [250, 272], [256, 152], [244, 96], [218, 96],
+      [130, 74], [134, 146], [142, 186], [154, 266], [186, 282], [190, 152], [178, 108], [136, 108],
     ];
     const RED_PATH = [
-      [356, 160], [322, 174], [312, 268], [284, 276], [284, 150], [288, 86], [316, 86],
+      [304, 166], [260, 182], [250, 274], [220, 284], [218, 152], [220, 92], [262, 92],
     ];
 
-    // Conduction pathway: SA Node -> AV Node -> Bundle of His -> Left & Right Purkinje Fibers
-    const COND_SA_AV = [[206, 148], [228, 166], [256, 198]];
-    const COND_HIS = [[256, 198], [264, 242], [268, 286]];
-    const COND_PURK_R = [[268, 286], [234, 282], [206, 250], [204, 218]];
-    const COND_PURK_L = [[268, 286], [306, 288], [332, 252], [334, 218]];
+    // Conduction pathways with densely branched Purkinje Fibers!
+    const COND_SA_AV = [[128, 158], [156, 174], [192, 206]];
+    const COND_HIS = [[192, 206], [198, 250], [202, 294]];
+    const COND_PURK_R = [[202, 294], [164, 290], [132, 260], [122, 222]];
+    const COND_PURK_L = [[202, 294], [244, 298], [278, 264], [284, 220]];
 
     let lastTime = performance.now();
     let elapsed = 0;
@@ -1759,6 +1868,7 @@
       const cv = getCD().canvas;
       const hl = cv.heartLabels;
       const filt = ui.heartFilter;
+      const glow = ui.heartGlow;
       const blue = isLight ? "#0284c7" : "#38bdf8";
       const rose = isLight ? "#c24b65" : "#e0637d";
       const gold = "#fbbf24";
@@ -1768,6 +1878,9 @@
       const phase = elapsed % 1;
       const systole = phase < 0.32 ? Math.sin((phase / 0.32) * Math.PI) : 0;
       const scale = 1 - systole * 0.028;
+      const glowPulse = 14 + Math.sin(elapsed * 8) * 6;
+
+      const isG = (k) => glow === k;
 
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1777,276 +1890,389 @@
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
-      // Top Filter Title & Live Status Pill
-      const topTitle =
-        filt === "valves" ? cv.heartValvesTitle : filt === "conduction" ? cv.heartCondTitle : cv.heartFlowTitle;
-      const topCol = filt === "valves" ? blue : filt === "conduction" ? gold : rose;
-      drawPillTag(ctx, 210, 20, topTitle, topCol, isLight, 8);
-
+      // Top Status Pill (clear of Smartboard button)
       let statusTxt = systole > 0.2 ? hl.systole : hl.diastole;
       if (filt === "valves") statusTxt = systole > 0.2 ? hl.valvesOpenSL : hl.valvesOpenAV;
       if (filt === "conduction") {
         statusTxt =
           phase < 0.25 ? hl.condSA : phase < 0.48 ? hl.condAV : phase < 0.72 ? hl.condHis : hl.condPurk;
       }
-      drawPillTag(ctx, 270, 44, statusTxt, filt === "conduction" ? gold : systole > 0.2 ? gold : blue, isLight, 7.6);
+      drawPillTag(ctx, 162, 22, statusTxt, filt === "conduction" ? gold : systole > 0.2 ? gold : blue, isLight, 7.8);
 
-      // Animate anatomical heart body
+      // Animate whole sculpted anatomical heart
       ctx.save();
-      ctx.translate(270, 218);
+      ctx.translate(200, 224);
       ctx.scale(scale, 1 + systole * 0.018);
-      ctx.translate(-270, -218);
+      ctx.translate(-200, -224);
 
-      // 1. GREAT VESSELS (Superior & Inferior Vena Cava, Aortic Arch, Pulmonary Trunk, Pulmonary Veins)
-      const vesselAlpha = filt === "conduction" ? 0.35 : 0.92;
+      // =========================================================
+      // 1. TIGHTLY BOUNDED GREAT VESSELS (Connected seamlessly into Heart)
+      // =========================================================
+      const vAlpha = filt === "conduction" ? 0.32 : 0.95;
       ctx.save();
-      ctx.globalAlpha = vesselAlpha;
+      ctx.globalAlpha = vAlpha;
 
-      // Superior Vena Cava (Blue, entering RA from top-left)
-      ctx.strokeStyle = blue;
-      ctx.lineWidth = 17;
+      // Superior Vena Cava (Enters RA cleanly from top-left)
+      ctx.save();
+      if (isG("supVena")) {
+        ctx.shadowColor = "#fef08a";
+        ctx.shadowBlur = glowPulse;
+      }
+      ctx.strokeStyle = isG("supVena") ? gold : blue;
+      ctx.lineWidth = isG("supVena") ? 22 : 18;
       ctx.beginPath();
-      ctx.moveTo(204, 72);
-      ctx.lineTo(208, 152);
-      ctx.stroke();
-
-      // Inferior Vena Cava (Blue, entering RA from bottom-left)
-      ctx.lineWidth = 15;
-      ctx.beginPath();
-      ctx.moveTo(208, 286);
-      ctx.lineTo(212, 336);
-      ctx.stroke();
-
-      // Aortic Arch (Red, arching over top from LV)
-      ctx.strokeStyle = rose;
-      ctx.lineWidth = 18;
-      ctx.beginPath();
-      ctx.moveTo(284, 184);
-      ctx.lineTo(284, 102);
-      ctx.bezierCurveTo(284, 70, 326, 70, 328, 106);
-      ctx.stroke();
-
-      // Pulmonary Trunk & Branches (Blue, exiting RV and splitting)
-      ctx.strokeStyle = blue;
-      ctx.lineWidth = 15;
-      ctx.beginPath();
-      ctx.moveTo(256, 188);
-      ctx.lineTo(256, 114);
-      ctx.quadraticCurveTo(256, 98, 224, 98);
-      ctx.moveTo(256, 106);
-      ctx.lineTo(298, 106);
-      ctx.stroke();
-
-      // Pulmonary Veins (Red, entering LA from viewer-right)
-      ctx.strokeStyle = rose;
-      ctx.lineWidth = 11;
-      ctx.beginPath();
-      ctx.moveTo(360, 152);
-      ctx.lineTo(324, 162);
-      ctx.moveTo(360, 172);
-      ctx.lineTo(324, 176);
+      ctx.moveTo(130, 72);
+      ctx.lineTo(134, 160);
       ctx.stroke();
       ctx.restore();
 
-      // 2. ANATOMICAL TILTED-APEX HEART SILHOUETTE
-      const hGrad = ctx.createRadialGradient(264, 200, 18, 272, 224, 134);
-      hGrad.addColorStop(0, isLight ? "rgba(224,99,125,0.28)" : "rgba(224,99,125,0.34)");
-      hGrad.addColorStop(1, isLight ? "rgba(136,19,55,0.48)" : "rgba(136,19,55,0.60)");
+      // Inferior Vena Cava (Enters RA base cleanly from bottom-left)
+      ctx.save();
+      if (isG("infVena")) {
+        ctx.shadowColor = "#fef08a";
+        ctx.shadowBlur = glowPulse;
+      }
+      ctx.strokeStyle = isG("infVena") ? gold : blue;
+      ctx.lineWidth = isG("infVena") ? 20 : 16;
+      ctx.beginPath();
+      ctx.moveTo(136, 294);
+      ctx.lineTo(136, 350);
+      ctx.stroke();
+      ctx.restore();
+
+      // Aortic Arch + 3 Classic Top Arterial Branches (Emerges from LV)
+      ctx.save();
+      if (isG("aorta")) {
+        ctx.shadowColor = "#fef08a";
+        ctx.shadowBlur = glowPulse;
+      }
+      ctx.strokeStyle = isG("aorta") ? gold : rose;
+      ctx.lineWidth = isG("aorta") ? 23 : 19;
+      ctx.beginPath();
+      ctx.moveTo(216, 186);
+      ctx.lineTo(216, 108);
+      ctx.bezierCurveTo(216, 68, 272, 68, 272, 114);
+      ctx.stroke();
+      // 3 Superior Aortic Branches
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.moveTo(226, 80);
+      ctx.lineTo(220, 56);
+      ctx.moveTo(244, 76);
+      ctx.lineTo(244, 54);
+      ctx.moveTo(260, 82);
+      ctx.lineTo(268, 58);
+      ctx.stroke();
+      ctx.restore();
+
+      // Pulmonary Trunk & Bifurcation (Emerges from RV and splits left & right)
+      ctx.save();
+      if (isG("pulmArt")) {
+        ctx.shadowColor = "#fef08a";
+        ctx.shadowBlur = glowPulse;
+      }
+      ctx.strokeStyle = isG("pulmArt") ? gold : blue;
+      ctx.lineWidth = isG("pulmArt") ? 20 : 16;
+      ctx.beginPath();
+      ctx.moveTo(190, 194);
+      ctx.lineTo(190, 122);
+      ctx.quadraticCurveTo(190, 104, 146, 104);
+      ctx.moveTo(190, 114);
+      ctx.lineTo(246, 114);
+      ctx.stroke();
+      ctx.restore();
+
+      // Pulmonary Veins (2 vessels entering Left Atrium cleanly from viewer-right)
+      ctx.save();
+      if (isG("pulmVein")) {
+        ctx.shadowColor = "#fef08a";
+        ctx.shadowBlur = glowPulse;
+      }
+      ctx.strokeStyle = isG("pulmVein") ? gold : rose;
+      ctx.lineWidth = isG("pulmVein") ? 14 : 11;
+      ctx.beginPath();
+      ctx.moveTo(312, 158);
+      ctx.lineTo(266, 168);
+      ctx.moveTo(312, 180);
+      ctx.lineTo(266, 184);
+      ctx.stroke();
+      ctx.restore();
+      ctx.restore();
+
+      // =========================================================
+      // 2. PROPER SCULPTED ANATOMICAL HEART SILHOUETTE (NOT OVAL!)
+      // =========================================================
+      const hGrad = ctx.createRadialGradient(196, 206, 18, 204, 232, 146);
+      hGrad.addColorStop(0, isLight ? "rgba(224,99,125,0.34)" : "rgba(224,99,125,0.40)");
+      hGrad.addColorStop(0.65, isLight ? "rgba(180,45,78,0.44)" : "rgba(159,18,57,0.52)");
+      hGrad.addColorStop(1, isLight ? "rgba(120,20,48,0.58)" : "rgba(100,14,42,0.68)");
       ctx.fillStyle = hGrad;
       ctx.strokeStyle = "#fda4af";
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 3.2;
       ctx.beginPath();
-      ctx.moveTo(266, 128);
-      ctx.bezierCurveTo(186, 118, 174, 232, 232, 294);
-      ctx.bezierCurveTo(264, 328, 304, 336, 324, 312); // Tilted Left Apex!
-      ctx.bezierCurveTo(362, 266, 360, 136, 266, 128);
+      // Top atrial groove -> Right Atrium bulge -> Right Ventricle margin -> Left-tilted Apex -> Left Ventricle -> Left Atrium
+      ctx.moveTo(202, 134);
+      ctx.bezierCurveTo(154, 114, 104, 142, 102, 194);
+      ctx.bezierCurveTo(100, 250, 134, 294, 178, 324);
+      ctx.bezierCurveTo(210, 346, 246, 354, 266, 336); // Sculpted Anatomical Apex!
+      ctx.bezierCurveTo(298, 306, 310, 248, 302, 192);
+      ctx.bezierCurveTo(296, 146, 254, 120, 202, 134);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      // 3. FOUR ANATOMICAL CHAMBERS
-      const chamAlpha = filt === "conduction" ? 0.35 : 0.9;
+      // =========================================================
+      // 3. FOUR TIGHTLY INTEGRATED CHAMBERS + SEPTUM
+      // =========================================================
+      const cAlpha = filt === "conduction" ? 0.34 : 0.94;
       ctx.save();
-      ctx.globalAlpha = chamAlpha;
+      ctx.globalAlpha = cAlpha;
 
-      // Right Atrium (Viewer-Left Top)
-      ctx.fillStyle = "rgba(56,189,248,0.28)";
-      ctx.strokeStyle = blue;
-      ctx.lineWidth = 2;
+      // Right Atrium (RA)
+      ctx.save();
+      if (isG("ra")) {
+        ctx.shadowColor = "#fef08a";
+        ctx.shadowBlur = glowPulse;
+      }
+      ctx.fillStyle = isG("ra") ? "rgba(251,191,36,0.42)" : "rgba(56,189,248,0.30)";
+      ctx.strokeStyle = isG("ra") ? gold : blue;
+      ctx.lineWidth = isG("ra") ? 3.5 : 2;
       ctx.beginPath();
-      ctx.roundRect(194, 144, 62, 52, 20);
-      ctx.fill();
-      ctx.stroke();
-
-      // Right Ventricle (Viewer-Left Bottom)
-      ctx.beginPath();
-      ctx.moveTo(198, 204);
-      ctx.lineTo(258, 204);
-      ctx.lineTo(266, 300);
-      ctx.quadraticCurveTo(208, 278, 198, 204);
+      ctx.moveTo(120, 160);
+      ctx.bezierCurveTo(118, 138, 184, 138, 188, 162);
+      ctx.lineTo(188, 202);
+      ctx.lineTo(124, 202);
       ctx.closePath();
       ctx.fill();
-      ctx.stroke();
-
-      // Left Atrium (Viewer-Right Top)
-      ctx.fillStyle = "rgba(224,99,125,0.30)";
-      ctx.strokeStyle = rose;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(280, 146, 62, 50, 20);
-      ctx.fill();
-      ctx.stroke();
-
-      // Left Ventricle (Viewer-Right Bottom — Thickest Muscular Wall!)
-      ctx.lineWidth = 5;
-      ctx.beginPath();
-      ctx.moveTo(276, 204);
-      ctx.lineTo(340, 204);
-      ctx.bezierCurveTo(342, 272, 318, 314, 282, 308);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Muscular Septum (Slanted slightly toward tilted apex)
-      ctx.strokeStyle = gold;
-      ctx.lineWidth = 6.5;
-      ctx.beginPath();
-      ctx.moveTo(264, 146);
-      ctx.lineTo(274, 312);
       ctx.stroke();
       ctx.restore();
 
-      // 4. FILTER-SPECIFIC OVERLAYS!
+      // Right Ventricle (RV)
+      ctx.save();
+      if (isG("rv")) {
+        ctx.shadowColor = "#fef08a";
+        ctx.shadowBlur = glowPulse;
+      }
+      ctx.fillStyle = isG("rv") ? "rgba(251,191,36,0.42)" : "rgba(56,189,248,0.30)";
+      ctx.strokeStyle = isG("rv") ? gold : blue;
+      ctx.lineWidth = isG("rv") ? 3.5 : 2.2;
+      ctx.beginPath();
+      ctx.moveTo(124, 210);
+      ctx.lineTo(192, 210);
+      ctx.lineTo(202, 316);
+      ctx.bezierCurveTo(148, 294, 122, 258, 124, 210);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Left Atrium (LA)
+      ctx.save();
+      if (isG("la")) {
+        ctx.shadowColor = "#fef08a";
+        ctx.shadowBlur = glowPulse;
+      }
+      ctx.fillStyle = isG("la") ? "rgba(251,191,36,0.42)" : "rgba(224,99,125,0.32)";
+      ctx.strokeStyle = isG("la") ? gold : rose;
+      ctx.lineWidth = isG("la") ? 3.5 : 2;
+      ctx.beginPath();
+      ctx.moveTo(214, 162);
+      ctx.bezierCurveTo(218, 140, 282, 140, 282, 166);
+      ctx.lineTo(280, 202);
+      ctx.lineTo(214, 202);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Left Ventricle (LV — Thickest Muscular Wall!)
+      ctx.save();
+      if (isG("lv")) {
+        ctx.shadowColor = "#fef08a";
+        ctx.shadowBlur = glowPulse;
+      }
+      ctx.fillStyle = isG("lv") ? "rgba(251,191,36,0.42)" : "rgba(224,99,125,0.34)";
+      ctx.strokeStyle = isG("lv") ? gold : rose;
+      ctx.lineWidth = isG("lv") ? 6 : 5;
+      ctx.beginPath();
+      ctx.moveTo(212, 210);
+      ctx.lineTo(280, 210);
+      ctx.bezierCurveTo(284, 276, 260, 326, 220, 322);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Thick Muscular Septum
+      ctx.save();
+      if (isG("septum")) {
+        ctx.shadowColor = "#fef08a";
+        ctx.shadowBlur = glowPulse;
+      }
+      ctx.strokeStyle = isG("septum") ? "#fef08a" : gold;
+      ctx.lineWidth = isG("septum") ? 9 : 7;
+      ctx.beginPath();
+      ctx.moveTo(198, 152);
+      ctx.lineTo(208, 324);
+      ctx.stroke();
+      ctx.restore();
+      ctx.restore();
+
+      // =========================================================
+      // 4. FILTER-SPECIFIC REALISTIC MECHANICS
+      // =========================================================
       if (filt === "flow") {
-        // Normal Blood Flow Particles & Approved Arrows
         for (let i = 0; i < 6; i++) {
           const bt = (elapsed * 0.34 + i / 6) % 1;
           const [bx, by] = samplePolyline(BLUE_PATH, bt);
-          drawDot(ctx, bx, by, 3.6, blue, "#ffffff", 0.7);
+          drawDot(ctx, bx, by, 3.8, blue, "#ffffff", 0.7);
 
           const rt = (elapsed * 0.34 + i / 6 + 0.15) % 1;
           const [rx, ry] = samplePolyline(RED_PATH, rt);
-          drawDot(ctx, rx, ry, 3.6, rose, "#ffffff", 0.7);
+          drawDot(ctx, rx, ry, 3.8, rose, "#ffffff", 0.7);
         }
-        drawArrow(ctx, 226, 190, 226, 218, blue, 4.8);
-        drawArrow(ctx, 310, 190, 310, 218, rose, 4.8);
-        drawArrow(ctx, 256, 142, 256, 118, blue, 4.8);
-        drawArrow(ctx, 284, 142, 284, 118, rose, 4.8);
+        drawArrow(ctx, 156, 192, 156, 224, blue, 5);
+        drawArrow(ctx, 246, 192, 246, 224, rose, 5);
+        drawArrow(ctx, 190, 150, 190, 124, blue, 5);
+        drawArrow(ctx, 216, 150, 216, 124, rose, 5);
       } else if (filt === "valves") {
-        // HIGHLIGHTED 4 HEART VALVES OPENING & CLOSING CLEARLY!
-        const avOpen = systole < 0.25 ? 11 : 0; // AV valves open during diastole
-        const slOpen = systole >= 0.25 ? 9 : 0; // Semilunar valves open during systole
+        // REALISTIC HINGED 4 HEART VALVES WITH VALVE RINGS & LEAFLETS!
+        const avOpen = systole < 0.28 ? 14 : 0; // AV valves open during diastole
+        const slOpen = systole >= 0.28 ? 11 : 0; // Semilunar valves open during systole
 
-        // 1) Tricuspid Valve (Right AV)
-        ctx.strokeStyle = avOpen > 0 ? "#38bdf8" : gold;
-        ctx.lineWidth = 3.8;
-        ctx.beginPath();
-        ctx.moveTo(206, 200);
-        ctx.lineTo(226, 200 + avOpen);
-        ctx.moveTo(246, 200);
-        ctx.lineTo(228, 200 + avOpen);
-        ctx.stroke();
-        if (avOpen > 0) drawArrow(ctx, 227, 184, 227, 224, blue, 5.2);
+        const drawValvePair = (cx, cy, halfW, openAmt, dirY, col, glowKey) => {
+          ctx.save();
+          if (isG(glowKey)) {
+            ctx.shadowColor = "#fef08a";
+            ctx.shadowBlur = glowPulse;
+          }
+          // Fibrous Valve Ring Anchors
+          drawDot(ctx, cx - halfW, cy, 4.2, "#ffffff", col, 1.5);
+          drawDot(ctx, cx + halfW, cy, 4.2, "#ffffff", col, 1.5);
 
-        // 2) Bicuspid / Mitral Valve (Left AV)
-        ctx.strokeStyle = avOpen > 0 ? "#fb7185" : gold;
-        ctx.lineWidth = 3.8;
-        ctx.beginPath();
-        ctx.moveTo(290, 200);
-        ctx.lineTo(310, 200 + avOpen);
-        ctx.moveTo(330, 200);
-        ctx.lineTo(312, 200 + avOpen);
-        ctx.stroke();
-        if (avOpen > 0) drawArrow(ctx, 311, 184, 311, 224, rose, 5.2);
+          // Hinged Leaflets
+          ctx.strokeStyle = isG(glowKey) ? "#fef08a" : col;
+          ctx.lineWidth = isG(glowKey) ? 5 : 4;
+          ctx.beginPath();
+          ctx.moveTo(cx - halfW, cy);
+          ctx.quadraticCurveTo(cx - halfW * 0.35, cy + dirY * openAmt * 0.6, cx - 2, cy + dirY * openAmt);
+          ctx.moveTo(cx + halfW, cy);
+          ctx.quadraticCurveTo(cx + halfW * 0.35, cy + dirY * openAmt * 0.6, cx + 2, cy + dirY * openAmt);
+          ctx.stroke();
 
-        // 3) Pulmonary Semilunar Valve (RV -> Pulmonary Artery)
-        ctx.strokeStyle = slOpen > 0 ? mint : gold;
-        ctx.lineWidth = 3.6;
-        ctx.beginPath();
-        ctx.moveTo(246, 166);
-        ctx.lineTo(255, 166 - slOpen);
-        ctx.moveTo(266, 166);
-        ctx.lineTo(257, 166 - slOpen);
-        ctx.stroke();
-        if (slOpen > 0) drawArrow(ctx, 256, 178, 256, 146, mint, 5);
+          if (openAmt > 0) {
+            drawArrow(ctx, cx, cy - dirY * 14, cx, cy + dirY * 22, isG(glowKey) ? gold : col, 5.2);
+          }
+          ctx.restore();
+        };
 
-        // 4) Aortic Semilunar Valve (LV -> Aorta)
-        ctx.strokeStyle = slOpen > 0 ? mint : gold;
-        ctx.lineWidth = 3.6;
-        ctx.beginPath();
-        ctx.moveTo(274, 166);
-        ctx.lineTo(283, 166 - slOpen);
-        ctx.moveTo(294, 166);
-        ctx.lineTo(285, 166 - slOpen);
-        ctx.stroke();
-        if (slOpen > 0) drawArrow(ctx, 284, 178, 284, 146, mint, 5);
+        drawValvePair(156, 206, 24, avOpen, 1, blue, "tricuspid");
+        drawValvePair(246, 206, 24, avOpen, 1, rose, "bicuspid");
+        drawValvePair(190, 174, 12, slOpen, -1, mint, "pulmValve");
+        drawValvePair(216, 174, 12, slOpen, -1, gold, "aorticValve");
       } else {
-        // ELECTRICAL CONDUCTION SYSTEM (SA Node -> AV Node -> Bundle of His -> Purkinje Fibers!)
-        ctx.strokeStyle = "rgba(251,191,36,0.45)";
-        ctx.lineWidth = 3.4;
-        [COND_SA_AV, COND_HIS, COND_PURK_R, COND_PURK_L].forEach((pts) => {
+        // ELECTRICAL CONDUCTION SYSTEM WITH RICHLY BRANCHED PURKINJE FIBERS!
+        // Internodal tracts (SA -> AV)
+        ctx.save();
+        ctx.strokeStyle = isG("saNode") ? "#fef08a" : "rgba(251,191,36,0.55)";
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(128, 158);
+        ctx.quadraticCurveTo(160, 172, 192, 206);
+        ctx.stroke();
+        ctx.restore();
+
+        // Bundle of His down Septum
+        ctx.save();
+        if (isG("his")) {
+          ctx.shadowColor = "#fef08a";
+          ctx.shadowBlur = glowPulse;
+        }
+        ctx.strokeStyle = isG("his") ? "#fef08a" : "rgba(251,191,36,0.75)";
+        ctx.lineWidth = isG("his") ? 6 : 4;
+        ctx.beginPath();
+        ctx.moveTo(192, 206);
+        ctx.lineTo(198, 250);
+        ctx.lineTo(202, 294);
+        ctx.stroke();
+        ctx.restore();
+
+        // Richly Branched Purkinje Fibers wrapping BOTH ventricular walls!
+        ctx.save();
+        if (isG("purkinje")) {
+          ctx.shadowColor = "#fef08a";
+          ctx.shadowBlur = glowPulse;
+        }
+        ctx.strokeStyle = isG("purkinje") ? "#fef08a" : "rgba(253,224,71,0.78)";
+        ctx.lineWidth = isG("purkinje") ? 3.8 : 2.6;
+        [COND_PURK_R, COND_PURK_L].forEach((pts) => {
           ctx.beginPath();
           ctx.moveTo(pts[0][0], pts[0][1]);
           for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
           ctx.stroke();
         });
+        // Fine Terminal Purkinje Arborization Twigs along outer ventricular walls!
+        const twigs = [
+          // Right Ventricle wall branches
+          [[164, 290], [150, 302]], [[148, 276], [134, 286]], [[132, 260], [118, 266]],
+          [[128, 242], [114, 244]], [[122, 222], [112, 214]], [[122, 222], [132, 216]],
+          // Left Ventricle wall branches
+          [[244, 298], [258, 314]], [[262, 282], [278, 294]], [[278, 264], [292, 270]],
+          [[281, 242], [294, 242]], [[284, 220], [294, 212]], [[284, 220], [272, 216]],
+        ];
+        ctx.lineWidth = isG("purkinje") ? 2.4 : 1.7;
+        twigs.forEach(([a, b]) => {
+          ctx.beginPath();
+          ctx.moveTo(a[0], a[1]);
+          ctx.lineTo(b[0], b[1]);
+          ctx.stroke();
+        });
+        ctx.restore();
 
-        // Glowing SA Node (Pacemaker) & AV Node
-        const saGlow = phase < 0.25 ? 11 + Math.sin(elapsed * 24) * 3 : 6.5;
-        const avGlow = phase >= 0.25 && phase < 0.48 ? 10 + Math.sin(elapsed * 24) * 3 : 6;
-        drawDot(ctx, 206, 148, saGlow, "rgba(251,191,36,0.35)");
-        drawDot(ctx, 206, 148, 5.5, gold, "#ffffff", 1.2);
-        drawDot(ctx, 256, 198, avGlow, "rgba(251,191,36,0.35)");
-        drawDot(ctx, 256, 198, 5, gold, "#ffffff", 1.2);
+        // Glowing SA Node (Pacemaker)
+        ctx.save();
+        const saR = phase < 0.25 || isG("saNode") ? 13 + Math.sin(elapsed * 20) * 3 : 7;
+        if (isG("saNode")) {
+          ctx.shadowColor = "#fef08a";
+          ctx.shadowBlur = glowPulse;
+        }
+        drawDot(ctx, 128, 158, saR, "rgba(251,191,36,0.38)");
+        drawDot(ctx, 128, 158, 6.2, gold, "#ffffff", 1.4);
+        ctx.restore();
 
-        // Travelling Golden Electrical Impulse Spark along the exact conduction sequence!
+        // Glowing AV Node
+        ctx.save();
+        const avR = (phase >= 0.25 && phase < 0.48) || isG("avNode") ? 12 + Math.sin(elapsed * 20) * 3 : 6.5;
+        if (isG("avNode")) {
+          ctx.shadowColor = "#fef08a";
+          ctx.shadowBlur = glowPulse;
+        }
+        drawDot(ctx, 192, 206, avR, "rgba(251,191,36,0.38)");
+        drawDot(ctx, 192, 206, 5.6, gold, "#ffffff", 1.4);
+        ctx.restore();
+
+        // Travelling Electrical Impulse Spark
         if (phase < 0.25) {
           const [sx, sy] = samplePolyline(COND_SA_AV, phase / 0.25);
-          drawDot(ctx, sx, sy, 5, "#fef08a", gold, 1.5);
+          drawDot(ctx, sx, sy, 5.4, "#fef08a", gold, 1.5);
         } else if (phase < 0.48) {
-          drawDot(ctx, 256, 198, 6.2, "#fef08a", gold, 1.5);
+          drawDot(ctx, 192, 206, 6.5, "#fef08a", gold, 1.5);
         } else if (phase < 0.72) {
           const [hx, hy] = samplePolyline(COND_HIS, (phase - 0.48) / 0.24);
-          drawDot(ctx, hx, hy, 5, "#fef08a", gold, 1.5);
+          drawDot(ctx, hx, hy, 5.4, "#fef08a", gold, 1.5);
         } else {
           const tP = (phase - 0.72) / 0.28;
           const [rx, ry] = samplePolyline(COND_PURK_R, tP);
           const [lx, ly] = samplePolyline(COND_PURK_L, tP);
-          drawDot(ctx, rx, ry, 4.8, "#fef08a", gold, 1.4);
-          drawDot(ctx, lx, ly, 4.8, "#fef08a", gold, 1.4);
+          drawDot(ctx, rx, ry, 5, "#fef08a", gold, 1.4);
+          drawDot(ctx, lx, ly, 5, "#fef08a", gold, 1.4);
         }
 
-        // Approved Conduction Direction Arrows
-        drawArrow(ctx, 224, 163, 242, 181, gold, 4.6);
-        drawArrow(ctx, 261, 224, 265, 252, gold, 4.6);
+        drawArrow(ctx, 148, 170, 174, 190, gold, 4.8);
+        drawArrow(ctx, 196, 232, 200, 264, gold, 4.8);
       }
 
       ctx.restore();
-
-      // 5. ZERO-OVERLAP CLEAN LEADER-LINE CALLOUTS (Spaced cleanly on Left x=82 & Right x=456!)
-      if (filt === "flow") {
-        drawCallout(ctx, 204, 86, 82, 86, hl.supVena, blue, isLight, 7.5);
-        drawCallout(ctx, 226, 98, 82, 130, hl.pulmArt, blue, isLight, 7.5);
-        drawCallout(ctx, 198, 174, 82, 178, hl.ra, blue, isLight, 7.5);
-        drawCallout(ctx, 210, 248, 82, 248, hl.rv, blue, isLight, 7.5);
-        drawCallout(ctx, 210, 314, 82, 314, hl.infVena, blue, isLight, 7.5);
-
-        drawCallout(ctx, 316, 84, 454, 86, hl.aorta, rose, isLight, 7.5);
-        drawCallout(ctx, 354, 158, 454, 146, hl.pulmVein, rose, isLight, 7.5);
-        drawCallout(ctx, 338, 186, 454, 196, hl.la, rose, isLight, 7.5);
-        drawCallout(ctx, 332, 262, 454, 262, hl.lv, rose, isLight, 7.5);
-        drawCallout(ctx, 274, 308, 274, 352, hl.septum, gold, isLight, 7.5);
-      } else if (filt === "valves") {
-        drawCallout(ctx, 252, 162, 92, 138, hl.pulmValve, mint, isLight, 7.6);
-        drawCallout(ctx, 226, 204, 92, 224, hl.tricuspid, blue, isLight, 7.6);
-        drawCallout(ctx, 288, 162, 448, 138, hl.aorticValve, mint, isLight, 7.6);
-        drawCallout(ctx, 312, 204, 448, 224, hl.bicuspid, rose, isLight, 7.6);
-      } else {
-        drawCallout(ctx, 206, 148, 94, 136, hl.saNode, gold, isLight, 7.6);
-        drawCallout(ctx, 256, 198, 448, 162, hl.avNode, gold, isLight, 7.6);
-        drawCallout(ctx, 264, 244, 448, 232, hl.his, gold, isLight, 7.6);
-        drawCallout(ctx, 212, 256, 94, 268, hl.purkinje, gold, isLight, 7.6);
-      }
 
       // Bottom HUD
       const hudTxt =
@@ -2055,14 +2281,14 @@
       ctx.strokeStyle = isLight ? "rgba(15,23,42,0.12)" : "rgba(104,184,230,0.22)";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.roundRect(12, 384, 516, 42, 10);
+      ctx.roundRect(10, 376, 380, 42, 10);
       ctx.fill();
       ctx.stroke();
 
-      ctx.font = "700 9.2px 'Plus Jakarta Sans', sans-serif";
+      ctx.font = "700 8.5px 'Plus Jakarta Sans', sans-serif";
       ctx.fillStyle = textCol;
       ctx.textAlign = "center";
-      ctx.fillText(`❤️ ${hudTxt}`, 270, 409);
+      ctx.fillText(`❤️ ${hudTxt}`, 200, 401);
 
       ctx.restore();
       requestAnimationFrame(frame);
@@ -2416,7 +2642,9 @@
   }
 
   // =========================================================
-  // CANVAS 4: COMPOSITION OF BLOOD (PLASMA, RBC, WBC, PLATELETS)
+  // CANVAS 4: COMPOSITION OF BLOOD WITH SELECT & GLOW
+  //   - Zero static leader lines chasing moving cells!
+  //   - Selecting Plasma / RBC / WBC / Platelets on the left panel glows them live!
   // =========================================================
   function startBloodCanvas() {
     const canvas = document.getElementById("blood-canvas");
@@ -2425,15 +2653,15 @@
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const LOG_W = 480;
-    const LOG_H = 340;
+    const LOG_W = 400;
+    const LOG_H = 330;
     let width = LOG_W;
     let height = LOG_H;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const resize = () => {
       const r = box.getBoundingClientRect();
-      width = Math.max(260, r.width);
+      width = Math.max(220, r.width);
       height = Math.max(190, r.height);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
@@ -2453,12 +2681,13 @@
 
       const isLight = BL.getState().theme === "light";
       const cv = getCD().canvas;
-      const bl = cv.bloodLabels;
+      const g = ui.bloodGlow;
       const rose = isLight ? "#c24b65" : "#e0637d";
       const blue = isLight ? "#0284c7" : "#38bdf8";
       const gold = "#fbbf24";
       const purple = "#c084fc";
       const textCol = isLight ? "#162235" : "#e6effa";
+      const glowPulse = 14 + Math.sin(elapsed * 8) * 6;
 
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -2468,70 +2697,100 @@
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
-      drawPillTag(ctx, 186, 22, cv.bloodTitle, rose, isLight, 8);
+      drawPillTag(ctx, 146, 22, cv.bloodTitle, rose, isLight, 8);
 
-      // Pale-Yellow Plasma Stream inside Blood Vessel
-      ctx.fillStyle = isLight ? "rgba(254,240,138,0.45)" : "rgba(251,191,36,0.14)";
-      ctx.strokeStyle = rose;
-      ctx.lineWidth = 3;
+      // 1. PLASMA STREAM (Glows bright golden-yellow when "plasma" selected!)
+      ctx.save();
+      if (g === "plasma") {
+        ctx.shadowColor = "#fde047";
+        ctx.shadowBlur = glowPulse;
+      }
+      ctx.fillStyle =
+        g === "plasma"
+          ? isLight
+            ? "rgba(250,204,21,0.65)"
+            : "rgba(250,204,21,0.34)"
+          : isLight
+          ? "rgba(254,240,138,0.42)"
+          : "rgba(251,191,36,0.14)";
+      ctx.strokeStyle = g === "plasma" ? gold : rose;
+      ctx.lineWidth = g === "plasma" ? 4.5 : 3;
       ctx.beginPath();
-      ctx.roundRect(24, 92, 432, 168, 20);
+      ctx.roundRect(18, 72, 364, 186, 20);
       ctx.fill();
       ctx.stroke();
+      ctx.restore();
 
-      // 1. Biconcave Red Blood Cells (RBCs) flowing smoothly
+      // 2. BICONCAVE RED BLOOD CELLS (RBCs — All glow when "rbc" selected!)
+      ctx.save();
+      if (g && g !== "rbc") ctx.globalAlpha = 0.35;
+      if (g === "rbc") {
+        ctx.shadowColor = "#fef08a";
+        ctx.shadowBlur = glowPulse;
+      }
       for (let i = 0; i < 9; i++) {
-        const rx = 42 + ((elapsed * 46 + i * 48) % 396);
-        const ry = 132 + (i % 3) * 42 + Math.sin(elapsed * 2 + i) * 6;
-        ctx.fillStyle = rose;
-        ctx.strokeStyle = "#fda4af";
-        ctx.lineWidth = 1.4;
+        const rx = 34 + ((elapsed * 44 + i * 40) % 332);
+        const ry = 110 + (i % 3) * 52 + Math.sin(elapsed * 2 + i) * 6;
+        ctx.fillStyle = g === "rbc" ? "#fb7185" : rose;
+        ctx.strokeStyle = g === "rbc" ? "#fef08a" : "#fda4af";
+        ctx.lineWidth = g === "rbc" ? 2.4 : 1.4;
         ctx.beginPath();
-        ctx.ellipse(rx, ry, 13, 8.5, 0.15, 0, Math.PI * 2);
+        ctx.ellipse(rx, ry, 13.5, 8.8, 0.15, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
-        // Biconcave central dimple
         ctx.fillStyle = "rgba(136,19,55,0.42)";
         ctx.beginPath();
         ctx.ellipse(rx, ry, 5.5, 3, 0.15, 0, Math.PI * 2);
         ctx.fill();
       }
+      ctx.restore();
 
-      // 2. Large Nucleated White Blood Cell (WBC)
-      const wx = 186 + Math.sin(elapsed * 0.8) * 28;
-      const wy = 176;
-      drawDot(ctx, wx, wy, 20, isLight ? "#f8fafc" : "#e2e8f0", blue, 2);
-      // Multi-lobed purple nucleus inside WBC
-      drawDot(ctx, wx - 5, wy - 3, 6.2, purple);
-      drawDot(ctx, wx + 6, wy - 2, 5.8, purple);
-      drawDot(ctx, wx, wy + 6, 5.5, purple);
-
-      // 3. Tiny Oval Platelets
-      for (let i = 0; i < 7; i++) {
-        const px = 48 + ((elapsed * 62 + i * 58) % 384);
-        const py = 114 + (i % 4) * 38;
-        drawDot(ctx, px, py, 3.8, gold, "#713f12", 0.8);
+      // 3. NUCLEATED WHITE BLOOD CELLS (WBCs — Glow when "wbc" selected!)
+      ctx.save();
+      if (g && g !== "wbc") ctx.globalAlpha = 0.35;
+      if (g === "wbc") {
+        ctx.shadowColor = "#7dd3fc";
+        ctx.shadowBlur = glowPulse;
       }
+      const wbcs = [
+        [140 + Math.sin(elapsed * 0.8) * 28, 165],
+        [278 + Math.cos(elapsed * 0.7) * 24, 136],
+      ];
+      wbcs.forEach(([wx, wy]) => {
+        drawDot(ctx, wx, wy, 20, isLight ? "#f8fafc" : "#e2e8f0", g === "wbc" ? gold : blue, g === "wbc" ? 3.2 : 2);
+        drawDot(ctx, wx - 5, wy - 3, 6.2, purple);
+        drawDot(ctx, wx + 6, wy - 2, 5.8, purple);
+        drawDot(ctx, wx, wy + 6, 5.5, purple);
+      });
+      ctx.restore();
 
-      // Clean Leader-Line Labels
-      drawCallout(ctx, 84, 110, 96, 60, bl.plasma, gold, isLight, 7.6);
-      drawCallout(ctx, wx, wy - 18, 240, 60, bl.wbc, blue, isLight, 7.6);
-      drawCallout(ctx, 356, 134, 384, 60, bl.rbc, rose, isLight, 7.6);
-      drawCallout(ctx, 326, 226, 366, 272, bl.platelet, gold, isLight, 7.6);
+      // 4. PLATELETS (All glow bright gold when "platelet" selected!)
+      ctx.save();
+      if (g && g !== "platelet") ctx.globalAlpha = 0.35;
+      if (g === "platelet") {
+        ctx.shadowColor = "#fef08a";
+        ctx.shadowBlur = glowPulse;
+      }
+      for (let i = 0; i < 8; i++) {
+        const px = 38 + ((elapsed * 58 + i * 44) % 324);
+        const py = 96 + (i % 4) * 44;
+        drawDot(ctx, px, py, g === "platelet" ? 5.6 : 4, g === "platelet" ? "#fef08a" : gold, "#713f12", 1);
+      }
+      ctx.restore();
 
       // Bottom HUD
       ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.84)";
       ctx.strokeStyle = isLight ? "rgba(15,23,42,0.12)" : "rgba(104,184,230,0.22)";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.roundRect(12, 286, 456, 40, 10);
+      ctx.roundRect(10, 276, 380, 42, 10);
       ctx.fill();
       ctx.stroke();
 
-      ctx.font = "700 8.8px 'Plus Jakarta Sans', sans-serif";
+      ctx.font = "700 8.5px 'Plus Jakarta Sans', sans-serif";
       ctx.fillStyle = textCol;
       ctx.textAlign = "center";
-      ctx.fillText(`🩸 ${cv.bloodHud}`, 240, 310);
+      ctx.fillText(`🩸 ${cv.bloodHud}`, 200, 301);
 
       ctx.restore();
       requestAnimationFrame(frame);
@@ -2543,10 +2802,6 @@
 
   // =========================================================
   // CANVAS 5: 4-STEP BLOOD CLOTTING MECHANISM
-  //   Step 0: Cut + Bleeding Arrow + Platelets Rushing -> Thromboplastin
-  //   Step 1: Prothrombin + Ca2+ -> Active Thrombin
-  //   Step 2: Fibrinogen -> Golden Fibrin Mesh Weaving Across Cut
-  //   Step 3: RBCs Trapped in Fibrin Mesh -> Blood Clot Seals Cut (Bleeding Stops!)
   // =========================================================
   function startClotCanvas() {
     const canvas = document.getElementById("clot-canvas");
@@ -2612,32 +2867,26 @@
 
       drawPillTag(ctx, 180, 22, cv.clotTitle, rose, isLight, 8);
 
-      // Injured Blood Vessel Walls (Gap / Cut at Top Center x=196..284, y=132)
       ctx.fillStyle = isLight ? "rgba(224,99,125,0.14)" : "rgba(224,99,125,0.16)";
       ctx.fillRect(28, 134, 424, 118);
 
       ctx.strokeStyle = rose;
       ctx.lineWidth = 7;
       ctx.beginPath();
-      // Top wall left of cut
       ctx.moveTo(28, 134);
       ctx.lineTo(196, 134);
-      // Top wall right of cut
       ctx.moveTo(284, 134);
       ctx.lineTo(452, 134);
-      // Intact bottom wall
       ctx.moveTo(28, 252);
       ctx.lineTo(452, 252);
       ctx.stroke();
 
-      // Normal flowing RBCs inside the vessel
       for (let i = 0; i < 6; i++) {
         const rx = 40 + ((elapsed * 65 + i * 70) % 400);
         const ry = 186 + (i % 2) * 34;
         drawDot(ctx, rx, ry, 6.2, rose, "#fda4af", 1);
       }
 
-      // STEP 0 & 1: Bleeding out of the cut + Approved Bleeding Arrow
       if (step < 3) {
         const bleedCount = step === 0 ? 4 : step === 1 ? 3 : 1;
         for (let i = 0; i < bleedCount; i++) {
@@ -2650,7 +2899,6 @@
         }
       }
 
-      // Platelets rushing to the cut (Steps 0..3) + Approved Platelet Rush Arrow in Step 0
       if (step === 0) {
         drawArrow(ctx, 186, 176, 214, 146, gold, 5);
       }
@@ -2662,7 +2910,6 @@
         drawDot(ctx, px, py + j, 5, gold, "#713f12", 1);
       });
 
-      // STEP 1: Ca²⁺ & Thrombin activation glow at the cut
       if (step >= 1) {
         const cg = ctx.createRadialGradient(240, 134, 4, 240, 134, 34);
         cg.addColorStop(0, "rgba(56,189,248,0.42)");
@@ -2676,7 +2923,6 @@
         }
       }
 
-      // STEP 2 & 3: Golden-White Fibrin Mesh Weaving Across the Cut!
       if (step >= 2) {
         ctx.strokeStyle = "#fde047";
         ctx.lineWidth = 2.1;
@@ -2693,7 +2939,6 @@
         }
       }
 
-      // STEP 3: RBCs Trapped in Fibrin Mesh -> Complete Blood Clot Seals Wound!
       if (step === 3) {
         const trapped = [
           [212, 128], [230, 122], [250, 124], [268, 128], [222, 140], [242, 138], [260, 140],
@@ -2704,11 +2949,9 @@
         drawPillTag(ctx, 240, 88, `✅ ${cl.clot}`, mint, isLight, 8);
       }
 
-      // Clean Leader Labels
       drawCallout(ctx, 112, 134, 96, 86, cl.vesselWall, rose, isLight, 7.5);
       drawCallout(ctx, 276, 142, 376, 94, cl.platelets, gold, isLight, 7.5);
 
-      // Step-by-Step Chemical Equation Banner (Bottom)
       ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.88)";
       ctx.strokeStyle = step === 3 ? mint : gold;
       ctx.lineWidth = 1.3;
@@ -2760,6 +3003,7 @@
     document.querySelectorAll("[data-hfilter]").forEach((b) => {
       b.addEventListener("click", () => {
         ui.heartFilter = b.getAttribute("data-hfilter") || "flow";
+        ui.heartGlow = null;
         renderHeartSection();
       });
     });

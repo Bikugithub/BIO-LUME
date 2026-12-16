@@ -3,12 +3,238 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Circulatory System, Heart &amp; Blood Cells — BioLume</title>
-  <meta name="description" content="Interactive 4-chamber human heart diagram, 60 FPS blood circulation, ECG, and complete Blood Cells (RBC, WBC divisions, Platelets) microscope lab and lesson plan." />
+  <title>Human Circulatory System — Guided NCERT Chapter | BioLume</title>
+  <meta name="description" content="Complete Class 9-10 NCERT Human Circulatory System in English, Hindi, and Bengali: Core Concepts, Human Heart Structure (NCERT Fig. 5.10), Double Circulation (NCERT Fig. 5.11), Arteries, Veins, Capillaries, Blood Pressure, Platelets, Lymph, Comparative Table, NCERT Q&A, and Assessment." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .chapter-jump-bar {
+      position: sticky;
+      top: 64px;
+      z-index: 25;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      margin-bottom: 24px;
+      border-radius: 14px;
+      align-items: center;
+      justify-content: center;
+    }
+    .jump-link {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(104, 184, 230, 0.08);
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .jump-link:hover {
+      border-color: var(--accent);
+      background: rgba(104, 184, 230, 0.18);
+      transform: translateY(-1px);
+    }
+    .ncert-section {
+      margin-top: 42px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 128px;
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .guide-card {
+      padding: 17px 18px;
+      border-radius: 16px;
+    }
+    .guide-card h3 {
+      margin: 6px 0 8px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .guide-card p {
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--muted);
+    }
+    .single-section-block {
+      padding: 20px;
+      border-radius: 20px;
+    }
+    .two-card-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .two-card-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .three-btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .sub-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(104, 184, 230, 0.06);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+    .sub-btn:hover {
+      border-color: var(--accent);
+    }
+    .sub-btn.active {
+      background: rgba(104, 184, 230, 0.22);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent) inset;
+    }
+    .sub-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .ncert-table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .ncert-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.62;
+    }
+    .ncert-table th,
+    .ncert-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .ncert-table th {
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(104, 184, 230, 0.09);
+    }
+    .qa-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: rgba(104, 184, 230, 0.04);
+    }
+    .qa-q-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: inherit;
+    }
+    .qa-ans {
+      padding: 10px 16px 14px;
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+    }
+    .stage-fs-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 15;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(8, 16, 30, 0.78);
+      color: #e6effa;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      backdrop-filter: blur(8px);
+      transition: all 0.18s ease;
+    }
+    [data-theme="light"] .stage-fs-btn {
+      background: rgba(255, 255, 255, 0.92);
+      color: #162235;
+    }
+    .stage-fs-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .flip-stage,
+    .heart-stage {
+      position: relative;
+    }
+    .heart-stage:fullscreen,
+    .flip-stage:fullscreen {
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      max-height: none;
+      border-radius: 0;
+      background: var(--bg, #071120);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .heart-stage:fullscreen canvas,
+    .flip-stage:fullscreen canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    @media (max-width: 760px) {
+      .two-card-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .three-btn-row {
+        grid-template-columns: 1fr;
+      }
+      .single-section-block {
+        padding: 14px;
+      }
+    }
+  </style>
 </head>
 <body class="lab-grid-bg">
   <!-- TOP NAVIGATION BAR -->
@@ -30,7 +256,7 @@
           <span class="brand-text">
             <span class="brand-row">
               <strong data-i18n="brand">BioLume</strong>
-              <span class="chapter-badge" data-i18n="nav.chapterBadge">Chapter 01 • Live Simulation</span>
+              <span id="cir-chapter-badge" class="chapter-badge">Chapter 05 • NCERT Complete</span>
             </span>
             <span class="brand-tagline" data-i18n="tagline">Living Human Biology Atlas</span>
           </span>
@@ -57,131 +283,245 @@
     </div>
   </header>
 
-  <!-- SECTION 1: HEART CROSS-SECTION & PUMPING LAB -->
   <main class="heart-view">
-    <div class="heart-header">
+    <!-- PAGE TITLE -->
+    <div class="heart-header" style="margin-bottom:14px;">
       <div>
-        <h1 class="heart-title" data-i18n="heartLab.title">Human Heart — Live Cross-Section</h1>
-        <p class="heart-subtitle" data-i18n="heartLab.subtitle">Tap any chamber, vessel, or node to inspect real-time physiology</p>
-      </div>
-
-      <div class="heart-toggles">
-        <button id="btn-pause" class="pill-btn" type="button">⏸ <span id="pause-label">Pause</span></button>
-        <button id="btn-electric" class="pill-btn active-electric" type="button" aria-pressed="true">
-          <span>⚡</span>
-          <span data-i18n="heartLab.toggles.electrical">SA/AV Electrical Wave</span>
-        </button>
-        <button id="btn-pins" class="pill-btn active-accent" type="button" aria-pressed="true">
-          <span>📍</span>
-          <span data-i18n="heartLab.toggles.labels">Hotspot Pins</span>
-        </button>
+        <h1 id="cir-title" class="heart-title">Human Circulatory System — Guided NCERT Chapter</h1>
+        <p id="cir-subtitle" class="heart-subtitle">Class 9–10 NCERT Human Heart (Fig. 5.10), Double Circulation (Fig. 5.11), Blood Vessels, Blood Pressure, Platelets, Lymph &amp; Exam Preparation</p>
       </div>
     </div>
 
-    <div class="heart-grid">
-      <!-- Left: 60 FPS Heart Cross-Section + Metrics + BPM Controls -->
-      <div class="heart-left">
-        <div id="heart-canvas-box" class="heart-stage glass-panel">
-          <canvas id="heart-canvas" class="heart-canvas"></canvas>
-          <div id="hotspot-pins-layer" class="pins-layer"></div>
-        </div>
-
-        <div class="metrics-grid">
-          <div class="glass-panel metric-card">
-            <span class="metric-label" data-i18n="heartLab.metrics.bpm">Heart Rate</span>
-            <div class="metric-val arterial"><span id="metric-bpm">72</span> <small>BPM</small></div>
-          </div>
-          <div class="glass-panel metric-card">
-            <span class="metric-label" data-i18n="heartLab.metrics.output">Cardiac Output</span>
-            <div class="metric-val accent"><span id="metric-output">5.0</span> <small data-i18n="heartLab.metrics.litersMin">L/min</small></div>
-          </div>
-          <div class="glass-panel metric-card">
-            <span class="metric-label" data-i18n="heartLab.metrics.stroke">Stroke Volume</span>
-            <div class="metric-val"><span id="metric-stroke">70</span> <small data-i18n="heartLab.metrics.mlBeat">mL/beat</small></div>
-          </div>
-          <div class="glass-panel metric-card">
-            <span class="metric-label" data-i18n="heartLab.metrics.phase">Cardiac Phase</span>
-            <div id="metric-phase" class="metric-phase">Ventricular Diastole</div>
-          </div>
-        </div>
-
-        <div class="glass-panel control-card">
-          <div class="control-head">
-            <span class="control-title" data-i18n="heartLab.bpmControl">Heart Rate (BPM)</span>
-            <span id="bpm-pill" class="arterial-pill">72 BPM</span>
-          </div>
-          <input id="bpm-slider" class="lab-slider lab-slider-arterial" type="range" min="45" max="180" value="72" />
-          <div class="preset-grid">
-            <button class="preset-btn" type="button" data-bpm="65" data-i18n="heartLab.presets.rest">Resting (65)</button>
-            <button class="preset-btn active" type="button" data-bpm="72" data-i18n="heartLab.presets.normal">Normal (72)</button>
-            <button class="preset-btn" type="button" data-bpm="110" data-i18n="heartLab.presets.walk">Brisk Walk (110)</button>
-            <button class="preset-btn" type="button" data-bpm="160" data-i18n="heartLab.presets.sprint">Sprint (160)</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right: Heart Anatomy Inspector / Living Textbook / Quick Check -->
-      <div id="heart-reader-panel" class="glass-panel reader-panel">
-        <div class="reader-tabs" role="tablist">
-          <button class="tab-btn active" type="button" data-tab="inspect" data-i18n="heartLab.tabs.inspect">Anatomy Inspector</button>
-          <button class="tab-btn" type="button" data-tab="chapter" data-i18n="heartLab.tabs.chapter">Living Textbook</button>
-          <button class="tab-btn" type="button" data-tab="quiz" data-i18n="heartLab.tabs.quiz">Quick Check</button>
-        </div>
-        <div id="reader-body" class="reader-body atlas-scroll"></div>
-      </div>
-    </div>
+    <!-- STICKY CHAPTER JUMP BAR -->
+    <nav class="chapter-jump-bar glass-panel" aria-label="Chapter Sections">
+      <a href="#sec-guide" id="jmp-guide" class="jump-link">1. Core Concepts</a>
+      <a href="#sec-heart" id="jmp-heart" class="jump-link">2. Human Heart</a>
+      <a href="#sec-double" id="jmp-double" class="jump-link">3. Double Circulation</a>
+      <a href="#sec-vessels" id="jmp-vessels" class="jump-link">4. Vessels &amp; Pressure</a>
+      <a href="#sec-vault" id="jmp-vault" class="jump-link">5. Table, Q&amp;A &amp; Assessment</a>
+    </nav>
 
     <!-- ================================================================== -->
-    <!-- SECTION 2: BLOOD & BLOOD CELLS LAB (DIRECTLY BELOW HEART SECTION) -->
+    <!-- SECTION 1: CORE CONCEPTS — BLOOD, HEART, VESSELS & LYMPH           -->
     <!-- ================================================================== -->
-    <section id="blood-cells-section" style="margin-top:40px;padding-top:30px;border-top:1px solid var(--border);" aria-label="Blood and Blood Cells Lab">
+    <section id="sec-guide" style="scroll-margin-top:128px;" aria-label="Core Concepts">
+      <div class="glass-panel" style="padding:20px 22px;border-radius:18px;">
+        <span id="guide-eyebrow" class="accent-pill">PART 1 • CORE CONCEPTS</span>
+        <h2 id="guide-heading" class="detail-title" style="margin-top:10px;">Transportation in Human Beings — Blood, Heart &amp; Lymph</h2>
+        <p id="guide-intro" class="detail-summary" style="margin-top:6px;"></p>
+        <div id="guide-cards" class="guide-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 2: HUMAN HEART — STRUCTURE & CARDIAC CYCLE (FIG. 5.10)     -->
+    <!-- ================================================================== -->
+    <section id="sec-heart" class="ncert-section" aria-label="Human Heart Structure and Function">
       <div class="heart-header">
         <div>
-          <h2 id="blood-title" class="heart-title" data-i18n="bloodLab.title">Blood &amp; Blood Cells — Live Microscope Lab</h2>
-          <p id="blood-subtitle" class="heart-subtitle" data-i18n="bloodLab.subtitle">Explore all blood cell names, shapes, characteristics, WBC divisions, real-time animations &amp; Class 9–10 lesson plan</p>
+          <span id="heart-eyebrow" class="accent-pill">PART 2 • NCERT FIG. 5.10</span>
+          <h2 id="heart-heading" class="heart-title" style="margin-top:8px;">The Human Heart — Four Chambers, Septum &amp; Valves</h2>
+          <p id="heart-subtitle" class="heart-subtitle">Observe how oxygen-poor (blue) and oxygen-rich (red) blood flow separately through the four chambers with every heartbeat</p>
         </div>
 
         <div class="heart-toggles">
-          <button id="btn-blood-stream" class="pill-btn active-accent" type="button" data-blood-mode="stream" aria-pressed="true">🩸 <span data-i18n="bloodLab.modes.stream">Bloodstream</span></button>
-          <button id="btn-blood-rbc" class="pill-btn" type="button" data-blood-mode="rbc" aria-pressed="false">🔴 <span data-i18n="bloodLab.modes.rbc">RBC O₂ Flex</span></button>
-          <button id="btn-blood-wbc" class="pill-btn" type="button" data-blood-mode="wbc" aria-pressed="false">🛡️ <span data-i18n="bloodLab.modes.wbc">WBC 5 Types &amp; Defense</span></button>
-          <button id="btn-blood-platelet" class="pill-btn" type="button" data-blood-mode="platelet" aria-pressed="false">🩹 <span data-i18n="bloodLab.modes.platelet">Platelet Clotting</span></button>
-          <button id="btn-blood-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
+          <button id="btn-heart-speed" class="pill-btn" type="button" aria-pressed="false">
+            <span aria-hidden="true">🐢</span>
+            <span id="lbl-heart-speed">0.5× Slow</span>
+          </button>
+          <button id="btn-heart-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
         </div>
-      </div>
-
-      <!-- Blood Cell Names & Composition Banner (At the Start of Blood Cells Block) -->
-      <div class="glass-panel control-card" style="margin-bottom:18px;">
-        <div class="control-head">
-          <span class="micro-label" data-i18n="bloodLab.introTitle">The 3 Blood Cells (45% of Blood) Suspended in Plasma (55%)</span>
-          <span class="accent-pill">RBC • WBC • Platelets • Plasma</span>
-        </div>
-        <p id="blood-intro-summary" class="sys-desc" style="margin-top:2px;color:var(--text);" data-i18n="bloodLab.introSummary"></p>
-        <div id="blood-name-chips" class="part-pills" style="margin:12px 0 0;"></div>
       </div>
 
       <div class="heart-grid">
-        <!-- Left: 60 FPS Blood Cells Microscope Animation Canvas -->
+        <!-- LEFT: High-Detail Heart Canvas + BPM Control + 2 Key Concept Cards -->
         <div class="heart-left">
-          <div id="blood-canvas-box" class="heart-stage glass-panel">
-            <canvas id="blood-canvas" class="heart-canvas" aria-label="Live 60 FPS Blood Cells Animation"></canvas>
+          <div id="heart-canvas-box" class="heart-stage glass-panel" style="min-height:420px;">
+            <button id="btn-heart-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
+              <span aria-hidden="true">⛶</span>
+              <span data-fs-label>Smartboard</span>
+            </button>
+            <canvas id="heart-canvas" class="heart-canvas" aria-label="Anatomical Animation of the Four-Chambered Human Heart"></canvas>
+          </div>
+
+          <div class="glass-panel control-card" style="margin-top:12px;">
+            <div class="control-head">
+              <span id="lbl-bpm-control" class="control-title">Heart Rate (Beats Per Minute)</span>
+              <span id="bpm-pill" class="accent-pill">Normal Rest • 72 BPM</span>
+            </div>
+            <input id="bpm-slider" class="lab-slider" type="range" min="48" max="140" value="72" aria-label="Heart Rate BPM" />
+            <div class="preset-grid">
+              <button class="preset-btn" type="button" data-bpm="56" id="preset-sleep">Sleep (56)</button>
+              <button class="preset-btn active" type="button" data-bpm="72" id="preset-rest">Rest (72)</button>
+              <button class="preset-btn" type="button" data-bpm="110" id="preset-walk">Brisk Walk (110)</button>
+              <button class="preset-btn" type="button" data-bpm="136" id="preset-run">Running (136)</button>
+            </div>
+          </div>
+
+          <div class="two-card-row">
+            <div id="heart-card-1" class="glass-panel detail-box"></div>
+            <div id="heart-card-2" class="glass-panel detail-box"></div>
           </div>
         </div>
 
-        <!-- Right: Blood Cell Atlas (Shape, Characteristics, Work, Divisions) / Class 9-10 Lesson / Quiz -->
-        <div id="blood-reader-panel" class="glass-panel reader-panel">
-          <div class="reader-tabs" role="tablist">
-            <button class="tab-btn active" type="button" data-blood-tab="inspect" data-i18n="bloodLab.tabs.inspect">Cell Atlas</button>
-            <button class="tab-btn" type="button" data-blood-tab="lesson" data-i18n="bloodLab.tabs.lesson">Class 9–10 Lesson</button>
-            <button class="tab-btn" type="button" data-blood-tab="quiz" data-i18n="bloodLab.tabs.quiz">Blood Quiz</button>
+        <!-- RIGHT: Complete Sequential NCERT Heart Notes -->
+        <div class="glass-panel reader-panel">
+          <div id="heart-reader-body" class="reader-body atlas-scroll"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 3: DOUBLE CIRCULATION (NCERT FIG. 5.11)                    -->
+    <!-- ================================================================== -->
+    <section id="sec-double" class="ncert-section" aria-label="Double Circulation in Humans">
+      <div class="heart-header">
+        <div>
+          <span id="double-eyebrow" class="accent-pill">PART 3 • NCERT FIG. 5.11</span>
+          <h2 id="double-heading" class="heart-title" style="margin-top:8px;">Double Circulation — Pulmonary &amp; Systemic Pathways</h2>
+          <p id="double-subtitle" class="heart-subtitle">Trace how blood passes through the heart twice during one complete cycle — keeping oxygenated and deoxygenated blood completely separated</p>
+        </div>
+
+        <div class="heart-toggles">
+          <button id="btn-double-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
+        </div>
+      </div>
+
+      <div class="glass-panel single-section-block">
+        <div class="heart-grid">
+          <div class="heart-left">
+            <div id="double-canvas-box" class="flip-stage glass-panel" style="min-height:380px;">
+              <button id="btn-double-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
+                <span aria-hidden="true">⛶</span>
+                <span data-fs-label>Smartboard</span>
+              </button>
+              <canvas id="double-canvas" class="heart-canvas" aria-label="Schematic Animation of Pulmonary and Systemic Double Circulation"></canvas>
+            </div>
+
+            <div class="glass-panel control-card" style="margin-top:12px;">
+              <div class="control-head">
+                <span id="lbl-circuit-title" class="control-title">Focus Circulation Pathway</span>
+                <span id="circuit-pill" class="accent-pill">Complete Double Circulation</span>
+              </div>
+              <div class="three-btn-row">
+                <button class="sub-btn active" type="button" data-circuit="both" id="btn-cir-both">
+                  <span class="sub-dot" style="background:linear-gradient(135deg,#e0637d,#38bdf8);"></span>
+                  <span id="lbl-cir-both">Both Circuits</span>
+                </button>
+                <button class="sub-btn" type="button" data-circuit="pulmonary" id="btn-cir-pulmonary">
+                  <span class="sub-dot" style="background:#38bdf8;"></span>
+                  <span id="lbl-cir-pulmonary">Pulmonary (Lungs)</span>
+                </button>
+                <button class="sub-btn" type="button" data-circuit="systemic" id="btn-cir-systemic">
+                  <span class="sub-dot" style="background:#e0637d;"></span>
+                  <span id="lbl-cir-systemic">Systemic (Body)</span>
+                </button>
+              </div>
+            </div>
           </div>
-          <div id="blood-reader-body" class="reader-body atlas-scroll"></div>
+
+          <!-- 2 Differentiated Key Concept Cards -->
+          <div class="two-card-stack">
+            <div id="double-card-1" class="glass-panel detail-box"></div>
+            <div id="double-card-2" class="glass-panel detail-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 4: BLOOD VESSELS, BLOOD PRESSURE & PLATELETS               -->
+    <!-- ================================================================== -->
+    <section id="sec-vessels" class="ncert-section" aria-label="Blood Vessels, Blood Pressure and Platelets">
+      <div class="heart-header">
+        <div>
+          <span id="vessels-eyebrow" class="arterial-pill">PART 4 • BLOOD VESSELS, PRESSURE &amp; CLOTTING</span>
+          <h2 id="vessels-heading" class="heart-title" style="margin-top:8px;">Arteries, Veins &amp; Capillaries — Structure, Blood Pressure &amp; Platelets</h2>
+          <p id="vessels-subtitle" class="heart-subtitle">Compare thick elastic arteries, valve-guarded veins, and 1-cell-thin exchange capillaries alongside NCERT Blood Pressure &amp; Lymph</p>
+        </div>
+
+        <div class="heart-toggles">
+          <button id="btn-vessel-pause" class="pill-btn" type="button">⏸ <span>Pause</span></button>
+        </div>
+      </div>
+
+      <div class="glass-panel single-section-block">
+        <div class="heart-grid">
+          <div class="heart-left">
+            <div id="vessel-canvas-box" class="flip-stage glass-panel" style="min-height:360px;">
+              <button id="btn-vessel-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
+                <span aria-hidden="true">⛶</span>
+                <span data-fs-label>Smartboard</span>
+              </button>
+              <canvas id="vessel-canvas" class="heart-canvas" aria-label="Microscopic Animation of Artery, Vein with Valves, and Exchange Capillary"></canvas>
+            </div>
+
+            <div class="glass-panel control-card" style="margin-top:12px;">
+              <div class="control-head">
+                <span id="lbl-vessel-sel-title" class="control-title">Select Blood Vessel Type</span>
+                <span id="vessel-active-pill" class="accent-pill">Artery • High Pressure</span>
+              </div>
+              <div class="three-btn-row">
+                <button class="sub-btn active" type="button" data-vessel="artery" id="btn-ves-artery">
+                  <span class="sub-dot" style="background:#e0637d;"></span>
+                  <span id="lbl-ves-artery">Artery</span>
+                </button>
+                <button class="sub-btn" type="button" data-vessel="vein" id="btn-ves-vein">
+                  <span class="sub-dot" style="background:#38bdf8;"></span>
+                  <span id="lbl-ves-vein">Vein (Valves)</span>
+                </button>
+                <button class="sub-btn" type="button" data-vessel="capillary" id="btn-ves-capillary">
+                  <span class="sub-dot" style="background:#56c99b;"></span>
+                  <span id="lbl-ves-capillary">Capillary</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2 Differentiated Key Concept Cards (Blood Pressure + Platelets/Lymph) -->
+          <div class="two-card-stack">
+            <div id="vessel-card-1" class="glass-panel detail-box"></div>
+            <div id="vessel-card-2" class="glass-panel detail-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 5: COMPARATIVE TABLE, NCERT Q&A & CHAPTER ASSESSMENT       -->
+    <!-- ================================================================== -->
+    <section id="sec-vault" class="ncert-section" aria-label="Comparative Table, NCERT Questions and Assessment">
+      <div class="heart-header">
+        <div>
+          <span id="vault-eyebrow" class="accent-pill">PART 5 • REVISION &amp; ASSESSMENT</span>
+          <h2 id="vault-heading" class="heart-title" style="margin-top:8px;">Comparative Overview, Official NCERT Q&amp;A &amp; Chapter Assessment</h2>
+          <p id="vault-subtitle" class="heart-subtitle">Clear tabular comparison of Arteries, Veins, and Capillaries, official textbook questions, and an 8-question chapter evaluation</p>
+        </div>
+      </div>
+
+      <!-- 5A: Artery, Vein & Capillary Comparative Table -->
+      <div class="glass-panel" style="padding:20px 22px;border-radius:18px;margin-bottom:22px;">
+        <h3 id="comp-heading" class="detail-title" style="margin-top:0;">Comparative Overview of Arteries, Veins, and Capillaries</h3>
+        <div id="vessel-comp-table" class="ncert-table-wrap"></div>
+      </div>
+
+      <!-- 5B: Official NCERT Q&A + 8-Question Assessment -->
+      <div class="heart-grid">
+        <div class="glass-panel reader-panel">
+          <div class="reader-body atlas-scroll">
+            <h3 id="qa-heading" class="detail-title" style="margin-top:0;">Official NCERT Questions (Tap to Reveal Answer)</h3>
+            <div id="ncert-qa-list" style="margin-top:12px;"></div>
+          </div>
+        </div>
+
+        <div class="glass-panel reader-panel">
+          <div id="cir-quiz-box" class="reader-body atlas-scroll"></div>
         </div>
       </div>
     </section>
   </main>
 
   <script src="lang.js"></script>
-  <script src="heart.js"></script>
+  <script src="heart.js?v=2"></script>
 </body>
 </html>

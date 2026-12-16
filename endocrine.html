@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Human Endocrine System — Guided NCERT Chapter | BioLume</title>
-  <meta name="description" content="Complete Class 9-10 NCERT Human Endocrine System in English, Hindi, and Bengali: Endocrine Glands Map (NCERT Fig. 6.7), Individual Anatomical Glands (Pituitary, Thyroid, Adrenal, Pancreas with Islets of Langerhans, Testes & Ovaries), Feedback Mechanism (Insulin & Glucagon), Adrenaline Fight-or-Flight Response, Comparative Table, NCERT Q&A, and Assessment." />
+  <meta name="description" content="Complete Class 9-10 NCERT Human Endocrine System in English, Hindi, and Bengali: Endocrine Glands Map (NCERT Fig. 6.7), Individual Anatomical Glands (Pituitary, Thyroid, Adrenal, Lobulated Pancreas with Islets of Langerhans Zoom & Insulin/Glucagon Pathway, Testes & Ovaries), Live Feedback Mechanism, Anatomical Adrenaline Response, Comparative Table, NCERT Q&A, and Assessment." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -185,6 +185,16 @@
       height: 9px;
       border-radius: 50%;
       flex-shrink: 0;
+    }
+    .pancreas-sub-bar {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(86, 201, 155, 0.45);
+      background: rgba(86, 201, 155, 0.08);
+    }
+    .pancreas-sub-bar.hidden {
+      display: none;
     }
     .ncert-table-wrap {
       overflow-x: auto;
@@ -387,7 +397,7 @@
     <div class="heart-header" style="margin-bottom:14px;">
       <div>
         <h1 id="end-title" class="heart-title">Human Endocrine System — Guided NCERT Chapter</h1>
-        <p id="end-subtitle" class="heart-subtitle">Class 9–10 NCERT Chemical Coordination (Fig. 6.7), Individual Anatomical Glands &amp; Hormones, Blood Sugar Feedback Mechanism, Adrenaline Emergency Response &amp; Exam Preparation</p>
+        <p id="end-subtitle" class="heart-subtitle">Class 9–10 NCERT Chemical Coordination (Fig. 6.7), Individual Anatomical Glands &amp; Islets of Langerhans (Insulin/Glucagon), Live Feedback Mechanism &amp; Adrenaline Response</p>
       </div>
     </div>
 
@@ -420,7 +430,7 @@
         <div>
           <span id="map-eyebrow" class="accent-pill">PART 2 • NCERT FIG. 6.7</span>
           <h2 id="map-heading" class="heart-title" style="margin-top:8px;">Endocrine Glands in the Human Body — Select &amp; Glow Atlas</h2>
-          <p id="map-subtitle" class="heart-subtitle">Select any gland on the left panel to glow its exact anatomical location and watch hormones enter the bloodstream toward target organs</p>
+          <p id="map-subtitle" class="heart-subtitle">Select any gland on the left panel to glow its anatomical location and trace its exact hormone pathway through blood vessels to target organs</p>
         </div>
 
         <div class="heart-toggles">
@@ -433,7 +443,7 @@
         <div class="heart-left">
           <div class="stage-with-panel">
             <aside id="map-label-panel" class="label-panel glass-panel atlas-scroll" aria-label="Endocrine Glands Selector"></aside>
-            <div id="map-canvas-box" class="heart-stage glass-panel" style="min-height:430px;">
+            <div id="map-canvas-box" class="heart-stage glass-panel" style="min-height:440px;">
               <button id="btn-map-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
                 <span aria-hidden="true">⛶</span>
                 <span data-fs-label>Smartboard</span>
@@ -481,7 +491,7 @@
         <div>
           <span id="gland-eyebrow" class="accent-pill">PART 3 • INDIVIDUAL GLAND ANATOMY</span>
           <h2 id="gland-heading" class="heart-title" style="margin-top:8px;">Anatomical Structure, Hormone Secretion &amp; Disorders of Each Gland</h2>
-          <p id="gland-subtitle" class="heart-subtitle">Select any gland to inspect its true anatomical form, live hormone release into capillaries, NCERT functions, and deficiency or excess disorders</p>
+          <p id="gland-subtitle" class="heart-subtitle">Select any gland to inspect its detailed anatomical structure, live hormone release into blood vessels, and target organ pathway</p>
         </div>
 
         <div class="heart-toggles">
@@ -496,7 +506,7 @@
       <div class="glass-panel single-section-block">
         <div class="heart-grid">
           <div class="heart-left">
-            <div id="gland-canvas-box" class="flip-stage glass-panel" style="min-height:390px;">
+            <div id="gland-canvas-box" class="flip-stage glass-panel" style="min-height:420px;">
               <button id="btn-gland-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
                 <span aria-hidden="true">⛶</span>
                 <span data-fs-label>Smartboard</span>
@@ -507,10 +517,10 @@
             <div class="glass-panel control-card" style="margin-top:12px;">
               <div class="control-head">
                 <span id="lbl-gland-sel-title" class="control-title">Select Endocrine Gland</span>
-                <span id="gland-active-pill" class="accent-pill">Pituitary • Growth Hormone</span>
+                <span id="gland-active-pill" class="accent-pill">Pancreas • Islets of Langerhans</span>
               </div>
               <div class="six-btn-row">
-                <button class="sub-btn active" type="button" data-gland="pituitary" id="btn-gl-pituitary">
+                <button class="sub-btn" type="button" data-gland="pituitary" id="btn-gl-pituitary">
                   <span class="sub-dot" style="background:#a78bfa;"></span>
                   <span id="lbl-gl-pituitary">Hypothalamus &amp; Pituitary</span>
                 </button>
@@ -522,9 +532,9 @@
                   <span class="sub-dot" style="background:#fb7185;"></span>
                   <span id="lbl-gl-adrenal">Adrenal</span>
                 </button>
-                <button class="sub-btn" type="button" data-gland="pancreas" id="btn-gl-pancreas">
+                <button class="sub-btn active" type="button" data-gland="pancreas" id="btn-gl-pancreas">
                   <span class="sub-dot" style="background:#56c99b;"></span>
-                  <span id="lbl-gl-pancreas">Pancreas</span>
+                  <span id="lbl-gl-pancreas">Pancreas (Islets)</span>
                 </button>
                 <button class="sub-btn" type="button" data-gland="testes" id="btn-gl-testes">
                   <span class="sub-dot" style="background:#38bdf8;"></span>
@@ -534,6 +544,24 @@
                   <span class="sub-dot" style="background:#f472b6;"></span>
                   <span id="lbl-gl-ovaries">Ovaries (Female)</span>
                 </button>
+              </div>
+
+              <!-- Pancreas Dedicated Insulin vs Glucagon Selector -->
+              <div id="pancreas-hormone-bar" class="pancreas-sub-bar">
+                <div class="control-head">
+                  <span id="lbl-pan-hormone-title" class="control-title">Islets of Langerhans — Select Hormone Pathway</span>
+                  <span id="pan-hormone-pill" class="accent-pill">Insulin (Beta Cells → Blood → Liver &amp; Cells)</span>
+                </div>
+                <div class="two-btn-row">
+                  <button class="sub-btn active" type="button" data-panh="insulin" id="btn-pan-insulin">
+                    <span class="sub-dot" style="background:#56c99b;"></span>
+                    <span id="lbl-pan-insulin">Insulin (Lowers Sugar)</span>
+                  </button>
+                  <button class="sub-btn" type="button" data-panh="glucagon" id="btn-pan-glucagon">
+                    <span class="sub-dot" style="background:#38bdf8;"></span>
+                    <span id="lbl-pan-glucagon">Glucagon (Raises Sugar)</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -548,19 +576,19 @@
     </section>
 
     <!-- ================================================================== -->
-    <!-- SECTION 4: FEEDBACK MECHANISM & ADRENALINE EMERGENCY RESPONSE      -->
+    <!-- SECTION 4: LIVE FEEDBACK MECHANISM & ADRENALINE ANATOMICAL ACTION  -->
     <!-- ================================================================== -->
     <section id="sec-mech" class="ncert-section" aria-label="Feedback Mechanism and Adrenaline Response">
       <div class="heart-header">
         <div>
           <span id="mech-eyebrow" class="arterial-pill">PART 4 • HORMONAL REGULATION &amp; EMERGENCY ACTION</span>
           <h2 id="mech-heading" class="heart-title" style="margin-top:8px;">Feedback Mechanism (Blood Sugar) &amp; Adrenaline Emergency Response</h2>
-          <p id="mech-subtitle" class="heart-subtitle">Understand how the Feedback Mechanism regulates Insulin and Glucagon to keep blood sugar balanced, and how Adrenaline prepares the body for emergency action</p>
+          <p id="mech-subtitle" class="heart-subtitle">Watch how the Feedback Mechanism regulates Insulin and Glucagon inside the bloodstream, and see Adrenaline transform the heart, lungs, muscles, and digestion</p>
         </div>
       </div>
 
       <div class="single-lab-stack">
-        <!-- BLOCK A: FEEDBACK MECHANISM (BLOOD SUGAR — INSULIN & GLUCAGON) -->
+        <!-- BLOCK A: LIVE FEEDBACK MECHANISM (BLOODSTREAM + PANCREAS + LIVER/CELLS) -->
         <div class="glass-panel single-section-block">
           <div class="control-head" style="margin-bottom:12px;">
             <span id="lbl-fb-title" class="accent-pill">A • FEEDBACK MECHANISM — BLOOD SUGAR REGULATION (NCERT)</span>
@@ -568,12 +596,12 @@
           </div>
           <div class="heart-grid">
             <div class="heart-left">
-              <div id="fb-canvas-box" class="flip-stage glass-panel" style="min-height:370px;">
+              <div id="fb-canvas-box" class="flip-stage glass-panel" style="min-height:390px;">
                 <button id="btn-fb-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
                   <span aria-hidden="true">⛶</span>
                   <span data-fs-label>Smartboard</span>
                 </button>
-                <canvas id="fb-canvas" class="heart-canvas" aria-label="Animation of Blood Sugar Feedback Mechanism with Pancreas, Insulin, and Glucagon"></canvas>
+                <canvas id="fb-canvas" class="heart-canvas" aria-label="Live Animation of Blood Sugar Feedback Mechanism with Bloodstream, Pancreas, Liver, and Cells"></canvas>
               </div>
 
               <div class="glass-panel control-card" style="margin-top:12px;">
@@ -605,7 +633,7 @@
           </div>
         </div>
 
-        <!-- BLOCK B: ADRENALINE & EMERGENCY RESPONSE ("FIGHT OR FLIGHT") -->
+        <!-- BLOCK B: ANATOMICAL ADRENALINE EMERGENCY RESPONSE -->
         <div class="glass-panel single-section-block">
           <div class="control-head" style="margin-bottom:12px;">
             <span id="lbl-adr-title" class="arterial-pill">B • ADRENALINE — EMERGENCY ("FIGHT OR FLIGHT") RESPONSE</span>
@@ -613,12 +641,12 @@
           </div>
           <div class="heart-grid">
             <div class="heart-left">
-              <div id="adr-canvas-box" class="flip-stage glass-panel" style="min-height:360px;">
+              <div id="adr-canvas-box" class="flip-stage glass-panel" style="min-height:390px;">
                 <button id="btn-adr-fs" class="stage-fs-btn" type="button" aria-label="Toggle Fullscreen View">
                   <span aria-hidden="true">⛶</span>
                   <span data-fs-label>Smartboard</span>
                 </button>
-                <canvas id="adr-canvas" class="heart-canvas" aria-label="Animation of Adrenaline Increasing Heart Rate, Breathing Rate, and Muscle Blood Supply"></canvas>
+                <canvas id="adr-canvas" class="heart-canvas" aria-label="Anatomical Animation of Adrenaline Activating Heart, Lungs, Skeletal Muscles, and Constricting Digestion"></canvas>
               </div>
 
               <div class="glass-panel control-card" style="margin-top:12px;">
@@ -683,6 +711,6 @@
   </main>
 
   <script src="lang.js"></script>
-  <script src="endocrine.js?v=2"></script>
+  <script src="endocrine.js?v=3"></script>
 </body>
 </html>

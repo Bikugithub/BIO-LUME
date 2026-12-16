@@ -142,14 +142,14 @@
               title: "Ball & Socket Joint (Shoulder & Hip)",
               summary:
                 "The spherical, ball-like head of one bone (such as the Humerus or Femur) fits into the cup-shaped cavity (socket) of another bone. This allows the widest range of movement in all directions—rotation, circumduction, flexion, and abduction.",
-              fact: "Articular cartilage and synovial fluid inside the capsule eliminate bone-on-bone friction.",
+              fact: "Articular cartilage and synovial fluid inside the capsule reduce bone-on-bone friction.",
             },
             card2: {
               tag: "EXAMPLES & STABILITY",
               title: "Shoulder (Mobility) vs. Hip (Weight-Bearing)",
               summary:
                 "• Shoulder Joint: Shallow socket gives maximum freedom to swing the arm 360°.\n• Hip Joint: Deep socket reinforced by strong ligaments supports full body weight while walking and jumping.",
-              fact: "Strong elastic ligaments wrap around the capsule to prevent dislocation.",
+              fact: "Strong elastic ligaments wrap around the capsule to help prevent dislocation.",
             },
           },
           hinge: {
@@ -160,7 +160,7 @@
               tag: "MECHANICS • SINGLE-PLANE FLEXION",
               title: "Hinge Joint (Elbow & Knee)",
               summary:
-                "Works exactly like the hinge of a door, allowing back-and-forth movement (flexion and extension) strictly in ONE plane from 0° to ~135°. The interlocking shape of the bone ends prevents sideways bending.",
+                "Works like the hinge of a door, allowing back-and-forth movement (flexion and extension) strictly in ONE plane from 0° (straight) to ~135° (flexed). The interlocking shape of the bone ends prevents sideways bending.",
               fact: "Antagonistic muscle pairs (like Biceps & Triceps) pull tendons to bend and straighten hinge joints.",
             },
             card2: {
@@ -198,14 +198,14 @@
               tag: "MECHANICS • FLAT-SURFACE SLIDE",
               title: "Gliding Joint (Wrist Carpals & Ankle Tarsals)",
               summary:
-                "Nearly flat or slightly curved surfaces of adjacent short bones glide smoothly over one another in multiple directions. Thin layers of articular cartilage and synovial fluid keep every slide effortless.",
+                "Nearly flat or slightly curved surfaces of adjacent short bones glide smoothly over one another in multiple directions. Thin layers of articular cartilage and synovial fluid keep every slide smooth.",
               fact: "Small sliding movements across 8 wrist carpals combine to give your wrist remarkable flexibility.",
             },
             card2: {
               tag: "EXAMPLES & FUNCTION",
               title: "Shock Absorption & Fine Flexibility",
               summary:
-                "Found between the carpal bones of the wrist, tarsal bones of the ankle, and adjacent vertebrae. Ligaments limit the slide so the bones never slip out of alignment.",
+                "Found between the carpal bones of the wrist, tarsal bones of the ankle, and adjacent vertebrae. Ligaments limit the slide so the bones stay aligned.",
               fact: "Gliding joints let your ankle adapt smoothly to uneven ground while walking.",
             },
           },
@@ -219,6 +219,8 @@
           atlas: "Atlas Ring",
           dens: "Axis Peg (Dens)",
           carpals: "Carpal Bones",
+          humerus: "Humerus (Fixed)",
+          forearm: "Forearm (Flexing)",
         },
       },
       boneSec: {
@@ -261,7 +263,7 @@
           tag: "BIOLOGICAL REPAIR • OSTEOBLASTS",
           title: "How Broken Bones Knit Themselves Back Together",
           summary:
-            "Because bone is a living, vascular connective tissue, it can regenerate completely without leaving a weak scar. First a blood clot forms, then a soft cartilage bridge stabilizes the break, and finally bone-building cells (osteoblasts) mineralize it into solid bone.",
+            "Because bone is a living, vascular connective tissue, it can regenerate without leaving a weak scar. First a blood clot forms, then a soft cartilage bridge stabilizes the break, and finally bone-building cells (osteoblasts) mineralize it into solid bone.",
           fact: "A cast or splint holds the broken ends aligned while the soft callus hardens into bone.",
         },
         healCard2: {
@@ -537,7 +539,7 @@
               title: "कंदुक-खल्लिका संधि (Ball & Socket — कंधा व कूल्हा)",
               summary:
                 "एक अस्थि का गेंद जैसा गोल सिरा दूसरी अस्थि की प्याले जैसी गुहा में फिट होता है। इससे सभी दिशाओं में अधिकतम गति संभव होती है।",
-              fact: "उपास्थि और सिनोवियल द्रव अस्थियों के बीच घर्षण को समाप्त करते हैं।",
+              fact: "उपास्थि और सिनोवियल द्रव अस्थियों के बीच घर्षण कम करते हैं।",
             },
             card2: {
               tag: "उदाहरण एवं स्थिरता",
@@ -555,7 +557,7 @@
               tag: "यांत्रिकी • एक ही तल में गति",
               title: "कब्जा संधि (Hinge Joint — कोहनी व घुटना)",
               summary:
-                "यह दरवाज़े के कब्जे की तरह केवल एक ही तल में 0° से ~135° तक मुड़ने और सीधे होने की अनुमति देती है।",
+                "यह दरवाज़े के कब्जे की तरह केवल एक ही तल में 0° (सीधा) से ~135° तक मुड़ने और सीधे होने की अनुमति देती है।",
               fact: "बाइसेप्स और ट्राइसेप्स जैसी पेशियाँ कंडरा (Tendon) द्वारा इसे मोड़ती व सीधा करती हैं।",
             },
             card2: {
@@ -614,6 +616,8 @@
           atlas: "एटलस वलय",
           dens: "एक्सिस खूँटी",
           carpals: "कार्पल अस्थियाँ",
+          humerus: "ह्यूमरस (स्थिर)",
+          forearm: "अग्रबाहु (मुड़ती हुई)",
         },
       },
       boneSec: {
@@ -931,7 +935,7 @@
               title: "বল ও সকেট সন্ধি (Ball & Socket — কাঁধ ও নিতম্ব)",
               summary:
                 "একটি অস্থির বলের মতো গোল প্রান্ত অন্য অস্থির বাটির মতো গর্তে (সকেট) বসানো থাকে। ফলে হাত বা পা ৩৬০° কোণে সব দিকে ঘোরানো যায়।",
-              fact: "তরুণাস্থি ও সিনোভিয়াল তরল অস্থির ঘর্ষণ সম্পূর্ণ দূর করে।",
+              fact: "তরুণাস্থি ও সিনোভিয়াল তরল অস্থির ঘর্ষণ কমায়।",
             },
             card2: {
               tag: "উদাহরণ ও স্থায়িত্ব",
@@ -949,7 +953,7 @@
               tag: "যান্ত্রিকতা • এক-তলীয় ভাঁজ",
               title: "কব্জা সন্ধি (Hinge Joint — কনুই ও হাঁটু)",
               summary:
-                "দরজার কব্জার মতো কেবল একটি নির্দিষ্ট তলে 0° থেকে ~135° পর্যন্ত ভাঁজ হতে ও সোজা হতে পারে।",
+                "দরজার কব্জার মতো কেবল একটি নির্দিষ্ট তলে 0° (সোজা) থেকে ~135° পর্যন্ত ভাঁজ হতে ও সোজা হতে পারে।",
               fact: "বাইসেপস ও ট্রাইসেপস পেশী টেন্ডনের মাধ্যমে এই সন্ধি পরিচালনা করে।",
             },
             card2: {
@@ -1008,6 +1012,8 @@
           atlas: "অ্যাটলাস বলয়",
           dens: "অ্যাক্সিস খুঁটি",
           carpals: "কার্পাল অস্থি",
+          humerus: "হিউমেরাস (স্থির)",
+          forearm: "অগ্রবাহু (ভাঁজ হচ্ছে)",
         },
       },
       boneSec: {
@@ -1216,23 +1222,23 @@
   };
 
   const ui = {
-    skelDiv: "all", // "all" | "axial" | "appendicular"
+    skelDiv: "all",
     skelGlow: "skull",
 
-    joint: "ball", // "ball" | "hinge" | "pivot" | "gliding"
+    joint: "ball",
     jointAuto: true,
-    jointAngle: 50, // 0..100 slider
+    jointAngle: 50,
     jointPaused: false,
     jointSlow: false,
 
     boneGlow: "redMarrow",
     bonePaused: false,
 
-    healStage: 0, // 0..3
+    healStage: 0,
     healAuto: true,
     healPaused: false,
 
-    tissueMode: "bc", // "bc" | "lt"
+    tissueMode: "bc",
     tissuePaused: false,
 
     openQA: 0,
@@ -1719,6 +1725,8 @@
 
   // =========================================================
   // CANVAS 1: 206-BONE AXIAL & APPENDICULAR SKELETON ATLAS
+  //   - Cleanly bounded & vertically centered (y = 42..348)
+  //   - Generous margin above HUD (y = 384)
   // =========================================================
   function startSkeletonCanvas() {
     const canvas = document.getElementById("skel-canvas");
@@ -1776,6 +1784,12 @@
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
 
+        // Subtle Safe Frame around Skeleton
+        ctx.save();
+        ctx.translate(200, 195);
+        ctx.scale(0.92, 0.92);
+        ctx.translate(-200, -195);
+
         // 1. AXIAL: SKULL
         ctx.save();
         ctx.globalAlpha = axialAlpha;
@@ -1784,13 +1798,12 @@
         ctx.strokeStyle = isLight ? "#334155" : "#94a3b8";
         ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.ellipse(200, 54, 21, 24, 0, 0, Math.PI * 2);
+        ctx.ellipse(200, 56, 20, 23, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
-        // Jaw & Eye sockets
         ctx.fillStyle = isLight ? "#1e293b" : "#0f172a";
-        drawDot(ctx, 192, 52, 4, ctx.fillStyle);
-        drawDot(ctx, 208, 52, 4, ctx.fillStyle);
+        drawDot(ctx, 192, 54, 3.8, ctx.fillStyle);
+        drawDot(ctx, 208, 54, 3.8, ctx.fillStyle);
         ctx.restore();
 
         // 2. AXIAL: VERTEBRAL COLUMN (SPINE)
@@ -1800,10 +1813,10 @@
         ctx.strokeStyle = isG("spine") ? blue : boneFill;
         ctx.lineWidth = 7;
         ctx.beginPath();
-        ctx.moveTo(200, 78);
-        ctx.lineTo(200, 214);
+        ctx.moveTo(200, 79);
+        ctx.lineTo(200, 212);
         ctx.stroke();
-        for (let vy = 84; vy <= 208; vy += 11) {
+        for (let vy = 85; vy <= 206; vy += 11) {
           ctx.fillStyle = isG("spine") ? "#bae6fd" : "#94a3b8";
           ctx.fillRect(194, vy, 12, 4);
         }
@@ -1816,8 +1829,8 @@
         ctx.strokeStyle = isG("ribs") ? blue : boneFill;
         ctx.lineWidth = 3.2;
         for (let i = 0; i < 6; i++) {
-          const ry = 104 + i * 13;
-          const rw = 34 + Math.sin((i / 5) * Math.PI) * 14;
+          const ry = 104 + i * 12.5;
+          const rw = 32 + Math.sin((i / 5) * Math.PI) * 13;
           ctx.beginPath();
           ctx.moveTo(200, ry);
           ctx.bezierCurveTo(200 - rw, ry - 4, 200 - rw, ry + 10, 200 - 8, ry + 8);
@@ -1825,9 +1838,8 @@
           ctx.bezierCurveTo(200 + rw, ry - 4, 200 + rw, ry + 10, 200 + 8, ry + 8);
           ctx.stroke();
         }
-        // Sternum
         ctx.fillStyle = isG("ribs") ? "#7dd3fc" : boneFill;
-        ctx.fillRect(196, 100, 8, 56);
+        ctx.fillRect(196, 100, 8, 54);
         ctx.restore();
 
         // 4. APPENDICULAR: PELVIC GIRDLE
@@ -1838,8 +1850,8 @@
         ctx.strokeStyle = isLight ? "#334155" : "#94a3b8";
         ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.ellipse(180, 224, 18, 13, -0.35, 0, Math.PI * 2);
-        ctx.ellipse(220, 224, 18, 13, 0.35, 0, Math.PI * 2);
+        ctx.ellipse(181, 220, 18, 13, -0.32, 0, Math.PI * 2);
+        ctx.ellipse(219, 220, 18, 13, 0.32, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
         ctx.restore();
@@ -1850,23 +1862,21 @@
         if (isG("arms")) { ctx.shadowColor = gold; ctx.shadowBlur = glowPulse; }
         ctx.strokeStyle = isG("arms") ? gold : boneFill;
         ctx.lineWidth = 5.5;
-        // Clavicles
         ctx.beginPath();
         ctx.moveTo(200, 96);
-        ctx.lineTo(148, 102);
+        ctx.lineTo(150, 102);
         ctx.moveTo(200, 96);
-        ctx.lineTo(252, 102);
-        // Left Arm (Humerus -> Forearm)
-        ctx.moveTo(148, 104);
-        ctx.lineTo(132, 168);
-        ctx.lineTo(122, 232);
+        ctx.lineTo(250, 102);
+        // Left Arm
+        ctx.moveTo(150, 102);
+        ctx.lineTo(136, 164);
+        ctx.lineTo(128, 224);
         // Right Arm
-        ctx.moveTo(252, 104);
-        ctx.lineTo(268, 168);
-        ctx.lineTo(278, 232);
+        ctx.moveTo(250, 102);
+        ctx.lineTo(264, 164);
+        ctx.lineTo(272, 224);
         ctx.stroke();
-        // Joint Dots
-        [[148, 104], [132, 168], [252, 104], [268, 168]].forEach(([jx, jy]) => {
+        [[150, 102], [136, 164], [250, 102], [264, 164]].forEach(([jx, jy]) => {
           drawDot(ctx, jx, jy, 4.5, isG("arms") ? "#fef08a" : "#38bdf8", "#ffffff", 1);
         });
         ctx.restore();
@@ -1876,18 +1886,21 @@
         ctx.globalAlpha = appAlpha;
         if (isG("legs")) { ctx.shadowColor = gold; ctx.shadowBlur = glowPulse; }
         ctx.strokeStyle = isG("legs") ? gold : boneFill;
-        ctx.lineWidth = 6.5;
+        ctx.lineWidth = 6.2;
         ctx.beginPath();
-        ctx.moveTo(176, 232);
-        ctx.lineTo(170, 304);
-        ctx.lineTo(168, 366);
-        ctx.moveTo(224, 232);
-        ctx.lineTo(230, 304);
-        ctx.lineTo(232, 366);
+        ctx.moveTo(178, 226);
+        ctx.lineTo(174, 288);
+        ctx.lineTo(172, 344);
+        ctx.moveTo(222, 226);
+        ctx.lineTo(226, 288);
+        ctx.lineTo(228, 344);
         ctx.stroke();
-        // Kneecaps (Patella)
-        drawDot(ctx, 170, 304, 5.5, isG("legs") ? "#fef08a" : "#38bdf8", "#ffffff", 1);
-        drawDot(ctx, 230, 304, 5.5, isG("legs") ? "#fef08a" : "#38bdf8", "#ffffff", 1);
+        drawDot(ctx, 178, 226, 4.5, isG("legs") ? "#fef08a" : "#38bdf8", "#ffffff", 1);
+        drawDot(ctx, 222, 226, 4.5, isG("legs") ? "#fef08a" : "#38bdf8", "#ffffff", 1);
+        drawDot(ctx, 174, 288, 5.2, isG("legs") ? "#fef08a" : "#38bdf8", "#ffffff", 1);
+        drawDot(ctx, 226, 288, 5.2, isG("legs") ? "#fef08a" : "#38bdf8", "#ffffff", 1);
+        ctx.restore();
+
         ctx.restore();
 
         // Bottom HUD
@@ -1916,9 +1929,8 @@
 
   // =========================================================
   // CANVAS 2: EXTRAORDINARY 4 MECHANICAL SYNOVIAL JOINTS
-  //   - 3D-shaded sculpted bones, glowing articular cartilage,
-  //     synovial fluid capsule shimmer, elastic ligaments,
-  //     live degree protractors, & Manual Angle Slider support!
+  //   - Ball & Socket: Distal bone tip locked strictly to 360° 3D orbital ring!
+  //   - Hinge (Elbow): Horizontal fixed Humerus + Forearm flexing 0° -> 135° cleanly (zero crossover!)
   // =========================================================
   function startJointCanvas() {
     const canvas = document.getElementById("joint-canvas");
@@ -1966,7 +1978,6 @@
         const purple = "#c084fc";
         const textCol = isLight ? "#162235" : "#e6effa";
 
-        // Normalized motion parameter u in [0, 1]
         const u = ui.jointAuto ? (Math.sin(elapsed * 2.0) + 1) / 2 : ui.jointAngle / 100;
 
         ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -1978,12 +1989,23 @@
         ctx.lineJoin = "round";
 
         if (j === "ball") {
-          // 1. BALL & SOCKET JOINT (3D Multi-Axial Orbit + Synovial Capsule + Ligaments)
-          const cx = 196;
+          // 1. BALL & SOCKET JOINT — TRUE 360° ORBITAL CIRCUMDUCTION!
+          const cx = 192;
           const cy = 186;
-          const theta = ui.jointAuto ? elapsed * 1.8 : (u - 0.5) * Math.PI * 1.4;
-          const swingAng = Math.sin(theta) * 0.72;
-          const depthZ = Math.cos(theta); // simulates 3D circumduction depth!
+          const ringX = 336;
+          const ringY = 186;
+          const rx = 38;
+          const ry = 82;
+
+          // Continuous 0° -> 360° sweep
+          const theta = ui.jointAuto ? (elapsed * 1.9) % (Math.PI * 2) : (ui.jointAngle / 100) * Math.PI * 2;
+          const deg360 = Math.round((theta * 180) / Math.PI) % 360;
+
+          // Distal tip locked EXACTLY onto the 360° orbital ellipse!
+          const bx = ringX + Math.cos(theta) * rx;
+          const by = ringY + Math.sin(theta) * ry;
+          const depthZ = Math.cos(theta); // +1 front (closer), -1 back (farther)
+          const boneAng = Math.atan2(by - cy, bx - cx);
 
           // Synovial Fluid Capsule Aura
           const capG = ctx.createRadialGradient(cx, cy, 12, cx, cy, 62);
@@ -1994,7 +2016,16 @@
           ctx.arc(cx, cy, 62, 0, Math.PI * 2);
           ctx.fill();
 
-          // Cupped Socket Bone (Pelvis / Scapula)
+          // Back half of 360° Orbital Ring (dashed)
+          ctx.strokeStyle = "rgba(56,189,248,0.42)";
+          ctx.lineWidth = 2;
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          ctx.ellipse(ringX, ringY, rx, ry, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Cupped Socket Bone
           ctx.fillStyle = isLight ? "#cbd5e1" : "#94a3b8";
           ctx.strokeStyle = isLight ? "#475569" : "#e2e8f0";
           ctx.lineWidth = 2;
@@ -2008,28 +2039,21 @@
           ctx.fill();
           ctx.stroke();
 
-          // Glowing Articular Cartilage lining the Socket
+          // Articular Cartilage lining the Socket
           ctx.strokeStyle = blue;
           ctx.lineWidth = 5;
           ctx.beginPath();
           ctx.arc(cx, cy, 43, Math.PI * 0.56, Math.PI * 1.44);
           ctx.stroke();
 
-          // 3D Multi-Axial Orbital Guide Ring
-          ctx.strokeStyle = "rgba(56,189,248,0.45)";
-          ctx.lineWidth = 1.6;
-          ctx.setLineDash([4, 4]);
-          ctx.beginPath();
-          ctx.ellipse(cx + 128, cy, 34, 86, 0, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.setLineDash([]);
+          // Sculpted Bone Shaft following the 360° path cleanly
+          drawSculptedBone(ctx, cx + 8, cy, bx, by, 23 + depthZ * 3.5, isLight);
 
-          // Rotating Ball Head & Sculpted Femur/Humerus Shaft
-          const bx = cx + Math.cos(swingAng) * 134;
-          const by = cy + Math.sin(swingAng) * 112;
-          drawSculptedBone(ctx, cx + 10, cy, bx, by, 24 + depthZ * 3, isLight);
+          // Glowing Tracking Marker locked to Bone Tip on the 360° Ring!
+          drawDot(ctx, bx, by, 7.5, "rgba(251,191,36,0.35)");
+          drawDot(ctx, bx, by, 4.2, gold, "#ffffff", 1.2);
 
-          // Spherical Ball Head with Articular Cartilage Cap
+          // Spherical Ball Head inside Socket
           const bGrad = ctx.createRadialGradient(cx + 2, cy - 8, 4, cx + 8, cy, 32);
           bGrad.addColorStop(0, "#ffffff");
           bGrad.addColorStop(0.65, "#cbd5e1");
@@ -2042,78 +2066,79 @@
           ctx.fill();
           ctx.stroke();
 
-          // Dynamic Elastic Ligaments wrapping across the capsule
+          // Dynamic Elastic Ligaments
           ctx.strokeStyle = gold;
           ctx.lineWidth = 3.2;
           ctx.beginPath();
           ctx.moveTo(cx - 12, cy - 42);
-          ctx.quadraticCurveTo(cx + 28, cy - 28, cx + 48 + Math.cos(swingAng) * 16, cy - 12 + Math.sin(swingAng) * 18);
+          ctx.quadraticCurveTo(cx + 28, cy - 28, cx + 42 + Math.cos(boneAng) * 14, cy - 10 + Math.sin(boneAng) * 16);
           ctx.moveTo(cx - 12, cy + 42);
-          ctx.quadraticCurveTo(cx + 28, cy + 28, cx + 48 + Math.cos(swingAng) * 16, cy + 12 + Math.sin(swingAng) * 18);
+          ctx.quadraticCurveTo(cx + 28, cy + 28, cx + 42 + Math.cos(boneAng) * 14, cy + 10 + Math.sin(boneAng) * 16);
           ctx.stroke();
 
-          drawPillTag(ctx, 118, 84, jl.socket, blue, isLight, 7.6);
-          drawPillTag(ctx, 210, 108, jl.ligament, gold, isLight, 7.6);
-          drawPillTag(ctx, 354, 78, "360° Multi-Axial", blue, isLight, 8);
+          drawPillTag(ctx, 114, 82, jl.socket, blue, isLight, 7.6);
+          drawPillTag(ctx, 206, 108, jl.ligament, gold, isLight, 7.6);
+          drawPillTag(ctx, 336, 74, `${deg360}° / 360° Orbit`, blue, isLight, 8.2);
         } else if (j === "hinge") {
-          // 2. HINGE JOINT (Elbow/Knee with Live Degree Protractor 0°–135° & Tendon Pull)
-          const cx = 220;
-          const cy = 224;
+          // 2. HINGE JOINT (ELBOW) — ANATOMICALLY CORRECT 0° (STRAIGHT) -> 135° (FLEXED)!
+          // Fixed Humerus lies horizontally on the left (x = 96 -> 226, y = 240)
+          // Forearm extends straight right at 0° and curls UPWARD to 135° (stops 45° short of Humerus — zero crossover!)
+          const cx = 226;
+          const cy = 240;
           const deg = Math.round(u * 135);
-          const rad = (-deg * Math.PI) / 180;
+          const rad = (-deg * Math.PI) / 180; // 0° = right (0 rad), 90° = straight up (-PI/2), 135° = upper-left (-3PI/4)
 
-          // Live Degree Protractor Arc
-          ctx.strokeStyle = "rgba(86,201,155,0.45)";
+          // Live Degree Protractor Arc (0° to 135°)
+          ctx.strokeStyle = "rgba(86,201,155,0.48)";
           ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.arc(cx, cy, 96, -Math.PI * 0.78, 0.04);
+          ctx.arc(cx, cy, 94, (-135 * Math.PI) / 180, 0);
           ctx.stroke();
 
-          // Swept Angle Sector
-          ctx.fillStyle = "rgba(86,201,155,0.14)";
+          // Swept Flexion Sector
+          ctx.fillStyle = "rgba(86,201,155,0.16)";
           ctx.beginPath();
           ctx.moveTo(cx, cy);
-          ctx.arc(cx, cy, 96, rad, 0);
+          ctx.arc(cx, cy, 94, rad, 0);
           ctx.closePath();
           ctx.fill();
 
-          // Fixed Upper Bone (Humerus)
-          drawSculptedBone(ctx, cx, 78, cx, cy, 28, isLight);
+          // Fixed Upper Arm Bone (Humerus — Horizontal Left)
+          drawSculptedBone(ctx, 84, cy, cx, cy, 28, isLight);
 
-          // Moving Forearm Bone (Ulna/Radius) flexing strictly in 1 plane!
-          const fx = cx + Math.cos(rad) * 144;
-          const fy = cy + Math.sin(rad) * 144;
+          // Flexing Forearm Bone (Ulna/Radius — 0° straight right -> 135° curled up)
+          const fx = cx + Math.cos(rad) * 142;
+          const fy = cy + Math.sin(rad) * 142;
           drawSculptedBone(ctx, cx, cy, fx, fy, 24, isLight);
 
-          // Glowing Synovial Capsule & Articular Cartilage at Hinge Pivot
+          // Glowing Synovial Capsule & Articular Cartilage at Elbow Hinge
           drawDot(ctx, cx, cy, 26, "rgba(56,189,248,0.22)", blue, 2);
           drawDot(ctx, cx, cy, 14, "#e2e8f0", mint, 2.5);
 
-          // Pulling Tendon from upper arm to forearm
+          // Biceps Tendon pulling from Humerus to Forearm
           ctx.strokeStyle = gold;
           ctx.lineWidth = 3.5;
           ctx.beginPath();
-          ctx.moveTo(cx + 18, 124);
+          ctx.moveTo(136, cy - 16);
           ctx.lineTo(cx + Math.cos(rad) * 44, cy + Math.sin(rad) * 44);
           ctx.stroke();
 
-          drawPillTag(ctx, 362, 108, `${deg}° (Single Plane)`, mint, isLight, 8.5);
-          drawPillTag(ctx, 134, 224, jl.cartilage, blue, isLight, 7.6);
+          drawPillTag(ctx, 134, cy + 36, jl.humerus, "#cbd5e1", isLight, 7.5);
+          drawPillTag(ctx, 356, 98, `${deg}° Flexion (0°–135°)`, mint, isLight, 8.4);
+          drawPillTag(ctx, 226, cy + 38, jl.cartilage, blue, isLight, 7.5);
         } else if (j === "pivot") {
           // 3. PIVOT JOINT (Top-Down Atlas Ring Rotating Around Axis Peg + Compass Arc ±70°)
           const cx = 240;
           const cy = 192;
-          const rotDeg = Math.round((u - 0.5) * 140); // -70° to +70°
+          const rotDeg = Math.round((u - 0.5) * 140);
           const rotRad = (rotDeg * Math.PI) / 180;
 
-          // Rotational Compass Arc
           ctx.strokeStyle = "rgba(251,191,36,0.45)";
           ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.arc(cx, cy, 106, -Math.PI * 0.9, -Math.PI * 0.1);
           ctx.stroke();
 
-          // Rotating Ring-Shaped Atlas Vertebra
           ctx.save();
           ctx.translate(cx, cy);
           ctx.rotate(rotRad);
@@ -2125,7 +2150,6 @@
           ctx.fill();
           ctx.stroke();
 
-          // Transverse Processes (Wing-like bone projections rotating visibly!)
           ctx.fillStyle = isLight ? "#cbd5e1" : "#cbd5e1";
           ctx.beginPath();
           ctx.roundRect(-102, -14, 34, 28, 10);
@@ -2134,14 +2158,12 @@
           ctx.fill();
           ctx.stroke();
 
-          // Inner Spinal Canal Hole
           ctx.fillStyle = isLight ? "#f8fafc" : "#071120";
           ctx.beginPath();
           ctx.arc(0, 12, 40, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
 
-          // Transverse Ligament holding the Dens peg tightly
           ctx.strokeStyle = gold;
           ctx.lineWidth = 4.5;
           ctx.beginPath();
@@ -2150,7 +2172,6 @@
           ctx.stroke();
           ctx.restore();
 
-          // Central Stationary Peg (Dens of Axis) with Cartilage Rim
           drawDot(ctx, cx, cy - 22, 22, "rgba(56,189,248,0.28)", blue, 2.5);
           drawDot(ctx, cx, cy - 22, 15, "#f8fafc", gold, 2);
 
@@ -2162,7 +2183,6 @@
           const slideX = (u - 0.5) * 44;
           const slideY = Math.sin(u * Math.PI) * 12;
 
-          // Synovial Fluid Cushion Band between Upper & Lower Carpal Rows
           ctx.fillStyle = "rgba(56,189,248,0.22)";
           ctx.strokeStyle = blue;
           ctx.lineWidth = 1.6;
@@ -2171,7 +2191,6 @@
           ctx.fill();
           ctx.stroke();
 
-          // Top Row of Faceted Carpal Bones (Sliding smoothly right/left)
           const topX = [118, 200, 282, 362];
           topX.forEach((bx) => {
             ctx.fillStyle = isLight ? "#e2e8f0" : "#cbd5e1";
@@ -2181,7 +2200,6 @@
             ctx.roundRect(bx - 34 + slideX, 114 - slideY * 0.3, 68, 52, 14);
             ctx.fill();
             ctx.stroke();
-            // Articular Cartilage bottom rim
             ctx.strokeStyle = blue;
             ctx.lineWidth = 3.5;
             ctx.beginPath();
@@ -2190,7 +2208,6 @@
             ctx.stroke();
           });
 
-          // Bottom Row of Faceted Carpal Bones (Sliding smoothly in opposite phase)
           const botX = [138, 224, 310];
           botX.forEach((bx) => {
             ctx.fillStyle = isLight ? "#cbd5e1" : "#94a3b8";
@@ -2200,7 +2217,6 @@
             ctx.roundRect(bx - 38 - slideX * 0.5, 204 + slideY * 0.3, 76, 54, 14);
             ctx.fill();
             ctx.stroke();
-            // Articular Cartilage top rim
             ctx.strokeStyle = blue;
             ctx.lineWidth = 3.5;
             ctx.beginPath();
@@ -2293,7 +2309,6 @@
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
 
-        // 1. Compact Bone Outer Shaft
         ctx.save();
         if (isG("compact")) { ctx.shadowColor = "#fef08a"; ctx.shadowBlur = glowPulse; }
         ctx.fillStyle = isG("compact") ? "#fef08a" : isLight ? "#cbd5e1" : "#e2e8f0";
@@ -2305,7 +2320,6 @@
         ctx.stroke();
         ctx.restore();
 
-        // 2. Spongy Bone Epiphysis (Top & Bottom Bulbous Ends)
         ctx.save();
         if (isG("spongy")) { ctx.shadowColor = orange; ctx.shadowBlur = glowPulse; }
         ctx.fillStyle = isG("spongy") ? orange : "#fdba74";
@@ -2315,13 +2329,11 @@
         ctx.ellipse(200, 92, 68, 38, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
-        // Honeycomb pores inside spongy bone
         for (let px = 154; px <= 246; px += 18) {
           drawDot(ctx, px, 90 + Math.sin(px) * 10, 4.5, "rgba(124,45,18,0.35)");
         }
         ctx.restore();
 
-        // 3. Articular Cartilage Cap (Glossy Blue Rim on Top)
         ctx.save();
         if (isG("cartilage")) { ctx.shadowColor = blue; ctx.shadowBlur = glowPulse; }
         ctx.strokeStyle = isG("cartilage") ? "#7dd3fc" : blue;
@@ -2331,7 +2343,6 @@
         ctx.stroke();
         ctx.restore();
 
-        // 4. Red Bone Marrow (Upper Spongy Core — Animated Blood Cells!)
         ctx.save();
         if (isG("redMarrow")) { ctx.shadowColor = rose; ctx.shadowBlur = glowPulse; }
         ctx.fillStyle = isG("redMarrow") ? rose : "rgba(225,29,72,0.72)";
@@ -2345,7 +2356,6 @@
         }
         ctx.restore();
 
-        // 5. Yellow Bone Marrow (Central Medullary Cavity)
         ctx.save();
         if (isG("yellowMarrow")) { ctx.shadowColor = gold; ctx.shadowBlur = glowPulse; }
         ctx.fillStyle = isG("yellowMarrow") ? "#fef08a" : gold;
@@ -2357,7 +2367,6 @@
         ctx.stroke();
         ctx.restore();
 
-        // Bottom HUD
         const hudTxt = g && sd.boneSec.layers[g] ? sd.boneSec.layers[g].hud : sd.boneSec.boneHudDefault;
         ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.88)";
         ctx.strokeStyle = g ? gold : isLight ? "rgba(15,23,42,0.12)" : "rgba(104,184,230,0.22)";
@@ -2449,13 +2458,11 @@
         const stObj = sd.boneSec.healStages[st];
         drawPillTag(ctx, 200, 24, stObj.pill, st === 0 ? rose : st === 1 ? blue : st === 2 ? gold : mint, isLight, 8.2);
 
-        // Two Bone Halves (Separated in Stage 0, unified in Stage 3)
         const gap = st === 0 ? 12 : st === 1 ? 7 : st === 2 ? 3 : 0;
         drawSculptedBone(ctx, 56, 174, 240 - gap, 174, 46, isLight);
         drawSculptedBone(ctx, 240 + gap, 174, 424, 174, 46, isLight);
 
         if (st === 0) {
-          // Stage 1: Hematoma Blood Clot
           const hg = ctx.createRadialGradient(240, 174, 6, 240, 174, 46);
           hg.addColorStop(0, "rgba(225,29,72,0.85)");
           hg.addColorStop(1, "rgba(225,29,72,0.08)");
@@ -2464,7 +2471,6 @@
           ctx.arc(240, 174, 46, 0, Math.PI * 2);
           ctx.fill();
         } else if (st === 1) {
-          // Stage 2: Soft Cartilage Callus Bridge
           ctx.fillStyle = "rgba(56,189,248,0.45)";
           ctx.strokeStyle = blue;
           ctx.lineWidth = 2.4;
@@ -2473,7 +2479,6 @@
           ctx.fill();
           ctx.stroke();
         } else if (st === 2) {
-          // Stage 3: Hard Bony Callus (Mineralized)
           ctx.fillStyle = "rgba(251,191,36,0.52)";
           ctx.strokeStyle = gold;
           ctx.lineWidth = 2.6;
@@ -2482,7 +2487,6 @@
           ctx.fill();
           ctx.stroke();
         } else {
-          // Stage 4: Smooth Remodeled Bone + Healing Sparkle
           ctx.strokeStyle = mint;
           ctx.lineWidth = 2.4;
           ctx.beginPath();
@@ -2492,7 +2496,6 @@
           drawDot(ctx, 240, 174, 10 + Math.sin(elapsed * 6) * 3, "rgba(86,201,155,0.42)", mint, 1.5);
         }
 
-        // Bottom HUD
         ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.88)";
         ctx.strokeStyle = st === 3 ? mint : gold;
         ctx.lineWidth = 1.2;
@@ -2517,8 +2520,6 @@
 
   // =========================================================
   // CANVAS 5: NCERT CONNECTIVE TISSUE LAB
-  //   Mode "bc": Bone vs. Cartilage Microscopic Matrix
-  //   Mode "lt": Ligament (Bone–Bone) vs. Tendon (Muscle–Bone)
   // =========================================================
   function startTissueCanvas() {
     const canvas = document.getElementById("tissue-canvas");
@@ -2572,7 +2573,6 @@
         ctx.lineJoin = "round";
 
         if (m === "bc") {
-          // LEFT: BONE (Concentric Osteon Rings in Hard Ca/P Matrix)
           ctx.fillStyle = isLight ? "rgba(251,191,36,0.12)" : "rgba(251,191,36,0.10)";
           ctx.strokeStyle = gold;
           ctx.lineWidth = 1.6;
@@ -2582,7 +2582,6 @@
           ctx.stroke();
           drawPillTag(ctx, 124, 44, tl.boneSide, gold, isLight, 7.6);
 
-          // Concentric Osteon Rings
           [22, 42, 62].forEach((r) => {
             ctx.strokeStyle = "rgba(251,191,36,0.55)";
             ctx.lineWidth = 1.6;
@@ -2590,14 +2589,13 @@
             ctx.arc(124, 162, r, 0, Math.PI * 2);
             ctx.stroke();
           });
-          drawDot(ctx, 124, 162, 10, rose, "#ffffff", 1.2); // Central Blood Canal
+          drawDot(ctx, 124, 162, 10, rose, "#ffffff", 1.2);
           for (let i = 0; i < 8; i++) {
             const a = (i / 8) * Math.PI * 2;
             drawDot(ctx, 124 + Math.cos(a) * 42, 162 + Math.sin(a) * 42, 4.5, gold, "#713f12", 1);
           }
           drawPillTag(ctx, 124, 254, tl.osteocyte, gold, isLight, 7.4);
 
-          // RIGHT: CARTILAGE (Widely Spaced Chondrocytes in Flexible Matrix)
           ctx.fillStyle = isLight ? "rgba(56,189,248,0.12)" : "rgba(56,189,248,0.12)";
           ctx.strokeStyle = blue;
           ctx.lineWidth = 1.6;
@@ -2617,7 +2615,6 @@
           });
           drawPillTag(ctx, 356, 254, tl.chondrocyte, blue, isLight, 7.4);
         } else {
-          // LEFT: LIGAMENT (Elastic Bone <-> Bone)
           ctx.fillStyle = isLight ? "rgba(251,191,36,0.10)" : "rgba(251,191,36,0.08)";
           ctx.strokeStyle = gold;
           ctx.lineWidth = 1.6;
@@ -2631,7 +2628,6 @@
           drawSculptedBone(ctx, 42, 162, 86 - stretch * 0.4, 162, 28, isLight);
           drawSculptedBone(ctx, 162 + stretch * 0.4, 162, 206, 162, 28, isLight);
 
-          // Elastic Ligament Bands stretching visibly!
           ctx.strokeStyle = gold;
           ctx.lineWidth = 4;
           [-10, 0, 10].forEach((dy) => {
@@ -2641,7 +2637,6 @@
             ctx.stroke();
           });
 
-          // RIGHT: TENDON (Strong Fibrous Muscle <-> Bone)
           ctx.fillStyle = isLight ? "rgba(251,113,133,0.10)" : "rgba(251,113,133,0.08)";
           ctx.strokeStyle = rose;
           ctx.lineWidth = 1.6;
@@ -2652,7 +2647,6 @@
           drawPillTag(ctx, 356, 44, tl.tenSide, rose, isLight, 7.6);
 
           const pull = (Math.sin(elapsed * 3.0) + 1) * 6;
-          // Contracting Skeletal Muscle Belly
           ctx.fillStyle = "rgba(225,29,72,0.72)";
           ctx.strokeStyle = rose;
           ctx.lineWidth = 2;
@@ -2661,7 +2655,6 @@
           ctx.fill();
           ctx.stroke();
 
-          // White Fibrous Tendon Cord (Non-stretching!)
           ctx.strokeStyle = "#f8fafc";
           ctx.lineWidth = 7;
           ctx.beginPath();
@@ -2669,13 +2662,11 @@
           ctx.lineTo(392 - pull * 0.3, 162);
           ctx.stroke();
 
-          // Bone being pulled cleanly by Tendon
           drawSculptedBone(ctx, 392 - pull * 0.3, 162, 444 - pull * 0.3, 162, 28, isLight);
           drawPillTag(ctx, 308, 224, tl.muscle, rose, isLight, 7.4);
           drawPillTag(ctx, 418, 224, tl.bone, "#cbd5e1", isLight, 7.4);
         }
 
-        // Bottom HUD
         const hudTxt = sd.tissueSec.modes[m].hud;
         ctx.fillStyle = isLight ? "rgba(15,23,42,0.05)" : "rgba(4,10,20,0.88)";
         ctx.strokeStyle = m === "bc" ? blue : gold;
